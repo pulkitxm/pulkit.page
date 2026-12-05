@@ -15,4 +15,4 @@ Outside of work, I'm usually experimenting with a new idea or talking to people 
 
 [Let's talk →](/contact/)
 
-[Work with me](/work-with-me/) · [Résumé](/resume/) · [Tools I use](/gears/)
+[Work with me](/work-with-me/) · [Résumé](/resume/) · [Tools I use](/gears/) · [Designs](/designs/)

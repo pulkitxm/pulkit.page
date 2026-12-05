@@ -1,0 +1,140 @@
+# Parallax Image
+
+Scroll-linked parallax effect for images or content. Moves children on scroll for depth.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/parallax-image.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/parallax-image.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/parallax-image.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/parallax-image.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add framer-motion
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { ParallaxImage } from "@/components/parallax-image";
+
+<ParallaxImage>
+  <img src="/hero.jpg" alt="Hero" />
+</ParallaxImage>
+```
+
+## Usage
+
+### Import
+
+Add the ParallaxImage import.
+
+```tsx
+import { ParallaxImage } from "@/components/parallax-image";
+```
+
+### Use
+
+Wrap your image or content.
+
+```tsx
+<ParallaxImage><img src="/hero.jpg" alt="Hero" /></ParallaxImage>
+```
+
+## Guidelines
+
+- Give the container a height (e.g. min-h-48, h-64) for the effect to be visible.
+- Use intensity to control how far the content moves (default 50px).
+- Works with images or any content; images get object-cover by default.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| children | React.ReactNode | - | Content to apply parallax to (typically an image). |
+| className | string | - | Additional CSS classes for the container. |
+| childrenClassName | string | - | Classes for the inner content wrapper (the moving layer). |
+| intensity | number | 50 | Parallax movement in pixels. Higher = more movement. |
+| containerRef | React.RefObject<HTMLElement | null> | undefined | Ref to a scrollable overflow container. Omit to track window scroll instead. |
+
+## Examples
+
+### Single image
+
+Wrap a single image for a scroll-driven parallax effect.
+
+```tsx
+import { ParallaxImage } from "@/components/parallax-image";
+
+export function ParallaxBasic() {
+  return (
+    <ParallaxImage className="h-56 w-full">
+      <img src="/hero.jpg" alt="Hero" className="size-full object-cover" />
+    </ParallaxImage>
+  );
+}
+```
+
+### With container ref
+
+Pass containerRef when scrolling inside an overflow container instead of the window.
+
+```tsx
+import { useRef } from "react";
+import { ParallaxImage } from "@/components/parallax-image";
+
+const IMAGES = [
+  { src: "/img-1.jpg", alt: "Mountain lake" },
+  { src: "/img-2.jpg", alt: "Forest path" },
+  { src: "/img-3.jpg", alt: "Desert dunes" },
+  { src: "/img-4.jpg", alt: "Ocean waves" },
+];
+
+export function ParallaxGrid() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={containerRef} className="h-96 overflow-y-auto">
+      <div className="grid grid-cols-2 gap-2 p-2">
+        {IMAGES.map((img) => (
+          <ParallaxImage
+            key={img.alt}
+            className="h-36 rounded-md"
+            intensity={40}
+            containerRef={containerRef}
+          >
+            <img src={img.src} alt={img.alt} className="size-full object-cover" />
+          </ParallaxImage>
+        ))}
+      </div>
+    </div>
+  );
+}
+```

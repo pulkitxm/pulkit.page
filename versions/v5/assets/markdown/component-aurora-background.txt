@@ -1,0 +1,116 @@
+# Aurora Background
+
+Living aurora background with multiple variants. Sunset, ocean, forest, lavender, ember, ice.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/aurora-background.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/aurora-background.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/aurora-background.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/aurora-background.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add framer-motion
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { AuroraBackground } from "@/components/aurora-background";
+
+<AuroraBackground variant="sunset">
+  Content
+</AuroraBackground>
+```
+
+## Usage
+
+### Import
+
+Add the AuroraBackground import.
+
+```tsx
+import { AuroraBackground } from "@/components/aurora-background";
+```
+
+### Use
+
+Use with variant and children.
+
+```tsx
+<AuroraBackground variant="sunset">Content</AuroraBackground>
+```
+
+## Guidelines
+
+- Variants: default, sunset, ocean, forest, lavender, ember, ice, custom.
+- For custom variant, pass colors array of CSS color strings.
+- speed and blobCount control animation.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes. |
+| variant | string | "default" | Variant: default, sunset, ocean, forest, lavender, ember, ice, custom. |
+| colors | string[] | - | Custom colors (required when variant='custom'). |
+| speed | number | 4 | Animation speed multiplier. |
+| blobCount | number | 4 | Number of animated blobs. |
+| childrenClassName | string | - | Classes for the children wrapper. |
+
+## Examples
+
+### Default
+
+Default aurora variant.
+
+```tsx
+import { AuroraBackground } from "@/components/aurora-background";
+
+<AuroraBackground variant="default" className="h-32">
+  <div className="flex h-full items-center justify-center">Content</div>
+</AuroraBackground>
+```
+
+### Custom colors
+
+Custom colors with variant='custom'.
+
+```tsx
+import { AuroraBackground } from "@/components/aurora-background";
+
+<AuroraBackground
+  variant="custom"
+  colors={["hsla(180, 80%, 50%, 0.5)", "hsla(200, 70%, 45%, 0.3)", "transparent"]}
+  className="h-32"
+>
+  Content
+</AuroraBackground>
+```

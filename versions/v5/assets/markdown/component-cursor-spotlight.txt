@@ -1,0 +1,96 @@
+# Cursor Spotlight
+
+Cursor spotlight effect. Dimmed background with bright radial gradient following cursor.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/cursor-spotlight.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/cursor-spotlight.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/cursor-spotlight.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/cursor-spotlight.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and use
+
+```tsx
+import { CursorSpotlight } from "@/components/cursor-spotlight";
+
+<CursorSpotlight>
+  Content
+</CursorSpotlight>
+```
+
+## Usage
+
+### Import
+
+Add the CursorSpotlight import.
+
+```tsx
+import { CursorSpotlight } from "@/components/cursor-spotlight";
+```
+
+### Use
+
+Wrap content. Spotlight follows cursor.
+
+```tsx
+<CursorSpotlight>Content</CursorSpotlight>
+```
+
+## Guidelines
+
+- Wrap content as children. Spotlight follows cursor within the container.
+- spotlightSize and spotlightOpacity control the effect.
+- baseColor sets the dimmed background color.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes for the container. |
+| spotlightSize | number | 100 | Spotlight radius in pixels. |
+| spotlightOpacity | number | 0.25 | Spotlight opacity (0–1). |
+| baseColor | string | "rgb(2 6 23)" | Base dimmed background color. |
+| falloff | string | "60%" | Gradient falloff (e.g. '60%' = transparent at 60% from center). |
+| childrenClassName | string | - | Classes for the children wrapper. |
+
+## Examples
+
+### Basic
+
+Basic spotlight container.
+
+```tsx
+import { CursorSpotlight } from "@/components/cursor-spotlight";
+
+<CursorSpotlight className="h-48 rounded-2xl border">
+  <div className="flex h-full items-center justify-center">
+    <span className="text-sm text-white/50">Move cursor for spotlight</span>
+  </div>
+</CursorSpotlight>
+```

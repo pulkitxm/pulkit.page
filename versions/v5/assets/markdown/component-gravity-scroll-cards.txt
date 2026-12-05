@@ -1,0 +1,121 @@
+# Gravity Scroll Cards
+
+Cards that stack and unstack with scroll. Gravity-style depth effect.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/gravity-scroll-cards.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/gravity-scroll-cards.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/gravity-scroll-cards.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/gravity-scroll-cards.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add gsap
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { GravityScrollCards } from "@/components/gravity-scroll-cards";
+
+<GravityScrollCards>
+  {/* cards */}
+</GravityScrollCards>
+```
+
+## Usage
+
+### Import
+
+Add the GravityScrollCards import.
+
+```tsx
+import { GravityScrollCards } from "@/components/gravity-scroll-cards";
+```
+
+### Use
+
+Wrap your card elements.
+
+```tsx
+<GravityScrollCards>{/* cards */}</GravityScrollCards>
+```
+
+## Guidelines
+
+- Pass children as cards. They stack with scroll-linked transform.
+- stackOffset and stackRotation control the stacking effect.
+- start and end control scroll range.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes. |
+| cardClassName | string | - | Classes for each card wrapper. |
+| cardWidth | string | number | 256 | Card width in pixels or CSS value (e.g. '16rem'). |
+| stackOffset | number | 24 | Vertical offset between stacked cards (px). |
+| stackRotation | number | 3 | Rotation per card in degrees. |
+| start | string | "top 80%" | ScrollTrigger start. |
+| end | string | "top 20%" | ScrollTrigger end. |
+
+## Examples
+
+### Basic
+
+Basic stacked cards.
+
+```tsx
+import { GravityScrollCards } from "@/components/gravity-scroll-cards";
+
+<GravityScrollCards className="min-h-80">
+  <div className="rounded-xl border bg-linear-to-br from-violet-600 to-purple-800 p-6">
+    Card 1
+  </div>
+  <div className="rounded-xl border bg-linear-to-br from-fuchsia-600 to-pink-800 p-6">
+    Card 2
+  </div>
+  <div className="rounded-xl border bg-linear-to-br from-cyan-600 to-blue-800 p-6">
+    Card 3
+  </div>
+</GravityScrollCards>
+```
+
+### Custom stack
+
+Custom stack offset and rotation.
+
+```tsx
+import { GravityScrollCards } from "@/components/gravity-scroll-cards";
+
+<GravityScrollCards stackOffset={28} stackRotation={4}>
+  {/* cards with more offset and rotation */}
+</GravityScrollCards>
+```

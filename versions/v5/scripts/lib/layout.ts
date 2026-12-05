@@ -7,9 +7,7 @@ export function initLayoutToggle(): void {
       root.classList.add(`layout-${next}`);
       try {
         localStorage.setItem("layout", next);
-      } catch {
-        return;
-      }
+      } catch {}
     });
   }
   globalThis.addEventListener("storage", (event) => {

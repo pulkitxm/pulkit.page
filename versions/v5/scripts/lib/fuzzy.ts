@@ -27,8 +27,14 @@ function fieldNorm(value: string): number {
   return Math.round((1 / Math.sqrt(tokens)) * 1000) / 1000;
 }
 
-function score(pattern: string, errors: number, current: number, expected: number): number {
-  return errors / pattern.length + Math.abs(expected - current) / distance;
+function score(
+  pattern: string,
+  errors: number,
+  current: number,
+  expected: number,
+  span = distance,
+): number {
+  return errors / pattern.length + Math.abs(expected - current) / span;
 }
 
 function alphabet(pattern: string): Map<string, number> {
@@ -41,7 +47,12 @@ function alphabet(pattern: string): Map<string, number> {
   return mask;
 }
 
-function bitap(text: string, pattern: string, cutoff = threshold): number | undefined {
+function bitap(
+  text: string,
+  pattern: string,
+  cutoff = threshold,
+  span = distance,
+): number | undefined {
   const patternLength = pattern.length;
   const textLength = text.length;
   const expected = 0;
@@ -50,7 +61,7 @@ function bitap(text: string, pattern: string, cutoff = threshold): number | unde
   let best = expected;
   let index = text.indexOf(pattern, best);
   while (index > -1) {
-    limit = Math.min(score(pattern, 0, index, expected), limit);
+    limit = Math.min(score(pattern, 0, index, expected, span), limit);
     best = index + patternLength;
     index = text.indexOf(pattern, best);
   }
@@ -63,7 +74,7 @@ function bitap(text: string, pattern: string, cutoff = threshold): number | unde
     let binMin = 0;
     let binMid = binMax;
     while (binMin < binMid) {
-      if (score(pattern, i, expected + binMid, expected) <= limit) {
+      if (score(pattern, i, expected + binMid, expected, span) <= limit) {
         binMin = binMid;
       } else {
         binMax = binMid;
@@ -85,7 +96,7 @@ function bitap(text: string, pattern: string, cutoff = threshold): number | unde
           ((((previous[j + 1] ?? 0) | (previous[j] ?? 0)) << 1) | 1 | (previous[j + 1] ?? 0));
       }
       if ((bits[j] ?? 0) & mask) {
-        finalScore = score(pattern, i, location, expected);
+        finalScore = score(pattern, i, location, expected, span);
         if (finalScore <= limit) {
           limit = finalScore;
           best = location;
@@ -96,7 +107,7 @@ function bitap(text: string, pattern: string, cutoff = threshold): number | unde
         }
       }
     }
-    if (score(pattern, i + 1, expected, expected) > limit) {
+    if (score(pattern, i + 1, expected, expected, span) > limit) {
       break;
     }
     previous = bits;
@@ -104,13 +115,18 @@ function bitap(text: string, pattern: string, cutoff = threshold): number | unde
   return best >= 0 ? Math.max(0.001, finalScore) : undefined;
 }
 
-function searchIn(text: string, pattern: string, cutoff = threshold): number | undefined {
+function searchIn(
+  text: string,
+  pattern: string,
+  cutoff = threshold,
+  span = distance,
+): number | undefined {
   const lower = text.toLowerCase();
   if (lower === pattern) {
     return 0;
   }
   if (pattern.length <= 32) {
-    return bitap(lower, pattern, cutoff);
+    return bitap(lower, pattern, cutoff, span);
   }
   const chunks: string[] = [];
   for (let i = 0; i < pattern.length; i += 32) {
@@ -119,7 +135,7 @@ function searchIn(text: string, pattern: string, cutoff = threshold): number | u
   let total = 0;
   let matched = false;
   for (const chunk of chunks) {
-    const result = bitap(lower, chunk, cutoff);
+    const result = bitap(lower, chunk, cutoff, span);
     if (result === undefined) {
       total += 1;
     } else {
@@ -148,8 +164,13 @@ function fuzzyScore(item: SearchItem, pattern: string): number | undefined {
   return matched ? total : undefined;
 }
 
-export function fuzzyIncludes(text: string, pattern: string, cutoff: number): boolean {
-  return searchIn(text, pattern.toLowerCase(), cutoff) !== undefined;
+export function fuzzyIncludes(
+  text: string,
+  pattern: string,
+  cutoff: number,
+  span: number,
+): boolean {
+  return searchIn(text, pattern.toLowerCase(), cutoff, span) !== undefined;
 }
 
 export function searchContent<T extends SearchItem>(query: string, items: T[]): T[] {

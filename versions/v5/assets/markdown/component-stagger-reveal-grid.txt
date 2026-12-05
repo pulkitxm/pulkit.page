@@ -1,0 +1,107 @@
+# Stagger Reveal Grid
+
+Grid that reveals items with wave-like stagger on scroll. Configurable columns and timing.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/stagger-reveal-grid.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/stagger-reveal-grid.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/stagger-reveal-grid.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/stagger-reveal-grid.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add gsap
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { StaggerRevealGrid } from "@/components/stagger-reveal-grid";
+
+<StaggerRevealGrid columns={3}>
+  {/* grid items */}
+</StaggerRevealGrid>
+```
+
+## Usage
+
+### Import
+
+Add the StaggerRevealGrid import.
+
+```tsx
+import { StaggerRevealGrid } from "@/components/stagger-reveal-grid";
+```
+
+### Use
+
+Use with columns and children.
+
+```tsx
+<StaggerRevealGrid columns={3}>{/* items */}</StaggerRevealGrid>
+```
+
+## Guidelines
+
+- Use columns to set grid columns. stagger and duration control reveal timing.
+- start and end control scroll range (ScrollTrigger).
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes. |
+| columns | number | 3 | Number of grid columns. |
+| stagger | number | 0.05 | Delay between each item reveal (seconds). |
+| duration | number | 0.5 | Reveal animation duration per item. |
+| fromY | number | 40 | Initial Y offset (px) before reveal. |
+| fromScale | number | 0.9 | Initial scale before reveal. |
+| fromOpacity | number | 0 | Initial opacity before reveal. |
+| itemClassName | string | - | Classes for each grid item wrapper. |
+| start | string | "top 85%" | ScrollTrigger start. |
+| ease | string | "back.out(1.2)" | GSAP ease for reveal. |
+
+## Examples
+
+### Basic
+
+3-column grid with numbered items.
+
+```tsx
+import { StaggerRevealGrid } from "@/components/stagger-reveal-grid";
+
+<StaggerRevealGrid columns={3}>
+  {[1, 2, 3, 4, 5, 6].map((n) => (
+    <div key={n} className="aspect-square rounded-xl border bg-white/5">
+      {n}
+    </div>
+  ))}
+</StaggerRevealGrid>
+```

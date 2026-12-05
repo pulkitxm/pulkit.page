@@ -7,6 +7,7 @@
 @custom-variant pointer-coarse (@media (pointer: coarse));
 @custom-variant wide (&:is([data-wide] *));
 @custom-variant fixed (&:is(.layout-fixed *));
+@custom-variant bare (&:is([data-bare] *));
 
 @font-face {
   font-family: "poppins Fallback", sans-serif;

@@ -1,0 +1,117 @@
+# SVG Morph Button
+
+Button with SVG path morph animation. Supports custom paths for idle, hover, loading, success.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/svg-morph-button.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/svg-morph-button.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/svg-morph-button.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/svg-morph-button.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add flubber gsap
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { SvgMorphButton } from "@/components/svg-morph-button";
+
+<SvgMorphButton>Submit</SvgMorphButton>
+```
+
+## Usage
+
+### Import
+
+Add the SvgMorphButton import.
+
+```tsx
+import { SvgMorphButton } from "@/components/svg-morph-button";
+```
+
+### Use
+
+Use with children. Click to see loading → success morph.
+
+```tsx
+<SvgMorphButton>Submit</SvgMorphButton>
+```
+
+## Guidelines
+
+- Default paths: plus (idle), x (hover), circle (loading), check (success).
+- Pass customPaths to override. Keys: idle, hover, loading, success.
+- morphDuration controls animation speed.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes. |
+| customPaths | Partial<Record<string, string>> | - | Custom paths for idle, hover, loading, success. |
+| morphDuration | number | 0.35 | Morph animation duration in seconds. |
+| idleLabel | string | "Click me" | Label when idle. |
+| loadingLabel | string | "Loading..." | Label during loading state. |
+| successLabel | string | "Done!" | Label when success. |
+
+## Examples
+
+### Basic
+
+Default button with plus → loading → check morph.
+
+```tsx
+import { SvgMorphButton } from "@/components/svg-morph-button";
+
+<SvgMorphButton>
+  <span>Submit</span>
+</SvgMorphButton>
+```
+
+### Custom paths
+
+Custom SVG paths for each state.
+
+```tsx
+import { SvgMorphButton } from "@/components/svg-morph-button";
+
+const paths = {
+  idle: "M12 2 L14 2 L14 10 L22 10 L22 12 L14 12 L14 22 L12 22 Z",
+  hover: "M12 4 L20 12 L12 20 L4 12 Z",
+  loading: "M12 4 A8 8 0 0 1 20 12 A8 8 0 0 1 12 20 Z",
+  success: "M5 12 L10 17 L19 6 Z",
+};
+
+<SvgMorphButton customPaths={paths}>
+  <span>Custom</span>
+</SvgMorphButton>
+```

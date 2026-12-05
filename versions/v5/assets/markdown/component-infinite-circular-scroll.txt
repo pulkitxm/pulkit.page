@@ -1,0 +1,99 @@
+# Infinite Circular Scroll
+
+Vertical list of cards with infinite scroll. Scroll past the last to wrap to the first.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/infinite-circular-scroll.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/infinite-circular-scroll.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/infinite-circular-scroll.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/infinite-circular-scroll.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and use
+
+```tsx
+import { InfiniteCircularScroll } from "@/components/infinite-circular-scroll";
+
+<InfiniteCircularScroll itemHeight={56}>
+  {items.map((item) => <Card key={item.id} {...item} />)}
+</InfiniteCircularScroll>
+```
+
+## Usage
+
+### Import
+
+Add the import.
+
+```tsx
+import { InfiniteCircularScroll } from "@/components/infinite-circular-scroll";
+```
+
+### Use
+
+Pass cards as children. Scroll infinitely.
+
+```tsx
+<InfiniteCircularScroll itemHeight={56}>
+  {items.map((item) => <Card key={item.id} {...item} />)}
+</InfiniteCircularScroll>
+```
+
+## Guidelines
+
+- Pass cards as children. They are arranged in a vertical list.
+- Scrollbar is hidden. Scroll wraps infinitely.
+- itemHeight must match your card height for correct alignment.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| children | React.ReactNode | - | Cards or items to display in the list. |
+| className | string | - | Additional CSS classes for the container. |
+| itemClassName | string | - | Additional CSS classes for each item wrapper. |
+| itemHeight | number | 64 | Height of each item in pixels. |
+
+## Examples
+
+### Basic
+
+Numbered cards 1–10. Scroll infinitely.
+
+```tsx
+import { InfiniteCircularScroll } from "@/components/infinite-circular-scroll";
+
+<InfiniteCircularScroll itemHeight={56} className="rounded-lg border border-border">
+  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
+    <div key={i} className="flex items-center gap-3 rounded-lg border bg-muted/50 px-4 py-2">
+      <span className="font-mono font-bold">{i}</span>
+      <span className="text-muted-foreground text-sm">Card {i}</span>
+    </div>
+  ))}
+</InfiniteCircularScroll>
+```

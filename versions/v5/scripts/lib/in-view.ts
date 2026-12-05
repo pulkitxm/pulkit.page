@@ -99,7 +99,9 @@ export function initParallax(): void {
     }
   };
   for (const item of items) {
-    item.classList.remove(...Array.from(item.classList).filter((name) => name.startsWith("translate-y-")));
+    item.classList.remove(
+      ...Array.from(item.classList).filter((name) => name.startsWith("translate-y-")),
+    );
   }
   update();
   globalThis.addEventListener("scroll", update, { passive: true });

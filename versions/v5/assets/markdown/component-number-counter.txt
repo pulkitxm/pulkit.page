@@ -1,0 +1,112 @@
+# Number Counter
+
+Animated number counter that counts from 0 to target. Tabular nums prevent layout shift, smooth ease-out-expo easing, respects reduced motion.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/number-counter.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/number-counter.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/number-counter.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/number-counter.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and use
+
+```tsx
+import { NumberCounter } from "@/components/number-counter";
+
+<NumberCounter value={9876} />
+```
+
+## Usage
+
+### Import
+
+Add the NumberCounter import.
+
+```tsx
+import { NumberCounter } from "@/components/number-counter";
+```
+
+### Use
+
+Pass the target value.
+
+```tsx
+<NumberCounter value={9876} />
+```
+
+## Guidelines
+
+- value: target number to count up to. Animation starts from 0.
+- trigger='inView' (default): animates when scrolled into view. trigger='mount': starts immediately.
+- Use tabular-nums (built-in) and minWidth to prevent layout shift as digits change.
+- suffix and prefix for values like '35+' or '$1,000'.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| value | number | - | Target number to count up to. |
+| className | string | - | Additional CSS classes. |
+| duration | number | 1500 | Animation duration in ms. |
+| trigger | "mount" | "inView" | "inView" | "mount" = start on mount. "inView" = animate when scrolled into view. |
+| inViewThreshold | number | 0.3 | IntersectionObserver threshold for inView trigger. |
+| suffix | string | "" | Text appended after the number (e.g. '+', 'K'). |
+| prefix | string | "" | Text prepended before the number (e.g. '$'). |
+
+## Examples
+
+### Basic
+
+Counts from 0 to 9876 when scrolled into view.
+
+```tsx
+import { NumberCounter } from "@/components/number-counter";
+
+<NumberCounter value={9876} className="font-bold text-2xl" />
+```
+
+### With suffix
+
+With suffix for values like 35+.
+
+```tsx
+import { NumberCounter } from "@/components/number-counter";
+
+<NumberCounter value={35} suffix="+" className="font-bold text-2xl" />
+```
+
+### On mount
+
+Starts on mount, 2 second duration.
+
+```tsx
+import { NumberCounter } from "@/components/number-counter";
+
+<NumberCounter value={24} trigger="mount" duration={2000} />
+```

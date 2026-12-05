@@ -1,4 +1,4 @@
-import entries from "../../../apps/page/data/guestbook.json";
+import entries from "../../../apps/page/data/guestbook.json" with { type: "json" };
 
 interface Entry {
   name: string;
@@ -55,14 +55,20 @@ function formatDate(value: string): string {
 
 function card(entry: Entry, last: boolean): HTMLElement {
   const id = slug(entry.name.split(" ")[0] ?? entry.name);
-  const outer = element("div", `screen-line-before relative py-4${last ? "" : " screen-line-after"}`);
+  const outer = element(
+    "div",
+    `screen-line-before relative py-4${last ? "" : " screen-line-after"}`,
+  );
   outer.id = id;
   const box = element(
     "div",
     "rounded-xl border text-card-foreground shadow group bg-background transition-shadow hover:shadow-md",
   );
   const body = element("div", "p-6 py-3");
-  const head = element("div", "mb-3 flex items-start justify-between gap-2 sm:mb-4 sm:items-center sm:gap-3");
+  const head = element(
+    "div",
+    "mb-3 flex items-start justify-between gap-2 sm:mb-4 sm:items-center sm:gap-3",
+  );
   const who = element("div", "flex items-center gap-2 sm:gap-3");
   const ring = element(
     "div",
@@ -74,7 +80,10 @@ function card(entry: Entry, last: boolean): HTMLElement {
   const link = element("a", "truncate font-medium text-sm sm:text-base", entry.name);
   link.href = `/guestbook/#${id}`;
   line.append(link);
-  meta.append(line, element("p", "text-muted-foreground text-xs sm:text-sm", formatDate(entry.createdAt)));
+  meta.append(
+    line,
+    element("p", "text-muted-foreground text-xs sm:text-sm", formatDate(entry.createdAt)),
+  );
   who.append(ring, meta);
   head.append(who, element("div", "flex shrink-0 gap-1 sm:gap-2"));
   body.append(head, element("p", "whitespace-pre-wrap text-sm sm:text-base", entry.message));
@@ -133,7 +142,9 @@ function renderAvatars(): void {
 
 if (list) {
   if (sorted.length === 0) {
-    list.append(element("p", "text-muted-foreground", "Be the first to leave a message in my guestbook!"));
+    list.append(
+      element("p", "text-muted-foreground", "Be the first to leave a message in my guestbook!"),
+    );
   } else {
     list.append(...sorted.map((entry, index) => card(entry, index === sorted.length - 1)));
   }
@@ -143,6 +154,8 @@ globalThis.addEventListener("resize", renderAvatars);
 const hash = globalThis.location.hash.slice(1);
 if (hash) {
   requestAnimationFrame(() =>
-    requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "center" })),
+    requestAnimationFrame(() =>
+      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    ),
   );
 }

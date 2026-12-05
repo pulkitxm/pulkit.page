@@ -1,0 +1,151 @@
+# Line Draw SVG
+
+SVG path that draws itself on scroll, hover, or mount. Presets: diamond, circle, star, heart, arrow.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/line-draw-svg.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/line-draw-svg.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/line-draw-svg.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/line-draw-svg.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add gsap
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { LineDrawSvg } from "@/components/line-draw-svg";
+
+<LineDrawSvg preset="diamond" trigger="scroll" />
+```
+
+## Usage
+
+### Import
+
+Add the LineDrawSvg import.
+
+```tsx
+import { LineDrawSvg } from "@/components/line-draw-svg";
+```
+
+### Use
+
+Use with preset and trigger.
+
+```tsx
+<LineDrawSvg preset="diamond" trigger="scroll" />
+```
+
+## Guidelines
+
+- Use trigger='scroll' for scroll-triggered reveals (e.g. in long pages).
+- Use trigger='hover' for interactive icons.
+- Use trigger='mount' for immediate draw on page load.
+- Presets: diamond, circle, star, heart, arrow.
+- ease: power1.inOut, power2.inOut, elastic.out, back.out, etc.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| path | string | - | Custom SVG path (d attribute). Overrides preset. |
+| preset | string | "diamond" | Preset shape: "diamond", "circle", "star", "heart", "arrow". |
+| trigger | "scroll" | "hover" | "mount" | "scroll" | When to draw: "scroll", "hover", or "mount". |
+| duration | number | 1 | Animation duration in seconds. |
+| ease | string | "power2.inOut" | GSAP ease: power1.inOut, power2.inOut, elastic.out, back.out, etc. |
+| scrub | boolean | number | 1 | ScrollTrigger scrub (true = smooth, number = seconds). |
+| start | string | "top 80%" | ScrollTrigger start. |
+| end | string | "top 20%" | ScrollTrigger end. |
+| width | number | 120 | SVG width in pixels. |
+| height | number | 120 | SVG height in pixels. |
+| strokeWidth | number | 2 | Stroke width in pixels. |
+| strokeClassName | string | - | Classes for the path stroke (e.g. text-amber-500). |
+
+## Examples
+
+### Scroll (diamond)
+
+Diamond draws on scroll into view.
+
+```tsx
+import { LineDrawSvg } from "@/components/line-draw-svg";
+
+<LineDrawSvg preset="diamond" trigger="scroll" />
+```
+
+### Hover (star)
+
+Star draws when user hovers.
+
+```tsx
+import { LineDrawSvg } from "@/components/line-draw-svg";
+
+<LineDrawSvg preset="star" trigger="hover" />
+```
+
+### Mount (circle)
+
+Circle draws immediately on mount.
+
+```tsx
+import { LineDrawSvg } from "@/components/line-draw-svg";
+
+<LineDrawSvg preset="circle" trigger="mount" />
+```
+
+### Size & easing
+
+Larger size, thicker stroke, elastic easing.
+
+```tsx
+import { LineDrawSvg } from "@/components/line-draw-svg";
+
+<LineDrawSvg
+  preset="heart"
+  duration={1.5}
+  ease="elastic.out"
+  width={160}
+  height={160}
+  strokeWidth={3}
+/>
+```
+
+### Custom path
+
+Custom SVG path and stroke color.
+
+```tsx
+import { LineDrawSvg } from "@/components/line-draw-svg";
+
+<LineDrawSvg path="M10 50 L90 50" trigger="mount" strokeClassName="text-amber-500" />
+```

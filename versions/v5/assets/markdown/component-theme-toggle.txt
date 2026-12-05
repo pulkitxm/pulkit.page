@@ -1,0 +1,156 @@
+# Theme Toggle
+
+Accessible dark mode toggle with View Transitions API support. Icon, icon-label, or dual-tab variants.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/theme-toggle.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/theme-toggle.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/theme-toggle.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/theme-toggle.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add next-themes lucide-react
+```
+
+#### 2. Copy theme-provider, theme-toggle, and theme-toggle.css
+
+```tsx
+
+```
+
+#### 3. Import theme transition CSS in globals.css
+
+```css
+/* Add to app/globals.css: */
+@import "./theme-toggle.css";
+```
+
+#### 4. Wrap app with ThemeProvider
+
+```tsx
+import { ThemeProvider } from "@/providers/theme-provider";
+
+export default function RootLayout({ children }) {
+  return (
+    <html suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+#### 5. Import and use
+
+```tsx
+import { ThemeToggle } from "@/components/theme-toggle";
+
+<ThemeToggle />
+```
+
+## Usage
+
+### Import the component
+
+Add the ThemeToggle import to your file.
+
+```tsx
+import { ThemeToggle } from "@/components/theme-toggle";
+```
+
+### Use with default props
+
+Use the default icon-only toggle in your navbar or header.
+
+```tsx
+<ThemeToggle />
+```
+
+### Customize with props
+
+Use simple for icon + label, or dual for tab-style selection.
+
+```tsx
+<ThemeToggle simple />
+```
+
+## Guidelines
+
+- Wrap your app with ThemeProvider from providers/theme-provider before using ThemeToggle. Place it inside <body>, not wrapping it.
+- For Tailwind v4, add @custom-variant dark (&:is(.dark *)); to globals.css for class-based dark mode.
+- ThemeProvider must be inside body. Add suppressHydrationWarning to the html tag.
+- For smooth theme transitions, import theme-toggle.css in globals.css.
+- Hold Ctrl or Cmd while clicking to skip the view transition (useful for testing).
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| simple | boolean | false | Show icon with Light/Dark label next to it. |
+| dual | boolean | false | Render as dual-tab layout with Light and Dark options. |
+| className | string | undefined | Additional CSS classes for the toggle. |
+| useViewTransition | boolean | true | Use View Transitions API for theme switch animation when supported. |
+| children | (theme: { theme: 'light' | 'dark'; toggleTheme: () => void }) => React.ReactNode | undefined | Render prop receiving { theme, toggleTheme } for custom UI. |
+
+## Examples
+
+### Icon
+
+Icon-only toggle. Compact for navbars and headers.
+
+```tsx
+import { ThemeToggle } from "@/components/theme-toggle";
+
+export function ThemeToggleBasic() {
+  return <ThemeToggle />;
+}
+```
+
+### Icon with label
+
+Icon with Light/Dark label. Useful for mobile or settings.
+
+```tsx
+import { ThemeToggle } from "@/components/theme-toggle";
+
+export function ThemeToggleWithLabel() {
+  return <ThemeToggle simple />;
+}
+```
+
+### Dual tabs
+
+Dual-tab layout with Light and Dark options side by side.
+
+```tsx
+import { ThemeToggle } from "@/components/theme-toggle";
+
+export function ThemeToggleDual() {
+  return <ThemeToggle dual />;
+}
+```

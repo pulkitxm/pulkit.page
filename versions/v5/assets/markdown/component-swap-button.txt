@@ -1,0 +1,163 @@
+# Swap Button
+
+Shadcn button that swaps two labels (and optional icons) with a crossfade, with no width jump. Drop-in on top of Button.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/swap-button.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/swap-button.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/swap-button.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/swap-button.json"
+```
+
+### Manual
+
+#### 1. Ensure shadcn Button is present
+
+```bash
+npx shadcn@latest add button
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { useState } from "react";
+import { SwapButton } from "@/components/ui/swap-button";
+
+export function Example() {
+  const [on, setOn] = useState(false);
+  return (
+    <SwapButton swapped={on} label1="Off" label2="On" onClick={() => setOn((v) => !v)} />
+  );
+}
+```
+
+## Usage
+
+### Import
+
+Import along with a boolean for swap state (or use a server action, etc.).
+
+```tsx
+import { useState } from "react";
+import { SwapButton } from "@/components/ui/swap-button";
+```
+
+### Wire state
+
+Wire swapped to your state. Optional icon / iconSwapped for leading icons per state.
+
+```tsx
+const [on, setOn] = useState(false);
+// ...
+<SwapButton swapped={on} label1="Before" label2="After" onClick={() => setOn((o) => !o)} />
+```
+
+## Guidelines
+
+- Control visibility with the swapped boolean: true shows label2, false shows label1.
+- With icons, the leading icon is icon when not swapped; when swapped, uses iconSwapped if set, else icon.
+- Extends the shadcn Button; pass variant, size, asChild, className, onClick, and other native button props as usual.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| swapped | boolean | - | When true, label2 is visible; when false, label1. |
+| label1 | string | - | First label (visible when not swapped). |
+| label2 | string | - | Second label (visible when swapped). |
+| icon | React.ReactNode | - | Leading content when not swapped. Often a lucide icon. |
+| iconSwapped | React.ReactNode | icon | Leading content when swapped. Falls back to icon if omitted. |
+| labelClassName | string | - | Class names applied to both label spans (text styling). |
+| … | Button & React.ButtonHTMLAttributes<HTMLButtonElement> | - | Inherits shadcn Button props: variant, size, asChild, className, disabled, onClick, type, etc. |
+
+## Examples
+
+### Basic
+
+Labels only. Width follows the longer string.
+
+```tsx
+import { useState } from "react";
+import { SwapButton } from "@/components/ui/swap-button";
+
+export function SaveExample() {
+  const [isSaved, setIsSaved] = useState(false);
+  return (
+    <SwapButton
+      swapped={isSaved}
+      label1="Save"
+      label2="Saved"
+      onClick={() => setIsSaved((s) => !s)}
+    />
+  );
+}
+```
+
+### With icons
+
+Optional icon + iconSwapped for different icons per state.
+
+```tsx
+import { useState } from "react";
+import { Check, Mail } from "lucide-react";
+import { SwapButton } from "@/components/ui/swap-button";
+
+export function NotifyExample() {
+  const [subscribed, setSubscribed] = useState(false);
+  return (
+    <SwapButton
+      swapped={subscribed}
+      label1="Subscribe"
+      label2="Subscribed"
+      icon={<Mail className="size-4" />}
+      iconSwapped={<Check className="size-4" />}
+      onClick={() => setSubscribed((s) => !s)}
+    />
+  );
+}
+```
+
+### Outline
+
+Any Button variant (default, outline, ghost, link, …).
+
+```tsx
+import { useState } from "react";
+import { SwapButton } from "@/components/ui/swap-button";
+
+export function FollowExample() {
+  const [following, setFollowing] = useState(false);
+  return (
+    <SwapButton
+      variant="outline"
+      swapped={following}
+      label1="Follow"
+      label2="Following"
+      onClick={() => setFollowing((f) => !f)}
+    />
+  );
+}
+```

@@ -1,0 +1,160 @@
+# LQIP Image
+
+Image component with Low Quality Image Placeholder (LQIP). Shows a blurred placeholder that fades into the full image on load.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/lqip-image.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/lqip-image.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/lqip-image.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/lqip-image.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and use
+
+```tsx
+import { LqipImage } from "@/components/lqip-image";
+
+<LqipImage
+  src="https://example.com/image.jpg"
+  alt="Description"
+  width={800}
+  height={400}
+/>
+```
+
+## Usage
+
+### Import the component
+
+Add the LqipImage import to your file.
+
+```tsx
+import { LqipImage } from "@/components/lqip-image";
+```
+
+### Remote URL
+
+Use with a remote URL. The component auto-generates the blur placeholder.
+
+```tsx
+<LqipImage src="https://example.com/image.jpg" alt="Description" width={800} height={400} />
+```
+
+### Static import
+
+For static imports, provide both full and placeholder images.
+
+```tsx
+<LqipImage src={fullImage} placeholderSrc={placeholderImage} alt="Description" width={800} height={400} />
+```
+
+## Guidelines
+
+- For remote URLs, the component fetches the same image at 2x2 pixels for the placeholder; no extra asset needed.
+- For static imports, provide a small pre-generated placeholder (e.g. 20x20) as placeholderSrc for best results.
+- Use priority for above-the-fold images to load eagerly.
+- The container needs explicit dimensions when using fill; use a wrapper with aspect-ratio or fixed height.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| src | string | StaticImageData | - | Image source. String URL for remote; StaticImageData for static import. |
+| placeholderSrc | StaticImageData | undefined | Placeholder image for static import mode. Required when src is StaticImageData. |
+| alt | string | - | Accessible alt text for the image. |
+| width | number | undefined | Image width in pixels. Omit when using fill. |
+| height | number | undefined | Image height in pixels. Omit when using fill. |
+| className | string | undefined | Additional CSS classes for the image element. |
+| containerClassName | string | undefined | Additional CSS classes for the container. |
+| sizes | string | undefined | Responsive sizes attribute for next/image. |
+| priority | boolean | false | Load image eagerly (for above-the-fold images). |
+| fill | boolean | false | Fill the container. Requires parent with explicit dimensions. |
+| quality | number | undefined | Image quality (1-100). Passed to next/image. |
+
+## Examples
+
+### Remote URL
+
+Remote URL mode. Auto-generates a tiny 2x2 placeholder from the same URL.
+
+```tsx
+import { LqipImage } from "@/components/lqip-image";
+
+export function LqipImageBasic() {
+  return (
+    <LqipImage
+      src="https://example.com/image.jpg"
+      alt="Description"
+      width={800}
+      height={400}
+    />
+  );
+}
+```
+
+### Static import
+
+Static import mode. Provide both full and placeholder images.
+
+```tsx
+import { LqipImage } from "@/components/lqip-image";
+import fullImage from "@/assets/full.webp";
+import placeholderImage from "@/assets/placeholder.webp";
+
+export function LqipImageStatic() {
+  return (
+    <LqipImage
+      src={fullImage}
+      placeholderSrc={placeholderImage}
+      alt="Description"
+      width={800}
+      height={400}
+    />
+  );
+}
+```
+
+### Fill container
+
+Use fill to make the image fill its container.
+
+```tsx
+import { LqipImage } from "@/components/lqip-image";
+
+export function LqipImageFill() {
+  return (
+    <div className="relative h-64 w-full">
+      <LqipImage
+        src="https://example.com/image.jpg"
+        alt="Description"
+        fill
+      />
+    </div>
+  );
+}
+```

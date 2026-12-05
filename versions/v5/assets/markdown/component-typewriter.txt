@@ -1,0 +1,163 @@
+# Typewriter
+
+Typewriter effect that cycles through phrases with variable typing speed and blinking cursor. Pauses when out of viewport.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/typewriter.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/typewriter.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/typewriter.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/typewriter.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add framer-motion
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { Typewriter } from "@/components/typewriter";
+
+<Typewriter phrases={["Hello", "World"]} />
+```
+
+## Usage
+
+### Import
+
+Add the Typewriter import.
+
+```tsx
+import { Typewriter } from "@/components/typewriter";
+```
+
+### Use
+
+Use with phrases array.
+
+```tsx
+<Typewriter phrases={["Phrase 1", "Phrase 2"]} />
+```
+
+## Guidelines
+
+- trigger='mount': starts immediately on mount. trigger='inView' (default): only animates when in viewport, pauses when scrolled away.
+- Pass an array of phrases. The component types each, pauses, deletes, then moves to the next.
+- Adjust typeSpeed, deleteSpeed, and pauseDuration for different feels.
+- Use cursorBlinkDuration and cursorBlinkEasing for cursor animation.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| phrases | readonly string[] | - | Array of phrases to cycle through. |
+| className | string | - | Additional CSS classes for the container. |
+| trigger | "mount" | "inView" | "inView" | "mount" = start on mount. "inView" = only animate when in viewport, pause when scrolled away. |
+| cursorClassName | string | - | Classes for the blinking cursor (e.g. w-1, bg-amber-500). |
+| typeSpeed | number | 100 | Base delay between characters in ms. |
+| deleteSpeed | number | 50 | Delay when deleting in ms. |
+| pauseDuration | number | 2000 | Pause at end of phrase before deleting in ms. |
+| cursorBlinkDuration | number | 0.5 | Cursor blink cycle duration in seconds. |
+| cursorBlinkEasing | string | number[] | "easeInOut" | Cursor blink easing: easeInOut, easeIn, easeOut, or cubic-bezier [0.4,0,0.2,1]. |
+| inViewThreshold | number | 0.3 | IntersectionObserver threshold (0–1) for pausing when out of view. |
+
+## Examples
+
+### In view (default)
+
+Animates when scrolled into view, pauses when out of view.
+
+```tsx
+import { Typewriter } from "@/components/typewriter";
+
+<Typewriter
+  phrases={["Build fast.", "Ship faster.", "Sleep never."]}
+  trigger="inView"
+  className="font-bold text-2xl"
+/>
+```
+
+### On mount
+
+Starts animating on mount, no viewport check.
+
+```tsx
+import { Typewriter } from "@/components/typewriter";
+
+<Typewriter
+  phrases={["Starts immediately"]}
+  trigger="mount"
+  className="font-bold text-2xl"
+/>
+```
+
+### Custom timing
+
+Custom typing and delete speeds.
+
+```tsx
+import { Typewriter } from "@/components/typewriter";
+
+<Typewriter
+  phrases={["Developer", "Designer", "Creator"]}
+  typeSpeed={80}
+  deleteSpeed={40}
+  pauseDuration={1500}
+/>
+```
+
+### Cursor customization
+
+Slower blink, custom cursor width and color.
+
+```tsx
+import { Typewriter } from "@/components/typewriter";
+
+<Typewriter
+  phrases={["Hello World"]}
+  cursorBlinkDuration={0.8}
+  cursorBlinkEasing="easeInOut"
+  cursorClassName="w-1 bg-amber-500"
+/>
+```
+
+### Cursor & viewport
+
+Custom cursor class and viewport threshold.
+
+```tsx
+import { Typewriter } from "@/components/typewriter";
+
+<Typewriter
+  phrases={["Visible text"]}
+  cursorClassName="w-1 bg-primary"
+  inViewThreshold={0.5}
+/>
+```

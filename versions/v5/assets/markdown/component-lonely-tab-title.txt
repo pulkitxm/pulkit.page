@@ -1,0 +1,96 @@
+# Lonely Tab Title
+
+Changes the page title to a custom message when the user switches away from the tab. Uses the Page Visibility API.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/lonely-tab-title.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/lonely-tab-title.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/lonely-tab-title.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/lonely-tab-title.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and add to layout
+
+```tsx
+import { LonelyTabTitle } from "@/components/lonely-tab-title";
+
+<LonelyTabTitle />
+```
+
+## Usage
+
+### Import
+
+Add the LonelyTabTitle import.
+
+```tsx
+import { LonelyTabTitle } from "@/components/lonely-tab-title";
+```
+
+### Use
+
+Add to your root layout.
+
+```tsx
+<LonelyTabTitle />
+```
+
+## Guidelines
+
+- Add to root layout (e.g. app/layout.tsx) for site-wide effect.
+- Renders nothing; only listens for visibilitychange events.
+- Restores the original title when the user returns to the tab.
+- Use the text prop to customize the message shown when the tab is hidden.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| text | string | "I am a lonely tab!!" | Title to show when the user switches away from the tab. |
+
+## Examples
+
+### Basic
+
+Add to your root layout. When you switch tabs, the title becomes 'I am a lonely tab!!'.
+
+```tsx
+import { LonelyTabTitle } from "@/components/lonely-tab-title";
+
+<LonelyTabTitle />
+```
+
+### Custom text
+
+Custom message when the user leaves the tab.
+
+```tsx
+import { LonelyTabTitle } from "@/components/lonely-tab-title";
+
+<LonelyTabTitle text="Come back! 😢" />
+```

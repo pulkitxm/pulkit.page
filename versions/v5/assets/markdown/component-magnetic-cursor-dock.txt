@@ -1,0 +1,107 @@
+# Magnetic Cursor Dock
+
+macOS-style dock with magnetic cursor effect. Items scale and lift as cursor approaches.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/magnetic-cursor-dock.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/magnetic-cursor-dock.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/magnetic-cursor-dock.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/magnetic-cursor-dock.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add framer-motion
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { MagneticCursorDock } from "@/components/magnetic-cursor-dock";
+
+<MagneticCursorDock>
+  {/* dock items */}
+</MagneticCursorDock>
+```
+
+## Usage
+
+### Import
+
+Add the MagneticCursorDock import.
+
+```tsx
+import { MagneticCursorDock } from "@/components/magnetic-cursor-dock";
+```
+
+### Use
+
+Wrap your dock items.
+
+```tsx
+<MagneticCursorDock>{/* items */}</MagneticCursorDock>
+```
+
+## Guidelines
+
+- Pass children as dock items. Each child gets the magnetic effect.
+- Use maxDist, scaleFactor, liftAmount to tune the effect.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes for the dock container. |
+| dockClassName | string | - | Additional classes for the dock (merged with className). |
+| maxDist | number | 90 | Max distance (px) for magnetic effect. |
+| scaleFactor | number | 1.2 | Scale factor when cursor is near. |
+| liftAmount | number | 8 | Lift amount (px) when cursor is near. |
+
+## Examples
+
+### Basic
+
+Basic dock with icon items.
+
+```tsx
+import { MagneticCursorDock } from "@/components/magnetic-cursor-dock";
+import { Home, Search, Mail } from "lucide-react";
+
+<MagneticCursorDock className="h-24">
+  <div className="flex size-12 items-center justify-center rounded-xl bg-zinc-800">
+    <Home className="size-6 text-white" />
+  </div>
+  <div className="flex size-12 items-center justify-center rounded-xl bg-zinc-800">
+    <Search className="size-6 text-white" />
+  </div>
+  <div className="flex size-12 items-center justify-center rounded-xl bg-zinc-800">
+    <Mail className="size-6 text-white" />
+  </div>
+</MagneticCursorDock>
+```

@@ -1,0 +1,148 @@
+# Slide In Text
+
+Animates text sliding in from the left with a fade when it enters the viewport.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/slide-in-text.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/slide-in-text.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/slide-in-text.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/slide-in-text.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add gsap
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { SlideInText } from "@/components/slide-in-text";
+
+<SlideInText>Your text here</SlideInText>
+```
+
+## Usage
+
+### Import the component
+
+Add the SlideInText import to your file.
+
+```tsx
+import { SlideInText } from "@/components/slide-in-text";
+```
+
+### Use with default props
+
+Wrap your text in SlideInText for the default slide-in animation.
+
+```tsx
+<SlideInText>Your text here</SlideInText>
+```
+
+### Customize with props
+
+Adjust left, scrub, start, and end to fine-tune the animation.
+
+```tsx
+<SlideInText left="-400px" scrub={0.5} start="top 80%" end="bottom+=200px bottom">
+  Custom animated text
+</SlideInText>
+```
+
+## Guidelines
+
+- Place SlideInText inside a scrollable container (e.g. your main content area or a div with overflow-y-auto).
+- Use scrub: true for smooth scroll-linked animation, or a number (e.g. 0.5) for a slight delay.
+- Adjust left to control how far the text slides in from (e.g. -200px, -400px).
+- Customize start and end to change when the animation triggers relative to the viewport.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| children | React.ReactNode | - | Content to render inside the paragraph. |
+| className | string | - | Additional CSS classes applied to the element. |
+| left | string | "-200px" | CSS left offset to animate from. Passed directly to GSAP. |
+| y | string | - | CSS y offset to animate from (e.g. '20px'). Omit for no vertical animation. |
+| opacity | number | 0 | Initial opacity before animation (0–1). |
+| ease | string | "power3.out" | GSAP ease applied to the scrub. |
+| scrub | boolean | number | true | ScrollTrigger scrub value. true = smooth, number = seconds to catch up. |
+| start | string | "0px bottom" | ScrollTrigger start position. |
+| end | string | "bottom+=400px bottom" | ScrollTrigger end position. |
+
+## Examples
+
+### Basic
+
+Default usage with standard scroll range and ease.
+
+```tsx
+import { SlideInText } from "@/components/slide-in-text";
+
+export function SlideInTextBasic() {
+  return (
+    <div className="space-y-8">
+      <SlideInText>First line of text</SlideInText>
+    </div>
+  );
+}
+```
+
+### Custom offset
+
+Slide further with a faster scrub for snappier animation.
+
+```tsx
+import { SlideInText } from "@/components/slide-in-text";
+
+export function SlideInTextCustomOffset() {
+  return (
+    <SlideInText left="-400px" scrub={0.5}>
+      Second line
+    </SlideInText>
+  );
+}
+```
+
+### Custom scroll range
+
+Control when the animation starts and ends relative to viewport.
+
+```tsx
+import { SlideInText } from "@/components/slide-in-text";
+
+export function SlideInTextCustomRange() {
+  return (
+    <SlideInText start="top 80%" end="bottom+=200px bottom">
+      Third line
+    </SlideInText>
+  );
+}
+```

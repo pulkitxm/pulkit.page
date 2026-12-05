@@ -1,0 +1,168 @@
+# SVG Particle
+
+Three.js particle field from SVG source. Pass icon components from lucide-react, react-icons, Heroicons, Tabler, Phosphor, or any <svg /> - works out of the box. Particles react to the cursor and spring home.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/svg-particle.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/svg-particle.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/svg-particle.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/svg-particle.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add three @react-three/fiber
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and render
+
+```tsx
+import { Rocket } from "lucide-react";
+import { SvgParticle } from "@/components/svg-particle";
+
+<SvgParticle svg={<Rocket size={240} fill="white" />} />
+```
+
+## Usage
+
+### Import
+
+Import the component into your page or section.
+
+```tsx
+import { SvgParticle } from "@/components/svg-particle";
+```
+
+### Choose an icon
+
+Import from your usual SVG icon package - no extra setup; pass the component as svg={...}.
+
+```tsx
+import { Rocket } from "lucide-react";
+// or: FaGithub from "react-icons/fa", Heroicons, @tabler/icons-react, etc.
+```
+
+### Render
+
+Pass the icon element directly as the svg prop.
+
+```tsx
+<SvgParticle svg={<Rocket size={240} fill="white" />} />
+```
+
+## Guidelines
+
+- Icon libraries work out of the box: pass the same JSX you would render elsewhere (lucide-react, react-icons, @heroicons/react, @tabler/icons-react, phosphor-react, radix icons, etc.). No special wrappers or SVG string extraction required.
+- The svg prop accepts a React element (<Rocket />) or a raw SVG string. Elements are serialized with renderToStaticMarkup before raster sampling.
+- currentColor in the serialized markup is replaced with white so library defaults still produce alpha for particle placement.
+- For stroke-only icons, pass fill="white" (or explicit stroke/fill colors) when you want a filled silhouette instead of a thin outline.
+- The SVG is never shown as a visible layer; it is only used as geometry for particle home positions.
+- Use particleGap and maxParticles to balance density and performance; tune repel and return props for interaction feel.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| svg | ReactElement | string | - | SVG source for particles: a React element from any SVG icon library (lucide-react, react-icons, Heroicons, Tabler, Phosphor, custom <svg />) or a raw SVG string. |
+| width | number | 400 | Canvas width in pixels. |
+| height | number | 400 | Canvas height in pixels. |
+| color | string | "#d4c6ff" | Particle glow color. |
+| particleGap | number | 4 | Sampling gap in pixels when extracting points from the SVG. |
+| particleSize | number | 3.4 | Rendered particle size. |
+| maxParticles | number | 4200 | Upper bound for particle count after SVG sampling. |
+| repelRadius | number | 52 | Radius around cursor where particles are displaced. |
+| repelStrength | number | 0.28 | Strength of cursor displacement force. |
+| returnStrength | number | 0.04 | Spring strength pulling particles back to home positions. |
+| damping | number | 0.9 | Velocity damping applied each frame. |
+| className | string | - | Additional classes for the outer wrapper. |
+
+## Examples
+
+### Lucide - Rocket
+
+Lucide Rocket icon passed as a React element with default particle settings.
+
+```tsx
+import { Rocket } from "lucide-react";
+import { SvgParticle } from "@/components/svg-particle";
+
+<SvgParticle svg={<Rocket size={240} fill="white" />} />
+```
+
+### react-icons - React logo
+
+React logo from react-icons with denser particles and a stronger displacement feel.
+
+```tsx
+import { FaReact } from "react-icons/fa";
+import { SvgParticle } from "@/components/svg-particle";
+
+<SvgParticle
+  svg={<FaReact size={240} />}
+  color="#93c5fd"
+  particleGap={3}
+  particleSize={3.8}
+  repelRadius={60}
+  repelStrength={0.35}
+/>
+```
+
+### Lucide - Heart
+
+Lucide Heart with warm color and snappy return spring for a bouncy feel.
+
+```tsx
+import { Heart } from "lucide-react";
+import { SvgParticle } from "@/components/svg-particle";
+
+<SvgParticle
+  svg={<Heart size={240} fill="white" />}
+  color="#fca5a5"
+  maxParticles={2500}
+  returnStrength={0.055}
+  damping={0.88}
+/>
+```
+
+### react-icons - GitHub
+
+GitHub Octocat from react-icons with fine-grained green particles.
+
+```tsx
+import { FaGithub } from "react-icons/fa";
+import { SvgParticle } from "@/components/svg-particle";
+
+<SvgParticle
+  svg={<FaGithub size={240} />}
+  color="#86efac"
+  particleGap={3}
+  particleSize={2.8}
+  repelRadius={45}
+/>
+```

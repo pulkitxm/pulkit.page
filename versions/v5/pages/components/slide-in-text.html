@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    {{ > head }}
+    <title>Slide In Text for React | Pulkit</title>
+    <meta name="description" content="Slide In Text: Free GSAP ScrollTrigger React component for shadcn/ui. Animates text sliding in from the left with a fade when it enters the viewport. Install with npx for Next.js." />
+    <script type="module" src="/scripts/components.js"></script>
+  </head>
+  <body class="min-h-screen w-full overflow-y-auto overflow-x-clip bg-white selection:bg-primary/20 selection:text-primary-foreground dark:bg-black dark:selection:bg-primary/30 font-poppins" data-nav="components" data-wide="">
+    <div class="mx-auto min-h-screen w-full md:mb-0 fixed:md:border-x-2 fixed:md:border-x-[#e5e7eb] fixed:md:pt-10 fixed:md:dark:border-gray-700" data-layout-wrapper="">
+      {{ > navbar }}
+      <main class="overflow-x-visible px-4 pb-0 sm:px-6 lg:px-8 pt-6 fixed:md:mt-5 fixed:md:pt-10" aria-label="Main content">
+        <div
+          class="group/sidebar-wrapper flex has-data-[variant=inset]:bg-sidebar -mx-4 -mt-6 min-h-min w-[calc(100%+2rem)] flex-1 px-0 [--top-spacing:0] sm:-mx-6 sm:w-[calc(100%+3rem)] lg:-mx-8 lg:w-[calc(100%+4rem)] xl:grid xl:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] xl:gap-6 xl:[--top-spacing:calc(var(--spacing,0.25rem)*4)] 2xl:grid-cols-[var(--sidebar-width)_minmax(0,1fr)_minmax(0,12.5rem)] 2xl:gap-8 fixed:block fixed:xl:grid fixed:xl:grid-cols-1 fixed:xl:gap-0 fixed:2xl:grid-cols-1 fixed:2xl:gap-0 [--sidebar-width:calc(var(--spacing,0.25rem)_*_56)] [--sidebar-width-icon:3rem]"
+          data-slot="sidebar-wrapper"
+        >
+          <div class="relative hidden min-h-0 w-(--sidebar-width) shrink-0 xl:block fixed:xl:hidden">
+            <div class="flex-col text-sidebar-foreground fixed top-[calc(var(--header-height)+0.6rem)] z-30 hidden h-(--docs-rail-height) w-(--sidebar-width) overscroll-none bg-white [--sidebar-menu-width:14rem] xl:left-8 xl:flex dark:bg-black" data-slot="sidebar">
+              <div class="h-9 shrink-0"></div>
+              <div class="absolute top-12 right-2 bottom-0 hidden h-full w-px bg-linear-to-b from-transparent via-border to-transparent xl:flex"></div>
+              <div class="flex group-data-[collapsible=icon]:overflow-hidden mx-auto min-h-0 w-(--sidebar-menu-width) flex-1 flex-col gap-0 overflow-hidden px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-sidebar="content" data-slot="sidebar-content">
+                <div class="relative flex min-h-0 flex-1 flex-col">
+                  <div class="relative w-full min-w-0 flex min-h-0 flex-1 flex-col overflow-hidden p-0" data-sidebar="group" data-slot="sidebar-group">
+                    <div class="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                      <div class="w-full text-sm py-12" data-sidebar="group-content" data-slot="sidebar-group-content">
+                        <ul class="flex w-full min-w-0 flex-col gap-1" data-sidebar="menu" data-slot="sidebar-menu">
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/animated-underline/"
+                              title="Animated Underline"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Animated Underline</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/aurora-background/"
+                              title="Aurora Background"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Aurora Background</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/cursor-spotlight/"
+                              title="Cursor Spotlight"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Cursor Spotlight</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/fluid-cursor-trail/"
+                              title="Fluid Cursor Trail"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Fluid Cursor Trail</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/gravity-scroll-cards/"
+                              title="Gravity Scroll Cards"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Gravity Scroll Cards</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/handwriting-svg/"
+                              title="Handwriting SVG"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Handwriting SVG</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/horizontal-scroll-gallery/"
+                              title="Horizontal Scroll Gallery"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Horizontal Scroll Gallery</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/infinite-circular-scroll/"
+                              title="Infinite Circular Scroll"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Infinite Circular Scroll</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/line-draw-svg/"
+                              title="Line Draw SVG"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Line Draw SVG</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/lonely-tab-title/"
+                              title="Lonely Tab Title"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Lonely Tab Title</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/lqip-image/"
+                              title="LQIP Image"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">LQIP Image</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/magnetic-cursor-dock/"
+                              title="Magnetic Cursor Dock"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Magnetic Cursor Dock</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/network-image/"
+                              title="Network Image"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Network Image</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/not-found-page/"
+                              title="Not Found Page"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Not Found Page</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/number-counter/"
+                              title="Number Counter"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Number Counter</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/parallax-image/"
+                              title="Parallax Image"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Parallax Image</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/party-popper/"
+                              title="Party Popper"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Party Popper</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/resizable-panels/"
+                              title="Resizable Panels"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Resizable Panels</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/scroll-progress/"
+                              title="Scroll Progress"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Scroll Progress</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/scroll-linked-video-scrubber/"
+                              title="Scroll-Linked Video Scrubber"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Scroll-Linked Video Scrubber</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="true"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/slide-in-text/"
+                              title="Slide In Text"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Slide In Text</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/stagger-reveal-grid/"
+                              title="Stagger Reveal Grid"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Stagger Reveal Grid</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/svg-morph-button/"
+                              title="SVG Morph Button"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">SVG Morph Button</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/svg-particle/"
+                              title="SVG Particle"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">SVG Particle</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/swap-button/"
+                              title="Swap Button"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Swap Button</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/tabs/"
+                              title="Tabs"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Tabs</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/text-scramble/"
+                              title="Text Scramble"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Text Scramble</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/theme-toggle/"
+                              title="Theme Toggle"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Theme Toggle</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/tilt-card-glare/"
+                              title="Tilt Card Glare"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Tilt Card Glare</span></a
+                            >
+                          </li>
+                          <li class="group/menu-item relative min-w-0" data-sidebar="menu-item" data-slot="sidebar-menu-item">
+                            <a
+                              class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-8 min-h-8 w-full min-w-0 overflow-hidden border border-transparent font-medium text-[0.8rem] after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent"
+                              data-active="false"
+                              data-sidebar="menu-button"
+                              data-size="default"
+                              data-slot="sidebar-menu-button"
+                              href="/components/typewriter/"
+                              title="Typewriter"
+                              ><span aria-hidden="true" class="pointer-events-none absolute inset-0 w-(--sidebar-menu-width) bg-transparent"></span><span class="relative z-1 min-w-0 flex-1 truncate">Typewriter</span></a
+                            >
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pointer-events-none absolute inset-x-0 top-0 z-20 h-16 shrink-0 bg-linear-to-b from-0% from-background via-45% via-background to-100% to-transparent"></div>
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 shrink-0 bg-linear-to-t from-0% from-background via-45% via-background to-100% to-transparent"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mx-auto flex min-h-0 w-full min-w-0 max-w-4xl flex-1 flex-col overflow-x-clip px-4 sm:px-6 lg:px-8 xl:px-4 2xl:px-6">
+            <article class="flex w-full min-w-0 scroll-mt-24 flex-col space-y-8 pt-6 pb-8 text-[1.05rem] sm:space-y-10 sm:pt-8 sm:pb-12 sm:text-[15px] xl:w-full" data-slot="docs" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+              <meta content="TypeScript" itemprop="programmingLanguage" />
+              <meta content="React / Next.js" itemprop="runtimePlatform" />
+              <meta content="2026-08-24T18:18:21Z" itemprop="dateModified" />
+              <meta content="https://opensource.org/licenses/MIT" itemprop="license" />
+              <meta content="https://www.pulkit.page/components/slide-in-text" itemprop="url" />
+              <nav aria-label="Breadcrumb" class="text-muted-foreground text-sm">
+                <ol class="flex flex-wrap items-center gap-1.5">
+                  <li><a class="transition-colors hover:text-foreground" href="/">Home</a></li>
+                  <li aria-hidden="true">/</li>
+                  <li><a class="transition-colors hover:text-foreground" href="/components/">Components</a></li>
+                  <li aria-hidden="true">/</li>
+                  <li aria-current="page" class="truncate text-foreground">Slide In Text</li>
+                </ol>
+              </nav>
+              <header class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                <div class="min-w-0 flex-1 space-y-1">
+                  <h1 class="font-bold text-2xl tracking-tight sm:text-3xl" itemprop="name">Slide In Text for React</h1>
+                  <p class="text-muted-foreground text-sm sm:text-base" itemprop="description">Animates text sliding in from the left with a fade when it enters the viewport.</p>
+                </div>
+                <div class="flex shrink-0 items-center gap-1">
+                  <div class="inline-flex items-center rounded-md border border-border bg-background shadow-xs relative">
+                    <button
+                      aria-label="Copy page"
+                      class="items-center whitespace-nowrap font-medium ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer py-2 has-[>svg]:px-3 hover:text-accent-foreground relative select-none flex justify-start h-8 gap-1.5 rounded-none rounded-l-md border-0 px-2.5 text-xs shadow-none hover:bg-muted/80"
+                      data-copy-page="/assets/markdown/component-slide-in-text.txt"
+                      type="button"
+                    >
+                      <span class="flex items-center justify-center gap-2 transition-opacity opacity-100" data-swap="idle"
+                        ><svg aria-hidden="true" class="lucide lucide-copy size-3.5 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                        </svg
+                        >Copy Page</span
+                      ><span class="flex items-center justify-center gap-2 transition-opacity absolute opacity-0" data-swap="done"
+                        ><svg aria-hidden="true" class="lucide lucide-copy size-3.5 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                        </svg
+                        >Copied!</span
+                      >
+                    </button><button
+                      aria-controls="copy-page-menu"
+                      aria-expanded="false"
+                      aria-haspopup="menu"
+                      aria-label="More actions"
+                      class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer py-2 has-[>svg]:px-3 hover:text-accent-foreground h-8 w-7 shrink-0 rounded-none rounded-r-md border-0 border-border border-l px-0 shadow-none hover:bg-muted/80"
+                      data-menu-toggle=""
+                      data-state="closed"
+                      type="button"
+                    >
+                      <svg aria-hidden="true" class="lucide lucide-chevron-down size-3.5 opacity-60" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg>
+                    </button>
+                    <div class="absolute top-full right-0 z-101 mt-1.5 hidden min-w-52 rounded-lg border border-border bg-background p-1 text-popover-foreground shadow-lg" data-menu="" id="copy-page-menu" role="menu">
+                      <a
+                        class="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 font-medium text-muted-foreground text-xs outline-hidden transition-colors select-none hover:bg-muted/80 hover:text-foreground focus:bg-muted/80 focus:text-foreground [&>svg]:size-3.5"
+                        href="/assets/markdown/component-slide-in-text.txt"
+                        rel="noopener noreferrer"
+                        role="menuitem"
+                        target="_blank"
+                        ><svg aria-hidden="true" class="lucide lucide-eye size-3.5 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg
+                        >View as Markdown</a
+                      >
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-0.5">
+                    <a
+                      aria-label="Previous component"
+                      class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer size-11 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                      href="/components/scroll-progress/"
+                      ><svg aria-hidden="true" class="lucide lucide-arrow-left size-4 opacity-70" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="m12 19-7-7 7-7"></path>
+                        <path d="M19 12H5"></path>
+                      </svg><span class="sr-only">Previous component</span></a
+                    ><a
+                      aria-label="Next component"
+                      class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer size-11 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                      href="/components/stagger-reveal-grid/"
+                      ><svg aria-hidden="true" class="lucide lucide-arrow-right size-4 opacity-70" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                      </svg><span class="sr-only">Next component</span></a
+                    >
+                  </div>
+                </div>
+              </header>
+              <div class="shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px" data-orientation="horizontal" data-slot="separator-root" role="none"></div>
+              <section class="space-y-3">
+                <h2 class="scroll-mt-20 font-semibold text-base sm:text-lg" id="component">Component</h2>
+                <div class="">
+                  <div class="relative mb-6">
+                    <div aria-label="Tabs" class="grid w-full grid-cols-2 gap-1 rounded-lg bg-muted p-1" data-tabs="" role="tablist">
+                      <button
+                        aria-controls="tabpanel-preview"
+                        aria-selected="true"
+                        class="px-3 py-2 text-sm z-10 inline-flex cursor-pointer items-center justify-center overflow-hidden whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none text-foreground"
+                        data-tab="preview"
+                        id="tab-preview"
+                        role="tab"
+                        tabindex="0"
+                        type="button"
+                      >
+                        <svg aria-hidden="true" class="lucide lucide-eye mr-2 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg><span class="hidden sm:inline">Preview</span><span class="sm:hidden">Preview</span>
+                      </button><button
+                        aria-controls="tabpanel-code"
+                        aria-selected="false"
+                        class="px-3 py-2 text-sm z-10 inline-flex cursor-pointer items-center justify-center overflow-hidden whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none text-muted-foreground"
+                        data-tab="code"
+                        id="tab-code"
+                        role="tab"
+                        tabindex="-1"
+                        type="button"
+                      >
+                        <svg aria-hidden="true" class="lucide lucide-code-xml mr-2 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="m18 16 4-4-4-4"></path>
+                          <path d="m6 8-4 4 4 4"></path>
+                          <path d="m14.5 4-5 16"></path>
+                        </svg><span class="hidden sm:inline">Code</span><span class="sm:hidden">Code</span>
+                      </button>
+                      <div class="absolute inset-y-1 left-1 z-0 rounded-md border border-border bg-card shadow-sm transition-transform ease-out motion-reduce:transition-none [transform:translateX(0%)] [width:calc(50%_-_2px)]" data-tab-indicator=""></div>
+                    </div>
+                  </div>
+                  <div class="">
+                    <div aria-labelledby="tab-preview" class="block mt-6" id="tabpanel-preview" role="tabpanel">
+                      <div class="overflow-hidden rounded-lg border border-border bg-muted/20 p-4 dark:border-zinc-600">
+                        <div class="h-64 overflow-x-hidden overflow-y-scroll">
+                          <div class="flex h-64 items-center justify-center"><p class="animate-bounce text-muted-foreground text-xs">↓ scroll</p></div>
+                          <div class="space-y-10 px-8 pb-48">
+                            <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">Los Flamencos National Reserve</p>
+                            <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">is a nature reserve located</p>
+                            <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">in the commune of San Pedro de Atacama.</p>
+                            <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">The reserve covers a total area</p>
+                            <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">of 740 square kilometres.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div aria-labelledby="tab-code" class="hidden mt-6" id="tabpanel-code" role="tabpanel">
+                      <div class="relative rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                        <div class="grid *:col-start-1 *:row-start-1">
+                          <div class="min-w-0 overflow-x-auto text-sm transition-[max-height] duration-300 ease-out [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed overflow-y-hidden [max-height:11.25rem]" data-collapsible="">
+                            <div>
+                              <pre class="shiki shiki-themes github-light github-dark"><code><span class="line"><span class="text-[#032F62] dark:text-[#9ECBFF]">"use client"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> gsap </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "gsap"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { ScrollTrigger } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "gsap/ScrollTrigger"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { useLayoutEffect, useRef } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "react"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { cn } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "@/lib/utils"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">interface</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> SlideInTextProps</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> {</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  children</span><span class="text-[#D73A49] dark:text-[#F97583]">:</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> React</span><span class="text-[#24292E] dark:text-[#E1E4E8]">.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">ReactNode</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  className</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  left</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  y</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  opacity</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> number</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  ease</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  scrub</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> boolean</span><span class="text-[#D73A49] dark:text-[#F97583]"> |</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> number</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  start</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  end</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">export</span><span class="text-[#D73A49] dark:text-[#F97583]"> function</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">({</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  children</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  className</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  left</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "-200px"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  y</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  opacity</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> 0</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  ease</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "power3.out"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  scrub</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> true</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  start</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "0px bottom"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  end</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "bottom+=400px bottom"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span><span class="text-[#D73A49] dark:text-[#F97583]">:</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> SlideInTextProps</span><span class="text-[#24292E] dark:text-[#E1E4E8]">) {</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">  const</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> ref</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> useRef</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&lt;</span><span class="text-[#6F42C1] dark:text-[#B392F0]">HTMLParagraphElement</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;(</span><span class="text-[#005CC5] dark:text-[#79B8FF]">null</span><span class="text-[#24292E] dark:text-[#E1E4E8]">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">  useLayoutEffect</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(() </span><span class="text-[#D73A49] dark:text-[#F97583]">=&gt;</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> {</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    gsap.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">registerPlugin</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(ScrollTrigger);</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">    const</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> ctx</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> gsap.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">context</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(() </span><span class="text-[#D73A49] dark:text-[#F97583]">=&gt;</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> {</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">      gsap.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">from</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(ref.current, {</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        ease,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        left,</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">        ...</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(y </span><span class="text-[#D73A49] dark:text-[#F97583]">!==</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> undefined</span><span class="text-[#D73A49] dark:text-[#F97583]"> &amp;&amp;</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { y }),</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        opacity,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        scrollTrigger: {</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">          end,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">          scrub,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">          start,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">          trigger: ref.current,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        },</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">      });</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">    return</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> () </span><span class="text-[#D73A49] dark:text-[#F97583]">=&gt;</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> ctx.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">revert</span><span class="text-[#24292E] dark:text-[#E1E4E8]">();</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">  }, [left, y, opacity, ease, scrub, start, end]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">  return</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> (</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;</span><span class="text-[#22863A] dark:text-[#85E89D]">p</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> ref</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#24292E] dark:text-[#E1E4E8]">{ref} </span><span class="text-[#6F42C1] dark:text-[#B392F0]">className</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#24292E] dark:text-[#E1E4E8]">{</span><span class="text-[#6F42C1] dark:text-[#B392F0]">cn</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(</span><span class="text-[#032F62] dark:text-[#9ECBFF]">"relative"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">, className)}&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">      {children}</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;/</span><span class="text-[#22863A] dark:text-[#85E89D]">p</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">  );</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span></span></code></pre>
+                            </div>
+                          </div>
+                          <div class="pointer-events-none sticky z-20 flex justify-end self-start p-3 [top:calc(var(--header-height)_+_0.1rem)]">
+                            <div class="pointer-events-auto rounded-md bg-background/90 shadow-sm ring-1 ring-border/40 backdrop-blur-sm dark:bg-background/85 dark:ring-white/10">
+                              <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" data-copy="" type="button">
+                                <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                  <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                                </svg>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="absolute inset-x-0 bottom-0 flex h-24 items-end justify-center rounded-b-lg bg-linear-to-t from-background via-background/80 to-transparent pt-12 pb-4 dark:via-black/70">
+                          <button class="cursor-pointer rounded-md border border-zinc-300 bg-zinc-100 px-4 py-2 font-medium text-sm text-zinc-700 transition-colors hover:bg-zinc-200 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10" data-expand="" type="button">View Code</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px" data-orientation="horizontal" data-slot="separator-root" role="none"></div>
+              <section class="space-y-3">
+                <h2 class="scroll-mt-20 font-semibold text-base sm:text-lg" id="installation">Installation</h2>
+                <div class="">
+                  <div class="relative mb-6">
+                    <div aria-label="Tabs" class="grid w-full grid-cols-2 gap-1 rounded-lg bg-muted p-1" data-tabs="" role="tablist">
+                      <button
+                        aria-controls="tabpanel-command"
+                        aria-selected="true"
+                        class="px-3 py-2 text-sm z-10 inline-flex cursor-pointer items-center justify-center overflow-hidden whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none text-foreground"
+                        data-tab="command"
+                        id="tab-command"
+                        role="tab"
+                        tabindex="0"
+                        type="button"
+                      >
+                        <svg aria-hidden="true" class="lucide lucide-terminal mr-2 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 19h8"></path>
+                          <path d="m4 17 6-6-6-6"></path>
+                        </svg><span class="hidden sm:inline">Command</span><span class="sm:hidden">Command</span>
+                      </button><button
+                        aria-controls="tabpanel-manual"
+                        aria-selected="false"
+                        class="px-3 py-2 text-sm z-10 inline-flex cursor-pointer items-center justify-center overflow-hidden whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none text-muted-foreground"
+                        data-tab="manual"
+                        id="tab-manual"
+                        role="tab"
+                        tabindex="-1"
+                        type="button"
+                      >
+                        <svg aria-hidden="true" class="lucide lucide-file-text mr-2 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+                          <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+                          <path d="M10 9H8"></path>
+                          <path d="M16 13H8"></path>
+                          <path d="M16 17H8"></path>
+                        </svg><span class="hidden sm:inline">Manual</span><span class="sm:hidden">Manual</span>
+                      </button>
+                      <div class="absolute inset-y-1 left-1 z-0 rounded-md border border-border bg-card shadow-sm transition-transform ease-out motion-reduce:transition-none [transform:translateX(0%)] [width:calc(50%_-_2px)]" data-tab-indicator=""></div>
+                    </div>
+                  </div>
+                  <div class="">
+                    <div aria-labelledby="tab-command" class="block mt-6" id="tabpanel-command" role="tabpanel">
+                      <div class="space-y-6">
+                        <div class="space-y-4">
+                          <div class="flex w-max items-center gap-1 rounded-lg border border-border bg-muted p-1 dark:border-zinc-600">
+                            <button class="cursor-pointer rounded-md bg-background px-3 py-1.5 font-medium font-mono text-foreground text-xs shadow-sm transition-colors" data-pm="bun" type="button">bun</button
+                            ><button class="cursor-pointer rounded-md px-3 py-1.5 font-medium font-mono text-muted-foreground text-xs transition-colors hover:text-foreground" data-pm="pnpm" type="button">pnpm</button
+                            ><button class="cursor-pointer rounded-md px-3 py-1.5 font-medium font-mono text-muted-foreground text-xs transition-colors hover:text-foreground" data-pm="npm" type="button">npm</button
+                            ><button class="cursor-pointer rounded-md px-3 py-1.5 font-medium font-mono text-muted-foreground text-xs transition-colors hover:text-foreground" data-pm="yarn" type="button">yarn</button>
+                          </div>
+                          <div class="relative overflow-hidden rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                            <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground absolute top-3 right-3 z-10" data-copy="" type="button">
+                              <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                              </svg>
+                            </button>
+                            <div class="overflow-x-auto text-sm [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed">
+                              <div>
+                                <pre
+                                  class="shiki shiki-themes github-light github-dark"
+                                  data-pm-code="bun"
+                                ><code><span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">bunx</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> --bun</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> shadcn@latest</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> add</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> @pulkitxm/slide-in-text</span></span></code></pre>
+                                <pre
+                                  class="shiki shiki-themes github-light github-dark hidden"
+                                  data-pm-code="pnpm"
+                                ><code><span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">pnpm</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> dlx</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> shadcn@latest</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> add</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> @pulkitxm/slide-in-text</span></span></code></pre>
+                                <pre
+                                  class="shiki shiki-themes github-light github-dark hidden"
+                                  data-pm-code="npm"
+                                ><code><span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">npx</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> shadcn@latest</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> add</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> @pulkitxm/slide-in-text</span></span></code></pre>
+                                <pre
+                                  class="shiki shiki-themes github-light github-dark hidden"
+                                  data-pm-code="yarn"
+                                ><code><span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">yarn</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> dlx</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> shadcn@latest</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> add</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> @pulkitxm/slide-in-text</span></span></code></pre>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div aria-labelledby="tab-manual" class="hidden mt-6" id="tabpanel-manual" role="tabpanel">
+                      <div class="space-y-6">
+                        <div class="space-y-2">
+                          <h4 class="font-medium text-sm">1. Install dependencies</h4>
+                          <div class="relative overflow-hidden rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                            <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground absolute top-3 right-3 z-10" data-copy="" type="button">
+                              <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                              </svg>
+                            </button>
+                            <div class="overflow-x-auto text-sm [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed">
+                              <pre class="shiki shiki-themes github-light github-dark"><code><span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">pnpm</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> add</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> gsap</span></span></code></pre>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="space-y-2">
+                          <h4 class="font-medium text-sm">2. Copy the component file</h4>
+                          <div class="relative rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                            <div class="grid *:col-start-1 *:row-start-1">
+                              <div class="min-w-0 overflow-x-auto text-sm transition-[max-height] duration-300 ease-out [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed overflow-y-hidden [max-height:11.25rem]" data-collapsible="">
+                                <div>
+                                  <pre class="shiki shiki-themes github-light github-dark"><code><span class="line"><span class="text-[#032F62] dark:text-[#9ECBFF]">"use client"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> gsap </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "gsap"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { ScrollTrigger } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "gsap/ScrollTrigger"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { useLayoutEffect, useRef } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "react"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { cn } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "@/lib/utils"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">interface</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> SlideInTextProps</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> {</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  children</span><span class="text-[#D73A49] dark:text-[#F97583]">:</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> React</span><span class="text-[#24292E] dark:text-[#E1E4E8]">.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">ReactNode</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  className</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  left</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  y</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  opacity</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> number</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  ease</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  scrub</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> boolean</span><span class="text-[#D73A49] dark:text-[#F97583]"> |</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> number</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  start</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  end</span><span class="text-[#D73A49] dark:text-[#F97583]">?:</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> string</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">export</span><span class="text-[#D73A49] dark:text-[#F97583]"> function</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">({</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  children</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  className</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  left</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "-200px"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  y</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  opacity</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> 0</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  ease</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "power3.out"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  scrub</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> true</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  start</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "0px bottom"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#E36209] dark:text-[#FFAB70]">  end</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "bottom+=400px bottom"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span><span class="text-[#D73A49] dark:text-[#F97583]">:</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> SlideInTextProps</span><span class="text-[#24292E] dark:text-[#E1E4E8]">) {</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">  const</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> ref</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> useRef</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&lt;</span><span class="text-[#6F42C1] dark:text-[#B392F0]">HTMLParagraphElement</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;(</span><span class="text-[#005CC5] dark:text-[#79B8FF]">null</span><span class="text-[#24292E] dark:text-[#E1E4E8]">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">  useLayoutEffect</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(() </span><span class="text-[#D73A49] dark:text-[#F97583]">=&gt;</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> {</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    gsap.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">registerPlugin</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(ScrollTrigger);</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">    const</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> ctx</span><span class="text-[#D73A49] dark:text-[#F97583]"> =</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> gsap.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">context</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(() </span><span class="text-[#D73A49] dark:text-[#F97583]">=&gt;</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> {</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">      gsap.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">from</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(ref.current, {</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        ease,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        left,</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">        ...</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(y </span><span class="text-[#D73A49] dark:text-[#F97583]">!==</span><span class="text-[#005CC5] dark:text-[#79B8FF]"> undefined</span><span class="text-[#D73A49] dark:text-[#F97583]"> &amp;&amp;</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { y }),</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        opacity,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        scrollTrigger: {</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">          end,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">          scrub,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">          start,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">          trigger: ref.current,</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">        },</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">      });</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">    return</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> () </span><span class="text-[#D73A49] dark:text-[#F97583]">=&gt;</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> ctx.</span><span class="text-[#6F42C1] dark:text-[#B392F0]">revert</span><span class="text-[#24292E] dark:text-[#E1E4E8]">();</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">  }, [left, y, opacity, ease, scrub, start, end]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">  return</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> (</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;</span><span class="text-[#22863A] dark:text-[#85E89D]">p</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> ref</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#24292E] dark:text-[#E1E4E8]">{ref} </span><span class="text-[#6F42C1] dark:text-[#B392F0]">className</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#24292E] dark:text-[#E1E4E8]">{</span><span class="text-[#6F42C1] dark:text-[#B392F0]">cn</span><span class="text-[#24292E] dark:text-[#E1E4E8]">(</span><span class="text-[#032F62] dark:text-[#9ECBFF]">"relative"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">, className)}&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">      {children}</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;/</span><span class="text-[#22863A] dark:text-[#85E89D]">p</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">  );</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span></span></code></pre>
+                                </div>
+                              </div>
+                              <div class="pointer-events-none sticky z-20 flex justify-end self-start p-3 [top:calc(var(--header-height)_+_0.1rem)]">
+                                <div class="pointer-events-auto rounded-md bg-background/90 shadow-sm ring-1 ring-border/40 backdrop-blur-sm dark:bg-background/85 dark:ring-white/10">
+                                  <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" data-copy="" type="button">
+                                    <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                      <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                                    </svg>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="absolute inset-x-0 bottom-0 flex h-24 items-end justify-center rounded-b-lg bg-linear-to-t from-background via-background/80 to-transparent pt-12 pb-4 dark:via-black/70">
+                              <button class="cursor-pointer rounded-md border border-zinc-300 bg-zinc-100 px-4 py-2 font-medium text-sm text-zinc-700 transition-colors hover:bg-zinc-200 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10" data-expand="" type="button">View Code</button>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="space-y-2">
+                          <h4 class="font-medium text-sm">3. Import and use</h4>
+                          <div class="relative overflow-hidden rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                            <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground absolute top-3 right-3 z-10" data-copy="" type="button">
+                              <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                              </svg>
+                            </button>
+                            <div class="overflow-x-auto text-sm [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed">
+                              <pre
+                                class="shiki shiki-themes github-light github-dark"
+                              ><code><span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { SlideInText } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "@/components/slide-in-text"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">&lt;</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;Your text here&lt;/</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;;</span></span></code></pre>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px" data-orientation="horizontal" data-slot="separator-root" role="none"></div>
+              <section class="space-y-3">
+                <h2 class="scroll-mt-20 font-semibold text-base sm:text-lg" id="usage">Usage</h2>
+                <div class="space-y-4 sm:space-y-6">
+                  <div class="space-y-2">
+                    <h3 class="font-medium text-sm">Import the component</h3>
+                    <p class="text-muted-foreground text-sm">Add the SlideInText import to your file.</p>
+                    <div class="relative overflow-hidden rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                      <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground absolute top-3 right-3 z-10" data-copy="" type="button">
+                        <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                        </svg>
+                      </button>
+                      <div class="overflow-x-auto text-sm [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed">
+                        <pre
+                          class="shiki shiki-themes github-light github-dark"
+                        ><code><span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { SlideInText } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "@/components/slide-in-text"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span></code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <h3 class="font-medium text-sm">Use with default props</h3>
+                    <p class="text-muted-foreground text-sm">Wrap your text in SlideInText for the default slide-in animation.</p>
+                    <div class="relative overflow-hidden rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                      <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground absolute top-3 right-3 z-10" data-copy="" type="button">
+                        <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                        </svg>
+                      </button>
+                      <div class="overflow-x-auto text-sm [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed">
+                        <pre
+                          class="shiki shiki-themes github-light github-dark"
+                        ><code><span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">&lt;</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;Your text here&lt;/</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;;</span></span></code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <h3 class="font-medium text-sm">Customize with props</h3>
+                    <p class="text-muted-foreground text-sm">Adjust left, scrub, start, and end to fine-tune the animation.</p>
+                    <div class="relative overflow-hidden rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                      <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground absolute top-3 right-3 z-10" data-copy="" type="button">
+                        <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                          <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                        </svg>
+                      </button>
+                      <div class="overflow-x-auto text-sm [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed">
+                        <pre class="shiki shiki-themes github-light github-dark"><code><span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">&lt;</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span></span>
+<span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">  left</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#032F62] dark:text-[#9ECBFF]">"-400px"</span></span>
+<span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">  scrub</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#24292E] dark:text-[#E1E4E8]">{</span><span class="text-[#005CC5] dark:text-[#79B8FF]">0.5</span><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span></span>
+<span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">  start</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#032F62] dark:text-[#9ECBFF]">"top 80%"</span></span>
+<span class="line"><span class="text-[#6F42C1] dark:text-[#B392F0]">  end</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#032F62] dark:text-[#9ECBFF]">"bottom+=200px bottom"</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">  Custom animated text</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">&lt;/</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;;</span></span></code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-6 space-y-2">
+                  <h3 class="font-medium text-sm">Guidelines</h3>
+                  <ul class="list-inside list-disc space-y-1 text-muted-foreground text-sm">
+                    <li>Place SlideInText inside a scrollable container (e.g. your main content area or a div with overflow-y-auto).</li>
+                    <li>Use scrub: true for smooth scroll-linked animation, or a number (e.g. 0.5) for a slight delay.</li>
+                    <li>Adjust left to control how far the text slides in from (e.g. -200px, -400px).</li>
+                    <li>Customize start and end to change when the animation triggers relative to the viewport.</li>
+                  </ul>
+                </div>
+              </section>
+              <div class="shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px" data-orientation="horizontal" data-slot="separator-root" role="none"></div>
+              <section class="space-y-3">
+                <h2 class="scroll-mt-20 font-semibold text-base sm:text-lg" id="props">Props</h2>
+                <p class="text-muted-foreground text-sm">All props are optional unless marked required. Use these to customize every aspect of the component.</p>
+                <div class="overflow-x-auto overflow-y-hidden rounded-lg border border-border dark:border-zinc-600">
+                  <table class="w-full min-w-xl text-sm">
+                    <thead class="border-b bg-muted/50">
+                      <tr>
+                        <th class="px-4 py-3 text-left font-medium">Prop</th>
+                        <th class="px-4 py-3 text-left font-medium">Type</th>
+                        <th class="px-4 py-3 text-left font-medium">Default</th>
+                        <th class="px-4 py-3 text-left font-medium">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                      <tr class="transition-colors hover:bg-muted/30">
+                        <td class="px-4 py-3"><span class="font-mono text-xs">children</span></td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">React.ReactNode</td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">-</td>
+                        <td class="px-4 py-3 text-muted-foreground text-xs">Content to render inside the paragraph.</td>
+                      </tr>
+                      <tr class="transition-colors hover:bg-muted/30">
+                        <td class="px-4 py-3"><span class="font-mono text-xs">className</span></td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">string</td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">-</td>
+                        <td class="px-4 py-3 text-muted-foreground text-xs">Additional CSS classes applied to the element.</td>
+                      </tr>
+                      <tr class="transition-colors hover:bg-muted/30">
+                        <td class="px-4 py-3"><span class="font-mono text-xs">left</span></td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">string</td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">"-200px"</td>
+                        <td class="px-4 py-3 text-muted-foreground text-xs">CSS left offset to animate from. Passed directly to GSAP.</td>
+                      </tr>
+                      <tr class="transition-colors hover:bg-muted/30">
+                        <td class="px-4 py-3"><span class="font-mono text-xs">y</span></td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">string</td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">-</td>
+                        <td class="px-4 py-3 text-muted-foreground text-xs">CSS y offset to animate from (e.g. '20px'). Omit for no vertical animation.</td>
+                      </tr>
+                      <tr class="transition-colors hover:bg-muted/30">
+                        <td class="px-4 py-3"><span class="font-mono text-xs">opacity</span></td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">number</td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">0</td>
+                        <td class="px-4 py-3 text-muted-foreground text-xs">Initial opacity before animation (0–1).</td>
+                      </tr>
+                      <tr class="transition-colors hover:bg-muted/30">
+                        <td class="px-4 py-3"><span class="font-mono text-xs">ease</span></td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">string</td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">"power3.out"</td>
+                        <td class="px-4 py-3 text-muted-foreground text-xs">GSAP ease applied to the scrub.</td>
+                      </tr>
+                      <tr class="transition-colors hover:bg-muted/30">
+                        <td class="px-4 py-3"><span class="font-mono text-xs">scrub</span></td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">boolean | number</td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">true</td>
+                        <td class="px-4 py-3 text-muted-foreground text-xs">ScrollTrigger scrub value. true = smooth, number = seconds to catch up.</td>
+                      </tr>
+                      <tr class="transition-colors hover:bg-muted/30">
+                        <td class="px-4 py-3"><span class="font-mono text-xs">start</span></td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">string</td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">"0px bottom"</td>
+                        <td class="px-4 py-3 text-muted-foreground text-xs">ScrollTrigger start position.</td>
+                      </tr>
+                      <tr class="transition-colors hover:bg-muted/30">
+                        <td class="px-4 py-3"><span class="font-mono text-xs">end</span></td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">string</td>
+                        <td class="px-4 py-3 font-mono text-muted-foreground text-xs">"bottom+=400px bottom"</td>
+                        <td class="px-4 py-3 text-muted-foreground text-xs">ScrollTrigger end position.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <div class="shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px" data-orientation="horizontal" data-slot="separator-root" role="none"></div>
+              <section class="space-y-3">
+                <h2 class="scroll-mt-20 font-semibold text-base sm:text-lg" id="accessibility">Accessibility</h2>
+                <ul class="list-inside list-disc space-y-1.5 text-muted-foreground text-sm sm:text-base">
+                  <li>Decorative scroll-driven text reveal with no interactive controls or focusable elements; it renders a single non-interactive paragraph.</li>
+                  <li>The text content stays in the DOM and is read by screen readers regardless of animation state, since only visual styles are tweened.</li>
+                  <li>There are no buttons, inputs, links, keyboard handlers, ARIA roles, or focus management, so there is nothing to make keyboard operable here.</li>
+                  <li>The component does not check prefers-reduced-motion or matchMedia, so it should be guarded to disable or skip the slide and fade for users who prefer reduced motion.</li>
+                </ul>
+              </section>
+              <div class="shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px" data-orientation="horizontal" data-slot="separator-root" role="none"></div>
+              <section class="space-y-3">
+                <h2 class="scroll-mt-20 font-semibold text-base sm:text-lg" id="performance">Performance</h2>
+                <ul class="list-inside list-disc space-y-1.5 text-muted-foreground text-sm sm:text-base">
+                  <li>It animates opacity, which is cheap and GPU-compositable, but it also animates the left CSS property, which forces layout and paint on each scroll-driven frame and is more expensive than animating transform.</li>
+                  <li>Passing the optional y prop animates a transform translate, which is GPU-friendly; preferring transform over left would keep the motion on the compositor.</li>
+                  <li>ScrollTrigger drives the tween from scroll position and internally throttles updates with requestAnimationFrame, so it avoids running work on every raw scroll event.</li>
+                  <li>Cleanup is handled by gsap.context() with ctx.revert() in the useLayoutEffect return, which removes the ScrollTrigger instance and tween on unmount or when props change, preventing leaked listeners.</li>
+                  <li>There is no will-change hint and no prefers-reduced-motion gating, so the scroll-linked animation always runs even for users who would prefer it disabled.</li>
+                </ul>
+              </section>
+              <div class="shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px" data-orientation="horizontal" data-slot="separator-root" role="none"></div>
+              <section class="space-y-4 sm:space-y-6">
+                <h2 class="scroll-mt-20 font-semibold text-base sm:text-lg" id="examples">Examples</h2>
+                <div class="space-y-2 sm:space-y-3">
+                  <h3 class="font-medium text-sm sm:text-base">Basic</h3>
+                  <p class="text-muted-foreground text-sm">Default usage with standard scroll range and ease.</p>
+                  <div class="overflow-hidden rounded-lg border border-border bg-muted/20 p-4 dark:border-zinc-600">
+                    <div class="h-64 overflow-x-hidden overflow-y-scroll">
+                      <div class="flex h-64 items-center justify-center"><p class="animate-bounce text-muted-foreground text-xs">↓ scroll</p></div>
+                      <div class="space-y-10 px-8 pb-48">
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">Los Flamencos National Reserve</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">is a nature reserve located</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">in the commune of San Pedro de Atacama.</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">The reserve covers a total area</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">of 740 square kilometres.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="relative rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                    <div class="grid *:col-start-1 *:row-start-1">
+                      <div class="min-w-0 overflow-x-auto text-sm transition-[max-height] duration-300 ease-out [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed [max-height:none]" data-collapsible="">
+                        <div>
+                          <pre
+                            class="shiki shiki-themes github-light github-dark"
+                          ><code><span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { SlideInText } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "@/components/slide-in-text"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">export</span><span class="text-[#D73A49] dark:text-[#F97583]"> function</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> SlideInTextBasic</span><span class="text-[#24292E] dark:text-[#E1E4E8]">() {</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">  return</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> (</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;</span><span class="text-[#22863A] dark:text-[#85E89D]">div</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> className</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#032F62] dark:text-[#9ECBFF]">"space-y-8"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">      &lt;</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;First line of text&lt;/</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;/</span><span class="text-[#22863A] dark:text-[#85E89D]">div</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">  );</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span></span></code></pre>
+                        </div>
+                      </div>
+                      <div class="pointer-events-none sticky z-20 flex justify-end self-start p-3 [top:calc(var(--header-height)_+_0.1rem)]">
+                        <div class="pointer-events-auto rounded-md bg-background/90 shadow-sm ring-1 ring-border/40 backdrop-blur-sm dark:bg-background/85 dark:ring-white/10">
+                          <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" data-copy="" type="button">
+                            <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                              <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-2 sm:space-y-3">
+                  <h3 class="font-medium text-sm sm:text-base">Custom offset</h3>
+                  <p class="text-muted-foreground text-sm">Slide further with a faster scrub for snappier animation.</p>
+                  <div class="overflow-hidden rounded-lg border border-border bg-muted/20 p-4 dark:border-zinc-600">
+                    <div class="h-64 overflow-x-hidden overflow-y-scroll">
+                      <div class="flex h-64 items-center justify-center"><p class="animate-bounce text-muted-foreground text-xs">↓ scroll</p></div>
+                      <div class="space-y-10 px-8 pb-48">
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">Los Flamencos National Reserve</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">is a nature reserve located</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">in the commune of San Pedro de Atacama.</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">The reserve covers a total area</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">of 740 square kilometres.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="relative rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                    <div class="grid *:col-start-1 *:row-start-1">
+                      <div class="min-w-0 overflow-x-auto text-sm transition-[max-height] duration-300 ease-out [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed [max-height:none]" data-collapsible="">
+                        <div>
+                          <pre
+                            class="shiki shiki-themes github-light github-dark"
+                          ><code><span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { SlideInText } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "@/components/slide-in-text"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">export</span><span class="text-[#D73A49] dark:text-[#F97583]"> function</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> SlideInTextCustomOffset</span><span class="text-[#24292E] dark:text-[#E1E4E8]">() {</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">  return</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> (</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> left</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#032F62] dark:text-[#9ECBFF]">"-400px"</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> scrub</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#24292E] dark:text-[#E1E4E8]">{</span><span class="text-[#005CC5] dark:text-[#79B8FF]">0.5</span><span class="text-[#24292E] dark:text-[#E1E4E8]">}&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">      Second line</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;/</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">  );</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span></span></code></pre>
+                        </div>
+                      </div>
+                      <div class="pointer-events-none sticky z-20 flex justify-end self-start p-3 [top:calc(var(--header-height)_+_0.1rem)]">
+                        <div class="pointer-events-auto rounded-md bg-background/90 shadow-sm ring-1 ring-border/40 backdrop-blur-sm dark:bg-background/85 dark:ring-white/10">
+                          <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" data-copy="" type="button">
+                            <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                              <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-2 sm:space-y-3">
+                  <h3 class="font-medium text-sm sm:text-base">Custom scroll range</h3>
+                  <p class="text-muted-foreground text-sm">Control when the animation starts and ends relative to viewport.</p>
+                  <div class="overflow-hidden rounded-lg border border-border bg-muted/20 p-4 dark:border-zinc-600">
+                    <div class="h-64 overflow-x-hidden overflow-y-scroll">
+                      <div class="flex h-64 items-center justify-center"><p class="animate-bounce text-muted-foreground text-xs">↓ scroll</p></div>
+                      <div class="space-y-10 px-8 pb-48">
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">Los Flamencos National Reserve</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">is a nature reserve located</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">in the commune of San Pedro de Atacama.</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">The reserve covers a total area</p>
+                        <p class="relative text-base leading-relaxed [opacity:0] [left:-200px]">of 740 square kilometres.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="relative rounded-lg border border-border bg-transparent dark:border-zinc-600">
+                    <div class="grid *:col-start-1 *:row-start-1">
+                      <div class="min-w-0 overflow-x-auto text-sm transition-[max-height] duration-300 ease-out [&_pre]:m-0 [&_pre]:bg-transparent [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-relaxed [max-height:none]" data-collapsible="">
+                        <div>
+                          <pre
+                            class="shiki shiki-themes github-light github-dark"
+                          ><code><span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">import</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> { SlideInText } </span><span class="text-[#D73A49] dark:text-[#F97583]">from</span><span class="text-[#032F62] dark:text-[#9ECBFF]"> "@/components/slide-in-text"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">export</span><span class="text-[#D73A49] dark:text-[#F97583]"> function</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> SlideInTextCustomRange</span><span class="text-[#24292E] dark:text-[#E1E4E8]">() {</span></span>
+<span class="line"><span class="text-[#D73A49] dark:text-[#F97583]">  return</span><span class="text-[#24292E] dark:text-[#E1E4E8]"> (</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> start</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#032F62] dark:text-[#9ECBFF]">"top 80%"</span><span class="text-[#6F42C1] dark:text-[#B392F0]"> end</span><span class="text-[#D73A49] dark:text-[#F97583]">=</span><span class="text-[#032F62] dark:text-[#9ECBFF]">"bottom+=200px bottom"</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">      Third line</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">    &lt;/</span><span class="text-[#005CC5] dark:text-[#79B8FF]">SlideInText</span><span class="text-[#24292E] dark:text-[#E1E4E8]">&gt;</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">  );</span></span>
+<span class="line"><span class="text-[#24292E] dark:text-[#E1E4E8]">}</span></span></code></pre>
+                        </div>
+                      </div>
+                      <div class="pointer-events-none sticky z-20 flex justify-end self-start p-3 [top:calc(var(--header-height)_+_0.1rem)]">
+                        <div class="pointer-events-auto rounded-md bg-background/90 shadow-sm ring-1 ring-border/40 backdrop-blur-sm dark:bg-background/85 dark:ring-white/10">
+                          <button aria-label="Copy to clipboard" class="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" data-copy="" type="button">
+                            <svg aria-hidden="true" class="lucide lucide-copy size-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                              <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div class="shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=vertical]:h-full data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px" data-orientation="horizontal" data-slot="separator-root" role="none"></div>
+              <section class="space-y-3">
+                <h2 class="scroll-mt-20 font-semibold text-base sm:text-lg" id="related">Related reading</h2>
+                <ul class="space-y-2.5">
+                  <li class="text-sm sm:text-base">
+                    <a class="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary" href="/series/design-engineering/keyframe-animations">Choreographing Multi-Step Motion</a><span class="text-muted-foreground">, Staggering words in with keyframes</span>
+                  </li>
+                  <li class="text-sm sm:text-base"><a class="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary" href="/series/design-engineering/clip-path-reveals">Invisible Scissors</a><span class="text-muted-foreground">, Revealing text with clip-path masks</span></li>
+                  <li class="text-sm sm:text-base">
+                    <a class="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary" href="/series/design-engineering/easing-curves-that-feel-natural">Easing Curves That Feel Natural</a><span class="text-muted-foreground">, Easing that makes text entrances feel smooth</span>
+                  </li>
+                </ul>
+              </section>
+              <p class="mt-8 text-center text-muted-foreground text-xs sm:text-sm">Last updated on Aug 24</p>
+            </article>
+          </div>
+          <div class="relative hidden min-h-0 w-full min-w-0 max-w-50 shrink-0 2xl:block fixed:2xl:hidden">
+            <aside class="fixed top-[calc(var(--header-height)+0.6rem)] z-30 hidden h-(--docs-rail-height) w-50 max-w-[min(12.5rem,calc(100vw-2rem))] flex-col overflow-hidden overscroll-none bg-white pb-8 2xl:right-8 2xl:flex dark:bg-black">
+              <div class="h-(--top-spacing) shrink-0"></div>
+              <div class="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto px-6 [scrollbar-width:none] 2xl:px-8 [&::-webkit-scrollbar]:hidden">
+                <nav aria-label="On this page" class="flex flex-col gap-2 p-4 pt-10 text-sm" data-toc="">
+                  <p class="shrink-0 font-medium text-muted-foreground text-xs leading-6">On This Page</p>
+                  <a
+                    class="block rounded-md px-2 py-1.5 text-[0.8rem] text-muted-foreground no-underline transition-colors hover:bg-muted/70 hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[active=true]:shadow-sm data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+                    data-active="false"
+                    data-depth="2"
+                    href="#component"
+                    >Component</a
+                  ><a
+                    class="block rounded-md px-2 py-1.5 text-[0.8rem] text-muted-foreground no-underline transition-colors hover:bg-muted/70 hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[active=true]:shadow-sm data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+                    data-active="false"
+                    data-depth="2"
+                    href="#installation"
+                    >Installation</a
+                  ><a
+                    class="block rounded-md px-2 py-1.5 text-[0.8rem] text-muted-foreground no-underline transition-colors hover:bg-muted/70 hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[active=true]:shadow-sm data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+                    data-active="false"
+                    data-depth="2"
+                    href="#usage"
+                    >Usage</a
+                  ><a
+                    class="block rounded-md px-2 py-1.5 text-[0.8rem] text-muted-foreground no-underline transition-colors hover:bg-muted/70 hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[active=true]:shadow-sm data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+                    data-active="false"
+                    data-depth="2"
+                    href="#props"
+                    >Props</a
+                  ><a
+                    class="block rounded-md px-2 py-1.5 text-[0.8rem] text-muted-foreground no-underline transition-colors hover:bg-muted/70 hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[active=true]:shadow-sm data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+                    data-active="true"
+                    data-depth="2"
+                    href="#accessibility"
+                    >Accessibility</a
+                  ><a
+                    class="block rounded-md px-2 py-1.5 text-[0.8rem] text-muted-foreground no-underline transition-colors hover:bg-muted/70 hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[active=true]:shadow-sm data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+                    data-active="false"
+                    data-depth="2"
+                    href="#performance"
+                    >Performance</a
+                  ><a
+                    class="block rounded-md px-2 py-1.5 text-[0.8rem] text-muted-foreground no-underline transition-colors hover:bg-muted/70 hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[active=true]:shadow-sm data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+                    data-active="false"
+                    data-depth="2"
+                    href="#examples"
+                    >Examples</a
+                  ><a
+                    class="block rounded-md px-2 py-1.5 text-[0.8rem] text-muted-foreground no-underline transition-colors hover:bg-muted/70 hover:text-foreground data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground data-[active=true]:shadow-sm data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+                    data-active="false"
+                    data-depth="2"
+                    href="#related"
+                    >Related reading</a
+                  >
+                </nav>
+              </div>
+            </aside>
+          </div>
+        </div>
+        {{ > footer }}
+      </main>
+      {{ > scroll-top }}
+    </div>
+    {{ > command-palette }}
+  </body>
+</html>

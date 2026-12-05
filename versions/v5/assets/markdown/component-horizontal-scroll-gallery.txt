@@ -1,0 +1,122 @@
+# Horizontal Scroll Gallery
+
+Pinned section where vertical scroll drives horizontal gallery position. Same pattern as Scroll-Linked Video Scrubber.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/horizontal-scroll-gallery.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/horizontal-scroll-gallery.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/horizontal-scroll-gallery.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/horizontal-scroll-gallery.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and use
+
+```tsx
+import { useRef } from "react";
+import { HorizontalScrollGallery } from "@/components/horizontal-scroll-gallery";
+
+export function GalleryDemo() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={containerRef} className="h-screen overflow-y-auto">
+      <HorizontalScrollGallery scroller={containerRef}>
+        {/* Your gallery items */}
+      </HorizontalScrollGallery>
+    </div>
+  );
+}
+```
+
+## Usage
+
+### Import
+
+Add the import.
+
+```tsx
+import { useRef } from "react";
+import { HorizontalScrollGallery } from "@/components/horizontal-scroll-gallery";
+```
+
+### Use
+
+Wrap gallery items. Pass scroller when inside a scroll container.
+
+```tsx
+const containerRef = useRef<HTMLDivElement>(null);
+
+<div ref={containerRef} className="h-96 overflow-y-auto">
+  <HorizontalScrollGallery scroller={containerRef}>
+    {items.map((item) => <Card key={item.id} {...item} />)}
+  </HorizontalScrollGallery>
+</div>
+```
+
+## Guidelines
+
+- Pass gallery items as children. They are laid out in a horizontal row.
+- When inside a scrollable container, pass scroller={containerRef}.
+- scrollHeight controls how much vertical scroll is needed to traverse the gallery.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| children | React.ReactNode | - | Gallery items (cards, images). Rendered in a horizontal row. |
+| className | string | - | Additional CSS classes for the wrapper. |
+| scroller | React.RefObject<HTMLElement | null> | - | Ref to the scroll container. Pass when inside overflow-y-auto. |
+| scrollHeight | string | "300%" | Height of the vertical scroll runway. Larger = slower horizontal advance. |
+
+## Examples
+
+### Basic
+
+Numbered cards. Scroll vertically to move horizontally through the gallery.
+
+```tsx
+import { useRef } from "react";
+import { HorizontalScrollGallery } from "@/components/horizontal-scroll-gallery";
+
+export function GalleryDemo() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={containerRef} className="h-72 overflow-y-auto">
+      <HorizontalScrollGallery scroller={containerRef} scrollHeight="400%">
+        {[1, 2, 3, 4, 5, 6].map((i) => (
+          <div
+            key={i}
+            className="flex h-40 w-56 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-2xl font-bold"
+          >
+            {i}
+          </div>
+        ))}
+      </HorizontalScrollGallery>
+    </div>
+  );
+}
+```

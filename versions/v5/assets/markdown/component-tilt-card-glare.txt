@@ -1,0 +1,149 @@
+# Tilt Card Glare
+
+3D card with tilt and holographic glare effect that follows the cursor.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/tilt-card-glare.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/tilt-card-glare.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/tilt-card-glare.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/tilt-card-glare.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add framer-motion
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { TiltCardGlare } from "@/components/tilt-card-glare";
+
+<TiltCardGlare className="rounded-2xl p-6">
+  Your content
+</TiltCardGlare>
+```
+
+## Usage
+
+### Import
+
+Add the TiltCardGlare import.
+
+```tsx
+import { TiltCardGlare } from "@/components/tilt-card-glare";
+```
+
+### Use
+
+Wrap your card content.
+
+```tsx
+<TiltCardGlare>Your content</TiltCardGlare>
+```
+
+## Guidelines
+
+- Wrap any card-like content. The component handles mouse tracking and transforms.
+- maxTilt: rotation in degrees (default 12).
+- perspective: CSS transform perspective (default 800).
+- glareOpacity: 0–1. glareIntensity: how far the glare moves with cursor.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| children | React.ReactNode | - | Card content (e.g. div, Card component). |
+| className | string | - | Additional CSS classes for the wrapper. |
+| glareClassName | string | - | Classes for the glare overlay. |
+| glareColor | string | "rgba(255,255,255,0.8)" | Glare center color (CSS color, e.g. rgba(255,255,255,0.8) or amber tint). |
+| maxTilt | number | 12 | Maximum tilt angle in degrees. |
+| perspective | number | 800 | CSS transform perspective for 3D depth. |
+| glareOpacity | number | 0.4 | Glare overlay opacity (0–1). |
+| glareIntensity | number | 50 | How far the glare moves with cursor (pixels). |
+
+## Examples
+
+### Basic
+
+Wrap your card content for 3D tilt and glare.
+
+```tsx
+import { TiltCardGlare } from "@/components/tilt-card-glare";
+
+<TiltCardGlare className="h-48 w-72 rounded-2xl bg-linear-to-br from-indigo-600 to-pink-500">
+  <div className="flex h-full items-center justify-center p-6">
+    <span className="font-bold text-white">Holographic Card</span>
+  </div>
+</TiltCardGlare>
+```
+
+### Custom tilt
+
+Increase maxTilt for more dramatic effect.
+
+```tsx
+import { TiltCardGlare } from "@/components/tilt-card-glare";
+
+<TiltCardGlare maxTilt={20} className="rounded-xl border p-6">
+  <p>Card with stronger tilt</p>
+</TiltCardGlare>
+```
+
+### Glare customization
+
+Adjust perspective, glare opacity and travel distance.
+
+```tsx
+import { TiltCardGlare } from "@/components/tilt-card-glare";
+
+<TiltCardGlare
+  perspective={1200}
+  glareOpacity={0.6}
+  glareIntensity={80}
+  glareClassName="rounded-2xl"
+>
+  <div className="p-6">Subtle 3D</div>
+</TiltCardGlare>
+```
+
+### Custom gradient & glare
+
+Card gradient via className; glare color via glareColor.
+
+```tsx
+import { TiltCardGlare } from "@/components/tilt-card-glare";
+
+<TiltCardGlare
+  className="h-48 rounded-2xl bg-linear-to-br from-amber-500 to-orange-600"
+  glareColor="rgba(255,255,255,0.5)"
+>
+  <div className="flex h-full items-center justify-center p-6 text-white">Warm card</div>
+</TiltCardGlare>
+```

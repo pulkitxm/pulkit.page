@@ -1,0 +1,485 @@
+@import "tailwindcss" source(none);
+@source "./pages";
+@source "./partials";
+@source "./scripts";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant pointer-coarse (@media (pointer: coarse));
+
+@font-face {
+  font-family: "poppins Fallback", sans-serif;
+  src: local(Arial);
+  ascent-override: 92.83%;
+  descent-override: 30.94%;
+  line-gap-override: 8.84%;
+  size-adjust: 113.11%;
+}
+
+@font-face {
+  font-family: "silkscreen Fallback", sans-serif;
+  src: local(Arial);
+  ascent-override: 67.93%;
+  descent-override: 16.49%;
+  line-gap-override: 0%;
+  size-adjust: 151.62%;
+}
+
+@keyframes slide-in-from-top {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes blog-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes crab-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@layer utilities {
+  .font-poppins {
+    font-family: poppins, "poppins Fallback", sans-serif;
+  }
+
+  .font-silkscreen {
+    font-family: silkscreen, "silkscreen Fallback", sans-serif;
+  }
+
+  .wrap-break-word {
+    word-break: break-word;
+  }
+
+  .overflow-wrap-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  .screen-line-before::before {
+    top: 0;
+  }
+
+  .screen-line-after::after {
+    bottom: 0;
+  }
+
+  #navbar::before,
+  #navbar::after {
+    border-top: 2px solid #e5e7eb;
+  }
+
+  .dark #navbar::before,
+  .dark #navbar::after {
+    border-top-color: #2c333d;
+  }
+
+  .dark .screen-line-before::before,
+  .dark .screen-line-after::after {
+    border-top-color: #2c333d;
+  }
+
+  .crab-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: crab-blink 4s ease-in-out infinite;
+  }
+
+  .blog-marquee {
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .blog-marquee-track {
+    animation: blog-marquee 45s linear infinite;
+  }
+
+  .blog-marquee:hover .blog-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .blog-marquee-track {
+    animation: none;
+  }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --breakpoint-3xl: 1792px;
+  --breakpoint-4xl: 2048px;
+  --breakpoint-5xl: 2560px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --pane-bg: rgba(255, 255, 255, 0.75);
+  --radius: 0.625rem;
+  --header-height: 4rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.25 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 5rem;
+  }
+}
+
+.dark {
+  --pane-bg: rgba(0, 0, 0, 0.7);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.8 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@supports (view-transition-name: theme-transition) {
+  ::view-transition-new(theme-transition) {
+    clip-path: inset(0 0 100% 0);
+    animation: slide-in-from-top 0.6s forwards linear;
+    will-change: clip-path;
+    pointer-events: none;
+  }
+
+  ::view-transition-old(theme-transition) {
+    animation: none;
+    pointer-events: none;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+html {
+  font-family: poppins, "poppins Fallback", sans-serif;
+}
+
+@media (min-width: 768px) {
+  #main-content-wrapper {
+    width: 800px;
+  }
+}
+
+@media (min-width: 1280px) {
+  #main-content-wrapper {
+    width: 1000px;
+  }
+}
+
+@media (min-width: 1536px) {
+  #main-content-wrapper {
+    width: 1100px;
+  }
+}
+
+@media (min-width: 1792px) {
+  #main-content-wrapper {
+    width: 1200px;
+  }
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-100-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-100-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-200-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-200-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-300-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-300-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-400-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-500-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-500-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-600-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-600-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-700-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-700-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-800-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-800-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-900-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: poppins;
+  src: url("/assets/fonts/poppins-latin-900-italic.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: silkscreen;
+  src: url("/assets/fonts/silkscreen-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: silkscreen;
+  src: url("/assets/fonts/silkscreen-latin-700-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+
+@keyframes fade-in-opacity {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility reveal-fade {
+  animation: fade-in-opacity var(--reveal-duration, 0.5s) cubic-bezier(0.42, 0, 0.58, 1)
+    var(--reveal-delay, 0s) both;
+}
+
+@keyframes not-found-enter {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes not-found-wobble {
+  0% {
+    rotate: 0deg;
+  }
+  33.333% {
+    rotate: 5deg;
+  }
+  66.667% {
+    rotate: -5deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@utility not-found-enter {
+  animation: not-found-enter 0.5s cubic-bezier(0.42, 0, 0.58, 1) both;
+}
+
+@utility not-found-wobble {
+  animation: not-found-wobble 2s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}

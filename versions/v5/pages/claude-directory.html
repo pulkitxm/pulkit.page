@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    {{ > head }}
+    <title>Claude Directory | Pulkit</title>
+    <meta name="description" content="A growing directory of UI experiments built with Claude. Watch the demos, copy the exact prompts, and browse the code behind each project." />
+  </head>
+  <body class="min-h-screen w-full overflow-y-auto overflow-x-clip bg-white selection:bg-primary/20 selection:text-primary-foreground dark:bg-black dark:selection:bg-primary/30 font-poppins" data-nav="claude-directory">
+    <div class="mx-auto min-h-screen w-full md:mb-0 border-x-[#e5e7eb] pt-5 md:border-x-2 md:pt-10 dark:border-gray-700" id="main-content-wrapper">
+      {{ > navbar }}
+      <main class="overflow-x-visible px-4 pb-0 sm:px-6 lg:px-8 mt-5 md:pt-10" aria-label="Main content">
+        <h1 class="font-bold text-3xl">Claude Directory</h1>
+        {{ > footer }}
+      </main>
+      {{ > scroll-top }}
+    </div>
+    {{ > command-palette }}
+  </body>
+</html>

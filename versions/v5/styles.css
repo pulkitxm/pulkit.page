@@ -5,6 +5,8 @@
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant pointer-coarse (@media (pointer: coarse));
+@custom-variant wide (&:is([data-wide] *));
+@custom-variant fixed (&:is(.layout-fixed *));
 
 @font-face {
   font-family: "poppins Fallback", sans-serif;
@@ -274,6 +276,38 @@ html {
   #main-content-wrapper {
     width: 1200px;
   }
+}
+
+.layout-full [data-layout-wrapper] {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .layout-fixed [data-layout-wrapper] {
+    width: 800px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .layout-fixed [data-layout-wrapper] {
+    width: 1000px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .layout-fixed [data-layout-wrapper] {
+    width: 1100px;
+  }
+}
+
+@media (min-width: 1792px) {
+  .layout-fixed [data-layout-wrapper] {
+    width: 1200px;
+  }
+}
+
+.bigger-max-width {
+  @apply mx-auto max-w-5xl 2xl:max-w-6xl 3xl:max-w-5xl;
 }
 
 @font-face {

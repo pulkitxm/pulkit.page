@@ -41,12 +41,12 @@ function alphabet(pattern: string): Map<string, number> {
   return mask;
 }
 
-function bitap(text: string, pattern: string): number | undefined {
+function bitap(text: string, pattern: string, cutoff = threshold): number | undefined {
   const patternLength = pattern.length;
   const textLength = text.length;
   const expected = 0;
   const masks = alphabet(pattern);
-  let limit = threshold;
+  let limit = cutoff;
   let best = expected;
   let index = text.indexOf(pattern, best);
   while (index > -1) {
@@ -104,13 +104,13 @@ function bitap(text: string, pattern: string): number | undefined {
   return best >= 0 ? Math.max(0.001, finalScore) : undefined;
 }
 
-function searchIn(text: string, pattern: string): number | undefined {
+function searchIn(text: string, pattern: string, cutoff = threshold): number | undefined {
   const lower = text.toLowerCase();
   if (lower === pattern) {
     return 0;
   }
   if (pattern.length <= 32) {
-    return bitap(lower, pattern);
+    return bitap(lower, pattern, cutoff);
   }
   const chunks: string[] = [];
   for (let i = 0; i < pattern.length; i += 32) {
@@ -119,7 +119,7 @@ function searchIn(text: string, pattern: string): number | undefined {
   let total = 0;
   let matched = false;
   for (const chunk of chunks) {
-    const result = bitap(lower, chunk);
+    const result = bitap(lower, chunk, cutoff);
     if (result === undefined) {
       total += 1;
     } else {
@@ -146,6 +146,10 @@ function fuzzyScore(item: SearchItem, pattern: string): number | undefined {
     }
   }
   return matched ? total : undefined;
+}
+
+export function fuzzyIncludes(text: string, pattern: string, cutoff: number): boolean {
+  return searchIn(text, pattern.toLowerCase(), cutoff) !== undefined;
 }
 
 export function searchContent<T extends SearchItem>(query: string, items: T[]): T[] {

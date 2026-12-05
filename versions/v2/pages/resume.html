@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Pulkit | Resume</title>
+    {{ > head }}
+  </head>
+  <body class="flex h-screen w-screen items-center justify-center overflow-hidden bg-prim">
+    <div
+      id="root"
+      data-page="resume"
+      class="group/root h-full w-full data-[ready]:bg-white dark:data-[ready]:bg-night min-[1401px]:flex min-[1401px]:h-[95%] min-[1401px]:w-[97%] min-[1401px]:rounded-[1em] min-[1401px]:p-[2em] min-[1401px]:shadow-[5px_5px_50px_#0000005e] min-[1401px]:[transition:background-color_.2s_ease-in-out]"
+    >
+      {{ > loading-bar }}
+      {{ > nav }}
+      <div id="content" class="flex h-full w-full flex-col overflow-hidden min-[1401px]:rounded-[1em]">
+        <div class="contents" data-route>
+          <div data-motion class="m-0 flex h-full w-full items-center justify-center p-0 dark:shadow-[5px_5px_15px_#ffffff4d] opacity-0 [transform:translateX(-100%)]">
+            <embed src="/assets/content/resume.pdf" title="Resume" type="application/pdf" class="h-full w-full rounded-[1em] min-[1400px]:w-[90%]" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

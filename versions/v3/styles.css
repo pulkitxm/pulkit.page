@@ -1,0 +1,285 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./pages";
+@source "./partials";
+@source "./scripts";
+@custom-variant hover (&:hover);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant mobile-ua (&:where([data-ua="mobile"], [data-ua="mobile"] *));
+@custom-variant wide (@media (width > 1000px));
+@custom-variant compact (@media (width <= 1000px));
+@custom-variant narrow (@media (width < 1000px));
+@custom-variant split (@media (width > 768px));
+@custom-variant phone (@media (max-width: 768px));
+@custom-variant tablet (@media (min-width: 768px));
+@custom-variant laptop (@media (max-width: 1200px));
+@custom-variant cube-low (@media (min-width: 1000px) and (max-width: 1499.98px));
+@custom-variant cube-high (@media (min-width: 1500px));
+@custom-variant roomy (@media (min-width: 1300px));
+
+@font-face {
+  font-family: "La Belle Aurore";
+  font-style: normal;
+  font-weight: 400;
+  src: url("/assets/fonts/la-belle-aurore.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Protest Riot";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/protest-riot-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Jacquarda Bastarda 9";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/jacquarda-bastarda-9-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer base {
+  :root {
+    --light-bg: #eaeaea;
+    --dark-bg: #022c43;
+    --sidebar-width: 60px;
+    --sidebar-height: 20px;
+  }
+
+  html {
+    font-size: 62.5%;
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font:
+      300 11px / 1.4 "Helvetica Neue",
+      sans-serif;
+    color: #444;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  @media screen and (max-width: 1200px) {
+    body {
+      overflow: visible;
+    }
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  input,
+  textarea,
+  button {
+    font-family: "Helvetica Neue", sans-serif;
+  }
+}
+
+@utility code-tag {
+  font-family: "La Belle Aurore", cursive;
+  font-size: 18px;
+  font-weight: bold;
+  opacity: 0.6;
+  user-select: none;
+}
+
+@utility term-line {
+  padding: 0 1em;
+  font-size: 1.5em;
+  margin: 0.3em 0;
+  user-select: none;
+  cursor: text;
+  height: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+@utility term-res {
+  opacity: 0.7;
+  padding: 0 1em;
+  font-size: 1.5em;
+  margin: 0.3em 0;
+  user-select: none;
+  cursor: text;
+  display: flex;
+  align-items: center;
+  width: 95%;
+}
+
+@layer components {
+  .letter {
+    min-width: 10px;
+    display: inline-block;
+  }
+
+  .letter.text-animate {
+    opacity: 0;
+    animation: bounce-in 1s var(--delay, 1s) forwards;
+  }
+
+  .letter.text-animate-hover {
+    animation-fill-mode: both;
+  }
+
+  .letter.text-animate-hover:hover {
+    animation: rubber-band 1s;
+  }
+
+  [data-theme="light"] .letter-hover:hover,
+  [data-theme="light"] .letter.text-animate-hover:hover {
+    color: red;
+  }
+
+  [data-theme="dark"] .letter-hover:hover,
+  [data-theme="dark"] .letter.text-animate-hover:hover {
+    color: gold;
+  }
+
+  .term-res div {
+    width: 95%;
+  }
+
+  .term-res a:hover {
+    text-decoration: underline;
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  20% {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+  40% {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+  60% {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    opacity: 1;
+    transform: scale3d(1.03, 1.03, 1.03);
+  }
+  80% {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform: scale3d(0.97, 0.97, 0.97);
+  }
+  100% {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    opacity: 1;
+    transform: scaleZ(1);
+  }
+}
+
+@keyframes rubber-band {
+  0% {
+    transform: scaleZ(1);
+  }
+  30% {
+    transform: scale3d(1.25, 0.75, 1);
+  }
+  40% {
+    transform: scale3d(0.75, 1.25, 1);
+  }
+  50% {
+    transform: scale3d(1.15, 0.85, 1);
+  }
+  65% {
+    transform: scale3d(0.95, 1.05, 1);
+  }
+  75% {
+    transform: scale3d(1.05, 0.95, 1);
+  }
+  100% {
+    transform: scaleZ(1);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
+
+@keyframes load-blurry {
+  0% {
+    background-color: #fffefe00;
+  }
+  50% {
+    background-color: #fffefe1a;
+  }
+  100% {
+    background-color: #fffefe00;
+  }
+}
+
+@keyframes spin-cube {
+  0%,
+  100% {
+    transform: rotateX(0) rotateY(0) rotate(0);
+  }
+  16% {
+    transform: rotateY(-90deg) rotate(90deg);
+  }
+  33% {
+    transform: rotateY(-90deg) rotateX(90deg);
+  }
+  50% {
+    transform: rotateY(-180deg) rotate(90deg);
+  }
+  66% {
+    transform: rotateY(-270deg) rotateX(90deg);
+  }
+  83% {
+    transform: rotateX(90deg);
+  }
+}
+
+@keyframes slide-away {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}

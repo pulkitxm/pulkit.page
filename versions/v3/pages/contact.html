@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{ > head }}
+  </head>
+  <body data-page="contact">
+    <div class="m-0 flex h-svh w-screen overflow-hidden wide:flex-row compact:flex-col">
+      {{ > sidebar }}
+      {{ > terminal }}
+      <div class="h-full grow [justify-self:flex-end] light:[background-color:var(--light-bg)] dark:[background-color:var(--dark-bg)] light:text-black dark:text-white">
+        {{ > tag-top }}
+        {{ > slide-in }}
+        <div class="flex h-full w-full items-center justify-center split:flex-row phone:flex-col light:[background-color:var(--light-bg)] dark:[background-color:var(--dark-bg)] light:text-black dark:text-white">
+          <div class="flex h-full w-full flex-col justify-center p-[1em] tablet:w-[calc(50%-1em)]">
+            <div class="m-auto w-[80%]">
+              <h1>
+                <span class="code-tag cursor-text pl-[1em] light:text-[red] dark:text-[rgb(255,215,0)]">&lt;h1&gt;</span><br />
+                <span class="cursor-text pl-[1em] text-[1.5em] select-none"
+                  ><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:1.5s]" data-letter>C</span><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:1.6s]" data-letter>o</span
+                  ><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:1.7s]" data-letter>n</span><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:1.8s]" data-letter>t</span
+                  ><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:1.9s]" data-letter>a</span><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:2s]" data-letter>c</span
+                  ><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:2.1s]" data-letter>t</span><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:2.2s]" data-letter> </span
+                  ><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:2.3s]" data-letter>m</span><span class="letter text-animate cursor-text select-none text-[1.5em] [--delay:2.4s]" data-letter>e</span></span
+                ><br /><span class="code-tag cursor-text pl-[1em] light:text-[red] dark:text-[rgb(255,215,0)]">&lt;/h1&gt;</span>
+              </h1>
+              <form data-contact-form data-address="kpulkit15234@gmail.com">
+                <ul class="m-0 p-0">
+                  <li class="relative m-0 mb-[10px] block animate-[fade-in-up_2s_2s_forwards] list-none overflow-hidden p-0 opacity-0 float-left clear-none ml-0 w-[49%]">
+                    <input class="box-border h-[50px] w-full border-0 border-none px-[20px] py-0 text-[16px] outline-none light:bg-[#cecece] light:text-black dark:bg-[#115173] dark:text-white" placeholder="Name" type="text" name="name" required aria-label="Name" />
+                  </li>
+                  <li class="relative m-0 mb-[10px] block animate-[fade-in-up_2s_2s_forwards] list-none overflow-hidden p-0 opacity-0 float-left clear-none ml-[2%] w-[49%]">
+                    <input class="box-border h-[50px] w-full border-0 border-none px-[20px] py-0 text-[16px] outline-none light:bg-[#cecece] light:text-black dark:bg-[#115173] dark:text-white" placeholder="Email" type="email" name="email" required aria-label="Email" />
+                  </li>
+                  <li class="relative m-0 mb-[10px] block animate-[fade-in-up_2s_2s_forwards] list-none overflow-hidden p-0 opacity-0 clear-both">
+                    <input class="box-border h-[50px] w-full border-0 border-none px-[20px] py-0 text-[16px] outline-none light:bg-[#cecece] light:text-black dark:bg-[#115173] dark:text-white" placeholder="Subject" type="text" name="subject" required aria-label="Subject" />
+                  </li>
+                  <li class="relative m-0 mb-[10px] block animate-[fade-in-up_2s_2s_forwards] list-none overflow-hidden p-0 opacity-0 clear-both">
+                    <textarea class="box-border h-[50px] min-h-[150px] w-full border-0 border-none p-[20px] text-[16px] outline-none light:bg-[#cecece] light:text-black dark:bg-[#115173] dark:text-white" placeholder="Message" name="message" aria-label="Message"></textarea>
+                  </li>
+                  <li class="relative m-0 mb-[10px] block animate-[fade-in-up_2s_2s_forwards] list-none overflow-hidden p-0 opacity-0 clear-both">
+                    <button
+                      class="float-right mr-[10px] cursor-pointer rounded-[4px] border border-solid bg-transparent px-[10px] py-[8px] text-center text-[11px] tracking-[3px] uppercase outline-none light:border-black light:text-black light:hover:border-[#ffd700] light:hover:bg-[gold] dark:border-[#ffd700] dark:text-[gold] dark:hover:bg-[gold] dark:hover:text-black"
+                      type="submit"
+                    >
+                      SEND
+                    </button>
+                  </li>
+                </ul>
+              </form>
+            </div>
+          </div>
+          <div class="hidden h-full flex-col justify-center split:flex split:w-[calc(50%-1em)]">
+            <a class="block h-full w-full" href="https://www.google.com/maps/place/Delhi" target="_blank" aria-label="Open Delhi in Google Maps"
+              ><picture
+                ><source media="(width: 1440px) and (height: 900px)" srcset="/assets/images/map/map-679x900.webp" width="679" height="900" />
+                <source media="(width: 1280px) and (height: 800px)" srcset="/assets/images/map/map-599x800.webp" width="599" height="800" />
+                <source media="(width: 1920px) and (height: 1080px)" srcset="/assets/images/map/map-919x1080.webp" width="919" height="1080" />
+                <source media="(width: 1366px) and (height: 768px)" srcset="/assets/images/map/map-642x768.webp" width="642" height="768" />
+                <source media="(width: 1536px) and (height: 864px)" srcset="/assets/images/map/map-727x864.webp" width="727" height="864" />
+                <source media="(width: 1024px) and (height: 768px)" srcset="/assets/images/map/map-471x768.webp" width="471" height="768" />
+                <source media="(width: 1600px) and (height: 900px)" srcset="/assets/images/map/map-759x900.webp" width="759" height="900" />
+                <source media="(width: 1280px) and (height: 720px)" srcset="/assets/images/map/map-599x720.webp" width="599" height="720" />
+                <img class="block h-full w-full object-cover object-left-top" src="/assets/images/map/map-919x1080.webp" alt="Map of Delhi" width="919" height="1080" /></picture
+              ></a
+            >
+          </div>
+        </div>
+        <div class="h-[20em]"></div>
+        {{ > slide-out }}
+        {{ > tag-bottom }}
+      </div>
+    </div>
+    <script type="module" src="/scripts/main.js"></script>
+  </body>
+</html>

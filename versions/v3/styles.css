@@ -62,6 +62,14 @@
     overflow: hidden;
   }
 
+  html[data-sliding][data-theme="light"] {
+    background-color: #d75b5b;
+  }
+
+  html[data-sliding][data-theme="dark"] {
+    background-color: rgb(47, 47, 47);
+  }
+
   body {
     margin: 0;
     padding: 0;

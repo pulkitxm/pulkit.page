@@ -9,4 +9,5 @@ const slide = Number(sessionStorage.getItem("slide"));
 const elapsed = Date.now() - slide;
 if (elapsed >= 0 && elapsed < 1000) {
   root.style.setProperty("--slide-offset", `-${elapsed}ms`);
+  root.dataset.sliding = "";
 }

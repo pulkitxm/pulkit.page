@@ -13,16 +13,17 @@ function delayOf(element: HTMLElement): number {
   return value.endsWith("ms") ? amount : amount * 1000;
 }
 
-function reveal(element: HTMLElement): void {
+function reveal(element: HTMLElement, time: number): void {
   const reduce = reducedMotion();
   const from: Keyframe = reduce ? { opacity: 0 } : { opacity: 0, translate: "0 28px" };
   element.classList.remove("opacity-0", "translate-y-[28px]");
-  element.animate([from, { opacity: 1, translate: "0 0" }], {
+  const animation = element.animate([from, { opacity: 1, translate: "0 0" }], {
     delay: delayOf(element),
     duration: reduce ? 500 : 650,
     easing: revealEase,
     fill: "both",
   });
+  animation.startTime = Math.min(time, document.timeline.currentTime as number);
 }
 
 export function initReveals(): void {
@@ -32,7 +33,7 @@ export function initReveals(): void {
       for (const entry of entries) {
         if (entry.isIntersecting && entry.target instanceof HTMLElement) {
           observer.unobserve(entry.target);
-          reveal(entry.target);
+          reveal(entry.target, entry.time);
         }
       }
     },

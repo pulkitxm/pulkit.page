@@ -17,6 +17,22 @@ interface TerminalState {
 const storageKey = "terminal";
 const letters = /^[a-z]$/;
 
+function freshLoad(): boolean {
+  const entry = performance.getEntriesByType("navigation")[0];
+  const type = entry instanceof PerformanceNavigationTiming ? entry.type : "navigate";
+  if (type === "reload") {
+    return true;
+  }
+  if (type === "back_forward") {
+    return false;
+  }
+  try {
+    return document.referrer === "" || new URL(document.referrer).origin !== location.origin;
+  } catch {
+    return true;
+  }
+}
+
 function load(): TerminalState {
   const fallback: TerminalState = {
     open: false,
@@ -26,6 +42,10 @@ function load(): TerminalState {
     maximize: false,
   };
   try {
+    if (freshLoad()) {
+      sessionStorage.removeItem(storageKey);
+      return fallback;
+    }
     const stored = sessionStorage.getItem(storageKey);
     return stored ? { ...fallback, ...(JSON.parse(stored) as Partial<TerminalState>) } : fallback;
   } catch {

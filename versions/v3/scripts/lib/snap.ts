@@ -3,12 +3,9 @@ const snapTo = (target: HTMLElement) => {
   if (!box) {
     return;
   }
-  target.style.transform = "";
   target.style.width = "";
   const rect = box.getBoundingClientRect();
-  const left = Math.round(rect.left);
-  target.style.width = `${Math.round(rect.right) - left}px`;
-  target.style.transform = `translateX(${left - rect.left}px)`;
+  target.style.width = `${Math.round(rect.right) - Math.round(rect.left)}px`;
 };
 
 export const setupSnap = () => {

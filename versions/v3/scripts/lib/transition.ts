@@ -24,11 +24,14 @@ function internalTarget(event: MouseEvent): URL | undefined {
   return url;
 }
 
-function navigate(url: URL): void {
+function navigate(url: URL, pointer: string | undefined): void {
   if (normalize(url.pathname) === normalize(location.pathname) || leaving) {
     return;
   }
   leaving = true;
+  if (pointer) {
+    sessionStorage.setItem("pointer", pointer);
+  }
   const cover = document.querySelector<HTMLElement>("[data-slide-in]");
   if (!cover) {
     location.assign(url.href);
@@ -49,6 +52,7 @@ function navigate(url: URL): void {
 function syncSlideOut(): void {
   const elapsed = Date.now() - Number(sessionStorage.getItem("slide"));
   sessionStorage.removeItem("slide");
+  document.documentElement.removeAttribute("data-sliding");
   if (elapsed < 0 || elapsed >= 1000) {
     return;
   }
@@ -58,15 +62,32 @@ function syncSlideOut(): void {
   }
 }
 
+function carryHover(): void {
+  const stored = sessionStorage.getItem("pointer");
+  sessionStorage.removeItem("pointer");
+  if (!stored) {
+    return;
+  }
+  const [x = -1, y = -1] = stored.split(",").map(Number);
+  const link = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-nav-link]");
+  if (!link) {
+    return;
+  }
+  link.dataset.hover = "";
+  addEventListener("mousemove", () => link.removeAttribute("data-hover"), { once: true });
+}
+
 export function setupTransitions(): void {
   syncSlideOut();
+  carryHover();
   document.addEventListener("click", (event) => {
     const url = internalTarget(event);
     if (!url) {
       return;
     }
     event.preventDefault();
-    navigate(url);
+    const mouse = event instanceof PointerEvent && event.pointerType === "mouse";
+    navigate(url, mouse ? `${event.clientX},${event.clientY}` : undefined);
   });
   addEventListener("pageshow", (event) => {
     if (!(event instanceof PageTransitionEvent && event.persisted)) {

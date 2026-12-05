@@ -4,7 +4,7 @@
 @source "./pages";
 @source "./partials";
 @source "./scripts";
-@custom-variant hover (&:hover);
+@custom-variant hover (&:is(:hover, [data-hover]));
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));

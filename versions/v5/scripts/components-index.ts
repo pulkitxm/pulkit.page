@@ -1,3 +1,4 @@
+import { initPreviews } from "./demos/previews.ts";
 import { fuzzyIncludes } from "./lib/fuzzy.ts";
 
 type SortBy = "title" | "lastUpdated";
@@ -179,3 +180,4 @@ for (const host of document.querySelectorAll("[data-preview-host]")) {
 }
 globalThis.addEventListener("popstate", readUrl);
 readUrl();
+initPreviews();

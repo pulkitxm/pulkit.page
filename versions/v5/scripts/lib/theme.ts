@@ -30,7 +30,7 @@ function resolve(choice: ThemeChoice): Resolved {
   return choice === "system" ? systemTheme() : choice;
 }
 
-function resolvedTheme(): Resolved {
+export function resolvedTheme(): Resolved {
   return document.documentElement.classList.contains("light") ? "light" : "dark";
 }
 
@@ -65,7 +65,7 @@ export function setTheme(choice: ThemeChoice): void {
   apply(resolve(choice));
 }
 
-function onThemeChange(listener: (theme: Resolved) => void): void {
+export function onThemeChange(listener: (theme: Resolved) => void): void {
   listeners.push(listener);
 }
 
@@ -99,8 +99,10 @@ function wait(ms: number): Promise<void> {
   });
 }
 
-async function toggleTheme(target?: Resolved): Promise<void> {
-  playClick();
+export async function toggleTheme(target?: Resolved, sound = true): Promise<void> {
+  if (sound) {
+    playClick();
+  }
   const current = resolvedTheme();
   const next = target ?? (current === "dark" ? "light" : "dark");
   if (ctrlPressed || lowPower()) {

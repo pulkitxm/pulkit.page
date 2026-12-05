@@ -1,3 +1,4 @@
+import { initDemos } from "./demos/index.ts";
 import { initTabs } from "./lib/tabs.ts";
 
 const svgNs = "http://www.w3.org/2000/svg";
@@ -221,6 +222,7 @@ function initSidebar(): void {
   });
 }
 
+initDemos();
 initTabs();
 initCopyButtons();
 initPackageManagers();

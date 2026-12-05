@@ -48,7 +48,7 @@ function easeOutExpo(t: number): number {
   return t === 1 ? 1 : 1 - 2 ** (-10 * t);
 }
 
-export function countUp(element: HTMLElement, duration = 1500): void {
+function countUp(element: HTMLElement, duration = 1500): void {
   const target = Number(element.dataset.counter ?? "0");
   const prefix = element.dataset.counterPrefix ?? "";
   const suffix = element.dataset.counterSuffix ?? "";

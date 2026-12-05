@@ -1,7 +1,5 @@
 export type Ease = (t: number) => number;
 
-export const linear: Ease = (t) => t;
-
 export function bezier(x1: number, y1: number, x2: number, y2: number): Ease {
   const sample = (a: number, b: number, t: number) =>
     3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
@@ -28,9 +26,6 @@ export function bezier(x1: number, y1: number, x2: number, y2: number): Ease {
   };
 }
 
-export const easeInOut = bezier(0.42, 0, 0.58, 1);
-export const easeOutCurve = bezier(0, 0, 0.58, 1);
-export const easeInOutCubic = bezier(0.65, 0, 0.35, 1);
 export const power1In: Ease = (t) => t * t;
 export const power2In: Ease = (t) => t ** 3;
 export const power2Out: Ease = (t) => 1 - (1 - t) ** 3;
@@ -43,15 +38,6 @@ export function backOut(overshoot: number): Ease {
     return p * p * ((overshoot + 1) * p + overshoot) + 1;
   };
 }
-
-export const elasticOut: Ease = (t) => {
-  if (t === 0 || t === 1) {
-    return t;
-  }
-  const period = 0.3;
-  const shift = period / 4;
-  return 2 ** (-10 * t) * Math.sin(((t - shift) * (2 * Math.PI)) / period) + 1;
-};
 
 export function reducedMotion(): boolean {
   return globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -102,14 +88,6 @@ export function tween(
 
 export function mix(from: number, to: number, progress: number): number {
   return from + (to - from) * progress;
-}
-
-export function keyframes(values: number[], progress: number, ease: Ease): number {
-  const segments = values.length - 1;
-  const scaled = Math.min(progress, 0.999999) * segments;
-  const index = Math.floor(scaled);
-  const local = ease(scaled - index);
-  return mix(values[index] ?? 0, values[index + 1] ?? 0, local);
 }
 
 export function whenVisible(

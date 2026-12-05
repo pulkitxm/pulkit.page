@@ -62,7 +62,7 @@ export function typewriter(root: HTMLElement): void {
   });
 }
 
-export function scrambleInto(
+function scrambleInto(
   target: HTMLElement,
   text: string,
   options: { chars?: string; speed?: number; interval?: boolean; cursorClass?: string },

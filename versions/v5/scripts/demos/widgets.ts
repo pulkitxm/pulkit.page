@@ -1,5 +1,5 @@
-import { power2InOut, type Tween, tween } from "./motion.ts";
 import { morph } from "./morph.ts";
+import { power2InOut, type Tween, tween } from "./motion.ts";
 
 const svgNs = "http://www.w3.org/2000/svg";
 

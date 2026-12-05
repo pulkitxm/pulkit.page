@@ -277,7 +277,7 @@ export function themeToggle(root: HTMLElement): void {
   render(resolvedTheme());
 }
 
-export function checkIcon(className: string): SVGSVGElement {
+function checkIcon(className: string): SVGSVGElement {
   const svg = document.createElementNS(svgNs, "svg");
   for (const [key, value] of Object.entries({
     "aria-hidden": "true",

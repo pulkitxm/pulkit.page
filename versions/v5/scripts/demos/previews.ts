@@ -1,6 +1,6 @@
+import { morph } from "./morph.ts";
 import { bezier, tween } from "./motion.ts";
 import { countTo } from "./text.ts";
-import { morph } from "./morph.ts";
 
 type Value = number | string;
 type Frames = Record<string, Value[]>;

@@ -6,7 +6,11 @@ function reducedMotion(): boolean {
 
 function delayOf(element: HTMLElement): number {
   const value = getComputedStyle(element).getPropertyValue("--reveal-delay").trim();
-  return value ? Number.parseFloat(value) * 1000 : 0;
+  if (!value) {
+    return 0;
+  }
+  const amount = Number.parseFloat(value);
+  return value.endsWith("ms") ? amount : amount * 1000;
 }
 
 function reveal(element: HTMLElement): void {

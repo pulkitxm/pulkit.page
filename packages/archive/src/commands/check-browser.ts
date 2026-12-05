@@ -23,27 +23,31 @@ try {
       failures.push(`${viewport.name}: external request ${route.request().url()}`);
       return route.abort();
     });
-    for (const route of routes) {
-      const page = await context.newPage();
-      const scope = `${viewport.name} ${route}`;
-      page.on("pageerror", (error) => failures.push(`${scope}: ${error.message}`));
-      page.on("console", (message) => {
-        if (message.type() === "error") {
-          failures.push(`${scope}: console error ${message.text()}`);
+    const queue = [...routes];
+    const worker = async () => {
+      for (let route = queue.shift(); route !== undefined; route = queue.shift()) {
+        const page = await context.newPage();
+        const scope = `${viewport.name} ${route}`;
+        page.on("pageerror", (error) => failures.push(`${scope}: ${error.message}`));
+        page.on("console", (message) => {
+          if (message.type() === "error") {
+            failures.push(`${scope}: console error ${message.text()}`);
+          }
+        });
+        page.on("response", (reply) => {
+          if (reply.status() >= 400) {
+            failures.push(`${scope}: ${reply.status()} ${reply.url()}`);
+          }
+        });
+        const response = await page.goto(`${server.url}${route}`, { waitUntil: "load" });
+        if (response?.status() !== 200) {
+          failures.push(`${scope}: status ${response?.status()}`);
         }
-      });
-      page.on("response", (reply) => {
-        if (reply.status() >= 400) {
-          failures.push(`${scope}: ${reply.status()} ${reply.url()}`);
-        }
-      });
-      const response = await page.goto(`${server.url}${route}`, { waitUntil: "load" });
-      if (response?.status() !== 200) {
-        failures.push(`${scope}: status ${response?.status()}`);
+        await page.waitForTimeout(1500);
+        await page.close();
       }
-      await page.waitForTimeout(1500);
-      await page.close();
-    }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
     await context.close();
   }
 } finally {

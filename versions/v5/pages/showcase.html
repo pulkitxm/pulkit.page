@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="en" class="dark">
-  <head>
-    {{ > head }}
-    <title>Showcase | Pulkit</title>
-    <meta name="description" content="A collection of cool, experimental UI components and interactions." />
-  </head>
-  <body class="min-h-screen w-full overflow-y-auto overflow-x-clip bg-white selection:bg-primary/20 selection:text-primary-foreground dark:bg-black dark:selection:bg-primary/30 font-poppins" data-nav="showcase">
-    <div class="mx-auto min-h-screen w-full md:mb-0 border-x-[#e5e7eb] pt-5 md:border-x-2 md:pt-10 dark:border-gray-700" id="main-content-wrapper">
-      {{ > navbar }}
-      <main class="overflow-x-visible px-4 pb-0 sm:px-6 lg:px-8 mt-5 md:pt-10" aria-label="Main content">
-        <h1 class="font-bold text-3xl">Showcase</h1>
-        {{ > footer }}
-      </main>
-      {{ > scroll-top }}
-    </div>
-    {{ > command-palette }}
-  </body>
+<head>
+{{ > head }}
+<title>Showcase | Pulkit</title>
+<meta name="description" content="A collection of cool, experimental UI components and interactions." />
+<script type="module" src="/scripts/showcase.js"></script>
+</head>
+<body class="min-h-screen w-full overflow-y-auto overflow-x-clip bg-white selection:bg-primary/20 selection:text-primary-foreground dark:bg-black dark:selection:bg-primary/30 font-poppins" data-nav="showcase">
+<div class="mx-auto min-h-screen w-full md:mb-0 border-x-[#e5e7eb] pt-5 md:border-x-2 md:pt-10 dark:border-gray-700" id="main-content-wrapper">
+{{ > navbar }}
+<main class="overflow-x-visible px-4 pb-0 sm:px-6 lg:px-8 mt-5 md:pt-10" aria-label="Main content">
+<div class="pb-8 sm:pb-12"><div class="screen-line-before screen-line-after relative mb-6 py-3 sm:mb-2 sm:py-4"><div class="flex items-center gap-3 sm:gap-4"><h1 class="font-bold text-3xl text-foreground sm:text-4xl md:text-5xl">Showcase</h1></div><p class="mt-2 text-base text-foreground/70 sm:text-lg">Random cool components and interactions I've built.</p></div><p class="mt-4 max-w-3xl text-muted-foreground text-sm leading-relaxed sm:text-base">Experiments and one-off interactions. For drop-in, installable versions, browse the <a class="font-medium text-foreground underline underline-offset-4 hover:text-primary" href="/components/">component registry</a>, and read the <a class="font-medium text-foreground underline underline-offset-4 hover:text-primary" href="https://www.pulkit.blog/series/design-engineering">Design Engineering series</a> for how these techniques work.</p><div class="mt-8 sm:mt-12"><div class="grid gap-6 sm:grid-cols-2"><div class="group flex flex-col gap-4 rounded-xl border border-border/50 p-6 transition-colors hover:border-border"><div class="flex min-h-40 items-center justify-center rounded-lg bg-muted/30"><div class="flex flex-col items-center justify-center gap-5"><div class="relative flex items-center justify-center"><button class="relative z-20 flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#f6f5f5] px-6 font-medium text-[#21201c]" data-hold-button="" type="button"><svg aria-hidden="true" height="16" stroke-linejoin="round" viewBox="0 0 16 16" width="16"><path clip-rule="evenodd" d="M6.75 2.75C6.75 2.05964 7.30964 1.5 8 1.5C8.69036 1.5 9.25 2.05964 9.25 2.75V3H6.75V2.75ZM5.25 3V2.75C5.25 1.23122 6.48122 0 8 0C9.51878 0 10.75 1.23122 10.75 2.75V3H12.9201H14.25H15V4.5H14.25H13.8846L13.1776 13.6917C13.0774 14.9942 11.9913 16 10.6849 16H5.31508C4.00874 16 2.92263 14.9942 2.82244 13.6917L2.11538 4.5H1.75H1V3H1.75H3.07988H5.25ZM4.31802 13.5767L3.61982 4.5H12.3802L11.682 13.5767C11.6419 14.0977 11.2075 14.5 10.6849 14.5H5.31508C4.79254 14.5 4.3581 14.0977 4.31802 13.5767Z" fill="currentColor" fill-rule="evenodd"></path></svg>Hold to Delete</button><button aria-hidden="true" class="absolute inset-0 z-30 flex h-10 items-center gap-2 rounded-full bg-red-300 px-6 font-medium text-[#21201c] [clip-path:inset(0_100%_0_0)] [transition:clip-path_0.2s_cubic-bezier(0.22,1,0.36,1)]" data-hold-fill="" tabindex="-1" type="button"><svg aria-hidden="true" height="16" stroke-linejoin="round" viewBox="0 0 16 16" width="16"><path clip-rule="evenodd" d="M6.75 2.75C6.75 2.05964 7.30964 1.5 8 1.5C8.69036 1.5 9.25 2.05964 9.25 2.75V3H6.75V2.75ZM5.25 3V2.75C5.25 1.23122 6.48122 0 8 0C9.51878 0 10.75 1.23122 10.75 2.75V3H12.9201H14.25H15V4.5H14.25H13.8846L13.1776 13.6917C13.0774 14.9942 11.9913 16 10.6849 16H5.31508C4.00874 16 2.92263 14.9942 2.82244 13.6917L2.11538 4.5H1.75H1V3H1.75H3.07988H5.25ZM4.31802 13.5767L3.61982 4.5H12.3802L11.682 13.5767C11.6419 14.0977 11.2075 14.5 10.6849 14.5H5.31508C4.79254 14.5 4.3581 14.0977 4.31802 13.5767Z" fill="currentColor" fill-rule="evenodd"></path></svg>Hold to Delete</button></div></div></div><div class="space-y-1"><h3 class="font-medium text-foreground text-sm">Hold to Delete</h3><p class="text-muted-foreground text-xs">A destructive action button that requires holding to confirm, using clip-path to reveal a red fill.</p><a class="inline-flex items-center gap-1 pt-1 font-medium text-foreground text-xs underline underline-offset-4 transition-colors hover:text-primary" href="https://www.pulkit.blog/series/design-engineering/clip-path-reveals">How the clip-path reveal works<svg aria-hidden="true" class="lucide lucide-arrow-up-right size-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></div></div></div>
+{{ > footer }}
+</main>
+{{ > scroll-top }}
+</div>
+{{ > command-palette }}
+</body>
 </html>

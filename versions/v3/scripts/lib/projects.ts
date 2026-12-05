@@ -22,6 +22,8 @@ export function setupProjects(): void {
   let maximize = false;
   let link: string | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let lastX = -1;
+  let lastY = -1;
 
   const markLoaded = () => {
     if (preview.hasAttribute("data-loaded") || !show) {
@@ -35,15 +37,22 @@ export function setupProjects(): void {
   };
 
   const update = (x: number, y: number) => {
+    lastX = x;
+    lastY = y;
     clearTimeout(timer);
+    const wasShown = show;
     show = inside(display, x, y);
     preview.toggleAttribute("data-show", show);
+    if (show !== wasShown) {
+      preview.removeAttribute("data-loaded");
+    }
     for (const [index, card] of cards.entries()) {
       if (!inside(card, x, y)) {
         continue;
       }
       if (!maximize && preview.dataset.image !== String(index)) {
         preview.dataset.image = String(index);
+        preview.removeAttribute("data-loaded");
         image.src = images[index] ?? image.src;
       }
       if (show) {
@@ -79,5 +88,6 @@ export function setupProjects(): void {
     event.preventDefault();
     maximize = !maximize;
     image.toggleAttribute("data-max", maximize);
+    update(lastX, lastY);
   });
 }

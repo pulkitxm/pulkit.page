@@ -4,8 +4,13 @@ const snapTo = (target: HTMLElement) => {
     return;
   }
   target.style.width = "";
+  target.style.left = "";
+  target.style.top = "";
   const rect = box.getBoundingClientRect();
-  target.style.width = `${Math.round(rect.right) - Math.round(rect.left)}px`;
+  const left = Math.round(rect.left);
+  target.style.width = `${Math.round(rect.right) - left}px`;
+  target.style.left = `${left - rect.left}px`;
+  target.style.top = `${Math.round(rect.top) - rect.top}px`;
 };
 
 export const setupSnap = () => {

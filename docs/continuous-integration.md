@@ -101,6 +101,13 @@ flowchart LR
 | Deploy pulkit.page        | Publishes the checked page artifact through GitHub Pages                            |
 | Deploy pulkit.blog        | Publishes the checked blog artifact to its own repository                           |
 
+Each portfolio version under `versions/` runs as one job of the `versions` matrix:
+it builds the version, runs its local reference, HTML and browser checks, and
+uploads `built-vN` for the `deploy-versions` job. The separate
+[Refresh designs](../.github/workflows/designs.yml) workflow recaptures changed
+version screenshots after every push to `main`; see
+[portfolio versions](portfolio-versions.md#screenshots).
+
 The portfolio uses eight page shards per viewport; the smaller blog uses one.
 That gives sixteen portfolio page jobs and two blog page jobs, plus one interaction
 job per site.

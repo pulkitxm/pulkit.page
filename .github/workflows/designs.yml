@@ -1,0 +1,105 @@
+name: Refresh designs
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: null
+permissions:
+  contents: read
+concurrency:
+  group: designs-refresh
+  cancel-in-progress: false
+jobs:
+  capture:
+    name: Capture changed portfolio versions
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+      revision: ${{ steps.publish.outputs.revision }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.2
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - name: Capture versions whose sources changed
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+        run: bun run designs:capture
+      - name: Check for changes
+        id: changes
+        run: |
+          git add tooling/designs/captures.json apps/page/assets/content/designs
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --cached --stat
+          fi
+      - name: Verify the refreshed captures
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          sh tooling/checks/install-media-tools.sh
+          bun run check:media
+          bun run ci
+      - name: Install Pukbot
+        if: steps.changes.outputs.changed == 'true'
+        run: >
+          curl --proto '=https' --tlsv1.2 -fsSL
+          https://github.com/pulkitxm/pukbot/releases/download/v0.3.30/pukbot-linux-x86_64 -o
+          "$RUNNER_TEMP/pukbot"
+
+          printf '%s  %s\n' bd2539c5a5d45650bd80ba48efc6e42ca14251b2eb0e586622ed064652c8e033
+          "$RUNNER_TEMP/pukbot" | sha256sum --check
+
+          chmod +x "$RUNNER_TEMP/pukbot"
+      - name: Publish refreshed captures
+        id: publish
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: >
+          current="$(git ls-remote origin refs/heads/main | cut -f1)"
+
+          if [ "$current" != "$(git rev-parse HEAD)" ]; then
+            echo "main changed during the capture; the next run refreshes the latest designs"
+            exit 1
+          fi
+
+          git config user.name 'github-actions[bot]'
+
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          "$RUNNER_TEMP/pukbot" commit create --repo "$REPOSITORY" --branch main --message "Refresh
+          portfolio design screenshots" --json > "$RUNNER_TEMP/designs-publish.json"
+
+          revision="$(jq -er '.resourceUrl | capture("/commit/(?<sha>[0-9a-f]{40})$") | .sha'
+          "$RUNNER_TEMP/designs-publish.json")"
+
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: capture
+    if: needs.capture.outputs.changed == 'true'
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: write
+      id-token: write
+      pages: write
+      checks: write
+    with:
+      revision: ${{ needs.capture.outputs.revision }}
+    secrets: inherit

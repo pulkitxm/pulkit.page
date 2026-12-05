@@ -202,7 +202,7 @@ test("independent checks start immediately and every check blocks deployment", (
   const checks = Object.keys(jobs).filter((id) => id !== "ci" && !id.startsWith("deploy-"));
   expect(new Set(job(jobs, "ci").needs)).toEqual(new Set(checks));
   for (const id of checks) {
-    if (["source", "tests", "guestbook", "sites"].includes(id)) {
+    if (["source", "tests", "guestbook", "sites", "versions"].includes(id)) {
       expect(job(jobs, id).needs).toBe("media");
     } else {
       expect(job(jobs, id).needs).toBeUndefined();
@@ -258,7 +258,7 @@ test("main CI runs are isolated by workflow and revision while branch runs stay 
 test("deployments serialize and skip stale revisions without failing their completed CI checks", () => {
   const directory = mkdtempSync(join(tmpdir(), "deployment-revision-"));
   try {
-    for (const id of ["deploy-page", "deploy-blog"]) {
+    for (const id of ["deploy-page", "deploy-blog", "deploy-versions"]) {
       const definition = job(workflow("ci.yml").jobs, id);
       expect(definition.concurrency).toEqual({ group: id, "cancel-in-progress": false });
       const [guard, ...steps] = definition.steps ?? [];
@@ -301,7 +301,7 @@ test("deployments serialize and skip stale revisions without failing their compl
 
 test("deploys run in the CI workflow after the gate and only on main", () => {
   const { jobs } = workflow("ci.yml");
-  for (const id of ["deploy-page", "deploy-blog"]) {
+  for (const id of ["deploy-page", "deploy-blog", "deploy-versions"]) {
     expect(job(jobs, id).needs).toBe("ci");
     expect(job(jobs, id).if).toContain("github.ref == 'refs/heads/main'");
     expect(job(jobs, id).if).toContain("github.event_name == 'workflow_dispatch'");
@@ -361,9 +361,9 @@ test("guestbook publishing uses Pukbot and the automatic token, then verifies th
             expect(step.with?.ref).toMatch(
               /^\$\{\{ github.event.pull_request.head.sha \|\| inputs.revision \|\| github.sha \}\}$/,
             );
-          } else if (id === "deploy-blog") {
+          } else if (["deploy-blog", "deploy-versions"].includes(id)) {
             expect(step.with?.ref).toMatch(/^\$\{\{ needs.ci.outputs.revision \}\}$/);
-          } else if (["source", "tests", "guestbook"].includes(id)) {
+          } else if (["source", "tests", "guestbook", "versions"].includes(id)) {
             expect(step.with?.ref).toMatch(/^\$\{\{ needs.media.outputs.revision \}\}$/);
           } else {
             expect(step.with?.ref).toMatch(/^\$\{\{ inputs.revision \|\| github.sha \}\}$/);

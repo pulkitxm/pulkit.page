@@ -10,6 +10,10 @@ site, so each site uses its own repository while all code stays here:
 | pulkit.page | [apps/page](../apps/page/) | this repository                                                 | GitHub Actions        |
 | pulkit.blog | [apps/blog](../apps/blog/) | [pulkitxm/pulkit.blog](https://github.com/pulkitxm/pulkit.blog) | the `gh-pages` branch |
 
+The earlier portfolio designs under `versions/` publish the same way to their own
+repositories, `pulkitxm/v1.pulkit.page` to `pulkitxm/v5.pulkit.page`; see
+[portfolio versions](portfolio-versions.md#publishing).
+
 The pulkit.blog repository is only a publishing target. Never edit it by hand;
 every deployment replaces its `gh-pages` branch contents.
 

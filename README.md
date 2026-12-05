@@ -1,7 +1,9 @@
 # pulkit.page
 
 Two small static sites built as a Bun and Turborepo monorepo: the pulkit.page
-portfolio in `apps/page` and the pulkit.blog writing in `apps/blog`. Pages are
+portfolio in `apps/page` and the pulkit.blog writing in `apps/blog`. Every earlier
+portfolio design also lives here, rebuilt on the same stack under `versions/`
+and published on its own subdomain; see [portfolio versions](docs/portfolio-versions.md). Pages are
 Markdown in each app's `content/`; a small static site generator in
 `packages/engine` renders them into that app's `dist/`. Both sites use Tailwind CSS
 compiled at build time and a small theme script, without a client framework.
@@ -15,7 +17,10 @@ or the [documentation index](docs/index.md).
 apps/
   page/               @pulkit/page: the pulkit.page portfolio (content, assets, styles.css, CNAME)
   blog/               @pulkit/blog: the pulkit.blog writing (content, assets, styles.css, CNAME)
+versions/
+  v1/ ... v5/         @pulkit/v1 to @pulkit/v5: earlier portfolio designs for v1.pulkit.page to v5.pulkit.page
 packages/
+  archive/            @pulkit/archive: the static builder and `archive` CLI for the portfolio versions
   engine/             @pulkit/engine: the static site generator and its `site` CLI
   theme/              @pulkit/theme: the shared stylesheet, layouts, assets, and theme script
   shared/             @pulkit/shared: browser-safe and Node helpers shared across workspaces
@@ -26,6 +31,7 @@ packages/
 tooling/
   checks/             @pulkit/checks: repository-wide content, comment, text, and import gates
   lighthouse/         @pulkit/lighthouse: parallel Lighthouse reports for both sites
+  designs/            @pulkit/designs: screenshots of every portfolio version for the designs page
   benchmarks/         development server benchmark runner
 docs/                 guides and the historical migration audit
 ```

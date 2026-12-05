@@ -94,6 +94,9 @@
       "passThroughEnv": ["GITHUB_TOKEN", "GH_TOKEN"],
       "outputs": []
     },
+    "//#check:designs": {
+      "outputs": []
+    },
     "verify": {
       "dependsOn": ["verify:source", "verify:tests", "verify:site"],
       "outputs": []
@@ -110,7 +113,8 @@
         "//#check:types",
         "//#check:dead-code",
         "//#check:shell",
-        "//#check:gallery"
+        "//#check:gallery",
+        "//#check:designs"
       ],
       "outputs": []
     },

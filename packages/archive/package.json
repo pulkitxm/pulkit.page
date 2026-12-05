@@ -1,0 +1,19 @@
+{
+  "name": "@pulkit/archive",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "archive": "./src/cli.ts"
+  },
+  "exports": {
+    "./build": "./src/lib/build.ts",
+    "./serve": "./src/lib/serve.ts"
+  },
+  "scripts": {
+    "test": "bun test ./src"
+  },
+  "dependencies": {
+    "@pulkit/shared": "workspace:*",
+    "playwright": "1.63.0"
+  }
+}

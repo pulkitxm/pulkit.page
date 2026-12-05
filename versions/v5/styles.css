@@ -608,6 +608,6 @@ html {
 }
 
 @utility font-instrument-serif {
-  font-family: "Instrument Serif", "Instrument Serif Fallback";
+  font-family: "Instrument Serif", "Instrument Serif Fallback", serif;
   font-weight: 400;
 }

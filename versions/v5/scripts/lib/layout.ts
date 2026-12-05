@@ -10,7 +10,7 @@ export function initLayoutToggle(): void {
       } catch {}
     });
   }
-  globalThis.addEventListener("storage", (event) => {
+  globalThis.addEventListener("storage", (event: StorageEvent) => {
     if (event.key !== "layout") {
       return;
     }

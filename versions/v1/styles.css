@@ -17,7 +17,7 @@
   font-family: boxicons;
   font-style: normal;
   font-weight: 400;
-  src: url("/assets/fonts/boxicons-social.woff2") format("woff2");
+  src: url("/assets/fonts/boxicons.woff2") format("woff2");
 }
 
 @theme {

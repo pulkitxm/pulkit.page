@@ -76,7 +76,7 @@ function initContact(scope: HTMLElement): Cleanup {
     }
     const body = `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\nMessage: ${message}`;
     const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    globalThis.location.href = `mailto:kpulkit15234@gmail.com?${query}`;
+    globalThis.location.href = `mailto:me@pulkit.page?${query}`;
   });
   return () => undefined;
 }

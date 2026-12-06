@@ -72,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const clear = () => {
       delete root.dataset.themeChange;
     };
+    transition.ready.catch(() => undefined);
     transition.finished.then(clear, clear);
   });
 });

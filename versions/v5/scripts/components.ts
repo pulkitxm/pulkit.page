@@ -22,6 +22,9 @@ function checkIcon(): SVGSVGElement {
 }
 
 function visibleCode(button: HTMLElement): string {
+  if (button.dataset.copyText !== undefined) {
+    return button.dataset.copyText;
+  }
   let node: HTMLElement | null = button.parentElement;
   while (node) {
     const blocks = [...node.querySelectorAll<HTMLElement>("pre")].filter(
@@ -152,19 +155,47 @@ function initCopyPage(): void {
 }
 
 function initMenu(): void {
-  const toggle = document.querySelector<HTMLElement>("[data-menu-toggle]");
-  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const toggle = document.querySelector<HTMLElement>(
+    "[data-menu-toggle][aria-controls=copy-page-menu]",
+  );
+  const menu = document.querySelector<HTMLElement>("#copy-page-menu");
   if (!(toggle && menu)) {
     return;
   }
   const setOpen = (open: boolean) => {
-    menu.classList.toggle("hidden", !open);
+    if (open === (toggle.dataset.state === "open")) {
+      return;
+    }
     toggle.setAttribute("aria-expanded", String(open));
     toggle.dataset.state = open ? "open" : "closed";
+    if (open) {
+      menu.classList.remove("hidden");
+      menu.animate(
+        [
+          { opacity: 0, transform: "translateY(-0.5rem) scale(0.95)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 150, easing: "ease" },
+      );
+      return;
+    }
+    menu
+      .animate([{ opacity: 1 }, { opacity: 0, transform: "scale(0.95)" }], {
+        duration: 150,
+        easing: "ease",
+      })
+      .finished.then(() => {
+        if (toggle.dataset.state === "closed") {
+          menu.classList.add("hidden");
+        }
+      });
   };
+  for (const link of menu.querySelectorAll("a")) {
+    link.addEventListener("click", () => setOpen(false));
+  }
   toggle.addEventListener("click", (event) => {
     event.stopPropagation();
-    setOpen(menu.classList.contains("hidden"));
+    setOpen(toggle.dataset.state !== "open");
   });
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Node && menu.contains(event.target))) {

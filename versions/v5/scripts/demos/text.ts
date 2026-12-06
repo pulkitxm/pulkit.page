@@ -65,12 +65,12 @@ export function typewriter(root: HTMLElement): void {
 function scrambleInto(
   target: HTMLElement,
   text: string,
-  options: { chars?: string; speed?: number; interval?: boolean; cursorClass?: string },
+  options: { chars?: string; speed?: number; onDone?: () => void },
 ): () => void {
   const chars = options.chars ?? scrambleChars;
   const label = document.createTextNode("");
   const cursor = document.createElement("span");
-  cursor.className = options.cursorClass ?? "animate-pulse";
+  cursor.className = "animate-pulse";
   cursor.setAttribute("aria-hidden", "true");
   cursor.textContent = "|";
   target.replaceChildren(label, cursor);
@@ -79,12 +79,13 @@ function scrambleInto(
   const resolve = (index: number) => {
     if (index >= text.length) {
       cursor.remove();
+      options.onDone?.();
       return;
     }
     label.data = [...text].map((char, j) => (j <= index ? char : random())).join("");
     timer = setTimeout(() => resolve(index + 1), options.speed ?? 0);
   };
-  timer = setTimeout(() => resolve(0), options.interval ? 60 : (options.speed ?? 0));
+  timer = setTimeout(() => resolve(0), options.speed ?? 0);
   return () => clearTimeout(timer);
 }
 
@@ -96,11 +97,22 @@ export function textScramble(root: HTMLElement): void {
   const text = target.textContent ?? "";
   target.replaceChildren();
   let done = false;
+  let cancel: (() => void) | null = null;
   const observer = whenVisible(target, 0.3, (visible) => {
-    if (visible && !done) {
-      done = true;
-      observer.disconnect();
-      scrambleInto(target, text, {});
+    if (done) {
+      return;
+    }
+    if (visible && !cancel) {
+      cancel = scrambleInto(target, text, {
+        onDone: () => {
+          done = true;
+          cancel = null;
+          observer.disconnect();
+        },
+      });
+    } else if (!visible && cancel) {
+      cancel();
+      cancel = null;
     }
   });
 }

@@ -211,20 +211,28 @@ const observer = new IntersectionObserver(
   { rootMargin: "800px" },
 );
 
+let rendered: Item[] = [];
+
 function render(): void {
   if (!(grid && prototype instanceof HTMLElement)) {
     return;
   }
   const list = matched();
   const shown = list.slice(0, state.visible);
-  const cards = shown.map((item, index) => {
+  const keep = rendered.every((item, index) => shown[index] === item) ? rendered.length : 0;
+  const cards = shown.slice(keep).map((item, index) => {
     const card = prototype.cloneNode(true);
     if (card instanceof HTMLElement) {
-      fill(card, item, index + 1);
+      fill(card, item, keep + index + 1);
     }
     return card;
   });
-  grid.replaceChildren(...cards);
+  if (keep > 0) {
+    grid.append(...cards);
+  } else {
+    grid.replaceChildren(...cards);
+  }
+  rendered = shown;
   grid.classList.toggle("hidden", list.length === 0);
   empty?.classList.toggle("hidden", list.length > 0);
   renderCount(list.length);

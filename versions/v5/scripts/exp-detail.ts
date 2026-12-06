@@ -28,6 +28,8 @@ for (const img of document.querySelectorAll<HTMLImageElement>("img[data-fade]"))
 }
 
 for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]")) {
-  video.muted = true;
-  video.play().catch(() => undefined);
+  video.autoplay = true;
+  if (video.paused && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+    video.play().catch(() => undefined);
+  }
 }

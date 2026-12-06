@@ -198,10 +198,10 @@ export function initPalette(): void {
     if (gap > 0) {
       document.body.style.marginRight = `${gap}px`;
     }
-    input.value = "";
     overlay.classList.remove("hidden");
     dialog.classList.remove("hidden");
     input.focus();
+    input.select();
     if (data) {
       render();
     } else {

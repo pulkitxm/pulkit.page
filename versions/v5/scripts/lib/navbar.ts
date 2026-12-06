@@ -132,10 +132,6 @@ function initIntentDropdown(): void {
   menu.addEventListener("mouseleave", () => {
     timer = setTimeout(close, delay);
   });
-  trigger.addEventListener("click", () => {
-    cancel();
-    menu.classList.toggle("hidden");
-  });
 }
 
 function initMobileMenu(): void {

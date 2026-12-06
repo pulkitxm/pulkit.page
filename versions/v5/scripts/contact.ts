@@ -49,5 +49,5 @@ form?.addEventListener("submit", (event) => {
   }
   const subject = encodeURIComponent(`Message from ${name}`);
   const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-  globalThis.location.href = `mailto:kpulkit15234@gmail.com?subject=${subject}&body=${body}`;
+  globalThis.location.href = `mailto:me@pulkit.page?subject=${subject}&body=${body}`;
 });

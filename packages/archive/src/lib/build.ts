@@ -1,0 +1,88 @@
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import process from "node:process";
+import { bundleBrowserScripts } from "@pulkit/shared/bundle";
+import { compileTailwind } from "@pulkit/shared/tailwind";
+import { discoverPages, renderPage } from "./pages.ts";
+
+interface BuildOptions {
+  root: string;
+  minify: boolean;
+  production: boolean;
+}
+
+function scriptEntries(root: string): string[] {
+  const directory = join(root, "scripts");
+  if (!existsSync(directory)) {
+    return [];
+  }
+  return readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".ts"))
+    .map((entry) => join(directory, entry.name))
+    .sort();
+}
+
+function sharedAssets(root: string): [string, string][] {
+  const manifest: { archive?: { assets?: Record<string, string> } } = JSON.parse(
+    readFileSync(join(root, "package.json"), "utf8"),
+  );
+  return Object.entries(manifest.archive?.assets ?? {}).map(([target, source]) => {
+    if (!/^[a-z0-9-]+$/.test(target)) {
+      throw new Error(`${root}: shared asset folder ${target} must be one kebab-case name`);
+    }
+    const directory = resolve(root, source);
+    if (!existsSync(directory)) {
+      throw new Error(`${root}: shared asset source ${source} does not exist`);
+    }
+    return [target, directory];
+  });
+}
+
+export async function buildSite({ root, minify, production }: BuildOptions): Promise<number> {
+  const dist = join(root, "dist");
+  rmSync(dist, { recursive: true, force: true });
+  const pages = discoverPages(root);
+  const rendered = pages.map((page) => ({ page, html: renderPage(root, page) }));
+  for (const { page, html } of rendered) {
+    const output = join(dist, page.output);
+    mkdirSync(dirname(output), { recursive: true });
+    writeFileSync(output, html);
+  }
+  if (existsSync(join(root, "assets"))) {
+    cpSync(join(root, "assets"), join(dist, "assets"), { recursive: true });
+  }
+  for (const [target, directory] of sharedAssets(root)) {
+    const output = join(dist, "assets", target);
+    if (existsSync(output)) {
+      throw new Error(`${root}: shared asset folder ${target} collides with assets/${target}`);
+    }
+    cpSync(directory, output, { recursive: true });
+  }
+  compileTailwind({
+    input: join(root, "styles.css"),
+    output: join(dist, "styles.css"),
+    minify,
+  });
+  const entrypoints = scriptEntries(root);
+  if (entrypoints.length > 0) {
+    await bundleBrowserScripts({
+      entrypoints,
+      outdir: join(dist, "scripts"),
+      minify,
+      label: `${root} scripts`,
+    });
+  }
+  if (production && !process.env.SITE_URL && existsSync(join(root, "CNAME"))) {
+    cpSync(join(root, "CNAME"), join(dist, "CNAME"));
+  }
+  writeFileSync(join(dist, ".nojekyll"), "");
+  return pages.length;
+}

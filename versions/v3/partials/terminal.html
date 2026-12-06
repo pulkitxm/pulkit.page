@@ -1,0 +1,20 @@
+<div
+  class="absolute top-1/2 left-1/2 z-[-1] hidden h-[500px] w-[700px] rounded-[10px] opacity-90 [box-shadow:2px_2px_20px_rgb(0_0_0)] [transform:translate(-50%,-50%)] [transition:box-shadow_0.3s_ease-in-out,width_0.3s_ease-in-out,height_0.3s_ease-in-out,opacity_0.2s_ease-in-out] data-active:opacity-100 not-data-open:in-data-sliding:invisible data-open:z-7 wide:block light:bg-white light:text-black dark:bg-[rgb(37,37,37)] dark:text-white dark:data-active:[box-shadow:2px_2px_20px_rgb(255_255_255/35%)]"
+  id="terminal"
+  data-terminal
+>
+  <div class="mb-[2em] flex cursor-move p-[1em]" data-terminal-handle>
+    <div class="flex">
+      <button class="m-[5.5px] block h-[12px] w-[12px] cursor-pointer rounded-[50%] border-0 bg-[#e2e202] p-0" type="button" aria-label="Close" data-terminal-close></button>
+      <button class="m-[5.5px] block h-[12px] w-[12px] cursor-pointer rounded-[50%] border-0 bg-[green] p-0" type="button" aria-label="Maximize" data-terminal-max></button>
+      <button class="m-[5.5px] block h-[12px] w-[12px] cursor-pointer rounded-[50%] border-0 bg-[red] p-0" type="button" aria-label="Quit" data-terminal-quit></button>
+    </div>
+  </div>
+  <div class="h-[85%] w-full overflow-hidden overflow-y-scroll [scrollbar-width:none]" data-terminal-output>
+    <div class="term-line opacity-50 [font-family:'Jacquarda_Bastarda_9',serif]">Type help to get Started</div>
+    <form class="term-line w-[95%]" data-terminal-form>
+      <p class="m-0 inline-block p-0">$ &nbsp; <span class="tracking-[.1em]">root@visiter</span> &nbsp; &gt;&gt; &nbsp;</p>
+      <input class="grow border-none bg-transparent text-[1em] outline-none light:text-black dark:text-white" title="Start typing commands here" type="text" id="text" name="command" autocomplete="off" aria-label="Command" /><br /><button class="hidden" type="submit">Run</button>
+    </form>
+  </div>
+</div>

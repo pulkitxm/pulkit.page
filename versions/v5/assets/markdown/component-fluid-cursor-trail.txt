@@ -1,0 +1,139 @@
+# Fluid Cursor Trail
+
+Canvas particle trail that follows the cursor. Fixed overlay, customizable color, physics, and particle count.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/fluid-cursor-trail.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/fluid-cursor-trail.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/fluid-cursor-trail.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/fluid-cursor-trail.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and add to layout
+
+```tsx
+import { FluidCursorTrail } from "@/components/fluid-cursor-trail";
+
+<FluidCursorTrail />
+```
+
+## Usage
+
+### Import
+
+Add the FluidCursorTrail import.
+
+```tsx
+import { FluidCursorTrail } from "@/components/fluid-cursor-trail";
+```
+
+### Use
+
+Add to layout for site-wide effect.
+
+```tsx
+<FluidCursorTrail />
+```
+
+## Guidelines
+
+- bound=false (default): full-screen fixed overlay. Add to root layout for site-wide effect.
+- bound=true: trail limited to parent container. Parent needs position: relative; use absolute inset-0 on the wrapper.
+- velocity: initial particle spread. gravity: downward acceleration. fadeSpeed: opacity decay per frame.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes for the canvas. |
+| color | string | "#8b5cf6" | Particle color (hex or CSS color). |
+| particleCount | number | 3 | Particles spawned per mousemove. |
+| particleSize | number | 4 | Particle radius in pixels. |
+| velocity | number | 4 | Initial particle velocity spread. |
+| gravity | number | 0.2 | Downward gravity applied each frame. |
+| fadeSpeed | number | 0.02 | Opacity decrease per frame (fade speed). |
+| zIndex | number | 9999 | z-index of the overlay. |
+| bound | boolean | false | When true, trail is limited to the parent container instead of full screen. |
+
+## Examples
+
+### Basic
+
+Add to layout for site-wide cursor trail.
+
+```tsx
+import { FluidCursorTrail } from "@/components/fluid-cursor-trail";
+
+export default function Layout({ children }) {
+  return (
+    <>
+      {children}
+      <FluidCursorTrail />
+    </>
+  );
+}
+```
+
+### Bound to container
+
+Trail limited to container. Use bound with a relative parent.
+
+```tsx
+import { FluidCursorTrail } from "@/components/fluid-cursor-trail";
+
+<div className="relative h-64">
+  <FluidCursorTrail bound />
+  <div className="relative flex h-full items-center justify-center">Content</div>
+</div>
+```
+
+### Full screen
+
+Full-screen trail with custom color and particle settings.
+
+```tsx
+import { FluidCursorTrail } from "@/components/fluid-cursor-trail";
+
+<FluidCursorTrail color="#10b981" particleCount={5} particleSize={6} />
+```
+
+### Physics & layering
+
+Faster particles, stronger gravity, quicker fade, custom z-index.
+
+```tsx
+import { FluidCursorTrail } from "@/components/fluid-cursor-trail";
+
+<FluidCursorTrail
+  color="#f43f5e"
+  velocity={8}
+  gravity={0.3}
+  fadeSpeed={0.03}
+  zIndex={50}
+/>
+```

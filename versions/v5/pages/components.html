@@ -1,0 +1,1622 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    {{ > head }}
+    <title>Animated React Components for shadcn/ui | Pulkit</title>
+    <meta name="description" content="A collection of drop-in animated components for shadcn projects. Install any component with a single npx command." />
+    <script type="module" src="/scripts/components-index.js"></script>
+  </head>
+  <body class="min-h-screen w-full overflow-y-auto overflow-x-clip bg-white selection:bg-primary/20 selection:text-primary-foreground dark:bg-black dark:selection:bg-primary/30 font-poppins" data-nav="components" data-wide="">
+    <div class="mx-auto min-h-screen w-full md:mb-0 fixed:md:border-x-2 fixed:md:border-x-[#e5e7eb] fixed:md:pt-10 fixed:md:dark:border-gray-700" data-layout-wrapper="">
+      {{ > navbar }}
+      <main class="overflow-x-visible px-4 pb-0 sm:px-6 lg:px-8 pt-6 fixed:md:mt-5 fixed:md:pt-10" aria-label="Main content">
+        <div class="bigger-max-width pb-8 sm:pb-12">
+          <div class="screen-line-before screen-line-after relative mb-6 py-3 sm:mb-2 sm:py-4">
+            <div class="flex items-center gap-3 sm:gap-4"><h1 class="font-bold text-3xl text-foreground sm:text-4xl md:text-5xl">Component Registry</h1></div>
+            <p class="mt-2 text-base text-foreground/70 sm:text-lg">A collection of drop-in animated components for your next project. Copy and paste or install with a single command.</p>
+          </div>
+          <p class="mt-4 max-w-3xl text-muted-foreground text-sm leading-relaxed sm:text-base">
+            Production-ready, animated React components for shadcn/ui and Next.js: copy and paste, or install any one with a single command. Each is built from techniques in my
+            <a class="font-medium text-foreground underline underline-offset-4 hover:text-primary" href="https://www.pulkit.blog/series/design-engineering">Design Engineering series</a>, like
+            <a class="font-medium text-foreground underline underline-offset-4 hover:text-primary" href="https://www.pulkit.blog/series/design-engineering/clip-path-reveals">clip-path reveals</a>
+            and
+            <a class="font-medium text-foreground underline underline-offset-4 hover:text-primary" href="https://www.pulkit.blog/series/design-engineering/easing-curves-that-feel-natural">easing curves that feel natural</a>.
+          </p>
+          <div class="mt-8 mb-6 flex flex-col gap-4 sm:mt-12 sm:flex-row sm:items-center sm:gap-4">
+            <div class="relative min-w-0 flex-1">
+              <svg aria-hidden="true" class="lucide lucide-search absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="m21 21-4.34-4.34"></path>
+                <circle cx="11" cy="11" r="8"></circle>
+              </svg><input
+                aria-label="Search components"
+                class="flex h-11 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs outline-none md:text-sm transition-[color,box-shadow] selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 motion-reduce:transition-none dark:bg-input/30 pr-9 pl-9"
+                data-comp-search=""
+                placeholder="Search components..."
+                type="text"
+              /><button aria-label="Clear search" class="absolute top-1/2 right-3 hidden -translate-y-1/2 cursor-pointer text-muted-foreground transition-colors hover:text-foreground" data-comp-clear="" type="button">
+                <svg aria-hidden="true" class="lucide lucide-x size-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="relative shrink-0">
+              <button
+                aria-controls="sort-menu"
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-label="Sort by Last updated ↓"
+                class="inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer px-3 text-sm has-[>svg]:px-2.5 border bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 shrink-0 gap-1.5 border-border/80 w-full"
+                data-sort-toggle=""
+                data-state="closed"
+                type="button"
+              >
+                <svg aria-hidden="true" class="lucide lucide-arrow-up-down size-4 text-muted-foreground" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="m21 16-4 4-4-4"></path>
+                  <path d="M17 20V4"></path>
+                  <path d="m3 8 4-4 4 4"></path>
+                  <path d="M7 4v16"></path>
+                </svg><span class="text-muted-foreground text-sm" data-sort-label="">Last updated ↓</span>
+              </button>
+              <div class="absolute top-full right-0 z-50 mt-1 hidden min-w-40 overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md" data-sort-menu="" id="sort-menu" role="menu">
+                <button class="relative flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground" data-sort="title" role="menuitem" type="button">
+                  <svg aria-hidden="true" class="lucide lucide-arrow-up size-3.5 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="m5 12 7-7 7 7"></path>
+                    <path d="M12 19V5"></path>
+                  </svg
+                  >Title
+                </button><button class="relative flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground" data-sort="lastUpdated" role="menuitem" type="button">
+                  <svg aria-hidden="true" class="lucide lucide-arrow-down size-3.5 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="m19 12-7 7-7-7"></path>
+                    <path d="M12 5v14"></path>
+                  </svg
+                  >Last updated
+                </button>
+              </div>
+            </div>
+          </div>
+          <section itemscope itemtype="https://schema.org/ItemList">
+            <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3" data-comp-grid="">
+              <li class="min-w-0" data-order="0" data-slug="animated-underline" data-title="Animated Underline" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="1" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/animated-underline/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="w-full px-6">
+                                <nav aria-label="Animated underline preview" class="w-full">
+                                  <ul class="flex items-center gap-2">
+                                    <li class="flex"><span class="px-1.5 py-1 text-sm text-foreground">Home</span></li>
+                                    <li class="flex"><span class="px-1.5 py-1 text-sm text-muted-foreground">About</span></li>
+                                    <li class="flex"><span class="px-1.5 py-1 text-sm text-muted-foreground">Work</span></li>
+                                    <li class="flex"><span class="px-1.5 py-1 text-sm text-muted-foreground">Contact</span></li>
+                                  </ul>
+                                  <div class="relative mt-3 h-0.5 w-full bg-border/40"><div class="absolute h-full w-11 rounded-full bg-foreground [left:0.375rem] [width:2.75rem]"></div></div>
+                                </nav>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Animated Underline</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Animated underline that tracks hover/active state and slides beneath nav items. Add data-link-index to list items for correct positioning.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="1" data-slug="aurora-background" data-title="Aurora Background" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="2" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/aurora-background/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""><div class="h-24 w-32 overflow-hidden rounded-lg bg-linear-to-br from-violet-600 via-fuchsia-500 to-cyan-500 opacity-80 [filter:hue-rotate(0deg)_brightness(1)]"></div></template>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Aurora Background</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Living aurora background with multiple variants. Sunset, ocean, forest, lavender, ember, ice.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">framer-motion</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="2" data-slug="cursor-spotlight" data-title="Cursor Spotlight" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="3" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/cursor-spotlight/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="relative flex h-full items-center justify-center">
+                                <span class="text-muted-foreground text-xs">Spotlight</span>
+                                <div class="pointer-events-none absolute inset-0 rounded-full bg-radial-[at_50%_50%] from-white/30 to-transparent [opacity:0] [transform:scale(0.6)]"></div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Cursor Spotlight</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Cursor spotlight effect. Dimmed background with bright radial gradient following cursor.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="3" data-slug="fluid-cursor-trail" data-title="Fluid Cursor Trail" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="4" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/fluid-cursor-trail/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="relative h-20 w-32 overflow-hidden rounded-lg border border-border/50 bg-muted/20">
+                                <div class="pointer-events-none absolute top-1/2 left-[12%] size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500 opacity-80 [opacity:0.9] [transform:translateX(72px)_translateY(10px)]"></div>
+                                <div class="pointer-events-none absolute top-1/2 left-[12%] size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500 opacity-80 [opacity:0.65] [transform:translateX(72px)_translateY(10px)]"></div>
+                                <div class="pointer-events-none absolute top-1/2 left-[12%] size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500 opacity-80 [opacity:0.4] [transform:translateX(72px)_translateY(10px)]"></div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Fluid Cursor Trail</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Canvas particle trail that follows the cursor. Fixed overlay, customizable color, physics, and particle count.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="4" data-slug="gravity-scroll-cards" data-title="Gravity Scroll Cards" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="5" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/gravity-scroll-cards/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex gap-1">
+                                <div class="h-12 w-12 rounded-lg bg-linear-to-br from-violet-600 to-purple-800 [transform:none]"></div>
+                                <div class="h-12 w-12 rounded-lg bg-linear-to-br from-fuchsia-600 to-pink-800 [transform:none]"></div>
+                                <div class="h-12 w-12 rounded-lg bg-linear-to-br from-cyan-600 to-blue-800 [transform:none]"></div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Gravity Scroll Cards</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Cards that stack and unstack with scroll. Gravity-style depth effect.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">gsap</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="5" data-slug="handwriting-svg" data-title="Handwriting SVG" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="6" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/handwriting-svg/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex justify-center">
+                                <svg aria-hidden="true" class="h-14 w-20 text-rose-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="-5 9 115 44">
+                                  <title>Handwriting SVG</title>
+                                  <path
+                                    d="M9.17 48L8.74 46.08Q7.82 42.43 7.34 38.71Q6.86 34.99 6.48 26.45L6.48 26.45Q6.48 25.87 6.89 25.44Q7.30 25.01 7.82 25.01L7.82 25.01L8.26 25.01Q8.50 26.59 8.59 30.10L8.59 30.10Q8.59 30.48 8.69 32.66Q8.78 34.85 9.17 36.77L9.17 36.77Q14.74 36.24 18.07 34.61Q21.41 32.98 21.41 29.95L21.41 29.95Q21.41 26.16 18.05 23.76Q14.69 21.36 7.92 21.36L7.92 21.36Q5.09 21.36 3.12 22.42L3.12 22.42Q2.78 22.56 2.64 23.02Q2.50 23.47 2.40 24.29L2.40 24.29Q2.30 25.15 2.16 25.58Q2.02 26.02 1.63 26.02L1.63 26.02Q1.20 26.02 1.08 25.37Q0.96 24.72 0.96 22.37L0.96 22.37Q0.96 21.02 2.78 20.26Q4.61 19.49 7.49 19.49L7.49 19.49Q15.89 19.49 19.97 22.13Q24.05 24.77 24.05 30.24L24.05 30.24Q24.05 33.17 21.70 35.14Q19.34 37.10 15.98 38.04Q12.62 38.98 9.55 38.98L9.55 38.98Q9.65 39.55 9.74 40.03Q9.84 40.51 9.89 40.85L9.89 40.85Q10.56 44.11 10.56 45.89L10.56 45.89Q10.56 46.94 10.30 47.57Q10.03 48.19 9.17 48L9.17 48ZM48.91 47.76Q48.05 47.76 47.54 47.02Q47.04 46.27 46.66 44.71Q46.27 43.15 45.46 39.26L45.46 39.26Q44.64 42.48 42.38 44.38Q40.13 46.27 36.86 46.27L36.86 46.27Q33.89 46.27 31.85 44.18Q29.81 42.10 28.80 38.66Q27.79 35.23 27.79 31.25L27.79 31.25Q27.79 29.42 28.15 28.10Q28.51 26.78 29.06 26.11Q29.62 25.44 30.14 25.49L30.14 25.49Q30.72 25.49 30.72 26.26L30.72 26.26Q30.72 26.88 30.38 28.22L30.38 28.22Q30.05 29.71 30.05 31.63L30.05 31.63Q30.05 34.51 30.89 37.25Q31.73 39.98 33.38 41.74Q35.04 43.49 37.30 43.49L37.30 43.49Q39.17 43.49 40.70 42.38Q42.24 41.28 43.13 39.60Q44.02 37.92 44.02 36.29L44.02 36.29L44.02 28.66Q44.54 27.65 45.46 27.65L45.46 27.65Q46.27 27.65 46.56 29.04Q46.85 30.43 46.85 32.98L46.85 32.98Q46.85 35.14 46.80 36.29L46.80 36.29Q47.09 37.87 47.69 39.50Q48.29 41.14 49.20 43.20L49.20 43.20Q50.30 45.74 50.30 46.32L50.30 46.32Q50.30 47.76 48.91 47.76L48.91 47.76ZM56.78 47.66Q55.73 42.43 55.18 35.26Q54.62 28.08 54.62 21.36L54.62 21.36Q54.62 18 54.77 15.41L54.77 15.41Q54.77 14.78 55.73 14.78L55.73 14.78Q56.50 14.78 56.71 15.17Q56.93 15.55 56.93 16.37L56.93 16.37Q56.93 24.14 57.22 29.64Q57.50 35.14 57.98 41.47L57.98 41.47Q58.27 45.55 58.37 46.99L58.37 46.99Q58.42 47.76 57.55 47.76L57.55 47.76Q57.26 47.76 56.78 47.66L56.78 47.66ZM65.81 48.05Q64.61 48.05 64.61 46.66L64.61 46.66Q64.61 46.37 64.82 45.46Q65.04 44.54 65.04 43.44L65.04 43.44L65.04 41.09L65.04 37.63Q64.80 34.22 63.84 29.33L63.84 29.33Q62.78 23.95 62.21 19.34L62.21 19.34Q62.35 18.53 62.98 18.53L62.98 18.53Q63.79 18.53 64.94 22.82Q66.10 27.12 67.30 37.01L67.30 37.01Q68.26 34.61 69.94 32.14Q71.62 29.66 73.49 28.03Q75.36 26.40 76.75 26.40L76.75 26.40Q77.33 26.40 77.50 26.74Q77.66 27.07 77.62 27.70L77.62 27.70Q74.78 30.19 71.90 33.50Q69.02 36.82 69.02 38.64L69.02 38.64Q69.02 39.74 70.85 41.16Q72.67 42.58 75.36 43.66Q78.05 44.74 80.40 44.88L80.40 44.88Q81.31 45.02 81.31 45.98L81.31 45.98Q81.31 47.62 78.24 47.62L78.24 47.62Q75.79 47.62 72.89 45.65Q69.98 43.68 67.87 41.52L67.87 41.52Q67.73 42.34 67.68 42.94Q67.63 43.54 67.58 43.97L67.58 43.97Q67.39 46.08 67.08 47.06Q66.77 48.05 65.81 48.05L65.81 48.05ZM86.45 48.05Q85.34 48.05 84.67 44.81Q84.00 41.57 83.81 39.22Q83.62 36.86 83.28 31.78L83.28 31.78Q83.23 30.96 83.23 29.66L83.23 29.66Q83.23 28.03 83.50 27.41Q83.76 26.78 84.38 26.78L84.38 26.78Q84.91 26.78 85.22 27Q85.54 27.22 85.78 27.70L85.78 27.70L85.73 29.62Q85.73 32.69 86.04 35.42Q86.35 38.16 87.02 42.77L87.02 42.77Q87.41 44.78 87.55 46.08L87.55 46.08Q87.65 46.75 87.31 47.40Q86.98 48.05 86.45 48.05L86.45 48.05ZM85.25 21.65Q84.19 21.65 83.69 20.83Q83.18 20.02 83.18 18.82L83.18 18.82Q83.18 18.29 83.23 18.05L83.23 18.05Q83.18 17.28 84.10 17.28L84.10 17.28Q84.77 17.28 85.46 17.59Q86.16 17.90 85.87 18.05L85.87 18.05Q86.35 19.30 86.35 20.02L86.35 20.02Q86.35 20.64 86.06 21Q85.78 21.36 85.25 21.65L85.25 21.65ZM99.60 48Q99.12 48.10 98.98 48.10L98.98 48.10Q97.49 48.10 96.94 45.89Q96.38 43.68 96.38 39.70L96.38 39.70Q96.38 38.06 96.48 34.61L96.48 34.61Q96.58 32.50 96.58 31.44L96.58 31.44Q90.67 31.44 90.67 30.10L90.67 30.10Q90.67 29.66 90.79 29.42Q90.91 29.18 91.34 29.18L91.34 29.18L96.58 28.85Q96.53 26.50 96.34 23.71L96.34 23.71Q96.14 21.22 96.10 19.10L96.10 19.10Q96.10 18.58 96.53 18.36Q96.96 18.14 97.44 18.14L97.44 18.14Q98.02 18.14 98.40 18.74Q98.78 19.34 98.78 19.97L98.78 19.97L99.12 28.75L103.10 28.94Q104.02 28.85 104.66 29.28Q105.31 29.71 105.36 30.72L105.36 30.72Q104.35 31.15 103.15 31.25Q101.95 31.34 99.12 31.34L99.12 31.34Q99.12 35.81 99.55 46.03L99.55 46.03Q99.55 47.09 99.58 47.50Q99.60 47.90 99.60 48L99.60 48Z"
+                                    pathlength="1"
+                                    stroke-dasharray="1 1"
+                                    stroke-dashoffset="0"
+                                  ></path>
+                                </svg>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Handwriting SVG</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">SVG path that draws itself on mount. Pass path for custom shapes or text to render handwriting.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">framer-motion</span><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">opentype.js@1.3.4</span>
+                          </div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="6" data-slug="horizontal-scroll-gallery" data-title="Horizontal Scroll Gallery" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="7" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/horizontal-scroll-gallery/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="w-[calc(4*3rem+3*0.5rem)] overflow-hidden">
+                                <div class="flex gap-2 [transform:none]">
+                                  <div class="flex h-14 w-12 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 font-medium text-muted-foreground text-xs">1</div>
+                                  <div class="flex h-14 w-12 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 font-medium text-muted-foreground text-xs">2</div>
+                                  <div class="flex h-14 w-12 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 font-medium text-muted-foreground text-xs">3</div>
+                                  <div class="flex h-14 w-12 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 font-medium text-muted-foreground text-xs">4</div>
+                                  <div class="flex h-14 w-12 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 font-medium text-muted-foreground text-xs">5</div>
+                                </div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Horizontal Scroll Gallery</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Pinned section where vertical scroll drives horizontal gallery position. Same pattern as Scroll-Linked Video Scrubber.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="7" data-slug="infinite-circular-scroll" data-title="Infinite Circular Scroll" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="8" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/infinite-circular-scroll/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="h-26 overflow-hidden">
+                                <div class="flex flex-col gap-1 [transform:none]">
+                                  <div class="flex h-5 w-16 items-center justify-center rounded border border-border bg-muted/60 font-bold text-[10px]">1</div>
+                                  <div class="flex h-5 w-16 items-center justify-center rounded border border-border bg-muted/60 font-bold text-[10px]">2</div>
+                                  <div class="flex h-5 w-16 items-center justify-center rounded border border-border bg-muted/60 font-bold text-[10px]">3</div>
+                                  <div class="flex h-5 w-16 items-center justify-center rounded border border-border bg-muted/60 font-bold text-[10px]">4</div>
+                                  <div class="flex h-5 w-16 items-center justify-center rounded border border-border bg-muted/60 font-bold text-[10px]">5</div>
+                                  <div class="flex h-5 w-16 items-center justify-center rounded border border-border bg-muted/60 font-bold text-[10px]">6</div>
+                                </div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Infinite Circular Scroll</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Vertical list of cards with infinite scroll. Scroll past the last to wrap to the first.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="8" data-slug="line-draw-svg" data-title="Line Draw SVG" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="9" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/line-draw-svg/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex justify-center">
+                                <svg aria-hidden="true" class="h-12 w-12" fill="none" viewBox="0 0 50 50"><path class="stroke-violet-400" d="M25 5 L45 20 L38 45 L12 45 L5 20 Z" pathlength="1" stroke-dasharray="1 1" stroke-dashoffset="0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Line Draw SVG</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">SVG path that draws itself on scroll, hover, or mount. Presets: diamond, circle, star, heart, arrow.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">gsap</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="9" data-slug="lqip-image" data-title="LQIP Image" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="10" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/lqip-image/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="relative h-24 w-36 overflow-hidden rounded-lg border border-border shadow-sm"><div class="absolute inset-0 bg-linear-to-br from-violet-500 via-fuchsia-500 to-cyan-500 [filter:blur(20px)] [opacity:1]"></div></div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">LQIP Image</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Image component with Low Quality Image Placeholder (LQIP). Shows a blurred placeholder that fades into the full image on load.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="10" data-slug="lonely-tab-title" data-title="Lonely Tab Title" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="11" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/lonely-tab-title/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex h-full min-h-24 w-full items-center justify-center rounded-lg border border-border bg-muted/50 px-4 py-3">
+                                <div class="relative h-5 w-full min-w-20 text-center"><span class="absolute inset-x-0 top-0 font-medium text-foreground text-sm [opacity:1]">My Page</span><span class="absolute inset-x-0 top-0 font-medium text-foreground text-sm [opacity:0]">Lonely tab!!</span></div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Lonely Tab Title</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Changes the page title to a custom message when the user switches away from the tab. Uses the Page Visibility API.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="11" data-slug="magnetic-cursor-dock" data-title="Magnetic Cursor Dock" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="12" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/magnetic-cursor-dock/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex gap-2">
+                                <div class="flex size-8 items-center justify-center rounded-lg bg-zinc-800 [transform:none]">
+                                  <svg aria-hidden="true" class="lucide lucide-house size-4 text-white" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+                                    <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                  </svg>
+                                </div>
+                                <div class="flex size-8 items-center justify-center rounded-lg bg-zinc-800 [transform:none]">
+                                  <svg aria-hidden="true" class="lucide lucide-search size-4 text-white" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="m21 21-4.34-4.34"></path>
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                  </svg>
+                                </div>
+                                <div class="flex size-8 items-center justify-center rounded-lg bg-zinc-800 [transform:none]">
+                                  <svg aria-hidden="true" class="lucide lucide-mail size-4 text-white" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                                    <rect height="16" rx="2" width="20" x="2" y="4"></rect>
+                                  </svg>
+                                </div>
+                                <div class="flex size-8 items-center justify-center rounded-lg bg-zinc-800 [transform:none]">
+                                  <svg aria-hidden="true" class="lucide lucide-settings size-4 text-white" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                      d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                                    ></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                  </svg>
+                                </div>
+                                <div class="flex size-8 items-center justify-center rounded-lg bg-zinc-800 [transform:none]">
+                                  <svg aria-hidden="true" class="lucide lucide-user size-4 text-white" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                  </svg>
+                                </div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Magnetic Cursor Dock</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">macOS-style dock with magnetic cursor effect. Items scale and lift as cursor approaches.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">framer-motion</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="12" data-slug="network-image" data-title="Network Image" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="13" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/network-image/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="relative w-52 overflow-hidden rounded-lg border border-border shadow-sm">
+                                <div class="relative h-28 w-full overflow-hidden bg-linear-to-br from-slate-100 via-slate-200 to-slate-300 dark:from-slate-700 dark:via-slate-750 dark:to-slate-800">
+                                  <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent dark:via-white/10 [transform:translateX(-100%)]"></div>
+                                </div>
+                                <div class="absolute top-2 right-2 rounded-full bg-green-500 px-2 py-0.5 font-medium text-[10px] text-white shadow">4G</div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Network Image</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Image component that adapts quality and loading strategy in real-time based on connection speed using the Network Information API.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="13" data-slug="number-counter" data-title="Number Counter" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="14" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/number-counter/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex h-full items-center justify-center"><span class="inline-block font-bold text-2xl text-foreground tabular-nums [min-width:4ch]">9876</span></div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Number Counter</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Animated number counter that counts from 0 to target. Tabular nums prevent layout shift, smooth ease-out-expo easing, respects reduced motion.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="14" data-slug="not-found-page" data-title="Not Found Page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="15" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/not-found-page/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex flex-col items-center justify-center gap-2 text-center">
+                                <div class="[transform:none]">
+                                  <svg aria-hidden="true" class="lucide lucide-frown h-10 w-10 text-muted-foreground" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M16 16s-1.5-2-4-2-4 2-4 2"></path>
+                                    <line x1="9" x2="9.01" y1="9" y2="9"></line>
+                                    <line x1="15" x2="15.01" y1="9" y2="9"></line>
+                                  </svg>
+                                </div>
+                                <p class="font-bold text-2xl text-foreground">404</p>
+                                <p class="text-muted-foreground text-xs">Oops! Page not found</p>
+                                <div class="mt-1 inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-primary-foreground text-xs">
+                                  <svg aria-hidden="true" class="lucide lucide-arrow-left h-3 w-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="m12 19-7-7 7-7"></path>
+                                    <path d="M19 12H5"></path>
+                                  </svg
+                                  >Back to Home
+                                </div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Not Found Page</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Animated 404 page with subtle icon motion and reduced-motion support.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">framer-motion</span><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">lucide-react</span>
+                          </div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="15" data-slug="parallax-image" data-title="Parallax Image" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="16" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/parallax-image/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="relative h-24 w-36 overflow-hidden rounded-lg border border-border/60 shadow-sm">
+                                <div class="absolute inset-x-0 top-[-25%] h-[150%] [&_img]:size-full [&_img]:object-cover [transform:none]"><img alt="" class="object-cover [position:absolute] [height:100%] [width:100%] [inset:0px] [color:transparent]" loading="lazy" src="/assets/images/mountain-lake.webp" /></div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Parallax Image</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Scroll-linked parallax effect for images or content. Moves children on scroll for depth.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">framer-motion</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="16" data-slug="party-popper" data-title="Party Popper" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="17" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/party-popper/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex h-full items-center justify-center"><div class="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-medium text-primary-foreground text-sm shadow-sm [transform:none]">🎉 Celebrate</div></div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Party Popper</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Confetti celebration effect on click. Wraps any trigger element and fires particles on interaction.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">gsap</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="17" data-slug="resizable-panels" data-title="Resizable Panels" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="18" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/resizable-panels/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex h-24 w-36 overflow-hidden rounded-lg border">
+                                <div class="shrink-0 bg-blue-500/30 [width:33%]"></div>
+                                <div class="w-0.5 shrink-0 bg-border"></div>
+                                <div class="min-w-0 flex-1 bg-emerald-500/30"></div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Resizable Panels</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Drag-resizable panels for dashboards, IDEs, and editors. Nest groups for complex layouts like sidebar | editor/terminal.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="18" data-slug="scroll-linked-video-scrubber" data-title="Scroll-Linked Video Scrubber" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="19" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/scroll-linked-video-scrubber/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="relative aspect-video h-20 w-36 overflow-hidden rounded-lg bg-zinc-800">
+                                <div class="absolute inset-0 flex items-center justify-center"><div class="size-8 rounded-full border-2 border-white/40 [opacity:0.4] [transform:none]"></div></div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Scroll-Linked Video Scrubber</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Sticky video that scrubs forward/backward as you scroll. Uses a tall wrapper and position: sticky - no scroll hijacking.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="19" data-slug="scroll-progress" data-title="Scroll Progress" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="20" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/scroll-progress/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex h-24 w-36 items-center">
+                                <div class="h-2 w-full overflow-hidden rounded-full bg-zinc-700"><div class="h-full rounded-full bg-primary [width:10%]"></div></div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Scroll Progress</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Fixed bar at the top that scales horizontally with scroll progress. Uses Framer Motion for smooth updates.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">framer-motion</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="20" data-slug="slide-in-text" data-title="Slide In Text" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="21" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/slide-in-text/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="space-y-2 px-4 text-left">
+                                <p class="font-medium text-foreground text-xs [opacity:1] [transform:none]">Los Flamencos National Reserve</p>
+                                <p class="text-muted-foreground text-xs [opacity:1] [transform:none]">is a nature reserve located</p>
+                                <p class="text-muted-foreground text-xs [opacity:1] [transform:none]">in the commune of San Pedro</p>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Slide In Text</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Animates text sliding in from the left with a fade when it enters the viewport.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">gsap</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="21" data-slug="stagger-reveal-grid" data-title="Stagger Reveal Grid" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="22" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/stagger-reveal-grid/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="grid grid-cols-3 gap-1">
+                                <div class="flex aspect-square items-center justify-center rounded border bg-muted/40 text-xs [opacity:1] [transform:none]">1</div>
+                                <div class="flex aspect-square items-center justify-center rounded border bg-muted/40 text-xs [opacity:1] [transform:none]">2</div>
+                                <div class="flex aspect-square items-center justify-center rounded border bg-muted/40 text-xs [opacity:1] [transform:none]">3</div>
+                                <div class="flex aspect-square items-center justify-center rounded border bg-muted/40 text-xs [opacity:1] [transform:none]">4</div>
+                                <div class="flex aspect-square items-center justify-center rounded border bg-muted/40 text-xs [opacity:1] [transform:none]">5</div>
+                                <div class="flex aspect-square items-center justify-center rounded border bg-muted/40 text-xs [opacity:1] [transform:none]">6</div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Stagger Reveal Grid</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Grid that reveals items with wave-like stagger on scroll. Configurable columns and timing.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">gsap</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="22" data-slug="swap-button" data-title="Swap Button" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="23" data-position="" itemprop="position" />
+                <div class="preview-card-item group block h-full outline-none relative" itemprop="url">
+                  <a class="absolute inset-0 z-0 rounded-lg" href="/components/swap-button/"><span class="sr-only">Swap Button</span></a>
+                  <div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex h-24 w-36 items-center justify-center">
+                                <button
+                                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer h-11 px-3 has-[>svg]:px-2.5 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground relative select-none shrink-0 text-xs z-10"
+                                  type="button"
+                                >
+                                  <span class="flex items-center justify-center gap-2 transition-opacity absolute opacity-100">Save</span><span class="flex items-center justify-center gap-2 transition-opacity opacity-0">Saved</span>
+                                </button>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Swap Button</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Shadcn button that swaps two labels (and optional icons) with a crossfade, with no width jump. Drop-in on top of Button.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="min-w-0" data-order="23" data-slug="svg-morph-button" data-title="SVG Morph Button" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="24" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/svg-morph-button/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex items-center gap-3 rounded-xl border border-white/20 bg-white/5 px-6 py-3 transition-colors group-hover:bg-white/10">
+                                <span class="relative flex size-6 items-center justify-center"
+                                  ><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24">
+                                    <path d="M12 2 L14 2 L14 10 L22 10 L22 12 L14 12 L14 22 L12 22 L12 12 L4 12 L4 10 L12 10 Z" fill="currentColor" stroke="none"></path>
+                                  </svg></span
+                                ><span>Submit</span>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">SVG Morph Button</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Button with SVG path morph animation. Supports custom paths for idle, hover, loading, success.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">flubber</span><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">gsap</span>
+                          </div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="24" data-slug="svg-particle" data-title="SVG Particle" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="25" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/svg-particle/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="relative h-24 w-24 overflow-hidden rounded-2xl border border-border/60 bg-radial-[at_30%_25%] from-violet-500/15 via-zinc-950 to-zinc-950">
+                                <div class="pointer-events-none absolute -inset-4 bg-radial from-violet-300/20 to-transparent [opacity:0.35] [transform:scale(0.95)]"></div>
+                                <span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:4.76px] [width:4.76px] [opacity:0.9] [transform:translateY(-27px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.74px] [width:3.74px] [opacity:0.9] [transform:translateX(-6px)_translateY(-21px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.74px] [width:3.74px] [opacity:0.9] [transform:translateX(6px)_translateY(-21px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.4px] [width:3.4px] [opacity:0.9] [transform:translateX(-10px)_translateY(-14px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.4px] [width:3.4px] [opacity:0.9] [transform:translateX(10px)_translateY(-14px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:4.08px] [width:4.08px] [opacity:0.9] [transform:translateX(-8px)_translateY(-7px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:4.08px] [width:4.08px] [opacity:0.9] [transform:translateX(8px)_translateY(-7px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:4.42px] [width:4.42px] [opacity:0.9] [transform:translateX(-5px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:4.42px] [width:4.42px] [opacity:0.9] [transform:translateX(5px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:4.08px] [width:4.08px] [opacity:0.9] [transform:translateX(-3px)_translateY(8px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:4.08px] [width:4.08px] [opacity:0.9] [transform:translateX(3px)_translateY(8px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.74px] [width:3.74px] [opacity:0.9] [transform:translateX(-1px)_translateY(15px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.74px] [width:3.74px] [opacity:0.9] [transform:translateX(1px)_translateY(15px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.4px] [width:3.4px] [opacity:0.9] [transform:translateX(-12px)_translateY(-2px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.4px] [width:3.4px] [opacity:0.9] [transform:translateX(12px)_translateY(-2px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.06px] [width:3.06px] [opacity:0.9] [transform:translateX(-14px)_translateY(6px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.06px] [width:3.06px] [opacity:0.9] [transform:translateX(14px)_translateY(6px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.06px] [width:3.06px] [opacity:0.9] [transform:translateX(-16px)_translateY(12px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.06px] [width:3.06px] [opacity:0.9] [transform:translateX(16px)_translateY(12px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.4px] [width:3.4px] [opacity:0.9] [transform:translateX(-9px)_translateY(18px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.4px] [width:3.4px] [opacity:0.9] [transform:translateX(9px)_translateY(18px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.4px] [width:3.4px] [opacity:0.9] [transform:translateX(-5px)_translateY(23px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.4px] [width:3.4px] [opacity:0.9] [transform:translateX(5px)_translateY(23px)]"></span
+                                ><span class="absolute top-1/2 left-1/2 rounded-full bg-violet-200/90 shadow-[0_0_12px_rgba(196,181,253,0.85)] [height:3.74px] [width:3.74px] [opacity:0.9] [transform:translateY(26px)]"></span>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">SVG Particle</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">
+                            Three.js particle field from SVG source. Pass icon components from lucide-react, react-icons, Heroicons, Tabler, Phosphor, or any &lt;svg /&gt; - works out of the box. Particles react to the cursor and spring home.
+                          </p>
+                          <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">@react-three/fiber</span><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">three</span>
+                          </div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="25" data-slug="tabs" data-title="Tabs" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="26" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/tabs/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="w-full px-4">
+                                <div class="relative">
+                                  <div class="grid w-full grid-cols-3 gap-1 rounded-lg bg-muted p-1">
+                                    <div class="relative z-10 flex items-center justify-center gap-1.5 rounded-md px-3 py-2 font-medium text-muted-foreground text-xs">
+                                      <svg aria-hidden="true" class="lucide lucide-user h-3 w-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                      </svg
+                                      >Profile
+                                    </div>
+                                    <div class="relative z-10 flex items-center justify-center gap-1.5 rounded-md px-3 py-2 font-medium text-muted-foreground text-xs">
+                                      <svg aria-hidden="true" class="lucide lucide-search h-3 w-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="m21 21-4.34-4.34"></path>
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                      </svg
+                                      >Docs
+                                    </div>
+                                    <div class="relative z-10 flex items-center justify-center gap-1.5 rounded-md px-3 py-2 font-medium text-muted-foreground text-xs">
+                                      <svg aria-hidden="true" class="lucide lucide-settings h-3 w-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                          d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                                        ></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                      </svg
+                                      >Settings
+                                    </div>
+                                  </div>
+                                  <div class="absolute inset-y-1 left-1 z-0 rounded-md border border-border bg-card shadow-sm [width:calc(33.333%_-_2px)] [transform:none]"></div>
+                                </div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Tabs</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Accessible tabs with icon support, sliding indicator, and optional content panels. Keyboard navigable.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">lucide-react</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="26" data-slug="text-scramble" data-title="Text Scramble" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="27" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/text-scramble/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""><span class="font-bold text-foreground text-lg">Build something</span></template>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Text Scramble</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Text that decrypts character by character with a scramble effect. Trigger on scroll, hover, or mount.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">No dependencies</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="27" data-slug="theme-toggle" data-title="Theme Toggle" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="28" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/theme-toggle/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex items-center gap-4">
+                                <div class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background shadow-sm [transform:none]">
+                                  <svg aria-hidden="true" class="lucide lucide-sun block h-4 w-4 text-gray-600 dark:hidden" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <path d="M12 2v2"></path>
+                                    <path d="M12 20v2"></path>
+                                    <path d="m4.93 4.93 1.41 1.41"></path>
+                                    <path d="m17.66 17.66 1.41 1.41"></path>
+                                    <path d="M2 12h2"></path>
+                                    <path d="M20 12h2"></path>
+                                    <path d="m6.34 17.66-1.41 1.41"></path>
+                                    <path d="m19.07 4.93-1.41 1.41"></path>
+                                  </svg><svg aria-hidden="true" class="lucide lucide-moon hidden h-4 w-4 text-gray-300 dark:block" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+                                  </svg>
+                                </div>
+                                <div class="relative inline-flex gap-1 rounded-lg border border-border bg-muted/80 p-1">
+                                  <div class="inline-flex h-8 items-center gap-1.5 rounded-md bg-background px-3 py-1.5 font-medium text-xs shadow-sm ring-1 ring-border/50">
+                                    <svg aria-hidden="true" class="lucide lucide-sun h-3.5 w-3.5 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                      <circle cx="12" cy="12" r="4"></circle>
+                                      <path d="M12 2v2"></path>
+                                      <path d="M12 20v2"></path>
+                                      <path d="m4.93 4.93 1.41 1.41"></path>
+                                      <path d="m17.66 17.66 1.41 1.41"></path>
+                                      <path d="M2 12h2"></path>
+                                      <path d="M20 12h2"></path>
+                                      <path d="m6.34 17.66-1.41 1.41"></path>
+                                      <path d="m19.07 4.93-1.41 1.41"></path>
+                                    </svg
+                                    >Light
+                                  </div>
+                                  <div class="inline-flex h-8 items-center gap-1.5 rounded-md px-3 py-1.5 text-foreground/60 text-xs">
+                                    <svg aria-hidden="true" class="lucide lucide-moon h-3.5 w-3.5 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+                                    </svg
+                                    >Dark
+                                  </div>
+                                </div>
+                              </div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Theme Toggle</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Accessible dark mode toggle with View Transitions API support. Icon, icon-label, or dual-tab variants.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">lucide-react</span><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">next-themes</span>
+                          </div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="28" data-slug="tilt-card-glare" data-title="Tilt Card Glare" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="29" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/tilt-card-glare/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""><div class="h-24 w-32 rounded-xl shadow-lg [background-image:linear-gradient(135deg,rgb(99,102,241),rgb(168,85,247),rgb(236,72,153),rgb(99,102,241))] [background-size:200%_200%] [background-position:0%_0%]"></div></template>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Tilt Card Glare</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">3D card with tilt and holographic glare effect that follows the cursor.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">framer-motion</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+              <li class="min-w-0" data-order="29" data-slug="typewriter" data-title="Typewriter" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <meta content="30" data-position="" itemprop="position" />
+                <a class="preview-card-item group block h-full outline-none" href="/components/typewriter/" itemprop="url"
+                  ><div class="group block h-full">
+                    <div class="rounded-xl border text-card-foreground shadow h-full overflow-hidden border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2">
+                      <div class="relative flex h-48 items-center justify-center overflow-hidden border-border/50 border-b bg-muted/20 p-6 transition-colors group-hover:bg-muted/40">
+                        <div class="relative z-10 transition-transform duration-300">
+                          <div data-preview-host="">
+                            <template data-preview=""
+                              ><div class="flex font-bold text-foreground text-sm"><span class="inline-block overflow-hidden whitespace-nowrap [max-width:10ch]">Build fast.</span><span class="inline-block [opacity:1]">|</span></div></template
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-start justify-between gap-4 p-5">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                          <h3 class="font-semibold text-base leading-none tracking-tight" itemprop="name">Typewriter</h3>
+                          <p class="line-clamp-2 text-muted-foreground text-sm" itemprop="description">Typewriter effect that cycles through phrases with variable typing speed and blinking cursor. Pauses when out of viewport.</p>
+                          <div class="flex flex-wrap gap-1.5 pt-1"><span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-medium text-[10px] text-muted-foreground">framer-motion</span></div>
+                        </div>
+                        <div class="flex size-8 shrink-0 items-center justify-center rounded-full border border-transparent bg-muted/50 text-muted-foreground transition-[border-color,background-color,color] group-hover:border-border group-hover:bg-background group-hover:text-foreground">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-arrow-right size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div></a
+                >
+              </li>
+            </ul>
+            <p class="hidden text-center text-muted-foreground" data-comp-empty="">No components found.</p>
+          </section>
+        </div>
+        {{ > footer }}
+      </main>
+      {{ > scroll-top }}
+    </div>
+    {{ > command-palette }}
+  </body>
+</html>

@@ -1,0 +1,126 @@
+# Tabs
+
+Accessible tabs with icon support, sliding indicator, and optional content panels. Keyboard navigable.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/tabs.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/tabs.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/tabs.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/tabs.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add lucide-react
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { Tabs } from "@/components/tabs";
+import { User } from "lucide-react";
+
+<Tabs tabs={[{ id: "tab1", label: "Tab 1", icon: User }]} />
+```
+
+## Usage
+
+### Import
+
+Add the Tabs import.
+
+```tsx
+import { Tabs } from "@/components/tabs";
+```
+
+### Use
+
+Pass tabs array with id, label, icon.
+
+```tsx
+<Tabs tabs={[{ id: "tab1", label: "Tab 1", icon: User }]} />
+```
+
+## Guidelines
+
+- Each tab requires id, label, and icon (LucideIcon from lucide-react).
+- showContent=true renders tab.content in panels below the tab bar.
+- Use onTabChange to react to tab selection (e.g. scroll, fetch data).
+- Keyboard: ArrowLeft and ArrowRight navigate between tabs.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| tabs | Tab[] | - | Array of tab objects with id, label, icon, and optional content. |
+| defaultSelected | string | - | Initially selected tab id. |
+| selected | string | - | Controlled selected tab id. |
+| onTabChange | (id: string) => void | - | Callback when tab changes. |
+| className | string | "" | Additional CSS classes for the container. |
+| showContent | boolean | false | Whether to render tab content panels. |
+| contentClassName | string | "" | Classes for the content container. |
+
+## Examples
+
+### With content
+
+Three tabs with content panels.
+
+```tsx
+import { Tabs } from "@/components/tabs";
+import { FileText, Settings, User } from "lucide-react";
+
+<Tabs
+  tabs={[
+    { id: "profile", label: "Profile", icon: User, content: <p>Profile content</p> },
+    { id: "docs", label: "Docs", icon: FileText, content: <p>Docs content</p> },
+    { id: "settings", label: "Settings", icon: Settings, content: <p>Settings content</p> },
+  ]}
+  defaultSelected="profile"
+  showContent={true}
+/>
+```
+
+### Navigation only
+
+Tabs without content, use onTabChange for navigation.
+
+```tsx
+import { Tabs } from "@/components/tabs";
+import { Code2, Layers } from "lucide-react";
+
+<Tabs
+  tabs={[
+    { id: "code", label: "Code", icon: Code2 },
+    { id: "preview", label: "Preview", icon: Layers },
+  ]}
+  defaultSelected="code"
+  onTabChange={(id) => console.log(id)}
+/>
+```

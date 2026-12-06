@@ -1,0 +1,128 @@
+# Party Popper
+
+Confetti celebration effect on click. Wraps any trigger element and fires particles on interaction.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/party-popper.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/party-popper.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/party-popper.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/party-popper.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add gsap
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { PartyPopper } from "@/components/party-popper";
+
+<PartyPopper>
+  <Button>Celebrate</Button>
+</PartyPopper>
+```
+
+## Usage
+
+### Import
+
+Add the PartyPopper import.
+
+```tsx
+import { PartyPopper } from "@/components/party-popper";
+```
+
+### Use
+
+Wrap any clickable element.
+
+```tsx
+<PartyPopper><Button>Celebrate</Button></PartyPopper>
+```
+
+## Guidelines
+
+- Wrap any clickable element (button, icon, div) as children.
+- Particles emit from the center of the trigger element.
+- Respects prefers-reduced-motion; no animation when the user has reduced motion enabled.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| children | React.ReactNode | - | The clickable trigger element. |
+| className | string | - | Additional CSS classes for the trigger wrapper. |
+| particleCount | number | 12 | Number of circular/square particles to emit. |
+| streamerCount | number | 4 | Number of streamer particles to emit. |
+| direction | "center" | "up" | "down" | "left" | "right" | "center" | Direction particles fly. "center" spreads in all directions; others aim in a focused cone. |
+| colors | readonly string[] | - | Array of hex colors for particles. Defaults to a vibrant palette. |
+| particleSizeMin | number | 8 | Minimum particle size in pixels. |
+| particleSizeMax | number | 12 | Maximum particle size in pixels. |
+| streamerWidthMin | number | 25 | Minimum streamer width in pixels. |
+| streamerWidthMax | number | 35 | Maximum streamer width in pixels. |
+| streamerHeightMin | number | 4 | Minimum streamer height in pixels. |
+| streamerHeightMax | number | 6 | Maximum streamer height in pixels. |
+
+## Examples
+
+### Basic
+
+Wrap a button to trigger confetti on click.
+
+```tsx
+import { PartyPopper } from "@/components/party-popper";
+import { Button } from "@/components/ui/button";
+
+export function PartyPopperBasic() {
+  return (
+    <PartyPopper>
+      <Button>Celebrate</Button>
+    </PartyPopper>
+  );
+}
+```
+
+### Direction
+
+Use the direction prop to aim particles. Options: "center" (default), "up", "down", "left", "right".
+
+```tsx
+import { PartyPopper } from "@/components/party-popper";
+import { Button } from "@/components/ui/button";
+
+export function PartyPopperDirectionUp() {
+  return (
+    <PartyPopper direction="up">
+      <Button>🎉 Fire Up</Button>
+    </PartyPopper>
+  );
+}
+```

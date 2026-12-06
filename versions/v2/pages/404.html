@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Pulkit | Invalid Request</title>
+    {{ > head }}
+  </head>
+  <body class="flex h-screen w-screen items-center justify-center overflow-hidden bg-prim">
+    <div
+      id="root"
+      data-page="notfound"
+      class="group/root h-full w-full data-[ready]:bg-white dark:data-[ready]:bg-night min-[1401px]:flex min-[1401px]:h-[95%] min-[1401px]:w-[97%] min-[1401px]:rounded-[1em] min-[1401px]:p-[2em] min-[1401px]:shadow-[5px_5px_50px_#0000005e] min-[1401px]:[transition:background-color_.2s_ease-in-out]"
+    >
+      {{ > loading-bar }}
+      {{ > nav }}
+      <div id="content" class="flex h-full w-full flex-col overflow-hidden min-[1401px]:rounded-[1em]">
+        <div class="contents" data-route>
+          <div data-motion class="flex h-full items-center justify-center opacity-0 [transform:translateX(-100%)]">
+            <div>
+              <h1 class="text-center text-[#a8a8a8]">404 - Page Not Found</h1>
+              <p class="text-center text-[2em]">Oops! The page you are looking for does not exist.</p>
+              <img src="/assets/images/not-found.webp" alt="Page Not Found" width="800" height="600" class="border-none" />
+              <h2 class="text-right text-black"><a href="/">- Go back to the home page</a></h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

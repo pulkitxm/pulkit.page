@@ -1,0 +1,122 @@
+# Scroll-Linked Video Scrubber
+
+Sticky video that scrubs forward/backward as you scroll. Uses a tall wrapper and position: sticky  -  no scroll hijacking.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/scroll-linked-video-scrubber.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/scroll-linked-video-scrubber.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/scroll-linked-video-scrubber.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/scroll-linked-video-scrubber.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and use
+
+```tsx
+import { useRef } from "react";
+import { ScrollLinkedVideoScrubber } from "@/components/scroll-linked-video-scrubber";
+
+export function VideoDemo() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={containerRef} className="h-screen overflow-y-auto">
+      <ScrollLinkedVideoScrubber src="/video.mp4" scroller={containerRef} />
+    </div>
+  );
+}
+```
+
+## Usage
+
+### Import
+
+Add the imports.
+
+```tsx
+import { useRef } from "react";
+import { ScrollLinkedVideoScrubber } from "@/components/scroll-linked-video-scrubber";
+```
+
+### Use
+
+Wrap in a scrollable container. Pass scroller ref. scrollHeight controls scrub speed.
+
+```tsx
+const containerRef = useRef<HTMLDivElement>(null);
+
+<div ref={containerRef} className="h-screen overflow-y-auto">
+  <ScrollLinkedVideoScrubber
+    src="/components/scroll-linked-video-scrubber/demo.mp4"
+    scroller={containerRef}
+    scrollHeight="500%"
+  />
+</div>
+```
+
+## Guidelines
+
+- Pass src for the video URL. Video must be same-origin or CORS-enabled for duration access.
+- When inside a scrollable container (demo, modal), pass scroller={containerRef}.
+- scrollHeight controls how much scroll is needed to play the full video (default '300%').
+- No extra spacer divs needed  -  the component creates its own scroll runway.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| src | string | - | Video source URL. |
+| className | string | - | Additional CSS classes for the outer wrapper. |
+| videoClassName | string | - | Classes for the video element. |
+| scroller | React.RefObject<HTMLElement | null> | - | Ref to the scroll container. When inside overflow-y-auto, pass its ref so scroll events track that element. |
+| poster | string | - | Poster image URL. |
+| muted | boolean | true | Mute the video (recommended for autoplay policies). |
+| playsInline | boolean | true | playsInline for mobile. |
+| scrollHeight | string | "300%" | Height of the scroll runway. Larger values = slower scrub. Accepts any CSS height value. |
+
+## Examples
+
+### Basic
+
+Basic usage. Pass scroller ref when inside a scrollable container.
+
+```tsx
+import { useRef } from "react";
+import { ScrollLinkedVideoScrubber } from "@/components/scroll-linked-video-scrubber";
+
+export function VideoScrubberDemo() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={containerRef} className="h-96 overflow-y-auto">
+      <ScrollLinkedVideoScrubber
+        src="/components/scroll-linked-video-scrubber/demo.mp4"
+        scroller={containerRef}
+        scrollHeight="500%"
+      />
+    </div>
+  );
+}
+```

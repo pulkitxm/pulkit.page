@@ -1,0 +1,183 @@
+# Resizable Panels
+
+Drag-resizable panels for dashboards, IDEs, and editors. Nest groups for complex layouts like sidebar | editor/terminal.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/resizable-panels.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/resizable-panels.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/resizable-panels.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/resizable-panels.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and use
+
+```tsx
+import { ResizablePanels } from "@/components/resizable-panels";
+
+<div className="h-96">
+  <ResizablePanels direction="horizontal" defaultSizes={[25, 75]}>
+    <div>Sidebar</div>
+    <div>Content</div>
+  </ResizablePanels>
+</div>
+```
+
+## Usage
+
+### Import
+
+Add the ResizablePanels import.
+
+```tsx
+import { ResizablePanels } from "@/components/resizable-panels";
+```
+
+### Use
+
+Wrap in a container with a defined height. Pass panels as children.
+
+```tsx
+<div className="h-96"><ResizablePanels direction="horizontal">...</ResizablePanels></div>
+```
+
+### Nest for complex layouts
+
+Nest ResizablePanels as a panel child for complex layouts.
+
+```tsx
+<ResizablePanels><div>A</div><ResizablePanels direction="vertical">...</ResizablePanels></ResizablePanels>
+```
+
+## Guidelines
+
+- Give the root container a height (h-screen, h-96, etc.) so panels can size correctly.
+- Nest ResizablePanels for complex layouts: each nested group can have its own direction.
+- defaultSizes are proportional weights; [20, 80] means 20% and 80% of available space.
+- Use minSize and maxSize to constrain panel dimensions (default 10–90%).
+- Add overflow-auto to panel content that may overflow (e.g. file lists, code).
+- Touch-friendly: 24px handle by default; use resizeHandleSize to adjust.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| children | React.ReactNode | - | Panel content. Each direct child becomes a resizable panel. Can be another ResizablePanels for nesting. |
+| className | string | - | Additional CSS classes for the container. |
+| direction | "horizontal" | "vertical" | "horizontal" | Layout direction: horizontal (side-by-side) or vertical (stacked). |
+| defaultSizes | number[] | equal | Initial panel sizes as flex-grow weights. Values are proportional (e.g. [20, 80] ≈ 20%/80%). |
+| minSize | number | 10 | Minimum panel size as percentage of the group. |
+| maxSize | number | 90 | Maximum panel size as percentage of the group. |
+| resizeHandleSize | number | 24 | Resize handle hit area in pixels. Use 24+ for touch-friendly targets. |
+
+## Examples
+
+### IDE layout
+
+IDE-style: sidebar full height, right side split into editor (top) and terminal (bottom).
+
+```tsx
+import { ResizablePanels } from "@/components/resizable-panels";
+
+export function IdeLayout() {
+  return (
+    <div className="h-screen">
+      <ResizablePanels direction="horizontal" defaultSizes={[20, 80]}>
+        <aside className="overflow-auto">File explorer</aside>
+        <ResizablePanels direction="vertical" defaultSizes={[70, 30]}>
+          <main className="overflow-auto">Editor</main>
+          <footer className="overflow-auto">Terminal</footer>
+        </ResizablePanels>
+      </ResizablePanels>
+    </div>
+  );
+}
+```
+
+### Dashboard layout
+
+Dashboard: sidebar, then header + main content stacked on the right.
+
+```tsx
+import { ResizablePanels } from "@/components/resizable-panels";
+
+export function DashboardLayout() {
+  return (
+    <div className="h-screen">
+      <ResizablePanels direction="horizontal" defaultSizes={[25, 75]}>
+        <nav className="overflow-auto">Sidebar nav</nav>
+        <ResizablePanels direction="vertical" defaultSizes={[15, 85]}>
+          <header className="overflow-auto">Filters / toolbar</header>
+          <main className="overflow-auto">Content area</main>
+        </ResizablePanels>
+      </ResizablePanels>
+    </div>
+  );
+}
+```
+
+### Three-column layout
+
+Three columns in a row. No nesting needed for simple horizontal splits.
+
+```tsx
+import { ResizablePanels } from "@/components/resizable-panels";
+
+export function ThreeColumnLayout() {
+  return (
+    <div className="h-96">
+      <ResizablePanels direction="horizontal" defaultSizes={[20, 50, 30]}>
+        <aside>Left</aside>
+        <main>Center</main>
+        <aside>Right</aside>
+      </ResizablePanels>
+    </div>
+  );
+}
+```
+
+### L-shaped layout
+
+L-shaped: left panel spans full height; right side split vertically into top and bottom.
+
+```tsx
+import { ResizablePanels } from "@/components/resizable-panels";
+
+export function LShapedLayout() {
+  return (
+    <div className="h-96">
+      <ResizablePanels direction="horizontal" defaultSizes={[30, 70]}>
+        <div className="flex items-center justify-center">Sidebar (full height)</div>
+        <ResizablePanels direction="vertical" defaultSizes={[50, 50]}>
+          <div className="flex items-center justify-center">Top</div>
+          <div className="flex items-center justify-center">Bottom</div>
+        </ResizablePanels>
+      </ResizablePanels>
+    </div>
+  );
+}
+```

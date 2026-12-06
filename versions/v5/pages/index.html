@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    {{ > head }}
+    <title>Pulkit | Software Engineer &amp; AI Agent Builder</title>
+    <meta name="description" content="Pulkit is a software engineer and full-stack developer who ships fast with AI agents and harnesses (Claude Code, Fable 5, MCP). Explore open-source projects, the Claude Directory, animated shadcn/ui components, and technical writing on system design and design engineering." />
+    <script type="module" src="/scripts/home.js"></script>
+  </head>
+  <body class="min-h-screen w-full overflow-y-auto overflow-x-clip bg-white selection:bg-primary/20 selection:text-primary-foreground dark:bg-black dark:selection:bg-primary/30 font-poppins">
+    <div class="mx-auto min-h-screen w-full md:mb-0 border-x-[#e5e7eb] pt-5 md:border-x-2 md:pt-10 dark:border-gray-700" id="main-content-wrapper">
+      {{ > navbar }}
+      <main class="overflow-x-visible px-4 pb-0 sm:px-6 lg:px-8 mt-5 md:pt-10" aria-label="Main content">
+        <section aria-label="Hero" class="screen-line-after relative pt-4 pb-10 sm:pt-10 sm:pb-12 lg:pt-10 lg:pb-8" id="hero-section-end">
+          <div class="relative grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+            <div class="fade-in zoom-in flex animate-in justify-center delay-200 duration-1000 lg:order-2 lg:justify-end">
+              <div class="relative w-full max-w-76 sm:max-w-sm md:max-w-md lg:max-w-95">
+                <div class="absolute inset-0 -z-10 rounded-4xl bg-linear-to-tr from-primary/20 via-transparent to-primary/5 blur-2xl"></div>
+                <div class="relative w-full overflow-hidden rounded-2xl">
+                  <img
+                    alt="Pulkit's portrait"
+                    class="block h-auto w-full object-cover object-center dark:hidden dark:brightness-95"
+                    height="911"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    src="/assets/images/me-dark.webp"
+                    srcset="/assets/images/me-dark-w640.avif 640w, /assets/images/me-dark-w750.avif 750w, /assets/images/me-dark-w828.avif 828w, /assets/images/me-dark.webp 1086w"
+                    width="1083"
+                  /><img
+                    alt="Pulkit's portrait"
+                    class="h-auto w-full object-cover object-center hidden dark:block dark:brightness-95"
+                    height="911"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    src="/assets/images/me-light.webp"
+                    srcset="/assets/images/me-light-w640.avif 640w, /assets/images/me-light-w750.avif 750w, /assets/images/me-light-w828.avif 828w, /assets/images/me-light.webp 1086w"
+                    width="1083"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="space-y-7 sm:space-y-9 lg:order-1">
+              <div class="space-y-4 sm:space-y-5">
+                <div class="fade-in slide-in-from-bottom-4 flex animate-in flex-wrap items-center gap-2 duration-500 sm:gap-3">
+                  <h1 class="font-extrabold text-4xl text-foreground leading-[0.95] tracking-tight sm:text-5xl md:text-6xl xl:text-7xl"><span class="font-silkscreen">Pulkit</span></h1>
+                  <button
+                    aria-label="Play name pronunciation"
+                    class="group relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-muted/40 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/10 hover:text-primary sm:h-10 sm:w-10"
+                    data-pronounce=""
+                    type="button"
+                  >
+                    <svg aria-hidden="true" class="lucide lucide-volume2 lucide-volume-2 h-4 w-4 sm:h-5 sm:w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path>
+                      <path d="M16 9a5 5 0 0 1 0 6"></path>
+                      <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                    </svg><span class="sr-only">Pronounce name</span>
+                  </button><audio data-pronounce-audio="" preload="metadata" src="/assets/audio/pronunciation.mp3"><track kind="captions" label="English" src="data:text/vtt;charset=utf-8,WEBVTT%0A%0A00:00.000%20--%3E%2000:01.128%0APulkit%0A" srclang="en" /></audio>
+                </div>
+                <p class="fade-in slide-in-from-bottom-6 max-w-2xl animate-in text-muted-foreground/90 text-sm leading-relaxed delay-200 duration-700 sm:text-lg">Building &amp; Breaking things at Noveum.ai</p>
+              </div>
+              <div class="fade-in slide-in-from-bottom-8 flex animate-in flex-col items-stretch gap-3 delay-300 duration-700 sm:flex-row sm:items-center sm:gap-4">
+                <a
+                  aria-label="Read my blogs"
+                  class="inline-flex items-center gap-2 whitespace-nowrap font-medium ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer has-[>svg]:px-6 bg-primary text-primary-foreground hover:bg-primary/90 h-12 w-full justify-center rounded-xl px-8 text-base shadow-primary/25 shadow-xl transition-all hover:shadow-primary/35 sm:w-auto"
+                  href="https://www.pulkit.blog"
+                  >Read my blogs</a
+                ><a
+                  aria-label="Get in touch"
+                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer has-[>svg]:px-6 border shadow-sm h-12 w-full rounded-xl border-muted-foreground/25 bg-background/50 px-8 text-base transition-all hover:border-foreground/20 hover:bg-muted/50 hover:text-foreground sm:w-auto"
+                  href="/contact/"
+                  >Get in touch</a
+                >
+              </div>
+              <div class="fade-in slide-in-from-bottom-8 animate-in space-y-4 delay-400 duration-700">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                  <a
+                    aria-label="GitHub profile"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/40 bg-background/55 text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 hover:text-foreground"
+                    href="https://github.com/Pulkitxm"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg aria-hidden="true" class="h-5 w-5 sm:h-6 sm:w-6" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 496 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
+                      ></path>
+                    </svg><span class="sr-only">GitHub profile</span></a
+                  ><a
+                    aria-label="LinkedIn profile"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/40 bg-background/55 text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 hover:text-foreground"
+                    href="https://www.linkedin.com/in/pulkitxm"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg aria-hidden="true" class="h-5 w-5 sm:h-6 sm:w-6" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 448 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"
+                      ></path>
+                    </svg><span class="sr-only">LinkedIn profile</span></a
+                  ><a
+                    aria-label="X profile"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/40 bg-background/55 text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 hover:text-foreground"
+                    href="https://x.com/_pulkitxm"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg aria-hidden="true" class="h-5 w-5 sm:h-6 sm:w-6" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg><span class="sr-only">X profile</span></a
+                  >
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <a class="group inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-background/55 px-3.5 py-2 font-medium text-muted-foreground text-xs transition-all hover:border-primary/30 hover:bg-primary/10 hover:text-primary" href="/gears/"
+                    >My gear setup<svg
+                      aria-hidden="true"
+                      class="lucide lucide-arrow-right h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg></a
+                  ><a class="group inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-background/55 px-3.5 py-2 font-medium text-muted-foreground text-xs transition-all hover:border-primary/30 hover:bg-primary/10 hover:text-primary" href="/components/"
+                    >Browse components<svg
+                      aria-hidden="true"
+                      class="lucide lucide-arrow-right h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg></a
+                  ><a class="group inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-background/55 px-3.5 py-2 font-medium text-muted-foreground text-xs transition-all hover:border-primary/30 hover:bg-primary/10 hover:text-primary" href="/claude-directory/"
+                    >Claude Directory<svg
+                      aria-hidden="true"
+                      class="lucide lucide-arrow-right h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg></a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="screen-line-before relative border-border py-6">
+          <h2 class="mb-2 font-bold text-2xl text-foreground tracking-tight sm:text-3xl">
+            <span class="group relative"><a aria-label="Link to section: About Me" class="absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100 -left-7" href="#about">#</a><span id="about">About Me</span></span>
+          </h2>
+          <p class="text-muted-foreground leading-relaxed">
+            Hi, I am Pulkit from <strong>India</strong>  🇮🇳. I build products for the web, and most of my work is open source on
+            <a class="ml-1 inline-flex items-center gap-1 underline text-blue-700 dark:text-blue-300 hover:text-blue-800 dark:hover:text-blue-200" href="https://github.com/Pulkitxm" target="_blank"
+              ><span>Github</span
+              ><svg aria-hidden="true" class="lucide lucide-external-link inline size-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 3h6v6"></path>
+                <path d="M10 14 21 3"></path>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              </svg></a
+            >. My journey began in 8th grade with basic HTML-CSS, and since then, I've evolved from a curious student to a web developer passionate about creating impactful solutions. Through consistent learning and project building, I've grown my skills across the full stack. A lot of my recent work leans on AI agents
+            and harnesses like Claude Code, Fable 5, and MCP to design and ship fast, including the open-source <a class="ml-1 inline text-blue-700 underline hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200" href="/claude-directory/">Claude Directory</a>. Currently, I'm working remotely with exciting
+            technologies and always looking to learn more.
+          </p>
+          <a class="inline-flex items-center font-medium text-primary underline transition-colors hover:text-primary/80" href="/about/"
+            >Read more about my journey<svg aria-hidden="true" class="h-5 w-5" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 32 32" width="1em" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M 21.75 4 C 20.078125 4 18.492188 4.660156 17.3125 5.84375 L 15.84375 7.3125 C 14.660156 8.496094 14 10.078125 14 11.75 C 14 12.542969 14.152344 13.316406 14.4375 14.03125 L 16.0625 12.40625 C 15.859375 11.109375 16.253906 9.714844 17.25 8.71875 L 18.71875 7.25 C 19.523438 6.445313 20.613281 6 21.75 6 C 22.886719 6 23.945313 6.445313 24.75 7.25 C 26.410156 8.910156 26.410156 11.621094 24.75 13.28125 L 23.28125 14.75 C 22.476563 15.554688 21.386719 16 20.25 16 C 20.027344 16 19.808594 15.976563 19.59375 15.9375 L 17.96875 17.5625 C 18.683594 17.847656 19.457031 18 20.25 18 C 21.921875 18 23.507813 17.339844 24.6875 16.15625 L 26.15625 14.6875 C 27.339844 13.503906 28 11.921875 28 10.25 C 28 8.578125 27.339844 7.027344 26.15625 5.84375 C 24.976563 4.660156 23.421875 4 21.75 4 Z M 19.28125 11.28125 L 11.28125 19.28125 L 12.71875 20.71875 L 20.71875 12.71875 Z M 11.75 14 C 10.078125 14 8.492188 14.660156 7.3125 15.84375 L 5.84375 17.3125 C 4.660156 18.496094 4 20.078125 4 21.75 C 4 23.421875 4.660156 24.972656 5.84375 26.15625 C 7.023438 27.339844 8.578125 28 10.25 28 C 11.921875 28 13.507813 27.339844 14.6875 26.15625 L 16.15625 24.6875 C 17.339844 23.503906 18 21.921875 18 20.25 C 18 19.457031 17.847656 18.683594 17.5625 17.96875 L 15.9375 19.59375 C 16.140625 20.890625 15.746094 22.285156 14.75 23.28125 L 13.28125 24.75 C 12.476563 25.554688 11.386719 26 10.25 26 C 9.113281 26 8.054688 25.554688 7.25 24.75 C 5.589844 23.089844 5.589844 20.378906 7.25 18.71875 L 8.71875 17.25 C 9.523438 16.445313 10.613281 16 11.75 16 C 11.972656 16 12.191406 16.023438 12.40625 16.0625 L 14.03125 14.4375 C 13.316406 14.152344 12.542969 14 11.75 14 Z"
+              ></path>
+            </svg></a
+          >
+        </section>
+        <div class="screen-line-before relative border-border py-6">
+          <div class="mb-2 flex items-center justify-between">
+            <h2 class="mb-2 font-bold text-2xl text-foreground tracking-tight sm:text-3xl">
+              <span class="group relative"><a aria-label="Link to section: Experience" class="absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100 -left-7" href="#experience">#</a><span id="experience">Experience</span></span>
+            </h2>
+          </div>
+          <p class="mb-2 text-muted-foreground text-sm">Building and shipping production software across startups and YC-backed teams.</p>
+          <div class="relative border-border border-l-2">
+            <span class="group relative"
+              ><span id="magicapi"><span class="absolute -left-2.25 mt-1.5 h-4 w-4 rounded-full border-2 border-border block"></span></span></span
+            >
+            <div class="mb-5 ml-6 block last:mb-0">
+              <div class="group relative flex flex-col gap-1 rounded-lg border border-border p-2 transition-[border-color,background-color] sm:p-4dark:hover:border-muted">
+                <a class="absolute inset-0 z-0 rounded-lg" href="/exp/magicapi/"><span class="sr-only">Software Engineer at MagicAPI</span></a>
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex flex-1 items-center gap-3">
+                    <img alt="MagicAPI logo" class="h-10 w-10 rounded-full object-contain object-top-left" height="40" loading="eager" src="/assets/images/api-market-logo.webp" srcset="/assets/images/api-market-logo-w48.avif 1x, /assets/images/api-market-logo.webp 2x" width="40" />
+                    <div class="flex flex-col gap-1">
+                      <div class="font-semibold text-foreground text-lg sm:text-xl">Software Engineer</div>
+                      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                        <div class="flex items-center text-muted-foreground text-sm sm:text-base">
+                          <svg aria-hidden="true" class="lucide lucide-building2 lucide-building-2 mr-1.5 h-4 w-4 text-muted-foreground" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 12h4"></path>
+                            <path d="M10 8h4"></path>
+                            <path d="M14 21v-3a2 2 0 0 0-4 0v3"></path>
+                            <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path>
+                            <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+                          </svg><span>MagicAPI</span>
+                        </div>
+                        <div class="flex items-center text-muted-foreground text-sm">
+                          <svg aria-hidden="true" class="lucide lucide-calendar mr-1.5 h-4 w-4 text-muted-foreground" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2v4"></path>
+                            <path d="M16 2v4"></path>
+                            <rect height="18" rx="2" width="18" x="3" y="4"></rect>
+                            <path d="M3 10h18"></path>
+                          </svg><span data-duration-label="Mar 2025 - Present" data-duration-start="2025-03-25">Mar 2025 - Present (1 year 8 months)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    aria-expanded="false"
+                    aria-label="Expand description"
+                    class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer size-11 hover:bg-accent text-muted-foreground hover:text-foreground shrink-0 relative z-10"
+                    data-expand=""
+                    type="button"
+                  >
+                    <svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <title>Expand or collapse</title>
+                      <path d="M7 15L12 20L17 15"></path>
+                      <path d="M7 9L12 4L17 9"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="overflow-hidden h-0 opacity-0" data-collapse="">
+                  <p class="mt-3 text-muted-foreground text-sm leading-relaxed">After completing my internship at API.market, I was offered a full-time position as a Software Engineer. Working on improving api marketplace and adding new features to the marketplace.</p>
+                </div>
+              </div>
+            </div>
+            <span class="group relative"
+              ><span id="crowdvolt-yc-w24"><span class="absolute -left-2.25 mt-1.5 h-4 w-4 rounded-full border-2 border-border block"></span></span></span
+            >
+            <div class="mb-5 ml-6 block last:mb-0">
+              <div class="group relative flex flex-col gap-1 rounded-lg border border-border p-2 transition-[border-color,background-color] sm:p-4dark:hover:border-muted">
+                <a class="absolute inset-0 z-0 rounded-lg" href="/exp/crowdvolt/"><span class="sr-only">Software Engineer at CrowdVolt (YC W24)</span></a>
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex flex-1 items-center gap-3">
+                    <img alt="CrowdVolt (YC W24) logo" class="h-10 w-10 rounded-full object-contain object-top-left" height="40" loading="eager" src="/assets/images/crowdvolt-logo.webp" srcset="/assets/images/crowdvolt-logo-w48.avif 1x, /assets/images/crowdvolt-logo.webp 2x" width="40" />
+                    <div class="flex flex-col gap-1">
+                      <div class="font-semibold text-foreground text-lg sm:text-xl">Software Engineer</div>
+                      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                        <div class="flex items-center text-muted-foreground text-sm sm:text-base">
+                          <svg aria-hidden="true" class="lucide lucide-building2 lucide-building-2 mr-1.5 h-4 w-4 text-muted-foreground" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 12h4"></path>
+                            <path d="M10 8h4"></path>
+                            <path d="M14 21v-3a2 2 0 0 0-4 0v3"></path>
+                            <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path>
+                            <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+                          </svg><span>CrowdVolt (YC W24)</span>
+                        </div>
+                        <div class="flex items-center text-muted-foreground text-sm">
+                          <svg aria-hidden="true" class="lucide lucide-calendar mr-1.5 h-4 w-4 text-muted-foreground" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2v4"></path>
+                            <path d="M16 2v4"></path>
+                            <rect height="18" rx="2" width="18" x="3" y="4"></rect>
+                            <path d="M3 10h18"></path>
+                          </svg><span>Feb 2025 - Mar 2025 (1 month)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    aria-expanded="false"
+                    aria-label="Expand description"
+                    class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm ring-offset-background transition-[colors,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer size-11 hover:bg-accent text-muted-foreground hover:text-foreground shrink-0 relative z-10"
+                    data-expand=""
+                    type="button"
+                  >
+                    <svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <title>Expand or collapse</title>
+                      <path d="M7 15L12 20L17 15"></path>
+                      <path d="M7 9L12 4L17 9"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="overflow-hidden h-0 opacity-0" data-collapse="">
+                  <p class="mt-3 text-muted-foreground text-sm leading-relaxed">
+                    Worked at CrowdVolt as a Software Engineer, responsible for maintaining the web application, implementing new features, and improving the existing codebase. Grateful for the experience and the opportunity to learn and grow with the team.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="screen-line-before relative border-border py-6">
+          <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight">
+            <span class="group relative"><a aria-label="Link to section: Certifications" class="absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100 -left-7" href="#certifications">#</a><span id="certifications">Certifications</span></span>
+          </h2>
+          <ul class="flex flex-col divide-y divide-border">
+            <li class="flex items-center gap-3 py-2.5">
+              <span class="shrink-0"><img alt="System Design for Beginners" class="size-10 rounded-md border border-border object-cover" height="40" loading="lazy" src="/assets/images/system-design.webp" srcset="/assets/images/system-design-w48.avif 1x, /assets/images/system-design.webp 2x" width="40" /></span>
+              <div class="flex min-w-0 flex-col gap-0.5">
+                <h3 class="truncate font-medium text-sm"><span class="underline-offset-4 hover:underline">System Design for Beginners</span></h3>
+                <p class="truncate text-muted-foreground text-xs">Arpit Bhayani<span aria-hidden="true"> · </span>Nov 2025</p>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 py-2.5">
+              <a aria-label="Verify GitHub Foundations certificate" class="shrink-0" href="https://www.credly.com/badges/0d980c06-511c-4e3d-a9a7-9973688b34ad" rel="noopener noreferrer" target="_blank"
+                ><img alt="GitHub Foundations" class="size-10 rounded-md border border-border object-cover" height="40" loading="lazy" src="/assets/images/github-foundations-badge.webp" srcset="/assets/images/github-foundations-badge-w48.avif 1x, /assets/images/github-foundations-badge.webp 2x" width="40" /></a
+              >
+              <div class="flex min-w-0 flex-col gap-0.5">
+                <h3 class="truncate font-medium text-sm"><a class="underline-offset-4 hover:underline" href="https://www.credly.com/badges/0d980c06-511c-4e3d-a9a7-9973688b34ad" rel="noopener noreferrer" target="_blank">GitHub Foundations</a></h3>
+                <p class="truncate text-muted-foreground text-xs">GitHub<span aria-hidden="true"> · </span>Nov 2024</p>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 py-2.5">
+              <a aria-label="Verify Fullstackopen certificate" class="shrink-0" href="https://github.com/Pulkitxm/fullstackopen/blob/main/Certificates/Pulkit%20Pulkit.pdf" rel="noopener noreferrer" target="_blank"
+                ><img alt="Fullstackopen" class="size-10 rounded-md border border-border object-cover" height="40" loading="lazy" src="/assets/images/certificate-fullstack-w96.webp" srcset="/assets/images/certificate-fullstack-w48.avif 1x, /assets/images/certificate-fullstack-w96.webp 2x" width="40" /></a
+              >
+              <div class="flex min-w-0 flex-col gap-0.5">
+                <h3 class="truncate font-medium text-sm"><a class="underline-offset-4 hover:underline" href="https://github.com/Pulkitxm/fullstackopen/blob/main/Certificates/Pulkit%20Pulkit.pdf" rel="noopener noreferrer" target="_blank">Fullstackopen</a></h3>
+                <p class="truncate text-muted-foreground text-xs">University of helsinki, Finland<span aria-hidden="true"> · </span>Mar 2024</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section aria-labelledby="featured-in-apod-heading" class="screen-line-before relative border-border py-6">
+          <header>
+            <h2 class="mb-2 font-bold text-2xl text-foreground tracking-tight sm:text-3xl" id="featured-in-apod-heading">
+              <span class="group relative"><a aria-label="Link to section: Featured in a Pod" class="absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100 -left-7" href="#featured-in-apod">#</a><span id="featured-in-apod">Featured in a Pod</span></span>
+            </h2>
+            <p class="text-muted-foreground text-sm">My podcast with Harkirat Singh</p>
+          </header>
+          <article class="mt-4">
+            <figure>
+              <div class="relative aspect-video w-full overflow-hidden rounded-xl border-2 border-white/30 mx-auto max-w-2xl rounded-lg xl:max-w-3xl">
+                <a aria-label="Play My Podcast with Harkirat Singh" class="relative h-full w-full cursor-pointer block" href="https://youtu.be/tmITb7u662M" rel="noopener noreferrer" target="_blank"
+                  ><div class="absolute inset-0 bg-linear-to-t from-black/70 to-black/10"></div>
+                  <img alt="Thumbnail for My Podcast with Harkirat Singh" class="object-cover transition-transform duration-300" loading="eager" src="/assets/images/pod-with-kirat.webp" />
+                  <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                    <div class="flex items-center justify-center rounded-full bg-emerald-500 p-3 text-white shadow-xl transition-transform duration-300 hover:bg-emerald-400 sm:p-4">
+                      <svg aria-hidden="true" class="lucide lucide-play h-6 w-6 sm:h-8 sm:w-8" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
+                      </svg>
+                    </div>
+                  </div></a
+                >
+                <div class="group absolute right-3 bottom-3 left-3 flex items-center justify-between rounded-lg border border-white/25 bg-black/80 px-3 py-2 backdrop-blur-sm sm:right-4 sm:bottom-4 sm:left-4 sm:px-4 sm:py-3">
+                  <a aria-label="Open My Podcast with Harkirat Singh on YouTube" class="line-clamp-1 text-left font-medium text-white text-xs group-hover:text-emerald-400 sm:text-sm md:text-base" href="https://youtu.be/tmITb7u662M" rel="noopener noreferrer" target="_blank">My Podcast with Harkirat Singh</a
+                  ><a
+                    aria-label="Open My Podcast with Harkirat Singh on YouTube"
+                    class="ml-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black/80 text-white transition-colors duration-300 hover:bg-black/90 sm:h-8 sm:w-8"
+                    href="https://youtu.be/tmITb7u662M"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg aria-hidden="true" class="lucide lucide-external-link h-3 w-3 text-white group-hover:text-emerald-400 sm:h-4 sm:w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15 3h6v6"></path>
+                      <path d="M10 14 21 3"></path>
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    </svg><span class="sr-only">Open My Podcast with Harkirat Singh on YouTube</span></a
+                  >
+                </div>
+              </div>
+              <figcaption class="sr-only">My Podcast with Harkirat Singh</figcaption>
+            </figure>
+          </article>
+        </section>
+        <section class="screen-line-before relative border-border py-6">
+          <div class="mb-2 flex items-end justify-between gap-4">
+            <div>
+              <h2 class="mb-2 font-bold text-2xl text-foreground tracking-tight sm:text-3xl">
+                <span class="group relative"><a aria-label="Link to section: Latest Blogs" class="absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100 -left-7" href="#blogs">#</a><span id="blogs">Latest Blogs</span></span>
+              </h2>
+              <p class="mt-1 text-muted-foreground text-sm">Recent posts from my writing</p>
+            </div>
+            <a class="hidden items-center gap-1 text-muted-foreground text-sm underline-offset-4 hover:underline sm:inline-flex" href="https://www.pulkit.blog"
+              >View all<svg aria-hidden="true" class="lucide lucide-arrow-right h-3 w-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg></a
+            >
+          </div>
+          <div class="mt-4 space-y-4">
+            <a class="group flex flex-col gap-1 rounded-md px-2 py-2 transition-colors hover:bg-muted/50 sm:flex-row sm:items-start sm:gap-6" href="https://www.pulkit.blog/kaksha"
+              ><time class="shrink-0 text-muted-foreground text-xs sm:w-32 sm:text-sm" datetime="2026-08-09">August 9</time>
+              <h3 class="flex-1 text-base text-foreground transition-colors group-hover:text-primary sm:text-lg">Kaksha: The App I Built for My Mother</h3></a
+            ><a class="group flex flex-col gap-1 rounded-md px-2 py-2 transition-colors hover:bg-muted/50 sm:flex-row sm:items-start sm:gap-6" href="https://www.pulkit.blog/git-partial-clones"
+              ><time class="shrink-0 text-muted-foreground text-xs sm:w-32 sm:text-sm" datetime="2026-08-03">August 3</time>
+              <h3 class="flex-1 text-base text-foreground transition-colors group-hover:text-primary sm:text-lg">Partial Clones, Shallow Clones, and Sparse Checkout</h3></a
+            ><a class="group flex flex-col gap-1 rounded-md px-2 py-2 transition-colors hover:bg-muted/50 sm:flex-row sm:items-start sm:gap-6" href="https://www.pulkit.blog/my-first-talk"
+              ><time class="shrink-0 text-muted-foreground text-xs sm:w-32 sm:text-sm" datetime="2026-06-13">June 13</time>
+              <h3 class="flex-1 text-base text-foreground transition-colors group-hover:text-primary sm:text-lg">My First Talk: Claude Directory</h3></a
+            ><a class="group flex flex-col gap-1 rounded-md px-2 py-2 transition-colors hover:bg-muted/50 sm:flex-row sm:items-start sm:gap-6" href="https://www.pulkit.blog/git-worktrees"
+              ><time class="shrink-0 text-muted-foreground text-xs sm:w-32 sm:text-sm" datetime="2026-05-29">May 29</time>
+              <h3 class="flex-1 text-base text-foreground transition-colors group-hover:text-primary sm:text-lg">Git Worktrees</h3></a
+            ><a class="group flex flex-col gap-1 rounded-md px-2 py-2 transition-colors hover:bg-muted/50 sm:flex-row sm:items-start sm:gap-6" href="https://www.pulkit.blog/cookie-sync-pattern"
+              ><time class="shrink-0 text-muted-foreground text-xs sm:w-32 sm:text-sm" datetime="2026-05-04">May 4</time>
+              <h3 class="flex-1 text-base text-foreground transition-colors group-hover:text-primary sm:text-lg">The Cookie Sync Pattern</h3></a
+            >
+          </div>
+          <div class="mt-4 sm:hidden">
+            <a class="inline-flex items-center gap-1 text-muted-foreground text-sm underline-offset-4 hover:underline" href="https://www.pulkit.blog"
+              >View all blogs<svg aria-hidden="true" class="lucide lucide-arrow-right h-3 w-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg></a
+            >
+          </div>
+        </section>
+        <section class="screen-line-before relative border-border py-6">
+          <div class="mb-2 flex items-end justify-between gap-4">
+            <div>
+              <h2 class="mb-2 font-bold text-2xl text-foreground tracking-tight sm:text-3xl">
+                <span class="group relative"><a aria-label="Link to section: Kind words on X" class="absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100 -left-7" href="#x-replies">#</a><span id="x-replies">Kind words on X</span></span>
+              </h2>
+              <p class="mt-1 text-muted-foreground text-sm">What people said about Claude Directory</p>
+            </div>
+            <a class="hidden items-center gap-1 text-muted-foreground text-sm underline-offset-4 hover:underline sm:inline-flex" href="/claude-directory/"
+              >Explore Claude Directory<svg aria-hidden="true" class="lucide lucide-arrow-right h-3 w-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg></a
+            >
+          </div>
+          <div class="blog-marquee not-prose group relative my-8 overflow-hidden">
+            <ul class="blog-marquee-track flex w-max list-none gap-4">
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Divikkk, @divikkk1, on X: good work, most of those were gatekeeped or paid/locked behind. i really wanted these, good work making them free for use"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/divikkk1/status/2065730484718690645"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">D</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Divikkk</span><span class="truncate text-foreground/60 text-sm">@divikkk1</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">good work, most of those were gatekeeped or paid/locked behind. i really wanted these, good work making them free for use</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from TaraT, @tarat_211, on X: you did some god's work. thank you sir"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/tarat_211/status/2065631990674805026"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">T</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">TaraT</span><span class="truncate text-foreground/60 text-sm">@tarat_211</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">you did some god's work. thank you sir</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Yigit Okar, @yigitokar, on X: thanks for your service sir"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/yigitokar/status/2065481860575043849"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">Y</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Yigit Okar</span><span class="truncate text-foreground/60 text-sm">@yigitokar</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">thanks for your service sir</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Kushal Patil, @LatentKush, on X: This is looking so good. Would love to use it for my website. But I am a grandpa when it comes to design 😢"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/LatentKush/status/2065493769265226170"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">K</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Kushal Patil</span><span class="truncate text-foreground/60 text-sm">@LatentKush</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">This is looking so good. Would love to use it for my website. But I am a grandpa when it comes to design 😢</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Randy Franzmeier, @FranzmeierRandy, on X: This looks amazing, can't wait to check it out. I build websites for real clients and I'll have to test this and let you know how well it works!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/FranzmeierRandy/status/2065627117606367415"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">R</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Randy Franzmeier</span><span class="truncate text-foreground/60 text-sm">@FranzmeierRandy</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">This looks amazing, can't wait to check it out. I build websites for real clients and I'll have to test this and let you know how well it works!</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Adnan Abbasi, @LibertyAndAI, on X: these look pretty, thanks."
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/LibertyAndAI/status/2065633854791266720"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Adnan Abbasi</span><span class="truncate text-foreground/60 text-sm">@LibertyAndAI</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">these look pretty, thanks.</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from aashuu ✦, @warrioraashuu, on X: Thanks for your service, man!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/warrioraashuu/status/2065487533484454372"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">aashuu ✦</span><span class="truncate text-foreground/60 text-sm">@warrioraashuu</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Thanks for your service, man!</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Good Enough, @GoodEnoughAi, on X: ooooo looking good!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/GoodEnoughAi/status/2065473545832894623"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">G</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Good Enough</span><span class="truncate text-foreground/60 text-sm">@GoodEnoughAi</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">ooooo looking good!</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Jason Kay, @jasonemkay, on X: Very cool 😎"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/jasonemkay/status/2065531792233308609"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">J</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Jason Kay</span><span class="truncate text-foreground/60 text-sm">@jasonemkay</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Very cool 😎</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Umair Ali, @buildwithumair, on X: Thanks buddy"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/buildwithumair/status/2065658702682865927"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">U</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Umair Ali</span><span class="truncate text-foreground/60 text-sm">@buildwithumair</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Thanks buddy</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Akshit Singh Bhandari, @akshitbhandarix, on X: This was much needed, found it useful"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/akshitbhandarix/status/2065777558172598738"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Akshit Singh Bhandari</span><span class="truncate text-foreground/60 text-sm">@akshitbhandarix</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">This was much needed, found it useful</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Simo Musyi, @Simo_Musyimi, on X: cool asf"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/Simo_Musyimi/status/2065695698759110984"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">S</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Simo Musyi</span><span class="truncate text-foreground/60 text-sm">@Simo_Musyimi</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">cool asf</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Sina Mobasser, @mobass, on X: 🔥"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/mobass/status/2065559415500267623"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">S</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Sina Mobasser</span><span class="truncate text-foreground/60 text-sm">@mobass</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">🔥</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Arsalan Shaikh أرسلان, @AbuKhadeejah, on X: Super thanks Pulkit"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/AbuKhadeejah/status/2065432128939266293"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Arsalan Shaikh أرسلان</span><span class="truncate text-foreground/60 text-sm">@AbuKhadeejah</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Super thanks Pulkit</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from LucasOl1337, @Krocodile01, on X: Hey pullkit i love your website and its been really helpful on my projects! Thank you so much for making this free, you are an awesome developer and person!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/Krocodile01/status/2065773716450030047"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">L</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">LucasOl1337</span><span class="truncate text-foreground/60 text-sm">@Krocodile01</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Hey pullkit i love your website and its been really helpful on my projects! Thank you so much for making this free, you are an awesome developer and person!</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from mitch morales | xp/acc, @0x1m2m3, on X: the prompt-preserved-in-the-folder move is the underrated part. anyone can ship a landing page from fable 5. shipping 50 with the exact prompts saved is a textbook for the next ten people who want to learn what good prompts look like in 2026"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/0x1m2m3/status/2065586529289052209"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">M</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">mitch morales | xp/acc</span><span class="truncate text-foreground/60 text-sm">@0x1m2m3</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">
+                    the prompt-preserved-in-the-folder move is the underrated part. anyone can ship a landing page from fable 5. shipping 50 with the exact prompts saved is a textbook for the next ten people who want to learn what good prompts look like in 2026
+                  </p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Adam Wright, @AdamLeapN, on X: you won't get the credit you deserve for this act of generosity. from me to you - THANK YOU SO MUCH!!!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/AdamLeapN/status/2065534083266990521"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Adam Wright</span><span class="truncate text-foreground/60 text-sm">@AdamLeapN</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">you won't get the credit you deserve for this act of generosity. from me to you - THANK YOU SO MUCH!!!</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Savar Gupta, @savar_gupta, on X: this is super useful, thanks!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/savar_gupta/status/2065672028481536507"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">S</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Savar Gupta</span><span class="truncate text-foreground/60 text-sm">@savar_gupta</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">this is super useful, thanks!</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from IMRAN - Zebracross, @billyvision, on X: Thanks will check it out this weekend"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/billyvision/status/2065470642237899176"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">I</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">IMRAN - Zebracross</span><span class="truncate text-foreground/60 text-sm">@billyvision</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Thanks will check it out this weekend</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Bruce, @BruceLLP, on X: 🤜🏼🤛🏼"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/BruceLLP/status/2065539411153199464"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">B</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Bruce</span><span class="truncate text-foreground/60 text-sm">@BruceLLP</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">🤜🏼🤛🏼</p></a
+                >
+              </li>
+              <li aria-hidden="false" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Kai Khalid 🇰🇪, @imkaikhalid, on X: Absolute legend. Thanks man"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/imkaikhalid/status/2065731869828624616"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">K</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Kai Khalid 🇰🇪</span><span class="truncate text-foreground/60 text-sm">@imkaikhalid</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Absolute legend. Thanks man</p></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Divikkk, @divikkk1, on X: good work, most of those were gatekeeped or paid/locked behind. i really wanted these, good work making them free for use"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/divikkk1/status/2065730484718690645"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">D</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Divikkk</span><span class="truncate text-foreground/60 text-sm">@divikkk1</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">good work, most of those were gatekeeped or paid/locked behind. i really wanted these, good work making them free for use</p>
+                  <span class="sr-only">Reply from Divikkk, @divikkk1, on X: good work, most of those were gatekeeped or paid/locked behind. i really wanted these, good work making them free for use</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from TaraT, @tarat_211, on X: you did some god's work. thank you sir"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/tarat_211/status/2065631990674805026"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">T</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">TaraT</span><span class="truncate text-foreground/60 text-sm">@tarat_211</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">you did some god's work. thank you sir</p>
+                  <span class="sr-only">Reply from TaraT, @tarat_211, on X: you did some god's work. thank you sir</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Yigit Okar, @yigitokar, on X: thanks for your service sir"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/yigitokar/status/2065481860575043849"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">Y</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Yigit Okar</span><span class="truncate text-foreground/60 text-sm">@yigitokar</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">thanks for your service sir</p>
+                  <span class="sr-only">Reply from Yigit Okar, @yigitokar, on X: thanks for your service sir</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Kushal Patil, @LatentKush, on X: This is looking so good. Would love to use it for my website. But I am a grandpa when it comes to design 😢"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/LatentKush/status/2065493769265226170"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">K</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Kushal Patil</span><span class="truncate text-foreground/60 text-sm">@LatentKush</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">This is looking so good. Would love to use it for my website. But I am a grandpa when it comes to design 😢</p>
+                  <span class="sr-only">Reply from Kushal Patil, @LatentKush, on X: This is looking so good. Would love to use it for my website. But I am a grandpa when it comes to design 😢</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Randy Franzmeier, @FranzmeierRandy, on X: This looks amazing, can't wait to check it out. I build websites for real clients and I'll have to test this and let you know how well it works!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/FranzmeierRandy/status/2065627117606367415"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">R</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Randy Franzmeier</span><span class="truncate text-foreground/60 text-sm">@FranzmeierRandy</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">This looks amazing, can't wait to check it out. I build websites for real clients and I'll have to test this and let you know how well it works!</p>
+                  <span class="sr-only">Reply from Randy Franzmeier, @FranzmeierRandy, on X: This looks amazing, can't wait to check it out. I build websites for real clients and I'll have to test this and let you know how well it works!</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Adnan Abbasi, @LibertyAndAI, on X: these look pretty, thanks."
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/LibertyAndAI/status/2065633854791266720"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Adnan Abbasi</span><span class="truncate text-foreground/60 text-sm">@LibertyAndAI</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">these look pretty, thanks.</p>
+                  <span class="sr-only">Reply from Adnan Abbasi, @LibertyAndAI, on X: these look pretty, thanks.</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from aashuu ✦, @warrioraashuu, on X: Thanks for your service, man!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/warrioraashuu/status/2065487533484454372"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">aashuu ✦</span><span class="truncate text-foreground/60 text-sm">@warrioraashuu</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Thanks for your service, man!</p>
+                  <span class="sr-only">Reply from aashuu ✦, @warrioraashuu, on X: Thanks for your service, man!</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Good Enough, @GoodEnoughAi, on X: ooooo looking good!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/GoodEnoughAi/status/2065473545832894623"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">G</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Good Enough</span><span class="truncate text-foreground/60 text-sm">@GoodEnoughAi</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">ooooo looking good!</p>
+                  <span class="sr-only">Reply from Good Enough, @GoodEnoughAi, on X: ooooo looking good!</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Jason Kay, @jasonemkay, on X: Very cool 😎"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/jasonemkay/status/2065531792233308609"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">J</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Jason Kay</span><span class="truncate text-foreground/60 text-sm">@jasonemkay</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Very cool 😎</p>
+                  <span class="sr-only">Reply from Jason Kay, @jasonemkay, on X: Very cool 😎</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Umair Ali, @buildwithumair, on X: Thanks buddy"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/buildwithumair/status/2065658702682865927"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">U</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Umair Ali</span><span class="truncate text-foreground/60 text-sm">@buildwithumair</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Thanks buddy</p>
+                  <span class="sr-only">Reply from Umair Ali, @buildwithumair, on X: Thanks buddy</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Akshit Singh Bhandari, @akshitbhandarix, on X: This was much needed, found it useful"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/akshitbhandarix/status/2065777558172598738"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Akshit Singh Bhandari</span><span class="truncate text-foreground/60 text-sm">@akshitbhandarix</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">This was much needed, found it useful</p>
+                  <span class="sr-only">Reply from Akshit Singh Bhandari, @akshitbhandarix, on X: This was much needed, found it useful</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Simo Musyi, @Simo_Musyimi, on X: cool asf"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/Simo_Musyimi/status/2065695698759110984"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">S</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Simo Musyi</span><span class="truncate text-foreground/60 text-sm">@Simo_Musyimi</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">cool asf</p>
+                  <span class="sr-only">Reply from Simo Musyi, @Simo_Musyimi, on X: cool asf</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Sina Mobasser, @mobass, on X: 🔥"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/mobass/status/2065559415500267623"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">S</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Sina Mobasser</span><span class="truncate text-foreground/60 text-sm">@mobass</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">🔥</p>
+                  <span class="sr-only">Reply from Sina Mobasser, @mobass, on X: 🔥</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Arsalan Shaikh أرسلان, @AbuKhadeejah, on X: Super thanks Pulkit"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/AbuKhadeejah/status/2065432128939266293"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Arsalan Shaikh أرسلان</span><span class="truncate text-foreground/60 text-sm">@AbuKhadeejah</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Super thanks Pulkit</p>
+                  <span class="sr-only">Reply from Arsalan Shaikh أرسلان, @AbuKhadeejah, on X: Super thanks Pulkit</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from LucasOl1337, @Krocodile01, on X: Hey pullkit i love your website and its been really helpful on my projects! Thank you so much for making this free, you are an awesome developer and person!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/Krocodile01/status/2065773716450030047"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">L</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">LucasOl1337</span><span class="truncate text-foreground/60 text-sm">@Krocodile01</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Hey pullkit i love your website and its been really helpful on my projects! Thank you so much for making this free, you are an awesome developer and person!</p>
+                  <span class="sr-only">Reply from LucasOl1337, @Krocodile01, on X: Hey pullkit i love your website and its been really helpful on my projects! Thank you so much for making this free, you are an awesome developer and person!</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from mitch morales | xp/acc, @0x1m2m3, on X: the prompt-preserved-in-the-folder move is the underrated part. anyone can ship a landing page from fable 5. shipping 50 with the exact prompts saved is a textbook for the next ten people who want to learn what good prompts look like in 2026"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/0x1m2m3/status/2065586529289052209"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">M</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">mitch morales | xp/acc</span><span class="truncate text-foreground/60 text-sm">@0x1m2m3</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">
+                    the prompt-preserved-in-the-folder move is the underrated part. anyone can ship a landing page from fable 5. shipping 50 with the exact prompts saved is a textbook for the next ten people who want to learn what good prompts look like in 2026
+                  </p>
+                  <span class="sr-only"
+                    >Reply from mitch morales | xp/acc, @0x1m2m3, on X: the prompt-preserved-in-the-folder move is the underrated part. anyone can ship a landing page from fable 5. shipping 50 with the exact prompts saved is a textbook for the next ten people who want to learn what good prompts look like in 2026</span
+                  ></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Adam Wright, @AdamLeapN, on X: you won't get the credit you deserve for this act of generosity. from me to you - THANK YOU SO MUCH!!!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/AdamLeapN/status/2065534083266990521"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">A</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Adam Wright</span><span class="truncate text-foreground/60 text-sm">@AdamLeapN</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">you won't get the credit you deserve for this act of generosity. from me to you - THANK YOU SO MUCH!!!</p>
+                  <span class="sr-only">Reply from Adam Wright, @AdamLeapN, on X: you won't get the credit you deserve for this act of generosity. from me to you - THANK YOU SO MUCH!!!</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Savar Gupta, @savar_gupta, on X: this is super useful, thanks!"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/savar_gupta/status/2065672028481536507"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">S</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Savar Gupta</span><span class="truncate text-foreground/60 text-sm">@savar_gupta</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">this is super useful, thanks!</p>
+                  <span class="sr-only">Reply from Savar Gupta, @savar_gupta, on X: this is super useful, thanks!</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from IMRAN - Zebracross, @billyvision, on X: Thanks will check it out this weekend"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/billyvision/status/2065470642237899176"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">I</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">IMRAN - Zebracross</span><span class="truncate text-foreground/60 text-sm">@billyvision</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Thanks will check it out this weekend</p>
+                  <span class="sr-only">Reply from IMRAN - Zebracross, @billyvision, on X: Thanks will check it out this weekend</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Bruce, @BruceLLP, on X: 🤜🏼🤛🏼"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/BruceLLP/status/2065539411153199464"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">B</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Bruce</span><span class="truncate text-foreground/60 text-sm">@BruceLLP</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">🤜🏼🤛🏼</p>
+                  <span class="sr-only">Reply from Bruce, @BruceLLP, on X: 🤜🏼🤛🏼</span></a
+                >
+              </li>
+              <li aria-hidden="true" class="w-72 shrink-0 sm:w-80">
+                <a
+                  aria-label="Reply from Kai Khalid 🇰🇪, @imkaikhalid, on X: Absolute legend. Thanks man"
+                  class="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-black/10 bg-white p-4 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 dark:border-white/10 dark:bg-neutral-950 dark:hover:bg-neutral-900/60"
+                  href="https://x.com/imkaikhalid/status/2065731869828624616"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  target="_blank"
+                  ><div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">K</span
+                    ><span class="flex min-w-0 flex-col"><span class="truncate font-semibold text-foreground">Kai Khalid 🇰🇪</span><span class="truncate text-foreground/60 text-sm">@imkaikhalid</span></span
+                    ><svg aria-hidden="true" class="ml-auto size-4 shrink-0 text-foreground/40" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                    </svg>
+                  </div>
+                  <p class="line-clamp-4 break-words text-foreground/90 text-sm leading-relaxed">Absolute legend. Thanks man</p>
+                  <span class="sr-only">Reply from Kai Khalid 🇰🇪, @imkaikhalid, on X: Absolute legend. Thanks man</span></a
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
+        {{ > footer }}
+      </main>
+      {{ > scroll-top }}
+    </div>
+    {{ > command-palette }}
+  </body>
+</html>

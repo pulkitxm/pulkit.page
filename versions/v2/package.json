@@ -1,0 +1,19 @@
+{
+  "name": "@pulkit/v2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "SITE_PORT=4002 archive dev",
+    "build": "archive build",
+    "start": "SITE_PORT=4002 archive start",
+    "clean": "archive clean",
+    "check:site": "archive check-site",
+    "check:html": "html-validate \"dist/**/*.html\"",
+    "check:browser": "archive check-browser"
+  },
+  "dependencies": {
+    "@pulkit/archive": "workspace:*",
+    "html-validate": "11.16.0",
+    "tailwindcss": "4.3.3"
+  }
+}

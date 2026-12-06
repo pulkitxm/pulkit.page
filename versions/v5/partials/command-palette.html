@@ -1,0 +1,47 @@
+<div aria-hidden="true" class="fixed inset-0 z-50 backdrop-blur-xs bg-black/50 hidden" data-palette-overlay="" data-slot="dialog-overlay"></div>
+<div
+  aria-labelledby="command-title"
+  aria-modal="true"
+  class="fixed top-[50%] left-[50%] grid w-full translate-x-[-50%] translate-y-[-50%] sm:max-w-lg md:max-w-xl lg:max-w-2xl gap-4 shadow-lg sm:rounded-lg z-200 max-w-2xl overflow-hidden border border-border/60 bg-background/60 p-0 backdrop-blur-xl dark:bg-background/10 hidden"
+  data-palette-dialog=""
+  data-slot="dialog-content"
+  role="dialog"
+  tabindex="-1"
+>
+  <h2 class="font-semibold text-lg leading-none sr-only" id="command-title">Command Menu</h2>
+  <div
+    class="flex h-full w-full flex-col overflow-hidden rounded-md border border-border/60 bg-popover/10 text-popover-foreground backdrop-blur-xl dark:bg-popover/30 [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5 **:[[cmdk-group-heading]]:px-4 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:text-foreground **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:uppercase **:[[cmdk-group]]:px-0 **:[[cmdk-input]]:h-14 **:[[cmdk-item]]:px-4 **:[[cmdk-item]]:py-3"
+    cmdk-root=""
+    tabindex="-1"
+  >
+    <label class="sr-only" for="command-input">Search commands</label>
+    <div class="flex items-center border-b px-3" cmdk-input-wrapper="">
+      <svg aria-hidden="true" class="lucide lucide-search mr-2 h-4 w-4 shrink-0 opacity-50" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+        <path d="m21 21-4.34-4.34"></path>
+        <circle cx="11" cy="11" r="8"></circle>
+      </svg><input
+        aria-autocomplete="list"
+        aria-controls="command-list"
+        aria-expanded="true"
+        autocomplete="off"
+        autocorrect="off"
+        class="flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+        cmdk-input=""
+        data-palette-input=""
+        id="command-input"
+        placeholder="Type a command or search..."
+        role="combobox"
+        spellcheck="false"
+        type="text"
+      />
+    </div>
+    <div class="h-[40vh] overflow-y-auto overflow-x-hidden sm:h-[40vh]" cmdk-list="" data-palette-list="" id="command-list" tabindex="-1"><div cmdk-list-sizer="" data-palette-sizer=""></div></div>
+    <div class="flex items-center justify-between border-gray-200 border-t px-4 py-2 text-gray-500 text-xs dark:border-gray-700 dark:text-gray-400">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1"><kbd class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 dark:border-gray-700 dark:bg-gray-800">↑</kbd><kbd class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 dark:border-gray-700 dark:bg-gray-800">↓</kbd>navigate</span
+        ><span class="flex items-center gap-1"><kbd class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 dark:border-gray-700 dark:bg-gray-800">↵</kbd>select</span>
+      </div>
+      <span class="hidden sm:inline">Press <kbd class="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 dark:border-gray-700 dark:bg-gray-800">⌘K</kbd> to toggle</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,138 @@
+# Not Found Page
+
+Animated 404 page with subtle icon motion and reduced-motion support.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/not-found-page.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/not-found-page.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/not-found-page.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/not-found-page.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add framer-motion lucide-react
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Use in app/not-found.tsx
+
+```tsx
+import { NotFoundPage } from "@/components/not-found-page";
+
+export default function NotFound() {
+  return <NotFoundPage />;
+}
+```
+
+## Usage
+
+### Import
+
+Add the NotFoundPage import.
+
+```tsx
+import { NotFoundPage } from "@/components/not-found-page";
+```
+
+### Use
+
+Use in app/not-found.tsx.
+
+```tsx
+export default function NotFound() { return <NotFoundPage />; }
+```
+
+## Guidelines
+
+- Use in app/not-found.tsx (Next.js App Router) for the 404 route.
+- Requires next/link; ensure you are in a Next.js project.
+- Icon wobble animation on 404 page.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes. |
+| homeHref | string | "/" | URL for the back/home link. |
+| title | string | "404" | Main heading text. |
+| description | string | "Oops! Page not found" | Subheading text. |
+| helperText | string | "The page you are looking for..." | Helper paragraph text below the description. |
+| backLabel | string | "Back to Home" | Label for the back link. |
+| icon | React.ReactNode | <Frown /> | Custom icon rendered above the title. Accepts any React element  -  lucide icon, SVG, or emoji. |
+| buttonClassName | string | - | Additional CSS classes for the back/home button. |
+
+## Examples
+
+### Basic
+
+Use in app/not-found.tsx for Next.js App Router.
+
+```tsx
+import { NotFoundPage } from "@/components/not-found-page";
+
+export default function NotFound() {
+  return <NotFoundPage />;
+}
+```
+
+### Custom text
+
+Customize text and home link.
+
+```tsx
+import { NotFoundPage } from "@/components/not-found-page";
+
+export default function NotFound() {
+  return (
+    <NotFoundPage
+      homeHref="/"
+      title="404"
+      description="Page not found"
+      backLabel="Go home"
+    />
+  );
+}
+```
+
+### Custom icon
+
+Pass any React element as the icon  -  a lucide icon, custom SVG, or emoji.
+
+```tsx
+import { Ghost } from "lucide-react";
+import { NotFoundPage } from "@/components/not-found-page";
+
+export default function NotFound() {
+  return (
+    <NotFoundPage
+      icon={<Ghost className="mx-auto h-24 w-24 text-muted-foreground" />}
+    />
+  );
+}
+```

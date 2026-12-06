@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    {{ > head }}
+    <title>About | Pulkit</title>
+    <meta name="description" content="Learn about Pulkit&#x27;s journey as a software engineer and full-stack developer. Discover my path from learning to code to becoming a professional software developer, working on modern web technologies, and contributing to innovative software projects." />
+    <script type="module" src="/scripts/about.js"></script>
+  </head>
+  <body class="min-h-screen w-full overflow-y-auto overflow-x-clip bg-white selection:bg-primary/20 selection:text-primary-foreground dark:bg-black dark:selection:bg-primary/30 font-poppins">
+    <div class="mx-auto min-h-screen w-full md:mb-0 border-x-[#e5e7eb] pt-5 md:border-x-2 md:pt-10 dark:border-gray-700" id="main-content-wrapper">
+      {{ > navbar }}
+      <main class="overflow-x-visible px-4 pb-0 sm:px-6 lg:px-8 mt-5 md:pt-10" aria-label="Main content">
+        <div class="relative pb-8 sm:pb-12">
+          <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <div class="absolute -top-40 right-0 h-80 w-80 rounded-full bg-primary/5 blur-3xl"></div>
+            <div class="absolute -bottom-40 left-0 h-80 w-80 rounded-full bg-primary/5 blur-3xl"></div>
+          </div>
+          <header class="mt-8 mb-16 flex flex-col gap-8 sm:mt-12 lg:flex-row lg:items-start lg:gap-12">
+            <div class="relative mx-auto shrink-0 lg:order-2 lg:mx-0">
+              <div class="relative aspect-4/5 w-48 overflow-hidden rounded-2xl border border-border/40 shadow-lg sm:w-56 lg:w-64">
+                <img
+                  alt="Pulkit"
+                  class="block dark:hidden object-contain object-center absolute h-full w-full inset-0"
+                  sizes="(min-width: 1024px) 256px, (min-width: 640px) 224px, 192px"
+                  src="/assets/images/me-dark.webp"
+                  srcset="/assets/images/me-dark-w256.avif 256w, /assets/images/me-dark-w640.avif 640w, /assets/images/me-dark-w750.avif 750w, /assets/images/me-dark-w828.avif 828w, /assets/images/me-dark.webp 1086w"
+                /><img
+                  alt="Pulkit"
+                  class="hidden dark:block object-contain object-center absolute h-full w-full inset-0"
+                  sizes="(min-width: 1024px) 256px, (min-width: 640px) 224px, 192px"
+                  src="/assets/images/me-light.webp"
+                  srcset="/assets/images/me-light-w48.avif 48w, /assets/images/me-light-w256.avif 256w, /assets/images/me-light-w640.avif 640w, /assets/images/me-light-w750.avif 750w, /assets/images/me-light-w828.avif 828w, /assets/images/me-light.webp 1086w"
+                />
+              </div>
+            </div>
+            <div class="flex-1 space-y-4 text-center lg:order-1 lg:text-left">
+              <div class="space-y-2">
+                <h1 class="font-bold text-4xl tracking-tight sm:text-5xl lg:text-6xl">Hi, I'm <span class="bg-linear-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">Pulkit</span></h1>
+              </div>
+              <p class="mx-auto max-w-xl text-lg text-muted-foreground leading-relaxed lg:mx-0 lg:text-xl">I strive to build impactful software solutions, contribute to open source, and help others grow through sharing knowledge and building projects.</p>
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
+                <a class="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 font-medium text-sm transition-[border-color,background-color] hover:border-primary/30 hover:bg-secondary" href="https://github.com/Pulkitxm" target="_blank"
+                  ><svg aria-hidden="true" class="h-4 w-4" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 496 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
+                    ></path>
+                  </svg
+                  >GitHub</a
+                ><a class="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 font-medium text-sm transition-[border-color,background-color] hover:border-primary/30 hover:bg-secondary" href="https://www.linkedin.com/in/pulkitxm" target="_blank"
+                  ><svg aria-hidden="true" class="h-4 w-4" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 448 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"
+                    ></path>
+                  </svg
+                  >LinkedIn</a
+                ><a class="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 font-medium text-sm transition-[border-color,background-color] hover:border-primary/30 hover:bg-secondary" href="https://x.com/_pulkitxm" target="_blank"
+                  ><svg aria-hidden="true" class="h-4 w-4" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 512 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                  </svg
+                  >X</a
+                >
+              </div>
+            </div>
+          </header>
+          <article class="space-y-12">
+            <section class="group relative">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card font-bold font-mono text-muted-foreground text-sm transition-colors group-hover:border-primary/50 group-hover:text-primary sm:h-12 sm:w-12">01</span>
+                  <div class="mt-3 hidden h-full w-px bg-linear-to-b from-border to-transparent sm:block"></div>
+                </div>
+                <div class="flex-1 pb-2">
+                  <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight sm:text-2xl">The Beginning</h2>
+                  <div class="text-muted-foreground leading-relaxed">
+                    Hi, I am Pulkit from India 🇮🇳. I love building stuff, and all my projects are hosted on <a class="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary" href="https://github.com/Pulkitxm" target="_blank">GitHub</a>. I began my journey
+                    back in 8th grade. We had basic HTML-CSS classes where we learned fundamental HTML rules, and I was amazed by the wonders of the web. I used to make my all of my friend's projects. Back then, I didn't had my personal laptop - we shared a basic Dell laptop between me, my mother (for her work), and my
+                    sister. We didn't even had WiFi back then, so I couldn't explore much. I didn't even knew that there existed such a big tech world in tech that have so many things to explore, I wish I had this exposure at that time. I focused more on academics, and things stayed pretty much the same until I
+                    finished school because of the og IIT/JEE rut. Anyways by the end of school time, I had a good knowledge of vanilla HTML and Python.
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="group relative">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card font-bold font-mono text-muted-foreground text-sm transition-colors group-hover:border-primary/50 group-hover:text-primary sm:h-12 sm:w-12">02</span>
+                  <div class="mt-3 hidden h-full w-px bg-linear-to-b from-border to-transparent sm:block"></div>
+                </div>
+                <div class="flex-1 pb-2">
+                  <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight sm:text-2xl">Finding My Path</h2>
+                  <div class="text-muted-foreground leading-relaxed">
+                    Then I entered the horrible world of engineering, I took admission in a decent college. That's when I started exploring how to get into tech. I saw people on YouTube shouting Do DSA, so like many others, I started with that. I bought the Alpha course from Apna College and spent 2-3 months grinding
+                    through it. I didn't find much interest there, like you have to focus on boring concepts and just do this that number of leetcode questions. I was like, "Is this all there is to tech?". I started exploring other options like web, app, cyber, you name it. Since I had some experience with web
+                    development, I decided to focus on that. Looking back, it was one of the best decisions I've made.
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="group relative">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card font-bold font-mono text-muted-foreground text-sm transition-colors group-hover:border-primary/50 group-hover:text-primary sm:h-12 sm:w-12">03</span>
+                  <div class="mt-3 hidden h-full w-px bg-linear-to-b from-border to-transparent sm:block"></div>
+                </div>
+                <div class="flex-1 pb-2">
+                  <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight sm:text-2xl">Deep Dive into Web Dev</h2>
+                  <div class="text-muted-foreground leading-relaxed">
+                    I got really interested in web development and started learning from free YouTube resources by amazing creators like @CodeWithHarry and @ApnaCollegeOfficial. Wanting more structured guidance, I purchased another course from Apna College called Delta. I spent 4-6 months(around June-March 2023)
+                    learning from there. After completing it and learning how things work, I realized some concepts like ejs were getting outdated as tech keeps evolving and no one was talking about those concepts. So I kept exploring and building lots of projects to maintain a good grasp on concepts. If you see my
+                    contributions graph, you will see a lot of contributions in the second half of 2023.
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div class="pl-0 sm:pl-16">
+              <a class="group block overflow-hidden rounded-xl border border-border/50 transition-[border-color,box-shadow] hover:border-primary/30 hover:shadow-lg" href="https://github.com/Pulkitxm?tab=overview&amp;from=2023-12-01&amp;to=2023-12-31#:~:text=contributions%20in%202023" target="_blank"
+                ><div class="relative">
+                  <img
+                    alt="GitHub contributions in 2023"
+                    class="w-full object-cover object-top-left transition-transform duration-300"
+                    height="581"
+                    loading="eager"
+                    sizes="(min-width: 1280px) 1200px, (min-width: 1024px) 900px, (min-width: 640px) 600px, 100vw"
+                    src="/assets/images/2023-contributions.webp"
+                    srcset="/assets/images/2023-contributions-w640.avif 640w, /assets/images/2023-contributions-w1080.avif 1200w, /assets/images/2023-contributions.webp 958w"
+                    width="958"
+                  />
+                  <div class="absoalute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"></div>
+                  <div class="absolute bottom-4 left-4 opacity-0 transition-opacity group-hover:opacity-100"><span class="rounded-full bg-background/90 px-3 py-1 font-medium text-foreground text-sm backdrop-blur-sm">View on GitHub →</span></div>
+                </div></a
+              >
+            </div>
+            <section class="group relative">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card font-bold font-mono text-muted-foreground text-sm transition-colors group-hover:border-primary/50 group-hover:text-primary sm:h-12 sm:w-12">04</span>
+                  <div class="mt-3 hidden h-full w-px bg-linear-to-b from-border to-transparent sm:block"></div>
+                </div>
+                <div class="flex-1 pb-2">
+                  <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight sm:text-2xl">The Turning Point</h2>
+                  <div class="text-muted-foreground leading-relaxed">
+                    It was around somewhere same in April 2023 when One of my mentors introduced me to fullstackopen.com - a turning point in my journey. This blog-based tutorial taught me great concepts from web to DevOps to testing and app development. I completed this course as well, but it was tough for me to
+                    complete this course as this was not some video tutorial but a reading based flow and it sucked at reading at that time. Big shoutout to one of the course creators, Matti Luukkainen. You can find all my assignment solutions, certificates, and university credits at
+                    <a class="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary" href="https://github.com/Pulkitxm/fullstackopen" target="_blank">github.com/Pulkitxm/fullstackopen</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div class="pl-0 sm:pl-16">
+              <a class="group block overflow-hidden rounded-xl border border-border/50 transition-[border-color,box-shadow] hover:border-primary/30 hover:shadow-lg" href="https://github.com/Pulkitxm/fullstackopen" target="_blank"
+                ><img
+                  alt="fullstackopen.com repository"
+                  class="w-full object-cover object-top-left transition-transform duration-300"
+                  height="514"
+                  loading="eager"
+                  sizes="(min-width: 1024px) 256px, (min-width: 640px) 224px, 192px"
+                  src="/assets/images/fullstackopen-repo.webp"
+                  srcset="/assets/images/fullstackopen-repo-w256.avif 256w, /assets/images/fullstackopen-repo.webp 693w"
+                  width="693"
+                /></a
+              >
+            </div>
+            <section class="group relative">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card font-bold font-mono text-muted-foreground text-sm transition-colors group-hover:border-primary/50 group-hover:text-primary sm:h-12 sm:w-12">05</span>
+                  <div class="mt-3 hidden h-full w-px bg-linear-to-b from-border to-transparent sm:block"></div>
+                </div>
+                <div class="flex-1 pb-2">
+                  <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight sm:text-2xl">Growing Skills</h2>
+                  <div class="text-muted-foreground leading-relaxed">
+                    I discovered more awesome creators on YouTube like @Kevin Powell and @developedbyed, improving my frontend skills while creating more projects. I started following @harkirat1, @piyushgargdev, @HiteshCodeLab and @KunalKushwaha. I got most of my tech updates from them, I watched a lot project
+                    tutorials and ofcouse been through the tutorial hell. But somemhow managed to escape and continue working on my own skills
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="group relative">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card font-bold font-mono text-muted-foreground text-sm transition-colors group-hover:border-primary/50 group-hover:text-primary sm:h-12 sm:w-12">06</span>
+                  <div class="mt-3 hidden h-full w-px bg-linear-to-b from-border to-transparent sm:block"></div>
+                </div>
+                <div class="flex-1 pb-2">
+                  <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight sm:text-2xl">Consistency Pays Off</h2>
+                  <div class="text-muted-foreground leading-relaxed">
+                    Looking back, I'd say consistency (never taking a break since day one in college) and building projects have been key to my progress. I kept my LinkedIn updated throughout my journey and now ofcourse my X account. I also did a 6 months long remote internship which I got just because of keeping my
+                    network updated with my work. I did some really cool work there. After that I took some break for my 5th semester improved my portfolio and github, If you'd see my github contributions of 2024 that were quite improved as compared to 2023.
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div class="pl-0 sm:pl-16">
+              <a class="group block overflow-hidden rounded-xl border border-border/50 transition-[border-color,box-shadow] hover:border-primary/30 hover:shadow-lg" href="https://github.com/Pulkitxm?tab=overview&amp;from=2024-12-01&amp;to=2024-12-31#:~:text=contributions%20in%202024" target="_blank"
+                ><div class="relative">
+                  <img
+                    alt="GitHub contributions in 2024"
+                    class="w-full object-cover object-top-left transition-transform duration-300"
+                    height="552"
+                    loading="eager"
+                    sizes="(min-width: 1280px) 1200px, (min-width: 1024px) 900px, (min-width: 640px) 600px, 100vw"
+                    src="/assets/images/2024-contributions.webp"
+                    srcset="/assets/images/2024-contributions-w640.avif 640w, /assets/images/2024-contributions-w1080.avif 1200w, /assets/images/2024-contributions.webp 955w"
+                    width="955"
+                  />
+                  <div class="absoalute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"></div>
+                  <div class="absolute bottom-4 left-4 opacity-0 transition-opacity group-hover:opacity-100"><span class="rounded-full bg-background/90 px-3 py-1 font-medium text-foreground text-sm backdrop-blur-sm">View on GitHub →</span></div>
+                </div></a
+              >
+            </div>
+            <section class="group relative">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card font-bold font-mono text-muted-foreground text-sm transition-colors group-hover:border-primary/50 group-hover:text-primary sm:h-12 sm:w-12">07</span>
+                  <div class="mt-3 hidden h-full w-px bg-linear-to-b from-border to-transparent sm:block"></div>
+                </div>
+                <div class="flex-1 pb-2">
+                  <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight sm:text-2xl">The Big Break</h2>
+                  <div class="text-muted-foreground leading-relaxed">
+                    During my 5th Semester break, I approached Harkirat in one of his cohort classes regarding a referral with this notion doc and he loved my projects and profile so much that he followed me instantly during the class. He also praised me in another class. Here are the recordings of both instances:
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div class="pl-0 sm:pl-16">
+              <div>
+                <div class="border-b last:border-b-0" data-accordion="" data-state="closed">
+                  <button
+                    aria-controls="about-accordion-content"
+                    aria-expanded="false"
+                    class="flex size-full cursor-pointer select-none items-center justify-between bg-primary/10 focus-visible:ring-primary rounded-lg px-4 py-4 text-left font-medium transition-colors focus:outline-none focus-visible:ring-2 motion-reduce:transition-none"
+                    data-accordion-trigger=""
+                    id="about-accordion-trigger"
+                    type="button"
+                  >
+                    <span
+                      ><span class="flex items-center gap-3"
+                        ><span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10"
+                          ><svg aria-hidden="true" class="h-4 w-4 text-primary" fill="currentColor" height="1em" stroke="currentColor" stroke-width="0" viewBox="0 0 576 512" width="1em" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"
+                            ></path>
+                          </svg></span
+                        ><span class="font-medium">My interactions with Harkirat Singh</span></span
+                      ></span
+                    ><span class="ml-2 inline-block" data-accordion-chevron=""
+                      ><svg aria-hidden="true" class="lucide lucide-chevron-right h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg></span
+                    >
+                  </button>
+                  <section aria-labelledby="about-accordion-trigger" class="overflow-hidden hidden" data-accordion-content="" id="about-accordion-content">
+                    <div class="pt-0 pb-4">
+                      <div class="h-4"></div>
+                      <div class="space-y-3">
+                        <h4 class="font-semibold text-foreground">Getting the referral</h4>
+                        <div class="relative aspect-video w-full overflow-hidden rounded-xl border-2 border-white/30 rounded-lg">
+                          <a aria-label="Play Cohort's Class in which I got the referral" class="relative h-full w-full cursor-pointer block" href="https://youtu.be/MqDhWAgNlpU" rel="noopener noreferrer" target="_blank"
+                            ><div class="absolute inset-0 bg-linear-to-t from-black/70 to-black/10"></div>
+                            <img alt="Thumbnail for Cohort's Class in which I got the referral" class="object-cover transition-transform duration-300" height="720" loading="eager" src="/assets/images/youtube-mqdhwagnlpu.webp" width="1280" />
+                            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                              <div class="flex items-center justify-center rounded-full bg-emerald-500 p-3 text-white shadow-xl transition-transform duration-300 hover:bg-emerald-400 sm:p-4">
+                                <svg aria-hidden="true" class="lucide lucide-play h-6 w-6 sm:h-8 sm:w-8" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
+                                </svg>
+                              </div>
+                            </div></a
+                          >
+                          <div class="group absolute right-3 bottom-3 left-3 flex items-center justify-between rounded-lg border border-white/25 bg-black/80 px-3 py-2 backdrop-blur-sm sm:right-4 sm:bottom-4 sm:left-4 sm:px-4 sm:py-3">
+                            <a aria-label="Open Cohort's Class in which I got the referral on YouTube" class="line-clamp-1 text-left font-medium text-white text-xs group-hover:text-emerald-400 sm:text-sm md:text-base" href="https://youtu.be/MqDhWAgNlpU" rel="noopener noreferrer" target="_blank"
+                              >Cohort's Class in which I got the referral</a
+                            ><a
+                              aria-label="Open Cohort's Class in which I got the referral on YouTube"
+                              class="ml-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black/80 text-white transition-colors duration-300 hover:bg-black/90 sm:h-8 sm:w-8"
+                              href="https://youtu.be/MqDhWAgNlpU"
+                              rel="noopener noreferrer"
+                              target="_blank"
+                              ><svg
+                                aria-hidden="true"
+                                class="lucide lucide-external-link h-3 w-3 text-white group-hover:text-emerald-400 sm:h-4 sm:w-4"
+                                fill="none"
+                                height="24"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="24"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path d="M15 3h6v6"></path>
+                                <path d="M10 14 21 3"></path>
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                              </svg><span class="sr-only">Open Cohort's Class in which I got the referral on YouTube</span></a
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="space-y-3">
+                        <h4 class="font-semibold text-foreground">My Podcast with Harkirat</h4>
+                        <div class="relative aspect-video w-full overflow-hidden rounded-xl border-2 border-white/30 rounded-lg">
+                          <a aria-label="Play My Podcast with Harkirat Singh" class="relative h-full w-full cursor-pointer block" href="https://youtu.be/tmITb7u662M" rel="noopener noreferrer" target="_blank"
+                            ><div class="absolute inset-0 bg-linear-to-t from-black/70 to-black/10"></div>
+                            <img alt="Thumbnail for My Podcast with Harkirat Singh" class="object-cover transition-transform duration-300" height="720" loading="eager" src="/assets/images/youtube-tmitb7u662m.webp" width="1280" />
+                            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                              <div class="flex items-center justify-center rounded-full bg-emerald-500 p-3 text-white shadow-xl transition-transform duration-300 hover:bg-emerald-400 sm:p-4">
+                                <svg aria-hidden="true" class="lucide lucide-play h-6 w-6 sm:h-8 sm:w-8" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
+                                </svg>
+                              </div>
+                            </div></a
+                          >
+                          <div class="group absolute right-3 bottom-3 left-3 flex items-center justify-between rounded-lg border border-white/25 bg-black/80 px-3 py-2 backdrop-blur-sm sm:right-4 sm:bottom-4 sm:left-4 sm:px-4 sm:py-3">
+                            <a aria-label="Open My Podcast with Harkirat Singh on YouTube" class="line-clamp-1 text-left font-medium text-white text-xs group-hover:text-emerald-400 sm:text-sm md:text-base" href="https://youtu.be/tmITb7u662M" rel="noopener noreferrer" target="_blank">My Podcast with Harkirat Singh</a
+                            ><a
+                              aria-label="Open My Podcast with Harkirat Singh on YouTube"
+                              class="ml-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black/80 text-white transition-colors duration-300 hover:bg-black/90 sm:h-8 sm:w-8"
+                              href="https://youtu.be/tmITb7u662M"
+                              rel="noopener noreferrer"
+                              target="_blank"
+                              ><svg
+                                aria-hidden="true"
+                                class="lucide lucide-external-link h-3 w-3 text-white group-hover:text-emerald-400 sm:h-4 sm:w-4"
+                                fill="none"
+                                height="24"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                width="24"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path d="M15 3h6v6"></path>
+                                <path d="M10 14 21 3"></path>
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                              </svg><span class="sr-only">Open My Podcast with Harkirat Singh on YouTube</span></a
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <section class="group relative">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card font-bold font-mono text-muted-foreground text-sm transition-colors group-hover:border-primary/50 group-hover:text-primary sm:h-12 sm:w-12">08</span>
+                  <div class="mt-3 hidden h-full w-px bg-linear-to-b from-border to-transparent sm:block"></div>
+                </div>
+                <div class="flex-1 pb-2">
+                  <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight sm:text-2xl">First YC Company</h2>
+                  <div class="text-muted-foreground leading-relaxed">
+                    He got me referrals at two YC-backed companies. The first one didn't work out due to a mismatch in expectations with the founder. But the second one turned out to be a great fit. I had two rounds at this company, an intro call with one of the founders followed by a final technical round with all
+                    three founders the very next day. They liked my work and gave me a 2-week trial. I gave it my best, cleared it smoothly, and was offered a full-time role.
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="group relative">
+              <div class="flex items-start gap-4 sm:gap-6">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card font-bold font-mono text-muted-foreground text-sm transition-colors group-hover:border-primary/50 group-hover:text-primary sm:h-12 sm:w-12">09</span>
+                  <div class="mt-3 hidden h-full w-px bg-linear-to-b from-border to-transparent sm:block"></div>
+                </div>
+                <div class="flex-1 pb-2">
+                  <h2 class="mb-3 font-semibold text-foreground text-xl tracking-tight sm:text-2xl">Where I Am Now</h2>
+                  <div class="text-muted-foreground leading-relaxed">
+                    About 1.5 months in, during a morning standup, the founders told me they no longer had a requirement for my role. It was sudden, unexpected, and honestly, a hit to my confidence. I kept thinking, "What went wrong?" But one of my mentors quickly referred me to API.market, and that changed everything.
+                    Joining there turned out to be one of the best decisions I've made. I'm now working full-time, building and improving the API marketplace, and contributing to some really exciting features.
+                  </div>
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+        {{ > footer }}
+      </main>
+      {{ > scroll-top }}
+    </div>
+    {{ > command-palette }}
+  </body>
+</html>

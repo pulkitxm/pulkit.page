@@ -1,0 +1,132 @@
+# Handwriting SVG
+
+SVG path that draws itself on mount. Pass path for custom shapes or text to render handwriting.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/handwriting-svg.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/handwriting-svg.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/handwriting-svg.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/handwriting-svg.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add framer-motion opentype.js@1.3.4
+```
+
+#### 2. Copy the component and types file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { HandwritingSvg } from "@/components/handwriting-svg";
+
+<HandwritingSvg path="M50 10 L90 50 L50 90 L10 50 Z" />
+<HandwritingSvg text="Hello" />
+```
+
+## Usage
+
+### Import
+
+Add the HandwritingSvg import.
+
+```tsx
+import { HandwritingSvg } from "@/components/handwriting-svg";
+```
+
+### Path
+
+Use with path for custom SVG.
+
+```tsx
+<HandwritingSvg path="M50 10 L90 50 L50 90 L10 50 Z" />
+```
+
+### Text
+
+Or use text for handwriting rendering.
+
+```tsx
+<HandwritingSvg text="Hello" />
+```
+
+## Guidelines
+
+- Use path for custom SVG path data (d attribute).
+- Use text to render text as handwriting; requires fontUrl (default: Indie Flower).
+- Animates on mount. duration and delay control timing.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes for the SVG (e.g. text-rose-500 for stroke). |
+| strokeClassName | string | - | Classes for the animated path stroke. |
+| path | string | - | Custom SVG path (d attribute). Use when not using text. |
+| text | string | - | Text to render as handwriting. Uses opentype.js with fontUrl. |
+| fontUrl | string | Indie Flower TTF URL | Font URL for text rendering. TTF or OTF. |
+| duration | number | 2 | Draw animation duration in seconds. |
+| delay | number | 0.5 | Delay before animation starts (seconds). |
+| ease | "linear" | "easeIn" | "easeOut" | "easeInOut" | "easeInOut" | Animation easing: linear, easeIn, easeOut, easeInOut. |
+| width | number | 100 | SVG width in pixels. |
+| height | number | 100 | SVG height in pixels. |
+| fontSize | number | 48 | Font size for text rendering. |
+| strokeWidth | number | 2 | Stroke width in pixels. |
+
+## Examples
+
+### Path
+
+Custom SVG path draws on mount.
+
+```tsx
+import { HandwritingSvg } from "@/components/handwriting-svg";
+
+<HandwritingSvg path="M50 85 C20 60 5 35 25 15 C40 0 50 15 50 15 C50 15 60 0 75 15 C95 35 80 60 50 85 Z" />
+```
+
+### Text input
+
+Text rendered as handwriting using a font.
+
+```tsx
+import { HandwritingSvg } from "@/components/handwriting-svg";
+
+<HandwritingSvg text="Hi" className="text-amber-500" />
+<HandwritingSvg text="Hello" width={120} height={60} />
+```
+
+### Custom input
+
+Type your name and click Draw to see it rendered as handwriting.
+
+```tsx
+import { HandwritingSvg } from "@/components/handwriting-svg";
+
+<HandwritingSvg text="Pulkit" />
+```

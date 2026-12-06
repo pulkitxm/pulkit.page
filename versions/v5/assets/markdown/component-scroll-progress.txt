@@ -1,0 +1,131 @@
+# Scroll Progress
+
+Fixed bar at the top that scales horizontally with scroll progress. Uses Framer Motion for smooth updates.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/scroll-progress.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/scroll-progress.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/scroll-progress.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/scroll-progress.json"
+```
+
+### Manual
+
+#### 1. Install dependencies
+
+```bash
+pnpm add framer-motion
+```
+
+#### 2. Copy the component file
+
+```tsx
+
+```
+
+#### 3. Import and use
+
+```tsx
+import { ScrollProgress } from "@/components/scroll-progress";
+
+<ScrollProgress />
+```
+
+## Usage
+
+### Import
+
+Add the ScrollProgress import.
+
+```tsx
+import { ScrollProgress } from "@/components/scroll-progress";
+```
+
+### Use
+
+Add to your layout (e.g. root layout).
+
+```tsx
+<ScrollProgress />
+```
+
+## Guidelines
+
+- Place in your root layout so it tracks page scroll, or pass containerRef for a custom scroll container.
+- Use inline with containerRef when the bar should appear inside the scroll container (parent needs relative).
+- Use className to customize height, color, or position.
+- The bar scales from left to right; ensure sufficient scroll height to see the effect.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes for the bar (e.g. height, color). |
+| containerRef | React.RefObject<HTMLElement | null> | undefined | Ref to a scrollable overflow container. Omit to track window scroll instead. |
+| inline | boolean | false | When true, positions the bar absolutely inside its parent (use with relative container) instead of fixed to viewport. |
+
+## Examples
+
+### Basic
+
+Add to your layout for a global scroll indicator.
+
+```tsx
+import { ScrollProgress } from "@/components/scroll-progress";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <ScrollProgress />
+      {children}
+    </>
+  );
+}
+```
+
+### Custom styling
+
+Customize height and color with className.
+
+```tsx
+import { ScrollProgress } from "@/components/scroll-progress";
+
+<ScrollProgress className="h-0.5 bg-violet-500" />
+```
+
+### With container ref
+
+Track scroll inside an overflow container. Use inline so the bar stays at top of the container.
+
+```tsx
+import { useRef } from "react";
+import { ScrollProgress } from "@/components/scroll-progress";
+
+export function ScrollableSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={containerRef} className="relative h-96 overflow-y-auto">
+      <ScrollProgress containerRef={containerRef} inline />
+      <div className="p-4">{/* content */}</div>
+    </div>
+  );
+}
+```

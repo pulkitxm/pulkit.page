@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{ > head }}
+  </head>
+  <body data-page="resume">
+    <div class="m-0 flex h-svh w-screen overflow-hidden wide:flex-row compact:flex-col">
+      {{ > sidebar }}
+      {{ > terminal }}
+      <div class="h-full grow [justify-self:flex-end] light:[background-color:var(--light-bg)] dark:[background-color:var(--dark-bg)] light:text-black dark:text-white">
+        {{ > tag-top }}
+        {{ > slide-in }}
+        {{ > slide-out }}
+        <div class="flex h-full w-full flex-col items-center justify-center light:[background-color:var(--light-bg)] dark:[background-color:var(--dark-bg)] light:text-black dark:text-white">
+          <div class="h-[80%] w-full overflow-auto border-none bg-white text-[13px] leading-[normal] font-normal tracking-normal text-black [box-shadow:2px_2px_10px_#000] [font-family:Arial,sans-serif] [-webkit-font-smoothing:auto] tablet:w-[80%]">
+            <div class="relative" data-snap>
+              <div class="mx-auto max-w-[750px]">
+                <div class="relative mx-[40px] mt-[80px] mb-[20px]">
+                  <div class="absolute top-[-80px]">
+                    <div class="absolute mx-0 my-[18px] whitespace-nowrap">
+                      <a href="https://support.google.com/docs/" target="_blank"><img class="h-[35px] w-auto" src="/assets/images/drive-logo.webp" alt="Google logo" width="48" height="48" /></a>
+                    </div>
+                  </div>
+                  <div class="[text-align:-webkit-center]">
+                    <p class="pt-[50px] text-[12pt] leading-[150%] font-bold">Sorry, the file you have requested does not exist.</p>
+                    <p>Make sure that you have the correct URL and the file exists.</p>
+                    <div class="mt-[35px] w-[300px] border border-solid border-black bg-[#f0f6ff] px-[125px] py-[10px]">
+                      <p><strong>Get stuff done with Google Drive</strong></p>
+                      <p>Apps in Google Drive make it easy to create, store and share online documents, spreadsheets, presentations and more.</p>
+                      <p>Learn more at <a class="text-[#112abb] underline" href="https://drive.google.com/start/apps" target="_blank">drive.google.com/start/apps</a>.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{ > tag-bottom }}
+      </div>
+    </div>
+    <script type="module" src="/scripts/main.js"></script>
+  </body>
+</html>

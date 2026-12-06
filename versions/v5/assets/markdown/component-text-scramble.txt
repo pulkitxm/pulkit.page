@@ -1,0 +1,144 @@
+# Text Scramble
+
+Text that decrypts character by character with a scramble effect. Trigger on scroll, hover, or mount.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/text-scramble.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/text-scramble.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/text-scramble.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/text-scramble.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and use
+
+```tsx
+import { TextScramble } from "@/components/text-scramble";
+
+<TextScramble text="Your text here" trigger="inView" />
+```
+
+## Usage
+
+### Import
+
+Add the TextScramble import.
+
+```tsx
+import { TextScramble } from "@/components/text-scramble";
+```
+
+### Use
+
+Use with text and trigger mode.
+
+```tsx
+<TextScramble text="Your text" trigger="inView" />
+```
+
+## Guidelines
+
+- Use trigger='inView' for hero headings that animate when scrolled into view.
+- Use trigger='hover' for interactive reveals.
+- scrambleSpeed: delay in ms between characters (0 = fastest).
+- Customize chars for different scramble character sets (e.g. '01' for binary).
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| text | string | - | The text to scramble and reveal. |
+| chars | string | "!@#$%^&*()_+-=[]{}|;:,.<>?" | Characters to cycle through during scramble. |
+| trigger | "inView" | "mount" | "hover" | "inView" | When to trigger: "inView" (scroll), "mount", or "hover". |
+| scrambleSpeed | number | 0 | Delay in ms between characters. 0 = fastest (requestAnimationFrame). |
+| cursorClassName | string | - | Classes for the blinking cursor during scramble. |
+| inViewThreshold | number | 0.3 | IntersectionObserver threshold (0–1) for inView trigger. |
+| className | string | - | Additional CSS classes. |
+| onComplete | () => void | - | Callback when scramble completes. |
+
+## Examples
+
+### On scroll (inView)
+
+Scramble animates when the text enters the viewport.
+
+```tsx
+import { TextScramble } from "@/components/text-scramble";
+
+<TextScramble text="Build Something Beautiful" trigger="inView" />
+```
+
+### On mount
+
+Scramble runs immediately on mount.
+
+```tsx
+import { TextScramble } from "@/components/text-scramble";
+
+<TextScramble text="Hello World" trigger="mount" />
+```
+
+### On hover
+
+Scramble runs when the user hovers over the text.
+
+```tsx
+import { TextScramble } from "@/components/text-scramble";
+
+<span className="text-2xl">
+  <TextScramble text="Hover to reveal" trigger="hover" />
+</span>
+```
+
+### Speed & chars
+
+50ms delay per character, binary chars, custom cursor color.
+
+```tsx
+import { TextScramble } from "@/components/text-scramble";
+
+<TextScramble
+  text="Slower reveal"
+  scrambleSpeed={50}
+  chars="01"
+  cursorClassName="text-amber-500"
+/>
+```
+
+### Threshold & callback
+
+Triggers when 50% visible; onComplete callback.
+
+```tsx
+import { TextScramble } from "@/components/text-scramble";
+
+<TextScramble
+  text="Custom threshold"
+  inViewThreshold={0.5}
+  onComplete={() => console.log("Done!")}
+/>
+```

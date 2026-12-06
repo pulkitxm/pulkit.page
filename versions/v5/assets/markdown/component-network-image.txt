@@ -1,0 +1,159 @@
+# Network Image
+
+Image component that adapts quality and loading strategy in real-time based on connection speed using the Network Information API.
+
+## Installation
+
+### Command
+
+**pnpm**
+```bash
+pnpm dlx shadcn@latest add "https://www.pulkit.page/components/network-image.json"
+```
+
+**npm**
+```bash
+npx shadcn@latest add "https://www.pulkit.page/components/network-image.json"
+```
+
+**yarn**
+```bash
+yarn dlx shadcn@latest add "https://www.pulkit.page/components/network-image.json"
+```
+
+**bun**
+```bash
+bunx --bun shadcn@latest add "https://www.pulkit.page/components/network-image.json"
+```
+
+### Manual
+
+#### 1. Copy the component file
+
+```tsx
+
+```
+
+#### 2. Import and use
+
+```tsx
+import { NetworkImage } from "@/components/network-image";
+
+<NetworkImage
+  src="https://example.com/image.jpg"
+  alt="Description"
+/>
+```
+
+## Usage
+
+### Import the component
+
+Add the NetworkImage import to your file.
+
+```tsx
+import { NetworkImage } from "@/components/network-image";
+```
+
+### Use with default props
+
+Use with required src and alt. The component adapts automatically.
+
+```tsx
+<NetworkImage src="https://example.com/image.jpg" alt="Description" />
+```
+
+### Customize with props
+
+Provide quality tiers and show the connection badge for debugging.
+
+```tsx
+<NetworkImage
+  src="/full.jpg"
+  mediumSrc="/medium.jpg"
+  lowSrc="/thumb.jpg"
+  alt="Adaptive"
+  showBadge
+/>
+```
+
+## Guidelines
+
+- Provide lowSrc and mediumSrc for best results on slow connections; otherwise the full src is used for all tiers.
+- Use showBadge during development to verify the component detects your connection correctly.
+- The Network Information API has limited browser support (Chromium); the component falls back to 4g behavior when unavailable.
+- Respect saveData: when the user has enabled reduced data usage, the component uses the low tier.
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| src | string | - | Primary image URL. Used for 4g connections. |
+| alt | string | - | Accessible alt text for the image. |
+| lowSrc | string | undefined | Low-resolution URL for 2g/slow-2g. Falls back to mediumSrc or src if not provided. |
+| mediumSrc | string | undefined | Medium-resolution URL for 3g. Falls back to src if not provided. |
+| width | number | undefined | Image width in pixels. |
+| height | number | undefined | Image height in pixels. |
+| className | string | undefined | Additional CSS classes for the wrapper. |
+| imageClassName | string | undefined | Classes for the img element. |
+| offlineClassName | string | undefined | Classes for the offline placeholder container. |
+| badgeClassName | string | undefined | Classes for the connection badge overlay. |
+| showBadge | boolean | false | Show a badge overlay with the detected connection type (4G, 3G, 2G, Offline). |
+| loadingStrategy | "auto" | "eager" | "lazy" | "auto" | Loading strategy. 'auto' adapts by network; 'eager' or 'lazy' override. |
+| networkOverride | Partial<NetworkStatus> | undefined | Override network status for testing/demo. Not for production use. |
+
+## Examples
+
+### Basic
+
+Default usage. Uses full resolution on fast connections, adapts on slower ones.
+
+```tsx
+import { NetworkImage } from "@/components/network-image";
+
+export function NetworkImageBasic() {
+  return (
+    <NetworkImage
+      src="https://picsum.photos/800/400"
+      alt="Adaptive image"
+    />
+  );
+}
+```
+
+### Quality tiers
+
+Provide different image URLs for each connection tier.
+
+```tsx
+import { NetworkImage } from "@/components/network-image";
+
+export function NetworkImageWithTiers() {
+  return (
+    <NetworkImage
+      src="https://example.com/image-full.jpg"
+      mediumSrc="https://example.com/image-medium.jpg"
+      lowSrc="https://example.com/image-thumb.jpg"
+      alt="Adaptive image with quality tiers"
+    />
+  );
+}
+```
+
+### With badge
+
+Show a live badge indicating the detected connection type.
+
+```tsx
+import { NetworkImage } from "@/components/network-image";
+
+export function NetworkImageWithBadge() {
+  return (
+    <NetworkImage
+      src="https://picsum.photos/800/400"
+      alt="Image with network badge"
+      showBadge
+    />
+  );
+}
+```

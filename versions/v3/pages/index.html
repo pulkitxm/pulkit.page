@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{ > head }}
+  </head>
+  <body data-page="home">
+    <div class="m-0 flex h-svh w-screen overflow-hidden wide:flex-row compact:flex-col">
+      {{ > sidebar }}
+      {{ > terminal }}
+      <div class="h-full grow [justify-self:flex-end] light:[background-color:var(--light-bg)] dark:[background-color:var(--dark-bg)] light:text-black dark:text-white">
+        {{ > tag-top }}
+        {{ > slide-in }}
+        {{ > slide-out }}
+        {{ > home-content }}
+
+        {{ > tag-bottom }}
+      </div>
+    </div>
+    <script type="module" src="/scripts/main.js"></script>
+  </body>
+</html>

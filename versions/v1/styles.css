@@ -1,0 +1,127 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./pages";
+@source "./scripts";
+@custom-variant hover (&:hover);
+
+@font-face {
+  font-family: Ubuntu;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/assets/fonts/ubuntu-300-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: boxicons;
+  font-style: normal;
+  font-weight: 400;
+  src: url("/assets/fonts/boxicons.woff2") format("woff2");
+}
+
+@theme {
+  --font-ubuntu: "Ubuntu", sans-serif;
+  --color-ink: #1f242d;
+  --color-cyan: #0ef;
+  --animate-slide-right: slide-right 1s ease forwards;
+  --animate-zoom-float: zoom-in 1s ease 0.5s forwards, float-image 4s ease-in-out 2s infinite;
+  --animate-cursor-blink: cursor-blink 0.7s infinite;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body,
+  a {
+    color: white;
+    font-family: var(--font-ubuntu);
+    background-color: var(--color-ink);
+  }
+}
+
+@utility nav-link {
+  animation: slide-top 2s ease forwards;
+  animation-delay: calc(0.2s * var(--order));
+}
+
+@utility social-link {
+  opacity: 0;
+  animation: slide-left 0.5s ease forwards;
+  animation-delay: calc(0.2s * var(--order));
+}
+
+@utility icon {
+  font-family: boxicons, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes slide-right {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-left {
+  0% {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-top {
+  0% {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes zoom-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes float-image {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-24px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}

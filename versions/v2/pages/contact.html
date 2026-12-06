@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Pulkit | Contact</title>
+    {{ > head }}
+  </head>
+  <body class="flex h-screen w-screen items-center justify-center overflow-hidden bg-prim">
+    <div
+      id="root"
+      data-page="contact"
+      class="group/root h-full w-full data-[ready]:bg-white dark:data-[ready]:bg-night min-[1401px]:flex min-[1401px]:h-[95%] min-[1401px]:w-[97%] min-[1401px]:rounded-[1em] min-[1401px]:p-[2em] min-[1401px]:shadow-[5px_5px_50px_#0000005e] min-[1401px]:[transition:background-color_.2s_ease-in-out]"
+    >
+      {{ > loading-bar }}
+      {{ > nav }}
+      <div id="content" class="flex h-full w-full flex-col overflow-hidden min-[1401px]:rounded-[1em]">
+        <div class="contents" data-route>
+          <div data-motion class="flex h-full w-full flex-col items-center justify-center p-[.5em] dark:shadow-[5px_5px_15px_#ffffff4d] opacity-0 [transform:translateX(-100%)]">
+            <br class="hidden max-[400px]:block" /><br class="hidden max-[400px]:block" />
+            <h1 class="text-center text-[#a8a8a8]">Lets Connect with me</h1>
+            <form data-contact class="mx-auto my-[20px] grid max-w-[600px] grid-cols-[repeat(1,1fr)] grid-rows-[repeat(15,1fr)] text-center min-[400px]:grid-cols-[repeat(6,1fr)] min-[400px]:grid-rows-[repeat(20,1fr)] min-[400px]:gap-x-[90px] min-[400px]:gap-y-[10px]">
+              <input
+                type="text"
+                name="name"
+                id="input-name"
+                placeholder="Name"
+                aria-label="Name"
+                required
+                class="mt-[1em] block w-full cursor-text resize-none rounded-[8px] border-0 bg-[#c8c8c8] p-[20px] shadow-[0_1px_20px_rgba(0,0,0,.1)] select-none [outline:0] col-[1/2] row-[1/3] focus:shadow-[0_0_2px_#e74c3c] min-[400px]:col-[1/4] min-[400px]:row-[1/5]"
+              />
+              <input
+                type="email"
+                name="email"
+                id="input-email"
+                placeholder="Email address"
+                aria-label="Email address"
+                required
+                class="mt-[1em] block w-full cursor-text resize-none rounded-[8px] border-0 bg-[#c8c8c8] p-[20px] shadow-[0_1px_20px_rgba(0,0,0,.1)] select-none [outline:0] col-[1/2] row-[3/5] focus:shadow-[0_0_2px_#e74c3c] min-[400px]:col-[1/4] min-[400px]:row-[5/11]"
+              />
+              <input
+                type="text"
+                name="subject"
+                id="input-subject"
+                placeholder="Subject"
+                aria-label="Subject"
+                required
+                class="mt-[1em] block w-full cursor-text resize-none rounded-[8px] border-0 bg-[#c8c8c8] p-[20px] shadow-[0_1px_20px_rgba(0,0,0,.1)] select-none [outline:0] col-[1/2] row-[5/7] focus:shadow-[0_0_2px_#e74c3c] min-[400px]:col-[1/4] min-[400px]:row-[11/16]"
+              />
+              <textarea
+                name="message"
+                id="input-message"
+                placeholder="Message"
+                aria-label="Message"
+                required
+                class="mt-[1em] block w-full cursor-text resize-none rounded-[8px] border-0 bg-[#c8c8c8] p-[20px] shadow-[0_1px_20px_rgba(0,0,0,.1)] select-none [outline:0] col-[1/2] row-[7/11] min-[400px]:col-[4/7] min-[400px]:row-[1/16]"
+              ></textarea>
+              <div class="col-[1/2] row-[11/14] flex h-full w-full cursor-pointer items-center justify-center select-none min-[400px]:col-[1/7] min-[400px]:row-[16/21]">
+                <button type="submit" data-submit class="h-1/2 w-1/2 cursor-pointer rounded-[1em] border-0 bg-[#8b8b8b] text-white [transition:.3s] hover:[transform:scale(1.05)] active:[transform:scale(1)] data-[valid]:bg-prim">Submit</button>
+              </div>
+              <div class="row-[14/16] flex flex-wrap justify-center min-[400px]:col-[1/7] min-[400px]:row-[21/23]">
+                <a href="https://codepen.io/teckyPulkit" target="_blank" rel="noopener noreferrer"
+                  ><svg viewBox="0 0 512 512" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true" class="m-[.5em] size-[34px] text-prim opacity-50 [transition:.5s] hover:opacity-100 hover:[transform:scale(1.3)] hover:text-black max-[401px]:size-[24px]">
+                    <path
+                      d="M502.285 159.704l-234-156c-7.987-4.915-16.511-4.96-24.571 0l-234 156C3.714 163.703 0 170.847 0 177.989v155.999c0 7.143 3.714 14.286 9.715 18.286l234 156.022c7.987 4.915 16.511 4.96 24.571 0l234-156.022c6-3.999 9.715-11.143 9.715-18.286V177.989c-.001-7.142-3.715-14.286-9.716-18.285zM278 63.131l172.286 114.858-76.857 51.429L278 165.703V63.131zm-44 0v102.572l-95.429 63.715-76.857-51.429L234 63.131zM44 219.132l55.143 36.857L44 292.846v-73.714zm190 229.715L61.714 333.989l76.857-51.429L234 346.275v102.572zm22-140.858l-77.715-52 77.715-52 77.715 52-77.715 52zm22 140.858V346.275l95.429-63.715 76.857 51.429L278 448.847zm190-156.001l-55.143-36.857L468 219.132v73.714z"
+                    />
+                  </svg><span class="sr-only">CodePen</span></a
+                ><a href="https://www.facebook.com/Pulkit.fb/" target="_blank" rel="noopener noreferrer"
+                  ><svg viewBox="0 0 320 512" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true" class="m-[.5em] size-[34px] text-prim opacity-50 [transition:.5s] hover:opacity-100 hover:[transform:scale(1.3)] hover:text-[#0000af] max-[401px]:size-[24px]">
+                    <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" />
+                  </svg><span class="sr-only">Facebook</span></a
+                ><a href="https://github.com/Pulkitxm" target="_blank" rel="noopener noreferrer"
+                  ><svg viewBox="0 0 496 512" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true" class="m-[.5em] size-[34px] text-prim opacity-50 [transition:.5s] hover:opacity-100 hover:[transform:scale(1.3)] hover:text-black max-[401px]:size-[24px]">
+                    <path
+                      d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
+                    />
+                  </svg><span class="sr-only">GitHub</span></a
+                ><a href="mailto:kpulkit15234@gmail.com" target="_blank" rel="noopener noreferrer"
+                  ><svg viewBox="0 0 1024 1024" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true" class="m-[.5em] size-[34px] text-prim opacity-50 [transition:.5s] hover:opacity-100 hover:[transform:scale(1.3)] hover:text-black max-[401px]:size-[24px]">
+                    <path
+                      d="M928 160H96c-17.7 0-32 14.3-32 32v640c0 17.7 14.3 32 32 32h832c17.7 0 32-14.3 32-32V192c0-17.7-14.3-32-32-32zm-40 110.8V792H136V270.8l-27.6-21.5 39.3-50.5 42.8 33.3h643.1l42.8-33.3 39.3 50.5-27.7 21.5zM833.6 232L512 482 190.4 232l-42.8-33.3-39.3 50.5 27.6 21.5 341.6 265.6a55.99 55.99 0 0 0 68.7 0L888 270.8l27.6-21.5-39.3-50.5-42.7 33.2z"
+                    />
+                  </svg><span class="sr-only">Email</span></a
+                ><a href="https://www.instagram.com/teckypulkit" target="_blank" rel="noopener noreferrer"
+                  ><svg viewBox="0 0 448 512" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true" class="m-[.5em] size-[34px] text-prim opacity-50 [transition:.5s] hover:opacity-100 hover:[transform:scale(1.3)] hover:text-[#ff1139] max-[401px]:size-[24px]">
+                    <path
+                      d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                    />
+                  </svg><span class="sr-only">Instagram</span></a
+                ><a href="http://www.linkedin.com/in/pulkit-%E2%80%8E-75237a1b8" target="_blank" rel="noopener noreferrer"
+                  ><svg viewBox="0 0 448 512" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true" class="m-[.5em] size-[34px] text-prim opacity-50 [transition:.5s] hover:opacity-100 hover:[transform:scale(1.3)] hover:text-[blue] max-[401px]:size-[24px]">
+                    <path
+                      d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"
+                    />
+                  </svg><span class="sr-only">LinkedIn</span></a
+                ><a href="https://www.youtube.com/@CodeWithPulkit" target="_blank" rel="noopener noreferrer"
+                  ><svg viewBox="0 0 576 512" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true" class="m-[.5em] size-[34px] text-prim opacity-50 [transition:.5s] hover:opacity-100 hover:[transform:scale(1.3)] hover:text-[red] max-[401px]:size-[24px]">
+                    <path
+                      d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"
+                    />
+                  </svg><span class="sr-only">YouTube</span></a
+                >
+              </div>
+            </form>
+            <br class="hidden max-[400px]:block" /><br class="hidden max-[400px]:block" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

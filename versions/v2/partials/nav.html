@@ -1,0 +1,104 @@
+<div>
+  <div class="z-[1000] hidden h-full w-[350px] grid-cols-[repeat(1,1fr)] grid-rows-[repeat(20,1fr)] rounded-[1em] p-2 text-black select-none [transition:.2s] hover:translate-x-[5px] hover:shadow-[5px_0_40px_0_rgba(255,0,0,.101)] hover:[transition:.5s] min-[1401px]:grid dark:hover:shadow-[5px_0_40px_0_#70707021]">
+    <a href="/" draggable="false" data-load class="block"
+      ><div class="mx-auto size-[17rem] rounded-full bg-[url(/assets/images/pulkit-nav.webp)] bg-cover shadow-[3px_3px_55px_rgba(255,0,0,.101)] [transition:.5s]"></div>
+      <h1 class="inline text-center font-cedarville font-[900] text-[red]"><span data-name class="block text-center font-cedarville text-[1.5em] text-prim">&lrm;</span></h1></a
+    >
+    <ul class="row-[2/21] flex h-full w-full list-none flex-col items-center justify-evenly">
+      <li class="contents">
+        <a href="/" draggable="false" data-load class="block"
+          ><span class="relative my-[10px] block text-center text-[1.7em] font-[900] uppercase text-[#ccc] before:absolute before:top-0 before:left-0 before:w-0 before:overflow-hidden before:text-prim before:[transition:all_.5s] hover:before:w-full before:content-['Home'] group-data-[page=home]/root:text-prim"
+            >Home</span
+          ></a
+        >
+      </li>
+      <li class="contents">
+        <a href="/about/" draggable="false" data-load class="block"
+          ><span class="relative my-[10px] block text-center text-[1.7em] font-[900] uppercase text-[#ccc] before:absolute before:top-0 before:left-0 before:w-0 before:overflow-hidden before:text-prim before:[transition:all_.2s] hover:before:w-full before:content-['About'] group-data-[page=about]/root:text-prim"
+            >About</span
+          ></a
+        >
+      </li>
+      <li class="contents">
+        <a href="/projects/" draggable="false" data-load class="block"
+          ><span class="relative my-[10px] block text-center text-[1.7em] font-[900] uppercase text-[#ccc] before:absolute before:top-0 before:left-0 before:w-0 before:overflow-hidden before:text-prim before:[transition:all_.2s] hover:before:w-full before:content-['Projects'] group-data-[page=projects]/root:text-prim"
+            >Projects</span
+          ></a
+        >
+      </li>
+      <li class="contents">
+        <a href="/resume/" draggable="false" data-load class="block"
+          ><span class="relative my-[10px] block text-center text-[1.7em] font-[900] uppercase text-[#ccc] before:absolute before:top-0 before:left-0 before:w-0 before:overflow-hidden before:text-prim before:[transition:all_.2s] hover:before:w-full before:content-['Resume'] group-data-[page=resume]/root:text-prim"
+            >Resume</span
+          ></a
+        >
+      </li>
+      <li class="contents">
+        <a href="/contact/" draggable="false" data-load class="block"
+          ><span class="relative my-[10px] block text-center text-[1.7em] font-[900] uppercase text-[#ccc] before:absolute before:top-0 before:left-0 before:w-0 before:overflow-hidden before:text-prim before:[transition:all_.2s] hover:before:w-full before:content-['Contact'] group-data-[page=contact]/root:text-prim"
+            >Contact</span
+          ></a
+        >
+      </li>
+    </ul>
+    <h1 class="text-center font-cedarville font-[900] text-[#a8a8a8]">
+      <input type="checkbox" id="btn-check-outlined" class="pointer-events-none absolute [clip:rect(0,0,0,0)]" />
+      <span class="block text-center"
+        ><label
+          for="btn-check-outlined"
+          data-theme-toggle
+          class="inline-block cursor-pointer rounded-[0.375rem] border border-[#6c757d] bg-white px-3 py-1.5 text-center align-middle text-base leading-6 font-[900] text-prim select-none [transition:.2s] hover:shadow-[2px_2px_15px_var(--color-prim)] active:[transform:scale(.9)] dark:bg-night"
+          ><span class="dark:hidden">Light</span><span class="hidden dark:inline">Dark</span>
+          Mode</label
+        ></span
+      ><span class="block text-center"><span class="mt-[.5em] inline-block text-[.5em]"></span></span>
+    </h1>
+  </div>
+  <nav class="relative z-[1000] mx-auto flex w-full flex-wrap items-center justify-between bg-[#d4d4d4] py-2 text-white min-[992px]:flex-nowrap min-[992px]:justify-start min-[1401px]:hidden dark:bg-[#5e5e5e]">
+    <div class="mx-auto flex w-full flex-wrap items-center justify-between px-3 min-[992px]:flex-nowrap">
+      <button
+        type="button"
+        data-menu-toggle
+        aria-controls="navbar-supported-content"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+        class="h-[50px] w-[50px] rounded-[0.375rem] border border-black/15 bg-white px-3 py-1 text-xl leading-none text-black/65 [transition:box-shadow_.15s_ease-in-out] focus:shadow-[0_0_0_4px] focus:[outline:0] min-[992px]:hidden"
+      >
+        <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="0" aria-hidden="true" class="size-[1em] bg-white text-2xl text-black">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M1.5 3C1.22386 3 1 3.22386 1 3.5C1 3.77614 1.22386 4 1.5 4H13.5C13.7761 4 14 3.77614 14 3.5C14 3.22386 13.7761 3 13.5 3H1.5ZM1 7.5C1 7.22386 1.22386 7 1.5 7H13.5C13.7761 7 14 7.22386 14 7.5C14 7.77614 13.7761 8 13.5 8H1.5C1.22386 8 1 7.77614 1 7.5ZM1 11.5C1 11.2239 1.22386 11 1.5 11H13.5C13.7761 11 14 11.2239 14 11.5C14 11.7761 13.7761 12 13.5 12H1.5C1.22386 12 1 11.7761 1 11.5Z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
+      <div id="navbar-supported-content" data-menu class="hidden grow basis-full items-center data-[open]:block min-[992px]:flex! min-[992px]:basis-auto">
+        <ul class="me-auto mb-2 flex w-full list-none flex-col items-center justify-evenly pl-0 min-[992px]:mb-0 min-[992px]:flex-row">
+          <li class="contents">
+            <a href="/" draggable="false" data-load data-close-menu class="flex content-center justify-center"><span class="block relative my-[10px] text-center text-[1.7em] font-[900] uppercase text-black dark:text-white max-[1400px]:hover:text-prim">Home</span></a>
+          </li>
+          <li class="contents">
+            <a href="/about/" draggable="false" data-load data-close-menu class="block"><span class="inline dark:block relative my-[10px] text-center text-[1.7em] font-[900] uppercase text-black dark:text-white max-[1400px]:hover:text-prim">About</span></a>
+          </li>
+          <li class="contents">
+            <a href="/projects/" draggable="false" data-load data-close-menu class="block"><span class="inline dark:block relative my-[10px] text-center text-[1.7em] font-[900] uppercase text-black dark:text-white max-[1400px]:hover:text-prim">Projects</span></a>
+          </li>
+          <li class="contents">
+            <a href="/resume/" draggable="false" data-load data-close-menu class="block"><span class="inline dark:block relative my-[10px] text-center text-[1.7em] font-[900] uppercase text-black dark:text-white max-[1400px]:hover:text-prim">Resume</span></a>
+          </li>
+          <li class="contents">
+            <a href="/contact/" draggable="false" data-load data-close-menu class="block"><span class="inline dark:block relative my-[10px] text-center text-[1.7em] font-[900] uppercase text-black dark:text-white max-[1400px]:hover:text-prim">Contact</span></a>
+          </li>
+          <li class="my-[10px] text-center text-black dark:text-white">
+            <h1 class="text-center text-[#a8a8a8]">
+              <span class="flex content-center justify-center"
+                ><span class="mb-0.5 block min-h-6 pl-[2.5em]"><input type="checkbox" id="flex-switch-check-default" data-theme-switch class="switch-input" /><label for="flex-switch-check-default" class="inline-block font-[900] text-white dark:text-night">Dark Mode</label></span></span
+              >
+            </h1>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>

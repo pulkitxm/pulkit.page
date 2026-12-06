@@ -51,6 +51,18 @@
     },
     "packages/shared": {
       "project": ["src/**/*.{ts,css}"]
+    },
+    "versions/*": {
+      "entry": ["scripts/*.ts", "styles.css"],
+      "project": ["scripts/**/*.ts", "*.css"]
+    },
+    "packages/archive": {
+      "entry": ["src/commands/*.ts"],
+      "project": ["src/**/*.ts"]
+    },
+    "tooling/designs": {
+      "entry": ["src/commands/*.ts"],
+      "project": ["src/**/*.ts"]
     }
   }
 }

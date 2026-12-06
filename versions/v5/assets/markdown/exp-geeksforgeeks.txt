@@ -1,0 +1,39 @@
+---
+companyName: "GeeksforGeeks"
+description: "Campus Mantri at GeeksforGeeks, bridging the platform and students, organizing workshops and sessions, promoting coding resources, and fostering a collaborative learning environment on campus."
+position: "Campus Mantri"
+slug: ["geeksforgeeks"]
+---
+
+
+<ImageGrid
+  images={[
+    "proffessionalThings.geeksforgeeks.images.0",
+    "proffessionalThings.geeksforgeeks.images.1",
+    "proffessionalThings.geeksforgeeks.images.2",
+    "proffessionalThings.geeksforgeeks.images.3",
+    "proffessionalThings.geeksforgeeks.images.4",
+    "proffessionalThings.geeksforgeeks.images.5",
+    "proffessionalThings.geeksforgeeks.images.6",
+    "proffessionalThings.geeksforgeeks.images.7",
+    "proffessionalThings.geeksforgeeks.images.8",
+    "proffessionalThings.geeksforgeeks.images.9",
+    "proffessionalThings.geeksforgeeks.images.10",
+    "proffessionalThings.geeksforgeeks.images.11",
+  ]}
+/>
+
+## Key Responsibilities
+
+- Acted as a bridge between GeeksforGeeks and students, promoting the platform's resources and initiatives to help peers improve their coding and programming skills.
+
+- Organized informative sessions and workshops in collaboration with my college's club to introduce students to GeeksforGeeks and its offerings.
+
+- Guided students on using GeeksforGeeks effectively for learning programming concepts, preparing for interviews, and participating in coding competitions.
+
+- Encouraged participation in GeeksforGeeks events, ensuring students were aware of opportunities for skill development.
+
+- Utilized my position as a Campus Ambassador to foster a collaborative learning environment within the club and across the campus.
+
+## Certificate of Employment
+

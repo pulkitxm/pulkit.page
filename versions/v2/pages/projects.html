@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Pulkit | Projects</title>
+    {{ > head }}
+  </head>
+  <body class="flex h-screen w-screen items-center justify-center overflow-hidden bg-prim">
+    <div
+      id="root"
+      data-page="projects"
+      class="group/root h-full w-full data-[ready]:bg-white dark:data-[ready]:bg-night min-[1401px]:flex min-[1401px]:h-[95%] min-[1401px]:w-[97%] min-[1401px]:rounded-[1em] min-[1401px]:p-[2em] min-[1401px]:shadow-[5px_5px_50px_#0000005e] min-[1401px]:[transition:background-color_.2s_ease-in-out]"
+    >
+      {{ > loading-bar }}
+      {{ > nav }}
+      <div id="content" class="flex h-full w-full flex-col overflow-hidden min-[1401px]:rounded-[1em]">
+        <div class="contents" data-route>
+          <div>
+            <button
+              type="button"
+              data-scroll-top
+              aria-label="Scroll to top"
+              class="fixed bottom-[2em] right-[1em] z-[4] flex size-[40px] cursor-default items-center justify-center rounded-full border-0 bg-transparent p-0 text-[24px] text-white opacity-0 select-none [transform:scale(1.2)] [transition:transform_.2s] hover:text-prim hover:[transform:scale(1.4)] active:text-prim active:[transform:scale(1.1)] data-[shown]:cursor-pointer data-[shown]:opacity-100 min-[650px]:right-[3em] min-[860px]:right-[4em] min-[1005px]:bottom-[4em] min-[1005px]:right-[7em]"
+            >
+              <svg viewBox="0 0 320 512" fill="currentColor" stroke="currentColor" stroke-width="0" aria-hidden="true" class="size-full">
+                <path d="M177 159.7l136 136c9.4 9.4 9.4 24.6 0 33.9l-22.6 22.6c-9.4 9.4-24.6 9.4-33.9 0L160 255.9l-96.4 96.4c-9.4 9.4-24.6 9.4-33.9 0L7 329.7c-9.4-9.4-9.4-24.6 0-33.9l136-136c9.4-9.5 24.6-9.5 34-.1z" />
+              </svg>
+            </button>
+          </div>
+          <div data-motion data-projects class="m-auto h-full overflow-y-scroll bg-[url(/assets/images/projects-bg.webp)] bg-cover bg-no-repeat max-[801px]:h-[93%] max-[801px]:w-full min-[800px]:w-[90%] dark:shadow-[5px_5px_15px_#ffffff4d] opacity-0 [transform:translateX(-100%)]">
+            <br class="hidden max-[400px]:block" /><br class="hidden max-[400px]:block" />
+            <div class="h-full">
+              <div class="mb-[1em] flex h-[10%] flex-wrap items-center justify-center p-[10px] text-center text-[2rem] text-black max-[400px]:text-[1.5rem] dark:text-white">Projects I made &nbsp; <img src="/assets/images/stars.svg" alt="star" width="8" height="9" class="h-auto w-[2rem] dark:hidden" /></div>
+              <div>
+                <ul class="flex list-none flex-wrap justify-center">
+                  <li>
+                    <button
+                      type="button"
+                      data-genre
+                      data-selected
+                      class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]"
+                    >
+                      All
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Major
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Minor
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Mongodb
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Mongoose
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Html
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Css
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Js
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Expressjs
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Nodejs
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      React Native
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      GraphQl
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      ApolloGraphQl
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Reactjs
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Ejs
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Python
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Java
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Bootstrap
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Jwt
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      fetch Api
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Geocoding
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Editing
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-genre class="m-[.5em] flex h-[2.5em] items-center justify-center rounded-[1em] border-none bg-[#cc9633] p-[.9em] text-black select-none [transition:all_.2s_ease-in-out] hover:bg-[#ffa600] active:bg-[#ffa600] active:[transform:scale(.9)] data-[selected]:bg-[#ffa600]">
+                      Extensionsa
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="flex flex-col items-center">
+                <div>
+                  <div class="flex items-center justify-center">
+                    <div class="flex h-[100px] items-center justify-center">
+                      <div class="mx-[10px] size-[20px] animate-fade-circle rounded-full bg-prim opacity-0"></div>
+                      <div class="mx-[10px] size-[20px] animate-fade-circle rounded-full bg-prim opacity-0 [animation-delay:.2s]"></div>
+                      <div class="mx-[10px] size-[20px] animate-fade-circle rounded-full bg-prim opacity-0 [animation-delay:.4s]"></div>
+                    </div>
+                  </div>
+                  <div class="h-[5em] opacity-0"></div>
+                </div>
+              </div>
+            </div>
+            <br class="hidden max-[400px]:block" /><br class="hidden max-[400px]:block" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

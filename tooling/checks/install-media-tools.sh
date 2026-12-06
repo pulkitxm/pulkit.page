@@ -24,6 +24,7 @@ media_apt() {
     -o Dir::Cache::pkgcache="$media_temp/cache/pkgcache.bin" \
     -o Dir::Cache::srcpkgcache="$media_temp/cache/srcpkgcache.bin" \
     -o Dir::Cache::archives="$media_temp/cache/archives" \
+    -o Acquire::ForceIPv4=true \
     -o Acquire::Retries=2 \
     -o Acquire::http::Timeout=15 \
     -o Acquire::https::Timeout=15 "$@"

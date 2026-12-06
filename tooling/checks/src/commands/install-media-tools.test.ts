@@ -7,7 +7,7 @@ import process from "node:process";
 
 const installer = new URL("../../install-media-tools.sh", import.meta.url).pathname;
 
-function runFixture(mode: "installed" | "install" | "fail") {
+function runFixture(mode: "installed" | "install" | "fail" | "fallback") {
   const root = mkdtempSync(join(tmpdir(), "media-bootstrap-"));
   const log = join(root, "calls.jsonl");
   const source = join(root, "original.sources");
@@ -33,7 +33,7 @@ function runFixture(mode: "installed" | "install" | "fail") {
     }
     put(
       "sudo",
-      `#!${process.execPath}\nimport {appendFileSync,writeFileSync,chmodSync} from "node:fs";\nconst args=process.argv.slice(2);\nappendFileSync(${JSON.stringify(log)},JSON.stringify(args)+"\\n");\nif(args.includes("apt-get")&&${JSON.stringify(mode)}==="fail")process.exit(71);\nif(args.includes("install")){for(const name of ["ffmpeg","ffprobe"]){const path=${JSON.stringify(root)}+"/"+name;writeFileSync(path,${JSON.stringify(tool)});chmodSync(path,0o755);}}\n`,
+      `#!${process.execPath}\nimport {appendFileSync,writeFileSync,chmodSync} from "node:fs";\nconst args=process.argv.slice(2);\nappendFileSync(${JSON.stringify(log)},JSON.stringify(args)+"\\n");\nif(args.includes("apt-get")&&${JSON.stringify(mode)}==="fail")process.exit(71);\nif(args.includes("install")&&${JSON.stringify(mode)}==="fallback"&&args.some((arg)=>arg.endsWith("ubuntu.sources")&&!arg.endsWith("original.sources")))process.exit(100);\nif(args.includes("install")){for(const name of ["ffmpeg","ffprobe"]){const path=${JSON.stringify(root)}+"/"+name;writeFileSync(path,${JSON.stringify(tool)});chmodSync(path,0o755);}}\n`,
     );
     const result = spawnSync("/bin/sh", [installer, source], {
       env: { ...process.env, PATH: root, TMPDIR: root },
@@ -49,6 +49,7 @@ function runFixture(mode: "installed" | "install" | "fail") {
     return {
       status: result.status,
       calls,
+      source,
       output: result.stdout,
       unchangedSource: readFileSync(source, "utf8") === original,
     };
@@ -107,6 +108,19 @@ test("failed package retrieval stops without pretending that media tools were in
   expect(result.output).not.toContain("verified synthetic tool");
   expect(result.unchangedSource).toBe(true);
   expect(result.calls.at(-1)?.[0]).toBe("rm");
+});
+
+test("a failed mirror installation retries with the runner's own Ubuntu sources", () => {
+  const result = runFixture("fallback");
+  expect(result.status).toBe(0);
+  const installs = result.calls.filter((args) => args.includes("install"));
+  expect(installs).toHaveLength(2);
+  expect(installs[0]?.find((arg) => arg.startsWith("Dir::Etc::sourcelist="))).toContain(
+    "media-tools.",
+  );
+  expect(installs[1]).toContain(`Dir::Etc::sourcelist=${result.source}`);
+  expect(result.output.match(/verified synthetic tool/g)).toHaveLength(2);
+  expect(result.unchangedSource).toBe(true);
 });
 
 test("the mirror rewrite preserves Ubuntu signing keys and unrelated source records", () => {

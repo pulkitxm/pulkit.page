@@ -494,7 +494,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:
-      group: deploy-versions
+      group: deploy-versions-${{ matrix.version }}
       cancel-in-progress: false
     environment:
       name: pulkit-versions

@@ -260,7 +260,8 @@ test("deployments serialize and skip stale revisions without failing their compl
   try {
     for (const id of ["deploy-page", "deploy-blog", "deploy-versions"]) {
       const definition = job(workflow("ci.yml").jobs, id);
-      expect(definition.concurrency).toEqual({ group: id, "cancel-in-progress": false });
+      const group = id === "deploy-versions" ? `${id}-\${{ matrix.version }}` : id;
+      expect(definition.concurrency).toEqual({ group, "cancel-in-progress": false });
       const [guard, ...steps] = definition.steps ?? [];
       expect(guard?.id).toBe("revision");
       if (!guard?.run) {

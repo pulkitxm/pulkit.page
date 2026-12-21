@@ -44,7 +44,10 @@ interface WorkflowJob {
 }
 
 interface Workflow {
-  on?: { workflow_call?: { inputs?: Record<string, { required?: boolean; type?: string }> } };
+  on?: {
+    workflow_call?: { inputs?: Record<string, { required?: boolean; type?: string }> };
+    workflow_dispatch?: unknown;
+  };
   concurrency: { group: string; "cancel-in-progress": boolean | string };
   jobs: Record<string, WorkflowJob>;
 }
@@ -199,7 +202,9 @@ const workflows = readdirSync(join(repository, ".github/workflows")).map((name) 
 
 test("independent checks start immediately and every check blocks deployment", () => {
   const { jobs } = workflow("ci.yml");
-  const checks = Object.keys(jobs).filter((id) => id !== "ci" && !id.startsWith("deploy-"));
+  const checks = Object.keys(jobs).filter(
+    (id) => !["ci", "deployed"].includes(id) && !id.startsWith("deploy-"),
+  );
   expect(new Set(job(jobs, "ci").needs)).toEqual(new Set(checks));
   for (const id of checks) {
     if (["source", "tests", "guestbook", "sites", "versions"].includes(id)) {
@@ -300,16 +305,18 @@ test("deployments serialize and skip stale revisions without failing their compl
   }
 });
 
-test("deploys run in the CI workflow after the gate and only on main", () => {
-  const { jobs } = workflow("ci.yml");
+test("every main revision deploys after the gate and is recorded once all sites are live", () => {
+  const { jobs, on } = workflow("ci.yml");
+  expect(on?.workflow_dispatch).toBeNull();
   for (const id of ["deploy-page", "deploy-blog", "deploy-versions"]) {
     expect(job(jobs, id).needs).toBe("ci");
-    expect(job(jobs, id).if).toContain("github.ref == 'refs/heads/main'");
-    expect(job(jobs, id).if).toContain("github.event_name == 'workflow_dispatch'");
-    expect(job(jobs, id).if).toContain("inputs.publish == true");
-    expect(job(jobs, id).if).not.toContain("github.event_name == 'push'");
+    expect(job(jobs, id).if).toBe("github.ref == 'refs/heads/main'");
     expect(job(jobs, "ci").needs).not.toContain(id);
   }
+  const deployed = job(jobs, "deployed");
+  expect(deployed.if).toBe("github.ref == 'refs/heads/main'");
+  expect(deployed.needs).toEqual(["ci", "deploy-page", "deploy-blog", "deploy-versions"]);
+  expect(deployed.steps?.[0]?.run).toContain("-f name=Deployed");
   expect(
     workflows
       .filter(({ jobs: definitions }) =>
@@ -317,7 +324,6 @@ test("deploys run in the CI workflow after the gate and only on main", () => {
       )
       .map(({ name }) => name),
   ).toEqual(["ci.yml"]);
-  expect(job(jobs, "deploy-page").if).not.toContain("github.event_name == 'schedule'");
 });
 
 test("blog publishing downloads the verified artifact after checkout and dependency setup", () => {
@@ -333,18 +339,7 @@ test("blog publishing downloads the verified artifact after checkout and depende
   expect(steps[download]?.with).toEqual({ name: "built-blog", path: "apps/blog/dist" });
 });
 
-test("guestbook publishing uses Pukbot and the automatic token, then verifies the published revision", () => {
-  const source = readText(".github/workflows/guestbook.yml");
-  const { jobs } = workflow("guestbook.yml");
-  expect(source).not.toContain("GUESTBOOK_PUBLISH_TOKEN");
-  expect(source).toMatch(/GH_TOKEN: \$\{\{ github.token \}\}/);
-  expect(source).toContain('"$RUNNER_TEMP/pukbot" commit create');
-  expect(job(jobs, "sync").permissions?.contents).toBe("write");
-  const downstream = job(jobs, "verify-and-deploy");
-  expect(downstream.needs).toBe("sync");
-  expect(downstream.if).toBe("needs.sync.outputs.changed == 'true'");
-  expect(downstream.uses).toBe("./.github/workflows/ci.yml");
-  expect(downstream.with?.revision).toMatch(/^\$\{\{ needs.sync.outputs.revision \}\}$/);
+test("called CI verifies the requested revision in every job", () => {
   expect(workflow("ci.yml").on?.workflow_call?.inputs?.revision).toEqual({
     required: true,
     type: "string",

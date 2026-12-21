@@ -60,9 +60,7 @@ printf '%s\\n' accepted`,
         env: {
           ...process.env,
           PATH: `${bin}:${process.env.PATH ?? ""}`,
-          GITHUB_EVENT_NAME: "workflow_dispatch",
           GITHUB_REF: "refs/heads/main",
-          BLOG_PUBLISH_APPROVED: "true",
           GH_TOKEN: "synthetic-token",
           SOURCE_REVISION: revision,
           RUNNER_TEMP: root,
@@ -77,17 +75,17 @@ printf '%s\\n' accepted`,
   }
 }
 
-test("blog publishing fails closed without manual approval or a target-repository token", () => {
+test("blog publishing fails closed off main or without a target-repository token", () => {
   const rejected: Record<string, string>[] = [
-    { GITHUB_EVENT_NAME: "push" },
-    { BLOG_PUBLISH_APPROVED: "false" },
+    { GITHUB_REF: "refs/heads/feature" },
+    { GITHUB_REF: "refs/pull/1/merge" },
     { GH_TOKEN: "" },
   ];
   for (const env of rejected) {
     fixture((_, invoke) => {
       const result = invoke(env);
       expect(result.status).toBe(1);
-      expect(result.stderr?.toString()).toMatch(/manual dispatch|authenticated GitHub session/);
+      expect(result.stderr?.toString()).toMatch(/only runs on main|authenticated GitHub session/);
     });
   }
 });

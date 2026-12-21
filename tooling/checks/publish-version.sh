@@ -10,8 +10,8 @@ if [ -z "$build" ] || [ ! -d "$build" ]; then
   printf '%s\n' "Missing verified build directory for $version." >&2
   exit 1
 fi
-if [ "${GITHUB_EVENT_NAME:-}" != workflow_dispatch ] || [ "${GITHUB_REF:-}" != refs/heads/main ] || [ "${VERSION_PUBLISH_APPROVED:-}" != true ]; then
-  printf '%s\n' 'Version publishing requires an approved manual dispatch on main with publish=true.' >&2
+if [ "${GITHUB_REF:-}" != refs/heads/main ]; then
+  printf '%s\n' 'Version publishing only runs on main.' >&2
   exit 1
 fi
 if [ -z "${GH_TOKEN:-}" ]; then

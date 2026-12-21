@@ -106,9 +106,8 @@ its checked build to the `gh-pages` branch of its own public repository,
 `pulkitxm/vN.pulkit.page`, the same way pulkit.blog does. Those repositories only
 hold built output; never edit them by hand.
 
-The `deploy-versions` job runs after the CI gate on the same approved manual
-dispatch of CI on `main` with `publish=true` that deploys pulkit.page and
-pulkit.blog. It downloads each version's checked artifact and runs
+The `deploy-versions` job runs after the CI gate on every `main` revision,
+alongside the jobs that deploy pulkit.page and pulkit.blog. It downloads each version's checked artifact and runs
 [publish-version.sh](../tooling/checks/publish-version.sh), which verifies the
 domain, rejects Git metadata, workflow files and symlinks, stages the complete
 build on top of the current `gh-pages` head, writes `publication.json` with the

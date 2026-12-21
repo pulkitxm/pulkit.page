@@ -1,11 +1,11 @@
 #!/bin/sh
 set -eu
-if [ "${GITHUB_EVENT_NAME:-}" != workflow_dispatch ] || [ "${GITHUB_REF:-}" != refs/heads/main ] || [ "${BLOG_PUBLISH_APPROVED:-}" != true ]; then
-  printf '%s\n' 'Blog publishing requires an approved manual dispatch on main with publish=true.' >&2
+if [ "${GITHUB_REF:-}" != refs/heads/main ]; then
+  printf '%s\n' 'Blog publishing only runs on main.' >&2
   exit 1
 fi
 if [ -z "${GH_TOKEN:-}" ] && ! gh auth status --hostname github.com >/dev/null 2>&1; then
-  printf '%s\n' 'An existing authenticated GitHub session or approved BLOG_PUBLISH_TOKEN is required. Use the local gh session or a target-only token with Contents read/write.' >&2
+  printf '%s\n' 'An existing authenticated GitHub session or BLOG_PUBLISH_TOKEN is required. Use the local gh session or a target-only token with Contents read/write.' >&2
   exit 1
 fi
 case "${SOURCE_REVISION:-}" in

@@ -24,19 +24,24 @@ every pull request and push to main. A newer pull request or branch run cancels
 the older run for that ref. Main runs are isolated by workflow and revision and
 are allowed to finish.
 
-The two deploy jobs run after the `CI` gate only when an owner approves publishing
-and manually dispatches CI on `main` with `publish=true`. The input defaults to
-false. Pushes, pull requests and scheduled guestbook updates do not deploy.
-Configure required owner approval on both deployment environments as an additional
-gate. Each job downloads its checked build artifact, serializes per site and
-skips publishing if the approved source revision is no longer current.
+Every revision on `main` deploys after the `CI` gate passes: each push, each
+guestbook sync and any manual dispatch of CI on `main`. Pull requests and merge
+queue runs never deploy. Each deploy job downloads its checked build artifact,
+serializes per site and skips publishing if the source revision is no longer
+current, because the newer revision's run deploys instead.
+
+Once every site has deployed, the **Record the deployment** job adds a successful
+`Deployed` check run to the revision. The hourly guestbook sync reads that check
+on the latest `main` commit. When it is missing and no CI run for the commit is in
+progress, the sync runs CI against that commit, so a failed or interrupted deploy
+is retried on the next sync instead of leaving the live sites behind `main`.
 
 - **Deploy pulkit.page** uploads the checked Pages artifact and deploys it in the
   `github-pages` environment. It is the only job with `pages: write` and
   `id-token: write`.
 - **Deploy pulkit.blog** checks the artifact against the gallery route and asset allowlists, then
   runs [publish-blog.sh](../tooling/checks/publish-blog.sh). The script requires
-  the approved manual dispatch, a full verified source SHA, the production domain
+  a run on `main`, a full verified source SHA, the production domain
   and expected output files, and target repository access. It stages the entire
   new build, including deletions, in an isolated temporary checkout based on the
   existing `gh-pages` head. It rejects a changed target head, runs a Pukbot dry run,
@@ -50,8 +55,8 @@ site files and no workflow changes, so Contents read/write access to the blog
 repository is sufficient; Workflows permission is not requested. The source
 repository's automatic workflow token and the old SSH deploy key are not used to
 write the separate target. Failed authorization, failed dry runs and target races stop publishing with an
-error. Without the CI token, the job verifies the actual approved manual
-publication instead of attempting an unauthorized write. There is no direct Git
+error. Without the CI token, the job verifies an existing manual publication
+instead of attempting an unauthorized write. There is no direct Git
 commit or push fallback.
 
 Production builds copy each app's `CNAME` into `dist/`, which keeps both custom
@@ -61,13 +66,12 @@ not-found page to `dist/404.html`, which is the file GitHub Pages serves, with
 status 404, for any path it cannot match. Old pulkit.page `/blogs/` URLs are not
 redirected; they reach that page.
 
-## Approved manual blog publication
+## Manual blog publication
 
-After owner approval, build the merged source, run the artifact and site checks,
-and run [publish-blog.sh](../tooling/checks/publish-blog.sh) with the existing local
-GitHub session. Set `GITHUB_EVENT_NAME=workflow_dispatch`,
-`GITHUB_REF=refs/heads/main`, `BLOG_PUBLISH_APPROVED=true` and `SOURCE_REVISION` to
-the full verified source SHA. Do not copy a personal token into repository secrets
+Only without `BLOG_PUBLISH_TOKEN`: build the merged source, run the artifact and
+site checks, and run [publish-blog.sh](../tooling/checks/publish-blog.sh) with the
+existing local GitHub session. Set `GITHUB_REF=refs/heads/main` and
+`SOURCE_REVISION` to the full verified source SHA. Do not copy a personal token into repository secrets
 or logs. The script uses the authenticated session directly and writes the source
 revision and built-page hashes into `publication.json` before publishing the
 complete artifact through Pukbot.
@@ -78,19 +82,17 @@ requires an exact deployed source-revision receipt, matching home/article bytes,
 the current project collection description, and HTTP 404 or 410 for every retired
 capture and gallery bundle. Redirects, HTTP 403, network failures, stale
 receipts and mismatched content fail closed. A missing token alone is not a
-publication success. The actual approved manual deployment must already exist.
+publication success. The manual deployment must already exist.
 
-For unattended publishing, an owner may optionally configure a fine-grained
-`BLOG_PUBLISH_TOKEN` restricted to `pulkitxm/pulkit.blog` with **Contents: Read and
-write** in the `pulkit-blog` deployment environment. No such credential is
-created by this change. The old `BLOG_DEPLOY_KEY` is unused. Keep required owner
-reviewers on deployment environments and the existing target `gh-pages` branch;
-the publisher never replaces its history or creates a new root.
+Unattended publishing uses a fine-grained `BLOG_PUBLISH_TOKEN` restricted to
+`pulkitxm/pulkit.blog` with **Contents: Read and write** in the `pulkit-blog`
+deployment environment. The old `BLOG_DEPLOY_KEY` is unused. Keep the existing
+target `gh-pages` branch; the publisher never replaces its history or creates a
+new root.
 
-After review and approved merge, manually dispatch CI on `main` with
-`publish=true`. Both sites still pass all required checks. The portfolio job
-publishes its checked Pages artifact; the blog job publishes with its optional
-target token or verifies the actual manual deployment. Keep the blog Pages source
+Merging to `main` publishes. Both sites still pass all required checks first. The
+portfolio job publishes its checked Pages artifact; the blog job publishes with
+its target token or verifies the manual deployment. Keep the blog Pages source
 set to `gh-pages`, `/ (root)`, with custom domain `pulkit.blog` and HTTPS enforced.
 Recheck the deployed sites and removed direct URLs after publishing.
 

@@ -71,9 +71,8 @@ Contents write permission to commit new entries through Pukbot. Since commits
 made with the automatic token do not trigger push workflows, the sync workflow
 calls CI directly with the published commit SHA to verify and deploy the update.
 
-The scheduled workflow becomes available after `.github/workflows/guestbook.yml`
-lands on `main`. Run **Sync guestbook** manually once to verify the configuration.
-It then runs every hour at minute 17 UTC; GitHub can delay scheduled jobs.
+The workflow runs every hour at minute 17 UTC. GitHub can delay or skip
+scheduled runs under load, so a message can take a few hours to appear.
 
 ## Import behavior
 
@@ -116,9 +115,23 @@ WebP, with metadata removed. Downloads have time, byte, and decoded-pixel limits
 Existing files are reused. Profile URLs and messages render as escaped text.
 
 Each scheduled run stages only the JSON and guestbook avatar assets, verifies the
-repository, and commits through Pukbot when there are changes. A run without new
-messages or link changes makes no commit and skips the CI call. CI checks out the published commit,
-rebuilds the sites, and deploys the portfolio after every required check passes.
+repository, and commits through Pukbot when there are changes. If `main` moves
+during the import, the run commits nothing and the next run imports the messages.
+
+Every run then checks whether the latest `main` commit is live, using the
+`Deployed` check run that CI adds after all sites deploy. When it is not, and no CI
+run for that commit is in progress, the run calls CI with the commit. CI rebuilds
+the sites and deploys them after every required check passes. A deploy that fails
+is retried on the next run until it succeeds, so no message stays committed but
+unpublished. A run without changes on a live `main` makes no commit and skips CI.
+
+GitHub and Google Form sources import independently. If one source, a profile
+lookup or an avatar download fails, everything else is still imported and
+published: the entry keeps its existing profile links or shows an initial in
+place of the avatar. The run then ends with an error that names the failed source,
+so the failure is visible without blocking other messages. A Google response
+whose GitHub username is a profile URL keeps the username; one with an invalid or
+nonexistent username is published without a GitHub link instead of being dropped.
 
 For a local run, supply the same environment variables and run:
 

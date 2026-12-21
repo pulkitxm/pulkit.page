@@ -43,7 +43,5 @@ Missing records, changed graphics or notices, and network errors block the check
 The built-output guard enforces the exact gallery route and asset allowlists.
 The blog includes no project gallery assets.
 
-Publishing requires the approved manual workflow and successful verification.
-Publish the exact blog artifact and confirm its revision receipt before dispatching
-the portfolio publish workflow. Check live pages, playback and expected direct-URL
-responses after publication.
+Merging to `main` publishes the blog and portfolio once verification passes.
+Check live pages, playback and expected direct-URL responses after publication.

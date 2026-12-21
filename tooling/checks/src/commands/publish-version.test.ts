@@ -45,9 +45,7 @@ printf '%s\\n' accepted`,
         env: {
           ...process.env,
           PATH: `${bin}:${process.env.PATH ?? ""}`,
-          GITHUB_EVENT_NAME: "workflow_dispatch",
           GITHUB_REF: "refs/heads/main",
-          VERSION_PUBLISH_APPROVED: "true",
           GH_TOKEN: "synthetic-token",
           SOURCE_REVISION: revision,
           RUNNER_TEMP: root,
@@ -62,16 +60,16 @@ printf '%s\\n' accepted`,
   }
 }
 
-test("version publishing requires an approved manual dispatch and a valid version", () => {
+test("version publishing runs only on main and requires a valid version", () => {
   const rejected: Record<string, string>[] = [
-    { GITHUB_EVENT_NAME: "push" },
-    { VERSION_PUBLISH_APPROVED: "false" },
+    { GITHUB_REF: "refs/heads/feature" },
+    { GITHUB_REF: "refs/pull/1/merge" },
   ];
   for (const env of rejected) {
     fixture((_, invoke) => {
       const result = invoke(env);
       expect(result.status).toBe(1);
-      expect(result.stderr?.toString()).toContain("manual dispatch");
+      expect(result.stderr?.toString()).toContain("only runs on main");
     });
   }
   fixture((_, invoke) => {

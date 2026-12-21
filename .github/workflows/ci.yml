@@ -5,13 +5,7 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish reviewed site changes
-        required: true
-        default: false
-        type: boolean
+  workflow_dispatch: null
   workflow_call:
     inputs:
       revision:
@@ -361,8 +355,7 @@ jobs:
       revision: ${{ needs.media.outputs.revision }}
   deploy-page:
     name: Deploy pulkit.page
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish ==
-      true
+    if: github.ref == 'refs/heads/main'
     needs: ci
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -407,8 +400,7 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
   deploy-blog:
     name: Deploy pulkit.blog
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish ==
-      true
+    if: github.ref == 'refs/heads/main'
     needs: ci
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -464,11 +456,10 @@ jobs:
           "$RUNNER_TEMP/pukbot" | sha256sum --check
 
           chmod +x "$RUNNER_TEMP/pukbot"
-      - name: Publish through Pukbot or verify approved manual publication
+      - name: Publish through Pukbot or verify the existing publication
         if: steps.revision.outputs.current == 'true'
         env:
           GH_TOKEN: ${{ secrets.BLOG_PUBLISH_TOKEN }}
-          BLOG_PUBLISH_APPROVED: ${{ inputs.publish }}
           SOURCE_REVISION: ${{ needs.ci.outputs.revision }}
           PUKBOT_BIN: ${{ runner.temp }}/pukbot
         run: |
@@ -479,8 +470,7 @@ jobs:
           fi
   deploy-versions:
     name: Deploy ${{ matrix.version }}.pulkit.page
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish ==
-      true
+    if: github.ref == 'refs/heads/main'
     needs: ci
     strategy:
       fail-fast: false
@@ -539,8 +529,28 @@ jobs:
         if: steps.revision.outputs.current == 'true'
         env:
           GH_TOKEN: ${{ secrets.VERSIONS_PUBLISH_TOKEN }}
-          VERSION_PUBLISH_APPROVED: ${{ inputs.publish }}
           SOURCE_REVISION: ${{ needs.ci.outputs.revision }}
           PUKBOT_BIN: ${{ runner.temp }}/pukbot
           VERSION: ${{ matrix.version }}
         run: sh tooling/checks/publish-version.sh "$VERSION" "versions/$VERSION/dist"
+  deployed:
+    name: Record the deployment
+    if: github.ref == 'refs/heads/main'
+    needs:
+      - ci
+      - deploy-page
+      - deploy-blog
+      - deploy-versions
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      checks: write
+    steps:
+      - name: Mark the revision as deployed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          REVISION: ${{ needs.ci.outputs.revision }}
+        run: |
+          gh api --method POST "repos/$REPOSITORY/check-runs" --silent \
+            -f name=Deployed -f head_sha="$REVISION" -f status=completed -f conclusion=success

@@ -17,9 +17,12 @@ jobs:
     permissions:
       contents: write
       issues: read
+      checks: read
+      actions: read
     outputs:
-      changed: ${{ steps.changes.outputs.changed }}
-      revision: ${{ steps.publish.outputs.revision }}
+      import: ${{ steps.import.outcome }}
+      deploy: ${{ steps.deployment.outputs.needed }}
+      revision: ${{ steps.deployment.outputs.revision }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -30,6 +33,8 @@ jobs:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
       - name: Import GitHub and Google Form messages
+        id: import
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GUESTBOOK_GOOGLE_SHEET_ID: ${{ vars.GUESTBOOK_GOOGLE_SHEET_ID }}
@@ -73,8 +78,8 @@ jobs:
           current="$(git ls-remote origin refs/heads/main | cut -f1)"
 
           if [ "$current" != "$(git rev-parse HEAD)" ]; then
-            echo "main changed during the import; retry the workflow against the latest data"
-            exit 1
+            echo "::notice::main changed during the import, so the next run publishes these messages"
+            exit 0
           fi
 
           "$RUNNER_TEMP/pukbot" commit create --repo "$REPOSITORY" --branch main --message "Sync
@@ -84,9 +89,32 @@ jobs:
           "$RUNNER_TEMP/guestbook-publish.json")"
 
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - name: Check whether main is live
+        id: deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PUBLISHED: ${{ steps.publish.outputs.revision }}
+        run: |
+          revision="${PUBLISHED:-$(gh api "repos/$REPOSITORY/commits/main" --jq .sha)}"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          deployed="$(gh api "repos/$REPOSITORY/commits/$revision/check-runs?check_name=Deployed" \
+            --jq '[.check_runs[] | select(.conclusion == "success")] | length')"
+          running="$(gh api "repos/$REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$revision" \
+            --jq '[.workflow_runs[] | select(.status != "completed")] | length')"
+          if [ "$deployed" -gt 0 ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            echo "main is live at $revision" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$running" -gt 0 ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            echo "CI is already deploying $revision" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+            echo "Deploying $revision" >> "$GITHUB_STEP_SUMMARY"
+          fi
   verify-and-deploy:
     needs: sync
-    if: needs.sync.outputs.changed == 'true'
+    if: needs.sync.outputs.deploy == 'true'
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: write
@@ -96,3 +124,17 @@ jobs:
     with:
       revision: ${{ needs.sync.outputs.revision }}
     secrets: inherit
+  report:
+    name: Report unreadable sources
+    needs:
+      - sync
+      - verify-and-deploy
+    if: "!cancelled() && needs.sync.outputs.import == 'failure'"
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - run: >
+          echo "::error::Some guestbook messages could not be read. The import step names the
+          source; everything else was published."
+
+          exit 1

@@ -4,7 +4,7 @@ interface Entry {
   name: string;
   message: string;
   createdAt: string;
-  avatar: string;
+  avatar: string | null;
 }
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -32,7 +32,17 @@ function slug(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-function avatar(entry: Entry, className: string, size: number): HTMLImageElement {
+function avatar(entry: Entry, className: string, size: number): HTMLElement {
+  if (!entry.avatar) {
+    const initial = element(
+      "span",
+      `${className} flex items-center justify-center bg-muted font-medium text-muted-foreground`,
+      entry.name.trim().slice(0, 1).toUpperCase(),
+    );
+    initial.setAttribute("role", "img");
+    initial.setAttribute("aria-label", entry.name);
+    return initial;
+  }
   const image = element("img", className);
   image.src = entry.avatar;
   image.alt = entry.name;

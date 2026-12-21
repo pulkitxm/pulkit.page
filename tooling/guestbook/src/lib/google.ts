@@ -9,6 +9,15 @@ import type { Request } from "./github.ts";
 const sheetValues = z.array(z.array(z.union([z.string(), z.number(), z.boolean()])));
 const credentialsSchema = z.object({ client_email: z.email(), private_key: z.string().min(1) });
 
+function githubLogin(value: string): string | null {
+  const login = value
+    .trim()
+    .replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\//i, "")
+    .replace(/^@/, "")
+    .replace(/[/?#].*$/, "");
+  return guestbookEntry.shape.github.safeParse(login).data ?? null;
+}
+
 export function googleEntries(
   values: z.infer<typeof sheetValues>,
   sheetId: string,
@@ -25,19 +34,19 @@ export function googleEntries(
     if (row.every((value) => value === "")) {
       continue;
     }
-    const [timestamp, name, message, username = ""] = row;
+    const [timestamp, rawName = "", rawMessage = "", rawUsername = ""] = row;
     if (
       typeof timestamp !== "number" ||
       !Number.isFinite(timestamp) ||
       timestamp < 1 ||
-      timestamp > 100000 ||
-      typeof name !== "string" ||
-      typeof message !== "string" ||
-      typeof username !== "string"
+      timestamp > 100000
     ) {
       console.warn(`Skipped invalid Google Form row ${index + 2}.`);
       continue;
     }
+    const name = String(rawName);
+    const message = String(rawMessage);
+    const username = String(rawUsername);
     const localDate = new Date(Math.round((timestamp - 25569) * 86400000))
       .toISOString()
       .slice(0, -1);
@@ -47,7 +56,7 @@ export function googleEntries(
     }
     const createdAt = instant.toISOString();
     const hash = createHash("sha256")
-      .update(JSON.stringify([sheetId, timestamp, name, message, username]))
+      .update(JSON.stringify([sheetId, timestamp, rawName, rawMessage, rawUsername]))
       .digest("hex")
       .slice(0, 24);
     const parsed = guestbookEntry.safeParse({
@@ -55,7 +64,7 @@ export function googleEntries(
       name: name.trim().replaceAll("\u2014", ","),
       message: message.trim().replaceAll("\r\n", "\n").replaceAll("\u2014", ","),
       createdAt,
-      github: username.trim().replace(/^@/, "") || null,
+      github: githubLogin(username),
       avatar: null,
     });
     if (parsed.success) {
@@ -67,13 +76,28 @@ export function googleEntries(
   return entries;
 }
 
+function serviceAccount(json: string): z.infer<typeof credentialsSchema> | null {
+  let value: unknown = null;
+  try {
+    value = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  return credentialsSchema.safeParse(value).data ?? null;
+}
+
 export async function googleSubmissions(
   sheetId: string,
   credentialsJson: string,
   tab = "Form Responses 1",
   request: Request = fetch,
 ): Promise<GuestbookEntry[]> {
-  const credentials = credentialsSchema.parse(JSON.parse(credentialsJson));
+  const credentials = serviceAccount(credentialsJson);
+  if (!credentials) {
+    throw new Error(
+      "GUESTBOOK_GOOGLE_CREDENTIALS must be a service account JSON key with client_email and private_key",
+    );
+  }
   const auth = new GoogleAuth({
     credentials,
     scopes: ["https://www.googleapis.com/auth/spreadsheets.readonly"],
@@ -109,5 +133,7 @@ export async function googleSubmissions(
     .object({ properties: z.object({ timeZone: z.string() }) })
     .parse(metadata);
   const { values } = z.object({ values: sheetValues.default([]) }).parse(data);
-  return googleEntries(values, sheetId, properties.timeZone);
+  const entries = googleEntries(values, sheetId, properties.timeZone);
+  console.log(`Read ${entries.length} Google Form responses.`);
+  return entries;
 }

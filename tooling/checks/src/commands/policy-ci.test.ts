@@ -316,7 +316,9 @@ test("every main revision deploys after the gate and is recorded once all sites 
   const deployed = job(jobs, "deployed");
   expect(deployed.if).toBe("github.ref == 'refs/heads/main'");
   expect(deployed.needs).toEqual(["ci", "deploy-page", "deploy-blog", "deploy-versions"]);
-  expect(deployed.steps?.[0]?.run).toContain("-f name=Deployed");
+  const record = deployed.steps?.[0]?.run ?? "";
+  expect(record.indexOf('if [ "$head" != "$REVISION" ]')).toBeGreaterThan(-1);
+  expect(record.indexOf("exit 0")).toBeLessThan(record.indexOf("-f name=Deployed"));
   expect(
     workflows
       .filter(({ jobs: definitions }) =>

@@ -552,5 +552,10 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           REVISION: ${{ needs.ci.outputs.revision }}
         run: |
+          head="$(gh api "repos/$REPOSITORY/commits/main" --jq .sha)"
+          if [ "$head" != "$REVISION" ]; then
+            echo "Skipped the record because main has a newer revision" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           gh api --method POST "repos/$REPOSITORY/check-runs" --silent \
             -f name=Deployed -f head_sha="$REVISION" -f status=completed -f conclusion=success

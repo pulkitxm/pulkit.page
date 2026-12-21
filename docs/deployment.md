@@ -31,7 +31,8 @@ serializes per site and skips publishing if the source revision is no longer
 current, because the newer revision's run deploys instead.
 
 Once every site has deployed, the **Record the deployment** job adds a successful
-`Deployed` check run to the revision. The hourly guestbook sync reads that check
+`Deployed` check run to the revision, unless `main` has moved on and the deploys
+stood down for the newer revision. The hourly guestbook sync reads that check
 on the latest `main` commit. When it is missing and no CI run for the commit is in
 progress, the sync runs CI against that commit, so a failed or interrupted deploy
 is retried on the next sync instead of leaving the live sites behind `main`.

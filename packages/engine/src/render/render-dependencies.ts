@@ -1,7 +1,7 @@
 import { categoryOf } from "../seo/routes.ts";
 import { seoHead } from "../seo/seo-head.ts";
 import type { ListedPage, PageRecord, Site } from "../types.ts";
-import { collectionItems, listDirective, listingLimit } from "./listings.ts";
+import { collectionItems, experienceTenure, listDirective, listingLimit } from "./listings.ts";
 import { breadcrumbs, relatedNavigation } from "./page-navigation.ts";
 
 interface RenderDependencies {
@@ -9,6 +9,7 @@ interface RenderDependencies {
   breadcrumbs: string;
   related: string;
   category: string | undefined;
+  tenure: string;
   listings: (string | undefined)[][][];
 }
 
@@ -22,6 +23,7 @@ export function renderDependencies(
     breadcrumbs: breadcrumbs(page.route, pages),
     related: relatedNavigation(page.route, page.metadata, pages, site),
     category: categoryOf(page.route, pages)?.metadata.title,
+    tenure: experienceTenure(page.metadata),
     listings: [...page.body.matchAll(new RegExp(listDirective, "gm"))].map(
       ([, collection = "", limit]) =>
         collectionItems(pages, page.route, collection, listingLimit(limit), site).map((entry) => [
@@ -30,6 +32,7 @@ export function renderDependencies(
           entry.metadata.period,
           entry.metadata.date,
           entry.metadata.endDate,
+          experienceTenure(entry.metadata),
           entry.metadata.icon,
           entry.metadata.darkIcon,
           entry.metadata.secondaryIcon,

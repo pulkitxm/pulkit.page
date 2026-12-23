@@ -75,8 +75,22 @@ function periodDate(value: string): string {
   return `<time class="cursor-help underline decoration-line decoration-dotted underline-offset-4" datetime="${escapeHtml(value)}" title="${exactFormat.format(new Date(value))}">${monthFormat.format(new Date(value))}</time>`;
 }
 
+const daysPerMonth = 365.25 / 12;
+const dayMilliseconds = 86_400_000;
+
+export function experienceTenure(metadata: PageMetadata, today = new Date()): string {
+  if (!metadata.date) {
+    return "";
+  }
+  const end = metadata.endDate ? new Date(metadata.endDate) : today;
+  const days = (end.getTime() - new Date(metadata.date).getTime()) / dayMilliseconds;
+  const months = Math.max(1, Math.round(days / daysPerMonth));
+  return months < 12 ? `${months}m` : `${Number((months / 12).toFixed(1))}y`;
+}
+
 export function experiencePeriod(metadata: PageMetadata): string {
-  return `${periodDate(metadata.date ?? "")} – ${metadata.endDate ? periodDate(metadata.endDate) : "present"}`;
+  const end = metadata.endDate ? periodDate(metadata.endDate) : "present";
+  return `${periodDate(metadata.date ?? "")} – ${end} (${experienceTenure(metadata)})`;
 }
 
 const stackedIcon =

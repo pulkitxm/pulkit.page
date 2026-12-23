@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import type { ListedPage, PageMetadata, PageRecord, Site } from "../types.ts";
+import { experienceTenure } from "./listings.ts";
 import { renderDependencies } from "./render-dependencies.ts";
 import { renderPage } from "./render-page.ts";
 
@@ -29,6 +30,24 @@ test("experience dates preserve exact days and render ongoing roles without an e
   const ongoing = await renderPage(source, { pages: [{ ...entry, metadata: ongoingMetadata }] });
   expect(ongoing).toContain("present");
   expect(ongoing).not.toContain('datetime="2025-06-30"');
+});
+
+test("experience tenure shows months under a year and years with one decimal after", async () => {
+  const today = new Date("2026-12-23");
+  expect(experienceTenure({ title: "A", date: "2025-02-03", endDate: "2025-03-14" }, today)).toBe(
+    "1m",
+  );
+  expect(experienceTenure({ title: "A", date: "2024-04-01", endDate: "2024-09-30" }, today)).toBe(
+    "6m",
+  );
+  expect(experienceTenure({ title: "A", date: "2024-04-01", endDate: "2025-04-01" }, today)).toBe(
+    "1y",
+  );
+  expect(experienceTenure({ title: "A", date: "2024-02-16", endDate: "2025-08-16" }, today)).toBe(
+    "1.5y",
+  );
+  expect(experienceTenure({ title: "A", date: "2025-03-25" }, today)).toBe("1.8y");
+  expect(await renderPage(source, { pages: [entry] })).toContain("Jun 2025</time> (3m)");
 });
 
 test("experience listing cache changes when dates, roles or icons change", () => {

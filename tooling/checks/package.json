@@ -13,7 +13,7 @@
     "@babel/parser": "8.0.6",
     "@pulkit/embeds": "workspace:*",
     "@pulkit/shared": "workspace:*",
-    "parse5": "8.0.1",
+    "parse5": "8.1.1",
     "sharp": "0.35.5",
     "tree-sitter-wasm": "2.0.1",
     "web-tree-sitter": "0.27.0",

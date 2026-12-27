@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+here=$(cd "$(dirname "$0")" && pwd)
 if [ "${GITHUB_REF:-}" != refs/heads/main ]; then
   printf '%s\n' 'Blog publishing only runs on main.' >&2
   exit 1
@@ -37,12 +38,14 @@ gh api repos/pulkitxm/pulkit.blog --jq '.permissions.push == true' | grep -qx tr
   printf '%s\n' 'BLOG_PUBLISH_TOKEN cannot write pulkitxm/pulkit.blog. Check its repository selection and Contents read/write permission.' >&2
   exit 1
 }
-publish=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/blog-publish.XXXXXX")
-trap 'rm -rf "$publish"' EXIT
+work=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/blog-publish.XXXXXX")
+trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
-cp -R "$build"/. "$publish"/
-touch "$publish/.nojekyll"
-python3 - "$publish" "$SOURCE_REVISION" <<'PYCODE'
+site="$work/site"
+mkdir "$site"
+cp -R "$build"/. "$site"/
+touch "$site/.nojekyll"
+python3 - "$site" "$SOURCE_REVISION" <<'PYCODE'
 import hashlib
 import json
 import pathlib
@@ -57,26 +60,4 @@ receipt = {
 }
 (root / "publication.json").write_text(json.dumps(receipt, sort_keys=True) + "\n")
 PYCODE
-cd "$publish"
-unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
-git init -q -b gh-pages
-git config user.name 'github-actions[bot]'
-git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-git config 'credential.https://github.com.helper' '!gh auth git-credential'
-git remote add origin https://github.com/pulkitxm/pulkit.blog.git
-git fetch -q --depth 1 origin gh-pages
-git reset -q --soft FETCH_HEAD
-git add -A
-if git diff --cached --quiet; then
-  printf '%s\n' 'pulkit.blog is already up to date'
-  exit 0
-fi
-expected=$(git rev-parse HEAD)
-current=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
-if [ "$current" != "$expected" ]; then
-  printf '%s\n' 'The blog publishing branch changed. Review the latest target and retry.' >&2
-  exit 1
-fi
-"$publisher" commit create --repo pulkitxm/pulkit.blog --branch gh-pages --message "Publish pulkit.blog from pulkitxm/pulkit.page@$SOURCE_REVISION" --dry-run --json >/dev/null
-"$publisher" commit create --repo pulkitxm/pulkit.blog --branch gh-pages --message "Publish pulkit.blog from pulkitxm/pulkit.page@$SOURCE_REVISION" --json
-printf '%s\n' 'Published the verified blog artifact through Pukbot.'
+sh "$here/publish-site.sh" "pulkit.blog" "$site" "$work"

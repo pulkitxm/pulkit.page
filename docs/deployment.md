@@ -8,7 +8,7 @@ site, so each site uses its own repository while all code stays here:
 | Site        | Built from                     | Served by                                                       | Pages source          |
 | ----------- | ------------------------------ | --------------------------------------------------------------- | --------------------- |
 | pulkit.page | [apps/worlds](../apps/worlds/) | this repository                                                 | GitHub Actions        |
-| pulkit.blog | [apps/blog](../apps/blog/)     | [pulkitxm/pulkit.blog](https://github.com/pulkitxm/pulkit.blog) | the `gh-pages` branch |
+| pulkit.blog | [apps/worlds](../apps/worlds/) | [pulkitxm/pulkit.blog](https://github.com/pulkitxm/pulkit.blog) | the `gh-pages` branch |
 
 The earlier portfolio designs under `versions/` publish the same way to their own
 repositories, `pulkitxm/v1.pulkit.page` to `pulkitxm/v5.pulkit.page`; see
@@ -43,10 +43,12 @@ is retried on the next sync instead of leaving the live sites behind `main`.
 - **Deploy pulkit.blog** checks the artifact against the gallery route and asset allowlists, then
   runs [publish-blog.sh](../tooling/checks/publish-blog.sh). The script requires
   a run on `main`, a full verified source SHA, the production domain
-  and expected output files, and target repository access. It stages the entire
-  new build, including deletions, in an isolated temporary checkout based on the
-  existing `gh-pages` head. It rejects a changed target head, runs a Pukbot dry run,
-  and publishes the new commit through `pukbot commit create`. An unchanged build
+  and expected output files, and target repository access. It then runs
+  [publish-site.sh](../tooling/checks/publish-site.sh), which works in an isolated
+  temporary checkout based on the existing `gh-pages` head and rejects a changed
+  target head. Changes go out in commits of at most 200 files, because GitHub rejects
+  very large ones: new assets first, then pages, then deletions. Each commit passes a
+  Pukbot dry run and lands through `pukbot commit create`. An unchanged build
   makes no commit. The source workflow verifies the installed Pukbot binary's hash.
 
 Blog publishing uses default Pukbot mode with an existing authenticated local
@@ -92,9 +94,10 @@ target `gh-pages` branch; the publisher never replaces its history or creates a
 new root.
 
 The pulkit.page build keeps every address of the earlier site, without its trailing
-slash; the slash form forwards. Copies of blog posts
-under `/writing/` name the pulkit.blog address as canonical and stay out of the
-sitemap, so the two sites do not compete in search results.
+slash; the slash form forwards. The same build makes pulkit.blog: its last step,
+[blog.ts](../apps/worlds/site/blog.ts), moves the posts from `apps/blog/content` out of
+`dist` into `blog/dist` and points the links between the two sites at the right domain,
+so pulkit.page has no `/writing` pages.
 
 Merging to `main` publishes. Both sites still pass all required checks first. The
 portfolio job publishes its checked Pages artifact; the blog job publishes with

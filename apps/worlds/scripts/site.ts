@@ -56,10 +56,4 @@ for (const mark of document.querySelectorAll<HTMLElement | SVGElement>("[data-sa
   });
   mark.addEventListener("pointerleave", hush);
 }
-document.addEventListener("focusin", ({ target, relatedTarget }) => {
-  const viewer = (relatedTarget as Element | null)?.closest(".unshrink");
-  if (viewer && !viewer.contains(target as Element)) {
-    (target as HTMLElement).blur();
-  }
-});
 startPictures();

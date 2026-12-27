@@ -1,6 +1,6 @@
 import { unshrink } from "unshrink";
 import { startBoard } from "./lib/board.ts";
-import { createPictures, type Placement } from "./lib/dots.ts";
+import { createPictures, type Placement, type Showing } from "./lib/dots.ts";
 import { still } from "./lib/surface.ts";
 import { loadTiles } from "./lib/tiles.ts";
 
@@ -25,6 +25,8 @@ function startBanner(stage: HTMLElement): void {
   const button = document.querySelector<HTMLButtonElement>("[data-playback]");
   const pictures = canvas && createPictures(canvas);
   const source = stage.dataset.source ?? "";
+  const side = { picture: source, shown: 1, pan: 0 };
+  const showing: Showing = { before: side, after: side, turned: 1 };
   if (!(canvas && pictures)) {
     root.classList.add("no-dots");
     return;
@@ -39,7 +41,7 @@ function startBanner(stage: HTMLElement): void {
     }
     const delta = Math.min(50, now - previous);
     previous = now;
-    running = pictures.show(source, placeIn(stage), delta, now);
+    running = pictures.show(showing, placeIn(stage), delta, now);
     stage.classList.toggle("drawn", pictures.ready(source));
     if (running) {
       requestAnimationFrame(tick);

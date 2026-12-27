@@ -12,6 +12,10 @@ export function clamp(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
+export function ramp(value: number, from: number, to: number): number {
+  return clamp((value - from) / (to - from));
+}
+
 export function approach(value: number, goal: number, share: number): number {
   const next = value + (goal - value) * share;
   return Math.abs(goal - next) < 0.004 ? goal : next;

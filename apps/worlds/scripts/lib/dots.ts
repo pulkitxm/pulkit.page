@@ -10,7 +10,8 @@ const fragment = `#version 300 es
 precision highp float;
 uniform sampler2D before, after;
 uniform vec4 place, window, soft;
-uniform float tall, ratio, pitch, shown, turned, time;
+uniform vec2 shown, pan;
+uniform float tall, ratio, pitch, turned, time;
 out vec4 color;
 
 float hash(vec2 cell) {
@@ -44,12 +45,14 @@ void main() {
   float seed = hash(middle / pitch + 0.5);
   float drift = cloud(middle / 90.0 + time * 0.12) * 0.6 + cloud(middle / 34.0 - time * 0.1) * 0.4;
   float ripe = clamp(inner * 1.75 - 0.5 * (1.0 - inner) * drift - 0.06 * seed, 0.0, 1.0);
-  ripe *= smoothstep(0.0, 1.0, shown * 2.4 - seed * 0.5 - drift * 0.6 - 0.1);
   float turn = clamp(turned * 2.0 - (spot.x * 0.55 + seed * 0.2 + drift * 0.25), 0.0, 1.0);
   float shut = smoothstep(0.0, 0.42, turn) * (1.0 - smoothstep(0.58, 1.0, turn));
   ripe *= mix(1.0, 0.3, shut);
   bool old = turn < 0.5;
-  vec2 fine = (at - place.xy) / place.zw;
+  ripe *= smoothstep(0.0, 1.0, (old ? shown.x : shown.y) * 2.4 - seed * 0.5 - drift * 0.6 - 0.1);
+  vec2 shift = vec2(0.0, old ? pan.x : pan.y);
+  vec2 fine = (at - place.xy) / place.zw + shift;
+  spot += shift;
   float level = log2(pitch * float(textureSize(before, 0).x) / place.z) - 0.3;
   vec3 mean = old ? textureLod(before, spot, level).rgb : textureLod(after, spot, level).rgb;
   vec3 sharp = old ? texture(before, fine).rgb : texture(after, fine).rgb;
@@ -72,6 +75,7 @@ const names = [
   "ratio",
   "pitch",
   "shown",
+  "pan",
   "turned",
   "time",
 ];
@@ -85,11 +89,23 @@ export interface Placement {
   pitch: number;
 }
 
+interface Side {
+  picture: string;
+  shown: number;
+  pan: number;
+}
+
+export interface Showing {
+  before: Side;
+  after: Side;
+  turned: number;
+}
+
 interface Pictures {
   ready: (picture: string) => boolean;
   film: (picture: string, video: HTMLVideoElement) => void;
   show: (
-    picture: string | undefined,
+    showing: Showing | undefined,
     placement: Placement | undefined,
     delta: number,
     now: number,
@@ -131,12 +147,7 @@ export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined 
   gl.uniform1i(at.before ?? null, 0);
   gl.uniform1i(at.after ?? null, 1);
   const textures = new Map<string, WebGLTexture | undefined>();
-  let from = "";
-  let to = "";
-  let shown = 0;
-  let turned = 1;
-  let last: Placement | undefined;
-  let begun = false;
+  const arrived = new Map<string, number>();
   const films = new Map<string, { video: HTMLVideoElement; seen: number }>();
 
   const paint = (texture: WebGLTexture, picture: TexImageSource) => {
@@ -159,24 +170,18 @@ export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined 
     textures.set(source, texture);
   };
 
-  const step = (picture: string | undefined, delta: number) => {
-    if (picture && !textures.has(picture)) {
+  const appear = ({ picture, shown }: Side, delta: number) => {
+    if (!textures.has(picture)) {
       load(picture).catch(() => undefined);
     }
-    const ready = picture !== undefined && textures.get(picture) !== undefined;
-    if (ready && !begun) {
-      begun = true;
-      shown = document.documentElement.classList.contains("carried") ? 0.999 : shown;
+    if (!textures.get(picture)) {
+      return 0;
     }
-    if (ready && (shown === 0 || from === "")) {
-      [from, to, turned] = [picture, picture, 1];
-    } else if (ready && picture !== to && turned === 1) {
-      [from, to, turned] = [to, picture, 0];
-    }
-    const pace = picture ? delta / 1700 : -delta / 900;
-    shown = still ? Number(ready) : clamp(shown + (ready || !picture ? pace : 0));
-    const hurry = picture !== undefined && picture !== to ? 3 : 1;
-    turned = still ? 1 : Math.min(1, turned + (delta / 1500) * hurry);
+    const carried = document.documentElement.classList.contains("carried");
+    const whole = still || carried || shown === 0;
+    const amount = whole ? 1 : clamp((arrived.get(picture) ?? 0) + delta / 1700);
+    arrived.set(picture, amount);
+    return amount * shown;
   };
 
   return {
@@ -184,16 +189,17 @@ export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined 
     film(picture, video) {
       films.set(picture, { video, seen: 0 });
     },
-    show(picture, placement, delta, now) {
-      step(picture, delta);
-      const film = films.get(picture ?? "");
-      const screen = textures.get(picture ?? "");
+    show(showing, placement, delta, now) {
+      const { before, after, turned } = showing ?? {};
+      const pace = before === after ? delta / 2 : delta;
+      const shown = [before, after].map((side) => (side ? appear(side, pace) : 0));
+      const film = films.get(after?.picture ?? "");
+      const screen = textures.get(after?.picture ?? "");
       if (film && screen && film.video.readyState > 1 && film.video.currentTime !== film.seen) {
         film.seen = film.video.currentTime;
         paint(screen, film.video);
       }
-      last = placement ?? last;
-      const [before, after] = [textures.get(from), textures.get(to)];
+      const old = textures.get(before?.picture ?? "") ?? screen;
       const ratio = Math.min(2, devicePixelRatio || 1);
       const { clientWidth: width, clientHeight: height } = canvas;
       const [wide, tall] = [Math.round(width * ratio), Math.round(height * ratio)];
@@ -201,25 +207,26 @@ export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined 
         [canvas.width, canvas.height] = [wide, tall];
       }
       gl.clear(gl.COLOR_BUFFER_BIT);
-      if (shown === 0 || !(before && after && last)) {
-        return picture !== undefined;
+      if (!(before && after && old && placement) || Math.max(...shown) === 0) {
+        return [before, after].some((side) => side && side.shown > 0);
       }
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, before);
+      gl.bindTexture(gl.TEXTURE_2D, old);
       gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, after);
-      gl.uniform4f(at.place ?? null, ...last.place);
-      gl.uniform4f(at.window ?? null, ...last.window);
-      gl.uniform4f(at.soft ?? null, ...last.soft);
+      gl.bindTexture(gl.TEXTURE_2D, screen ?? old);
+      gl.uniform4f(at.place ?? null, ...placement.place);
+      gl.uniform4f(at.window ?? null, ...placement.window);
+      gl.uniform4f(at.soft ?? null, ...placement.soft);
       gl.uniform1f(at.tall ?? null, canvas.height);
       gl.uniform1f(at.ratio ?? null, ratio);
-      gl.uniform1f(at.pitch ?? null, last.pitch);
-      gl.uniform1f(at.shown ?? null, shown);
-      gl.uniform1f(at.turned ?? null, turned);
+      gl.uniform1f(at.pitch ?? null, placement.pitch);
+      gl.uniform2f(at.shown ?? null, shown[0] ?? 0, shown[1] ?? 0);
+      gl.uniform2f(at.pan ?? null, before.pan, after.pan);
+      gl.uniform1f(at.turned ?? null, turned ?? 1);
       gl.uniform1f(at.time ?? null, still ? 0 : now / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      return !still || (picture !== undefined && picture !== to);
+      return !(still && old && screen);
     },
   };
 }

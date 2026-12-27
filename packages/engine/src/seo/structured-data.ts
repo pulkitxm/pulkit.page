@@ -29,8 +29,8 @@ function collectionEntries(route: string, pages: readonly ListedPage[], site: Si
 }
 
 const pageTypes: Readonly<Record<string, string>> = {
-  "/about/": "AboutPage",
-  "/contact/": "ContactPage",
+  "/about": "AboutPage",
+  "/contact": "ContactPage",
 };
 
 export function structuredData(

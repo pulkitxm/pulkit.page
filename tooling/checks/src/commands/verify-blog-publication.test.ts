@@ -6,7 +6,7 @@ import { repositoryRoot } from "@pulkit/shared/repository";
 const revision = "c".repeat(40);
 const script = join(repositoryRoot, "tooling/checks/verify-blog-publication.py");
 const index = "<!doctype html><h1>Synthetic blog</h1>";
-const galleryLink = '<a href="https://pulkit.page/claude-directory/">Experiment gallery</a>';
+const galleryLink = '<a href="https://pulkit.page/claude-directory">Experiment gallery</a>';
 const article = `${galleryLink} collects responsive interface experiments with screenshots, short recordings and source links.`;
 const retiredPaths = [
   "/assets/content/public/blogs/my-first-talk/02.webp",
@@ -50,7 +50,7 @@ async function inspect(
       if (path === "/") {
         return new Response(options.corrupt ? "different content" : index);
       }
-      if (path === "/my-first-talk/") {
+      if (path === "/my-first-talk") {
         return new Response(options.corruptArticle ? `${currentArticle}changed` : currentArticle);
       }
       if (path.startsWith("/assets/")) {
@@ -115,7 +115,7 @@ test("the matching article receipt also requires the exact current collection li
   for (const text of [
     "A synthetic article without a collection link.",
     article.replace("https://pulkit.page/", "https://example.test/"),
-    article.replace("/claude-directory/", "/different-collection/"),
+    article.replace("/claude-directory", "/different-collection"),
     galleryLink,
   ]) {
     const result = await inspect({ article: text });

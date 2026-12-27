@@ -20,8 +20,7 @@ function fixture(
   const build = join(root, "build");
   mkdirSync(bin);
   mkdirSync(build);
-  mkdirSync(join(build, "my-first-talk"));
-  writeFileSync(join(build, "my-first-talk/index.html"), "synthetic article\n");
+  writeFileSync(join(build, "my-first-talk.html"), "synthetic article\n");
   for (const name of ["index.html", "404.html", "feed.xml", "sitemap.xml"]) {
     writeFileSync(join(build, name), "synthetic content\n".repeat(5000));
   }

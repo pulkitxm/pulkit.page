@@ -1,5 +1,6 @@
 import { createPageAssets, renderRawHtml } from "@pulkit/embeds";
 import { errorMessage } from "@pulkit/shared/failures";
+import { hasTrailingSlash } from "@pulkit/shared/page-routes";
 
 export interface MarkdownNode {
   type: string;
@@ -35,8 +36,8 @@ function checkUrl(node: MarkdownNode, page: boolean, fail: Fail): void {
     fail("page images must be self-hosted under /assets/", node);
   }
   const target = url.startsWith("/") ? (url.split(/[?#]/)[0] ?? "") : "";
-  if (target && !target.endsWith("/") && !/\.[a-z0-9]+$/i.test(target)) {
-    fail("page URLs must end with /", node);
+  if (hasTrailingSlash(target) || target.endsWith(".html")) {
+    fail("page URLs must not end with / or .html", node);
   }
 }
 

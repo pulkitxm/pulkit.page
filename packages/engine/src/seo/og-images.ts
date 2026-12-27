@@ -253,11 +253,7 @@ export function cardCategory(
 }
 
 function nearestAncestor(route: string, pages: readonly ListedPage[]): ListedPage | undefined {
-  for (
-    let parent = parentRoute(route);
-    parent !== "/" && parent !== "";
-    parent = parentRoute(parent)
-  ) {
+  for (let parent = parentRoute(route); parent !== "/"; parent = parentRoute(parent)) {
     const page = pages.find((entry) => entry.route === parent);
     if (page) {
       return page;

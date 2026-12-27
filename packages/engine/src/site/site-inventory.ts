@@ -55,7 +55,7 @@ function readPages(root: string): Page[] {
     .sort((left, right) => Number(left > right) - Number(left < right))
     .map((source): Page => {
       const name = relative(content, source).replace(/\.md$/i, "");
-      const route = name === "home" || name === "index" ? "/" : `/${name.replace(/\/index$/, "")}/`;
+      const route = name === "home" || name === "index" ? "/" : `/${name.replace(/\/index$/, "")}`;
       const key = route.normalize("NFC").toLowerCase();
       if (routes.has(key)) {
         throw new Error(`Multiple Markdown sources map to ${route}`);

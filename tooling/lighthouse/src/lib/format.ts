@@ -7,7 +7,7 @@ const binaryAudits = new Set(["screenshot-thumbnails", "final-screenshot"]);
 const hiddenModes = new Set(["notApplicable", "manual", "informative", "error"]);
 
 export function slug(route: string): string {
-  return route === "/" ? "home" : route.slice(1, -1).replaceAll("/", "-");
+  return route === "/" ? "home" : route.slice(1).replaceAll("/", "-");
 }
 
 export function score(value: number | null | undefined): string {

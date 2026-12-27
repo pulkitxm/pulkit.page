@@ -89,7 +89,7 @@ function growth({ months }: Usage): Markup {
 export function aiPage(usage: Usage, builds: readonly Build[]): string {
   const stars = builds.find((build) => build.slug === "claude-directory")?.stars;
   return shell({
-    path: "/ai/",
+    path: "/ai",
     title: "How Pulkit uses AI",
     description: `${goal.billions} billion tokens, which models they went to, and what came out of it.`,
     script: "letters",
@@ -103,7 +103,7 @@ export function aiPage(usage: Usage, builds: readonly Build[]): string {
       </header>
       <section class="telling enter">
         <p>Cursor came first. It had the best feel of anything I had tried, and at the time it was also the best deal you could get. Then the AI labs began to sell subscriptions that gave you far more than you paid for, so I moved to Claude, and for a while I went back and forth between Claude and Codex, to whichever one was ahead.</p>
-        <p>Now it is Opus 5.6, the best model I have ever used. I run more and more agents next to each other, and part of the work is making that smoother: automations, MCP servers that give agents real tools, and <a href="/projects/orbweave/">a browser</a> that they can drive.</p>
+        <p>Now it is Opus 5.6, the best model I have ever used. I run more and more agents next to each other, and part of the work is making that smoother: automations, MCP servers that give agents real tools, and <a href="/projects/orbweave">a browser</a> that they can drive.</p>
       </section>
       <section class="wide-part">
         <div class="telling">
@@ -130,7 +130,7 @@ export function aiPage(usage: Usage, builds: readonly Build[]): string {
           })}
         </ul>
         <div class="telling">
-          <p>Most of it is open source. Some of it <a href="/tools/">installs with one line</a>, and the interface experiments are in the <a href="/claude-directory/">Claude directory</a>${stars && `, which has ${starred(stars)} on GitHub`}.</p>
+          <p>Most of it is open source. Some of it <a href="/tools">installs with one line</a>, and the interface experiments are in the <a href="/claude-directory">Claude directory</a>${stars && `, which has ${starred(stars)} on GitHub`}.</p>
         </div>
       </section>
     </main>

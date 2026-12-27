@@ -7,13 +7,13 @@ navigation:
   - label: Writing
     href: https://pulkit.blog/
   - label: Experience
-    href: /exp/
+    href: /exp
   - label: Projects
-    href: /projects/
+    href: /projects
   - label: Claude directory
-    href: /claude-directory/
+    href: /claude-directory
   - label: Contact
-    href: /contact/
+    href: /contact
   - label: Guestbook
-    href: /guestbook/
+    href: /guestbook
 ---

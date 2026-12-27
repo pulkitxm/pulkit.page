@@ -33,6 +33,8 @@ describe("strict content conventions", () => {
 
     ["content/about.md", page("", ["[bad](", "javascript:", "alert)\n"].join("")), "unsafe"],
     ["content/about.md", page("", "[relative](../about.md)\n"), "root-relative"],
+    ["content/about.md", page("", "[slash](/contact/#form)\n"), "must not end with /"],
+    ["content/about.md", page("", "[extension](/contact.html)\n"), "must not end with /"],
     ["content/about.md", page("", ":::list blogs limit=0\n"), "invalid"],
     ["apps/blog/content/example.md", page(), "date"],
     ["content/exp/example.md", page(), "role"],

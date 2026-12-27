@@ -16,7 +16,7 @@ function sourcePage(): Page {
     source: "content/directory.md",
     text,
     ...readPage(text),
-    route: "/directory/",
+    route: "/directory",
     index: false,
   };
 }
@@ -45,22 +45,22 @@ test("only the reviewed gallery directive enables catalog ingestion", () => {
 });
 
 test("generates only new reviewed routes and preserves unrelated portfolio pages", () => {
-  const other = { ...sourcePage(), route: "/about/", body: "About.\n" };
+  const other = { ...sourcePage(), route: "/about", body: "About.\n" };
   const pages = withDirectoryPages([sourcePage(), other], sampleProjects(49));
   expect(pages.map((page) => page.route)).toEqual([
-    "/directory/",
-    "/directory/pages/2/",
-    "/directory/pages/3/",
+    "/directory",
+    "/directory/pages/2",
+    "/directory/pages/3",
     ...Array.from(
       { length: 49 },
-      (_, index) => `/directory/experiments/hero-sections--mock-${index}/`,
+      (_, index) => `/directory/experiments/hero-sections--mock-${index}`,
     ),
-    "/about/",
+    "/about",
   ]);
-  const project = pages.find((page) => page.route.endsWith("hero-sections--mock-7/"));
+  const project = pages.find((page) => page.route.endsWith("hero-sections--mock-7"));
   expect(project?.body.trim()).toBe(":::experiment-gallery project=hero-sections--mock-7");
   expect(project?.metadata.title).toBe("Sample 7");
-  expect(pages.some((page) => page.route === "/directory/mock-7/")).toBe(false);
+  expect(pages.some((page) => page.route === "/directory/mock-7")).toBe(false);
 });
 
 test("publishes a versioned approved search index and never the legacy projects.json endpoint", () => {

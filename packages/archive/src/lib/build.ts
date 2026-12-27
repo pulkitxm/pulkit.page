@@ -10,8 +10,9 @@ import {
 import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { bundleBrowserScripts } from "@pulkit/shared/bundle";
+import { forwardingFile, forwardingPage } from "@pulkit/shared/page-routes";
 import { compileTailwind } from "@pulkit/shared/tailwind";
-import { discoverPages, renderPage } from "./pages.ts";
+import { discoverPages, notFoundSource, renderPage } from "./pages.ts";
 
 interface BuildOptions {
   root: string;
@@ -46,15 +47,28 @@ function sharedAssets(root: string): [string, string][] {
   });
 }
 
+function siteOrigin(root: string): string {
+  const file = join(root, "CNAME");
+  return (
+    process.env.SITE_URL ?? (existsSync(file) ? `https://${readFileSync(file, "utf8").trim()}` : "")
+  );
+}
+
 export async function buildSite({ root, minify, production }: BuildOptions): Promise<number> {
   const dist = join(root, "dist");
   rmSync(dist, { recursive: true, force: true });
   const pages = discoverPages(root);
+  const origin = siteOrigin(root);
   const rendered = pages.map((page) => ({ page, html: renderPage(root, page) }));
   for (const { page, html } of rendered) {
     const output = join(dist, page.output);
     mkdirSync(dirname(output), { recursive: true });
     writeFileSync(output, html);
+    if (page.route !== "/" && page.source !== notFoundSource) {
+      const forwarding = join(dist, forwardingFile(page.route));
+      mkdirSync(dirname(forwarding), { recursive: true });
+      writeFileSync(forwarding, forwardingPage(page.route, origin));
+    }
   }
   if (existsSync(join(root, "assets"))) {
     cpSync(join(root, "assets"), join(dist, "assets"), { recursive: true });

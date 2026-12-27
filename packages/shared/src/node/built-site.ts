@@ -1,4 +1,5 @@
 import { relative, sep } from "node:path";
+import { pageRoute } from "../content/page-routes.ts";
 import { walkFiles } from "./files.ts";
 
 export const developmentOutput = /^dev-[0-9]+$/;
@@ -20,7 +21,7 @@ export function builtRoutes(root: string): string[] {
     (entry) =>
       entry.isDirectory() && (entry.name === "assets" || developmentOutput.test(entry.name)),
   )
-    .map((file) => `/${relative(root, file).split(sep).join("/")}`)
-    .filter((file) => file.endsWith("/index.html"))
-    .map((file) => file.slice(0, -"index.html".length));
+    .map((file) => relative(root, file).split(sep).join("/"))
+    .filter((file) => file.endsWith(".html") && !file.endsWith("/index.html"))
+    .map(pageRoute);
 }

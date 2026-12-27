@@ -90,7 +90,7 @@ test.each(["\n", "\r\n", "\r"])(
 
 test("Markdown copies include messages and submission links instead of the directive", () => {
   const markdown = renderMarkdown(
-    { route: "/guestbook/", metadata: { title: "Guestbook" }, body: ":::guestbook\n" },
+    { route: "/guestbook", metadata: { title: "Guestbook" }, body: ":::guestbook\n" },
     [],
     site,
   );

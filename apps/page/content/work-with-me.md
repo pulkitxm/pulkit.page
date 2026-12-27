@@ -6,7 +6,7 @@ description: Websites, full-stack products, mobile apps, and performance work, w
 
 I build websites, web apps, and mobile apps end to end: scope, design, build, launch. One person accountable for the whole thing.
 
-Taking on new projects right now. [Book a call](https://cal.com/pulkitxm) or [tell me what you're building](/contact/).
+Taking on new projects right now. [Book a call](https://cal.com/pulkitxm) or [tell me what you're building](/contact).
 
 :::embed stat-row
 {"stats":[{"value":"50+","label":"Technical blogs"},{"value":"90+","label":"Public repos"},{"value":"62 bil.","label":"AI tokens to date"}]}
@@ -33,7 +33,7 @@ I also take on design by itself, from wireframes to a component library and a cl
 
 ## Shipped in public
 
-You can look at my work before you talk to me. Start with the [Claude directory](/claude-directory/), my library of more than 140 interface experiments. Each one has a recording, a live preview and its full source, and the project has [700+ stars on GitHub](https://github.com/pulkitxm/claude-directory/stargazers). If you want to know what your site could look like, pick the ones you like and send them to me.
+You can look at my work before you talk to me. Start with the [Claude directory](/claude-directory), my library of more than 140 interface experiments. Each one has a recording, a live preview and its full source, and the project has [700+ stars on GitHub](https://github.com/pulkitxm/claude-directory/stargazers). If you want to know what your site could look like, pick the ones you like and send them to me.
 
 :::embed blog-gallery
 {"label":"Claude directory","images":[{"src":"/assets/project-previews/3d-games--sidi-bou-said-3d-walk/poster.webp","width":1280,"height":800,"alt":"Sidi Bou Said 3D Walk, a hillside town you can walk through."},{"src":"/assets/project-previews/landing-pages--obsidian-meridian-h85/poster.webp","width":1280,"height":800,"alt":"Obsidian Meridian, a landing page experiment."},{"src":"/assets/project-previews/hero-sections--prisma-noir-h52/poster.webp","width":1280,"height":800,"alt":"Prisma Noir, a hero section experiment."},{"src":"/assets/project-previews/landing-pages--concrete-bazaar-h87/poster.webp","width":1280,"height":800,"alt":"Concrete Bazaar, a landing page experiment."},{"src":"/assets/project-previews/landing-pages--lantern-broth-midnight-ramen-h8/poster.webp","width":1280,"height":800,"alt":"Lantern Broth Midnight Ramen, a landing page experiment."},{"src":"/assets/project-previews/components-ui--terminal-cli-control-deck/poster.webp","width":1280,"height":800,"alt":"Terminal CLI Control Deck, an interface component."}]}
@@ -84,7 +84,7 @@ A landing page is usually one to two weeks, a full website two to four, a larger
 <details>
 <summary>Can you work on something that already exists?</summary>
 
-Yes, and plenty of the work is exactly that: redesigns, performance, bug fixes, new features, search. We audit what you have and agree on what's worth changing. My [past work](/exp/) is mostly this.
+Yes, and plenty of the work is exactly that: redesigns, performance, bug fixes, new features, search. We audit what you have and agree on what's worth changing. My [past work](/exp) is mostly this.
 
 </details>
 
@@ -118,6 +118,6 @@ A [thirty minute call](https://cal.com/pulkitxm), free. We go through the projec
 
 Tell me what you're building and what it needs to do. If it's a fit, you'll have a proposal within a couple of days.
 
-[Book a call](https://cal.com/pulkitxm) · [Send me a message](/contact/)
+[Book a call](https://cal.com/pulkitxm) · [Send me a message](/contact)
 
-If you'd rather look around first, there's my [experience](/exp/) and my [projects](/projects/).
+If you'd rather look around first, there's my [experience](/exp) and my [projects](/projects).

@@ -50,5 +50,5 @@ export function llmsText(pages: readonly ListedPage[], site: Site): string {
       : "",
   ];
   const origin = site.url;
-  return `# ${site.brand}\n\n> ${site.description}\n\nEvery page on ${new URL(origin).host} is also published as Markdown: add \`.md\` to the page path, for example ${origin}/some-page.md for ${origin}/some-page/. The homepage is ${origin}/index.md. The links below point at those Markdown versions.\n\n${sections.filter(Boolean).join("\n\n")}\n`;
+  return `# ${site.brand}\n\n> ${site.description}\n\nEvery page on ${new URL(origin).host} is also published as Markdown: add \`.md\` to the page path, for example ${origin}/some-page.md for ${origin}/some-page. The homepage is ${origin}/index.md. The links below point at those Markdown versions.\n\n${sections.filter(Boolean).join("\n\n")}\n`;
 }

@@ -7,7 +7,7 @@ function goToSchedule(): void {
   for (const button of document.querySelectorAll<HTMLElement>("[data-go-schedule]")) {
     button.addEventListener("click", () => {
       sessionStorage.setItem("contact-tab", "schedule");
-      globalThis.location.href = "/contact/";
+      globalThis.location.href = "/contact";
     });
   }
 }

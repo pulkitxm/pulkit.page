@@ -26,7 +26,7 @@
       "title": "Experience",
       "description": "Navigate to Experience",
       "category": "Page",
-      "url": "/exp/",
+      "url": "/exp",
       "icon": "briefcase",
       "possibleQueries": ["experience", "work", "jobs", "career"]
     },
@@ -44,7 +44,7 @@
       "title": "Components",
       "description": "Navigate to Components",
       "category": "Page",
-      "url": "/components/",
+      "url": "/components",
       "icon": "puzzle",
       "possibleQueries": ["components", "ui", "registry", "copy", "install"]
     },
@@ -53,7 +53,7 @@
       "title": "Claude Directory",
       "description": "Navigate to Claude Directory",
       "category": "Page",
-      "url": "/claude-directory/",
+      "url": "/claude-directory",
       "icon": "house"
     },
     {
@@ -61,7 +61,7 @@
       "title": "Designs",
       "description": "Navigate to Designs",
       "category": "Page",
-      "url": "/designs/",
+      "url": "/designs",
       "icon": "palette",
       "possibleQueries": ["designs", "ui", "portfolio"]
     },
@@ -70,7 +70,7 @@
       "title": "Services",
       "description": "Navigate to Services",
       "category": "Page",
-      "url": "/work-with-me/",
+      "url": "/work-with-me",
       "icon": "house"
     },
     {
@@ -78,7 +78,7 @@
       "title": "Showcase",
       "description": "Navigate to Showcase",
       "category": "Page",
-      "url": "/showcase/",
+      "url": "/showcase",
       "icon": "house"
     },
     {
@@ -94,7 +94,7 @@
       "title": "About",
       "description": "Learn more about me",
       "category": "Page",
-      "url": "/about/",
+      "url": "/about",
       "possibleQueries": ["about", "bio", "profile", "info"],
       "icon": "user"
     },
@@ -103,7 +103,7 @@
       "title": "Guestbook",
       "description": "Sign my guestbook",
       "category": "Page",
-      "url": "/guestbook/",
+      "url": "/guestbook",
       "possibleQueries": ["guestbook", "sign", "message", "guest"],
       "icon": "user"
     },
@@ -112,7 +112,7 @@
       "title": "GitHub Followers",
       "description": "View my GitHub followers",
       "category": "Page",
-      "url": "/gh-followers/",
+      "url": "/gh-followers",
       "possibleQueries": ["followers", "github followers", "following"],
       "icon": "users"
     },
@@ -130,7 +130,7 @@
       "title": "My Gears",
       "description": "Hardware and software I use daily",
       "category": "Page",
-      "url": "/gears/",
+      "url": "/gears",
       "possibleQueries": ["gears", "setup", "tools", "hardware", "software", "stack"],
       "icon": "cpu"
     },
@@ -139,7 +139,7 @@
       "title": "Send Message",
       "description": "Send me a message",
       "category": "Contact",
-      "url": "/contact/",
+      "url": "/contact",
       "contactTab": "message",
       "icon": "mail",
       "possibleQueries": ["send message", "contact", "email", "reach out", "message"]
@@ -149,7 +149,7 @@
       "title": "Schedule Meeting",
       "description": "Schedule a meeting with me",
       "category": "Contact",
-      "url": "/contact/",
+      "url": "/contact",
       "contactTab": "schedule",
       "icon": "calendar",
       "possibleQueries": ["schedule", "call", "meeting", "book", "appointment"]
@@ -2245,7 +2245,7 @@
       "title": "MagicAPI",
       "description": "After completing my internship at API.market, I was offered a full-time position as a Software Engineer. Working on improving api marketplace and adding new features to the marketplace.",
       "category": "Experience",
-      "url": "/exp/magicapi/",
+      "url": "/exp/magicapi",
       "icon": "briefcase",
       "possibleQueries": ["magicapi", "software", "engineer", "api.market", "api", "marketplace"]
     },
@@ -2254,7 +2254,7 @@
       "title": "CrowdVolt (YC W24)",
       "description": "Worked at CrowdVolt as a Software Engineer, responsible for maintaining the web application, implementing new features, and improving the existing codebase. Grateful for the experience and the opportunity to learn and grow with the team.",
       "category": "Experience",
-      "url": "/exp/crowdvolt/",
+      "url": "/exp/crowdvolt",
       "icon": "briefcase",
       "possibleQueries": [
         "crowdvolt",
@@ -2272,7 +2272,7 @@
       "title": "DatawaveLabs",
       "description": "My work at Datawave Labs involved developing and integrating various systems and tools to enhance the platform's functionality and user experience. I focused on authentication, cloud integration, infrastructure automation, real-time notifications, client and server development, and DevOps practices.",
       "category": "Experience",
-      "url": "/exp/datawavelabs/",
+      "url": "/exp/datawavelabs",
       "icon": "briefcase",
       "possibleQueries": [
         "datawavelabs",
@@ -2289,7 +2289,7 @@
       "title": "Deviators",
       "description": "I am responsible for managing and organizing various events, workshops, and contests for the college students. I also help students in their technical and non-technical queries and guide them in their career path.",
       "category": "Experience",
-      "url": "/exp/deviators/",
+      "url": "/exp/deviators",
       "icon": "briefcase",
       "possibleQueries": ["deviators", "chairperson", "club", "college"]
     },
@@ -2298,7 +2298,7 @@
       "title": "GeeksforGeeks",
       "description": "I was responsible for managing and organizing various events, workshops, and contests for the college students. I also help students in their technical and non-technical queries and guide them in their career path.",
       "category": "Experience",
-      "url": "/exp/geeksforgeeks/",
+      "url": "/exp/geeksforgeeks",
       "icon": "briefcase",
       "possibleQueries": ["geeksforgeeks", "campus", "mantri", "gfg", "geeks", "campus mantri"]
     },
@@ -2307,7 +2307,7 @@
       "title": "Animated Underline",
       "description": "Animated underline that tracks hover/active state and slides beneath nav items. Add data-link-index to list items for correct positioning.",
       "category": "Component",
-      "url": "/components/animated-underline/",
+      "url": "/components/animated-underline",
       "icon": "puzzle",
       "possibleQueries": [
         "animated underline",
@@ -2348,7 +2348,7 @@
       "title": "Aurora Background",
       "description": "Living aurora background with multiple variants. Sunset, ocean, forest, lavender, ember, ice.",
       "category": "Component",
-      "url": "/components/aurora-background/",
+      "url": "/components/aurora-background",
       "icon": "puzzle",
       "possibleQueries": [
         "aurora",
@@ -2374,7 +2374,7 @@
       "title": "Cursor Spotlight",
       "description": "Cursor spotlight effect. Dimmed background with bright radial gradient following cursor.",
       "category": "Component",
-      "url": "/components/cursor-spotlight/",
+      "url": "/components/cursor-spotlight",
       "icon": "puzzle",
       "possibleQueries": [
         "cursor",
@@ -2396,7 +2396,7 @@
       "title": "Fluid Cursor Trail",
       "description": "Canvas particle trail that follows the cursor. Fixed overlay, customizable color, physics, and particle count.",
       "category": "Component",
-      "url": "/components/fluid-cursor-trail/",
+      "url": "/components/fluid-cursor-trail",
       "icon": "puzzle",
       "possibleQueries": [
         "cursor trail",
@@ -2426,7 +2426,7 @@
       "title": "Gravity Scroll Cards",
       "description": "Cards that stack and unstack with scroll. Gravity-style depth effect.",
       "category": "Component",
-      "url": "/components/gravity-scroll-cards/",
+      "url": "/components/gravity-scroll-cards",
       "icon": "puzzle",
       "possibleQueries": [
         "gravity",
@@ -2450,7 +2450,7 @@
       "title": "Handwriting SVG",
       "description": "SVG path that draws itself on mount. Pass path for custom shapes or text to render handwriting.",
       "category": "Component",
-      "url": "/components/handwriting-svg/",
+      "url": "/components/handwriting-svg",
       "icon": "puzzle",
       "possibleQueries": [
         "handwriting",
@@ -2478,7 +2478,7 @@
       "title": "Horizontal Scroll Gallery",
       "description": "Pinned section where vertical scroll drives horizontal gallery position. Same pattern as Scroll-Linked Video Scrubber.",
       "category": "Component",
-      "url": "/components/horizontal-scroll-gallery/",
+      "url": "/components/horizontal-scroll-gallery",
       "icon": "puzzle",
       "possibleQueries": [
         "horizontal scroll",
@@ -2507,7 +2507,7 @@
       "title": "Infinite Circular Scroll",
       "description": "Vertical list of cards with infinite scroll. Scroll past the last to wrap to the first.",
       "category": "Component",
-      "url": "/components/infinite-circular-scroll/",
+      "url": "/components/infinite-circular-scroll",
       "icon": "puzzle",
       "possibleQueries": [
         "infinite scroll",
@@ -2534,7 +2534,7 @@
       "title": "Line Draw SVG",
       "description": "SVG path that draws itself on scroll, hover, or mount. Presets: diamond, circle, star, heart, arrow.",
       "category": "Component",
-      "url": "/components/line-draw-svg/",
+      "url": "/components/line-draw-svg",
       "icon": "puzzle",
       "possibleQueries": [
         "line draw",
@@ -2567,7 +2567,7 @@
       "title": "LQIP Image",
       "description": "Image component with Low Quality Image Placeholder (LQIP). Shows a blurred placeholder that fades into the full image on load.",
       "category": "Component",
-      "url": "/components/lqip-image/",
+      "url": "/components/lqip-image",
       "icon": "puzzle",
       "possibleQueries": [
         "lqip",
@@ -2605,7 +2605,7 @@
       "title": "Lonely Tab Title",
       "description": "Changes the page title to a custom message when the user switches away from the tab. Uses the Page Visibility API.",
       "category": "Component",
-      "url": "/components/lonely-tab-title/",
+      "url": "/components/lonely-tab-title",
       "icon": "puzzle",
       "possibleQueries": [
         "tab",
@@ -2634,7 +2634,7 @@
       "title": "Magnetic Cursor Dock",
       "description": "macOS-style dock with magnetic cursor effect. Items scale and lift as cursor approaches.",
       "category": "Component",
-      "url": "/components/magnetic-cursor-dock/",
+      "url": "/components/magnetic-cursor-dock",
       "icon": "puzzle",
       "possibleQueries": [
         "magnetic dock",
@@ -2660,7 +2660,7 @@
       "title": "Network Image",
       "description": "Image component that adapts quality and loading strategy in real-time based on connection speed using the Network Information API.",
       "category": "Component",
-      "url": "/components/network-image/",
+      "url": "/components/network-image",
       "icon": "puzzle",
       "possibleQueries": [
         "network responsive image",
@@ -2710,7 +2710,7 @@
       "title": "Number Counter",
       "description": "Animated number counter that counts from 0 to target. Tabular nums prevent layout shift, smooth ease-out-expo easing, respects reduced motion.",
       "category": "Component",
-      "url": "/components/number-counter/",
+      "url": "/components/number-counter",
       "icon": "puzzle",
       "possibleQueries": [
         "number",
@@ -2745,7 +2745,7 @@
       "title": "Not Found Page",
       "description": "Animated 404 page with subtle icon motion and reduced-motion support.",
       "category": "Component",
-      "url": "/components/not-found-page/",
+      "url": "/components/not-found-page",
       "icon": "puzzle",
       "possibleQueries": [
         "404",
@@ -2772,7 +2772,7 @@
       "title": "Parallax Image",
       "description": "Scroll-linked parallax effect for images or content. Moves children on scroll for depth.",
       "category": "Component",
-      "url": "/components/parallax-image/",
+      "url": "/components/parallax-image",
       "icon": "puzzle",
       "possibleQueries": [
         "parallax",
@@ -2800,7 +2800,7 @@
       "title": "Party Popper",
       "description": "Confetti celebration effect on click. Wraps any trigger element and fires particles on interaction.",
       "category": "Component",
-      "url": "/components/party-popper/",
+      "url": "/components/party-popper",
       "icon": "puzzle",
       "possibleQueries": [
         "confetti",
@@ -2830,7 +2830,7 @@
       "title": "Resizable Panels",
       "description": "Drag-resizable panels for dashboards, IDEs, and editors. Nest groups for complex layouts like sidebar | editor/terminal.",
       "category": "Component",
-      "url": "/components/resizable-panels/",
+      "url": "/components/resizable-panels",
       "icon": "puzzle",
       "possibleQueries": [
         "resizable",
@@ -2863,7 +2863,7 @@
       "title": "Scroll-Linked Video Scrubber",
       "description": "Sticky video that scrubs forward/backward as you scroll. Uses a tall wrapper and position: sticky  -  no scroll hijacking.",
       "category": "Component",
-      "url": "/components/scroll-linked-video-scrubber/",
+      "url": "/components/scroll-linked-video-scrubber",
       "icon": "puzzle",
       "possibleQueries": [
         "video scrubber",
@@ -2896,7 +2896,7 @@
       "title": "Scroll Progress",
       "description": "Fixed bar at the top that scales horizontally with scroll progress. Uses Framer Motion for smooth updates.",
       "category": "Component",
-      "url": "/components/scroll-progress/",
+      "url": "/components/scroll-progress",
       "icon": "puzzle",
       "possibleQueries": [
         "scroll progress",
@@ -2929,7 +2929,7 @@
       "title": "Slide In Text",
       "description": "Animates text sliding in from the left with a fade when it enters the viewport.",
       "category": "Component",
-      "url": "/components/slide-in-text/",
+      "url": "/components/slide-in-text",
       "icon": "puzzle",
       "possibleQueries": [
         "slide in text animation",
@@ -2979,7 +2979,7 @@
       "title": "Stagger Reveal Grid",
       "description": "Grid that reveals items with wave-like stagger on scroll. Configurable columns and timing.",
       "category": "Component",
-      "url": "/components/stagger-reveal-grid/",
+      "url": "/components/stagger-reveal-grid",
       "icon": "puzzle",
       "possibleQueries": [
         "stagger",
@@ -3006,7 +3006,7 @@
       "title": "Swap Button",
       "description": "Shadcn button that swaps two labels (and optional icons) with a crossfade, with no width jump. Drop-in on top of Button.",
       "category": "Component",
-      "url": "/components/swap-button/",
+      "url": "/components/swap-button",
       "icon": "puzzle",
       "possibleQueries": [
         "swap button",
@@ -3040,7 +3040,7 @@
       "title": "SVG Morph Button",
       "description": "Button with SVG path morph animation. Supports custom paths for idle, hover, loading, success.",
       "category": "Component",
-      "url": "/components/svg-morph-button/",
+      "url": "/components/svg-morph-button",
       "icon": "puzzle",
       "possibleQueries": [
         "svg morph",
@@ -3069,7 +3069,7 @@
       "title": "SVG Particle",
       "description": "Three.js particle field from SVG source. Pass icon components from lucide-react, react-icons, Heroicons, Tabler, Phosphor, or any <svg /> - works out of the box. Particles react to the cursor and spring home.",
       "category": "Component",
-      "url": "/components/svg-particle/",
+      "url": "/components/svg-particle",
       "icon": "puzzle",
       "possibleQueries": [
         "three.js",
@@ -3113,7 +3113,7 @@
       "title": "Tabs",
       "description": "Accessible tabs with icon support, sliding indicator, and optional content panels. Keyboard navigable.",
       "category": "Component",
-      "url": "/components/tabs/",
+      "url": "/components/tabs",
       "icon": "puzzle",
       "possibleQueries": [
         "tabs",
@@ -3140,7 +3140,7 @@
       "title": "Text Scramble",
       "description": "Text that decrypts character by character with a scramble effect. Trigger on scroll, hover, or mount.",
       "category": "Component",
-      "url": "/components/text-scramble/",
+      "url": "/components/text-scramble",
       "icon": "puzzle",
       "possibleQueries": [
         "text scramble",
@@ -3169,7 +3169,7 @@
       "title": "Theme Toggle",
       "description": "Accessible dark mode toggle with View Transitions API support. Icon, icon-label, or dual-tab variants.",
       "category": "Component",
-      "url": "/components/theme-toggle/",
+      "url": "/components/theme-toggle",
       "icon": "puzzle",
       "possibleQueries": [
         "dark mode toggle",
@@ -3210,7 +3210,7 @@
       "title": "Tilt Card Glare",
       "description": "3D card with tilt and holographic glare effect that follows the cursor.",
       "category": "Component",
-      "url": "/components/tilt-card-glare/",
+      "url": "/components/tilt-card-glare",
       "icon": "puzzle",
       "possibleQueries": [
         "tilt card",
@@ -3236,7 +3236,7 @@
       "title": "Typewriter",
       "description": "Typewriter effect that cycles through phrases with variable typing speed and blinking cursor. Pauses when out of viewport.",
       "category": "Component",
-      "url": "/components/typewriter/",
+      "url": "/components/typewriter",
       "icon": "puzzle",
       "possibleQueries": [
         "typewriter",

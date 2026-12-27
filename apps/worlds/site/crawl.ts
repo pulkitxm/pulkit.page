@@ -1,4 +1,5 @@
 import { escapeXml } from "@pulkit/shared/html";
+import { forwardingFile, forwardingPage } from "@pulkit/shared/page-routes";
 import { type Build, directoryPath, isExperiment } from "./builds.ts";
 import { origin } from "./lib/origin.ts";
 import type { Entry } from "./library.ts";
@@ -19,7 +20,7 @@ interface Listed {
   description: string;
 }
 
-const retiredPages = [2, 3, 4, 5, 6, 7].map((page) => `${directoryPath}pages/${page}/`);
+const retiredPages = [2, 3, 4, 5, 6, 7].map((page) => `${directoryPath}/pages/${page}`);
 
 function sitemap(paths: readonly string[], dates: ReadonlyMap<string, string>): string {
   const rows = paths.map((path) => {
@@ -54,24 +55,8 @@ ${entries.join("\n")}
 `;
 }
 
-function redirect(to: string): string {
-  return `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>This page has moved</title>
-    <link rel="canonical" href="${origin}${to}" />
-    <meta http-equiv="refresh" content="0; url=${to}" />
-  </head>
-  <body>
-    <main><h1>This page has moved</h1><p><a href="${to}">Open the new page</a></p></main>
-  </body>
-</html>
-`;
-}
-
 export function markdownOf(path: string): string {
-  return path === "/" ? "/index.md" : `${path.slice(0, -1)}.md`;
+  return path === "/" ? "/index.md" : `${path}.md`;
 }
 
 function list(title: string, entries: readonly Listed[], address = markdownOf): string {
@@ -141,8 +126,8 @@ export function crawlerFiles(paths: readonly string[], library: Library): [strin
       ({ path, text }): [string, string] => [markdownOf(path).slice(1), text],
     ),
     ...retiredPages.map((path): [string, string] => [
-      `${path.slice(1)}index.html`,
-      redirect(directoryPath),
+      forwardingFile(path),
+      forwardingPage(directoryPath, origin),
     ]),
   ];
 }

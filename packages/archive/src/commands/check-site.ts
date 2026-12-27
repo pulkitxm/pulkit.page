@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import process from "node:process";
 import { reportFailures } from "@pulkit/shared/failures";
@@ -21,7 +21,11 @@ function localTarget(file: string, reference: string): string | undefined {
   }
   const base = path.startsWith("/") ? dist : join(file, "..");
   const target = join(base, path);
-  return path.endsWith("/") ? join(target, "index.html") : target;
+  return path === "/" ? join(target, "index.html") : target;
+}
+
+function isFile(path: string): boolean {
+  return existsSync(path) && statSync(path).isFile();
 }
 
 function references(file: string, text: string): string[] {
@@ -45,7 +49,9 @@ for (const file of files) {
   const text = readFileSync(file, "utf8");
   for (const reference of references(file, text)) {
     const target = localTarget(file, reference);
-    if (target && !(existsSync(target) || existsSync(join(target, "index.html")))) {
+    if (target?.endsWith("/")) {
+      failures.push(`${relative(dist, file)}: link has a trailing slash ${reference}`);
+    } else if (target && !(existsSync(`${target}.html`) || isFile(target))) {
       failures.push(`${relative(dist, file)}: missing local reference ${reference}`);
     }
   }

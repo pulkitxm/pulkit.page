@@ -35,7 +35,7 @@ export function writingPage(posts: readonly Post[], series: readonly Series[], c
   const shown = current ? inSeries(current) : posts;
   const [newest] = shown;
   return shell({
-    path: current?.path ?? "/writing/",
+    path: current?.path ?? "/writing",
     title: current ? `${current.title} by Pulkit` : "Writing by Pulkit",
     description:
       current?.description ??
@@ -47,7 +47,7 @@ export function writingPage(posts: readonly Post[], series: readonly Series[], c
         current?.description ??
         "What I learned while building things, from system design to the way a button should move.",
       content: html`<nav class="chips" aria-label="Series">
-          <a href="/writing/"${!current && raw(' aria-current="page"')}><span>All</span><small>${rounded(posts.length)}</small></a>
+          <a href="/writing"${!current && raw(' aria-current="page"')}><span>All</span><small>${rounded(posts.length)}</small></a>
           ${series.map((entry) => html`<a href="${entry.path}"${entry === current && raw(' aria-current="page"')}><span>${entry.title}</span><small>${rounded(inSeries(entry).length)}</small></a>`)}
         </nav>
         ${newest && lead(newest)}
@@ -83,7 +83,7 @@ export function postPage(post: Post, posts: readonly Post[]): string {
     head: `<link rel="stylesheet" href="/writing.css" />${post.head}`,
     body: frame({
       title: post.title,
-      intro: html`<a href="${post.series?.path ?? "/writing/"}">${post.series?.title ?? "Writing"}</a>
+      intro: html`<a href="${post.series?.path ?? "/writing"}">${post.series?.title ?? "Writing"}</a>
           <time datetime="${post.date}">${longDay.format(new Date(post.date))}</time>
           <span>${post.minutes} min read</span>`,
       rail: readingRail({
@@ -96,7 +96,7 @@ export function postPage(post: Post, posts: readonly Post[]): string {
         <nav class="steps" aria-label="More posts">
           ${older && html`<a class="previous" href="${older.path}" rel="prev"><span>Older</span><strong>${older.title}</strong></a>`}
           ${newer && html`<a class="next" href="${newer.path}" rel="next"><span>Newer</span><strong>${newer.title}</strong></a>`}
-          ${!(older || newer) && html`<a class="next" href="/writing/"><span>Back to</span><strong>All posts</strong></a>`}
+          ${!(older || newer) && html`<a class="next" href="/writing"><span>Back to</span><strong>All posts</strong></a>`}
         </nav>`,
     }),
   });

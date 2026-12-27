@@ -63,8 +63,8 @@ export function homePage(
           <div class="intro enter">
             <p class="makes">I build ${makes.map((name, index) => html`<s${raw(` style="--at: ${index}"`)}>${name}</s>${index < makes.length - 1 && ", "}`)} <strong>(anything that excites me)</strong></p>
             <div class="keys">
-              <a class="key dark" href="/projects/">See ${rounded(builds.length)} projects</a>
-              <a class="key" href="/writing/">Read the posts</a>
+              <a class="key dark" href="/projects">See ${rounded(builds.length)} projects</a>
+              <a class="key" href="/writing">Read the posts</a>
             </div>
           </div>
         </div>
@@ -102,7 +102,7 @@ export function homePage(
               <h2>${goal.billions} billion tokens</h2>
               <p>My total with AI agents by the end of 2026.</p>
             </div>
-            <div class="keys"><a class="key dark" href="/ai/">See where they went</a></div>
+            <div class="keys"><a class="key dark" href="/ai">See where they went</a></div>
           </div>
         </div>
       </section>
@@ -110,7 +110,7 @@ export function homePage(
         <div class="pin">
           <div class="heading">
             <h2>Latest writing</h2>
-            <a class="key" href="/writing/">All ${rounded(posts.length)} posts</a>
+            <a class="key" href="/writing">All ${rounded(posts.length)} posts</a>
           </div>
           ${postRows(posts.slice(0, 5), true)}
         </div>

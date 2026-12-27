@@ -32,7 +32,7 @@ function headOf(entry: Entry): string {
 
 export function experiencePage(entries: readonly Entry[]): string {
   return shell({
-    path: "/exp/",
+    path: "/exp",
     markdown: true,
     title: "Where Pulkit has worked",
     description: "Teams Pulkit has worked with, and what he built for each of them.",
@@ -40,7 +40,7 @@ export function experiencePage(entries: readonly Entry[]): string {
     body: frame({
       title: "Experience",
       intro: "The teams I have worked with, newest first.",
-      actions: html`<a class="key dark" href="/work-with-me/">Work with me</a><a class="key" href="/resume/">Résumé</a>`,
+      actions: html`<a class="key dark" href="/work-with-me">Work with me</a><a class="key" href="/resume">Résumé</a>`,
       content: html`<ol class="jobs">
           ${entries.map(
             (entry) => html`<li><a href="${entry.path}">
@@ -54,14 +54,14 @@ export function experiencePage(entries: readonly Entry[]): string {
           </a></li>`,
           )}
         </ol>
-        ${pageSteps("/exp/")}`,
+        ${pageSteps("/exp")}`,
     }),
   });
 }
 
 export function eventsPage(entries: readonly Entry[]): string {
   return shell({
-    path: "/events/",
+    path: "/events",
     markdown: true,
     title: "Events with Pulkit",
     description: "Hackathons, contests, talks and meetups that Pulkit has been to or organised.",
@@ -78,7 +78,7 @@ export function eventsPage(entries: readonly Entry[]): string {
           </a></li>`,
           )}
         </ul>
-        ${pageSteps("/events/")}`,
+        ${pageSteps("/events")}`,
     }),
   });
 }
@@ -108,7 +108,7 @@ export function jobPage(entry: Entry, entries: readonly Entry[]): string {
       <dl class="facts enter">
         ${fact("When", entry.period)}
         ${fact("Elsewhere", profiles.length > 0 && html`${profiles.map((link) => html`<a href="${link}" target="_blank" rel="noopener">${profileName(link)}</a> `)}`)}
-        ${fact("More", html`<a href="/exp/">All experience</a>`)}
+        ${fact("More", html`<a href="/exp">All experience</a>`)}
       </dl>
       <div class="reading railed">
         <aside class="rail enter">${readingRail({
@@ -136,18 +136,18 @@ function profileName(link: string): string {
 const firstParagraph = /^\s*<p[^>]*>([\s\S]*?)<\/p>/;
 
 const actions: Readonly<Record<string, Markup>> = {
-  "/work-with-me/": html`<a class="key dark" href="https://cal.com/pulkitxm" target="_blank" rel="noopener">Book a call</a><a class="key" href="mailto:me@pulkit.page">Email me</a>`,
-  "/resume/": html`<a class="key dark" href="${resume.file}" download>Download the PDF</a><a class="key" href="/exp/">Experience</a>`,
+  "/work-with-me": html`<a class="key dark" href="https://cal.com/pulkitxm" target="_blank" rel="noopener">Book a call</a><a class="key" href="mailto:me@pulkit.page">Email me</a>`,
+  "/resume": html`<a class="key dark" href="${resume.file}" download>Download the PDF</a><a class="key" href="/exp">Experience</a>`,
 };
 
 const pictures: Readonly<Record<string, string>> = {
-  "/work-with-me/": "/assets/builds/claude-directory.webp",
-  "/designs/": "/assets/content/designs/v4.webp",
+  "/work-with-me": "/assets/builds/claude-directory.webp",
+  "/designs": "/assets/content/designs/v4.webp",
 };
 
 export function documentPage(entry: Entry): string {
   const first = firstParagraph.exec(entry.body)?.[1];
-  const sheet = entry.path === "/resume/";
+  const sheet = entry.path === "/resume";
   return shell({
     path: entry.path,
     title: `${entry.title.replace(/\.$/, "")}, Pulkit`,
@@ -169,7 +169,7 @@ export function documentPage(entry: Entry): string {
           ? html`<a class="sheet enter" href="${resume.file}" aria-label="Open the résumé as a PDF"><img src="${resume.picture}" width="${resume.width}" height="${resume.height}" alt="The résumé, one page" fetchpriority="high" /></a>`
           : article(
               { ...entry, body: entry.body.replace(firstParagraph, "") },
-              `enter ${entry.path.slice(1, -1)}`,
+              `enter ${entry.path.slice(1)}`,
             )
       }
       ${pageSteps(entry.path)}

@@ -59,7 +59,7 @@ claude-directory-ppt:
 claude-directory:
   tagline: A library of UI experiments built with AI
   repo: pulkitxm/claude-directory
-  site: https://pulkit.page/claude-directory/
+  site: https://pulkit.page/claude-directory
   cover: kept
   kind: site
   started: 2026-06-10

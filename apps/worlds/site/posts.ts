@@ -42,7 +42,7 @@ export function blogLinks(body: string): string {
   return body
     .replace(
       / href="https:\/\/pulkit\.blog(\/[^"]*)?"/g,
-      (_, route = "/") => ` href="/writing${route}"`,
+      (_, route = "") => ` href="/writing${route === "/" ? "" : route}"`,
     )
     .replaceAll(' href="https://pulkit.page/', ' href="/');
 }
@@ -50,7 +50,7 @@ export function blogLinks(body: string): string {
 function localLinks(body: string, routes: ReadonlySet<string>): string {
   return blogLinks(
     body.replace(/ href="(\/[^"#]*)(#[^"]*)?"/g, (whole, route: string, hash = "") =>
-      routes.has(route) ? ` href="/writing${route}${hash}"` : whole,
+      routes.has(route) ? ` href="/writing${route === "/" ? "" : route}${hash}"` : whole,
     ),
   );
 }
@@ -76,7 +76,7 @@ export async function readPosts(): Promise<{ posts: Post[]; series: Series[] }> 
       }
       const rendered = await renderPage(page, inventory, cache);
       const body = joinShortSections(localLinks(rendered.body, routes));
-      const group = series.find((entry) => `/writing${page.route}`.startsWith(entry.path));
+      const group = series.find((entry) => `/writing${page.route}`.startsWith(`${entry.path}/`));
       posts.push({
         path: `/writing${page.route}`,
         original: `https://pulkit.blog${page.route}`,

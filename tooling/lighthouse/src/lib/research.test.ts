@@ -31,7 +31,7 @@ function sections(audits: AuditResult[], score = 1): SiteSection[] {
       origin: "https://example.test",
       results: [
         {
-          route: "/example/",
+          route: "/example",
           runs: [
             {
               formFactor: "mobile",

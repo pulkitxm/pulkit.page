@@ -7,19 +7,19 @@ import { renderMarkdown } from "./markdown-export.ts";
 const site: Site = {
   brand: "Example",
   description: "An example site.",
-  articles: "/blogs/",
+  articles: "/blogs",
   navigation: [
-    { label: "About", href: "/about/" },
+    { label: "About", href: "/about" },
     { label: "Notes", href: "https://notes.example.org/" },
   ],
   url: "https://example.com",
 };
 const pages: ListedPage[] = [
   { route: "/", index: false, metadata: { title: "Example", description: "Home page." } },
-  { route: "/about/", index: false, metadata: { title: "About", description: "About me." } },
-  { route: "/blogs/", index: true, metadata: { title: "Writing", description: "All posts." } },
+  { route: "/about", index: false, metadata: { title: "About", description: "About me." } },
+  { route: "/blogs", index: true, metadata: { title: "Writing", description: "All posts." } },
   {
-    route: "/blogs/first/",
+    route: "/blogs/first",
     index: false,
     metadata: { title: "First", description: "First post.", date: "2026-01-02", tags: ["CSS"] },
   },
@@ -29,7 +29,7 @@ function inlineEmbed(name: string, props: Record<string, string>): string {
   return `:embed[${name}]{${JSON.stringify(props)}}`;
 }
 
-function page(body: string, route = "/blogs/first/"): PageRecord {
+function page(body: string, route = "/blogs/first"): PageRecord {
   const entry = pages.find((candidate) => candidate.route === route);
   if (!entry) {
     throw new Error(`Unknown test route ${route}`);
@@ -39,20 +39,20 @@ function page(body: string, route = "/blogs/first/"): PageRecord {
 
 test("Markdown paths sit beside their HTML routes", () => {
   expect(markdownPath("/")).toBe("/index.md");
-  expect(markdownPath("/about/")).toBe("/about.md");
-  expect(markdownPath("/blogs/system-design/")).toBe("/blogs/system-design.md");
+  expect(markdownPath("/about")).toBe("/about.md");
+  expect(markdownPath("/blogs/system-design")).toBe("/blogs/system-design.md");
 });
 
 test("page Markdown starts with the title, summary and facts", () => {
   const markdown = renderMarkdown(page("Hello.\n"), pages, site);
   expect(markdown).toStartWith(
-    "# First\n\n> First post.\n\n- URL: https://example.com/blogs/first/\n- Published: January 2, 2026\n- Tags: CSS\n- Part of: [Writing](https://example.com/blogs.md)\n\nHello.\n",
+    "# First\n\n> First post.\n\n- URL: https://example.com/blogs/first\n- Published: January 2, 2026\n- Tags: CSS\n- Part of: [Writing](https://example.com/blogs.md)\n\nHello.\n",
   );
 });
 
 test("links and images become absolute, with page links pointing at Markdown", () => {
   const markdown = renderMarkdown(
-    page("[About](/about/#me) and ![Chart](/assets/chart.webp) and [file](/assets/cv.pdf)\n"),
+    page("[About](/about#me) and ![Chart](/assets/chart.webp) and [file](/assets/cv.pdf)\n"),
     pages,
     site,
   );
@@ -78,7 +78,7 @@ test("directives become plain Markdown while code fences stay literal", () => {
         "```",
         "",
       ].join("\n"),
-      "/about/",
+      "/about",
     ),
     pages,
     site,
@@ -96,13 +96,13 @@ test("lists from another site link to that site's Markdown copies", () => {
     external: {
       notes: [
         {
-          route: "https://notes.example.org/post/",
+          route: "https://notes.example.org/post",
           metadata: { title: "Post", description: "A post.", date: "2026-02-03" },
         },
       ],
     },
   };
-  expect(renderMarkdown(page(":::list notes:all limit=5\n", "/about/"), pages, external)).toContain(
+  expect(renderMarkdown(page(":::list notes:all limit=5\n", "/about"), pages, external)).toContain(
     "- [Post](https://notes.example.org/post.md): February 3, 2026",
   );
 });
@@ -150,7 +150,7 @@ test("articles at the site root get their own writing section", () => {
   const rootPages: ListedPage[] = [
     ...pages.slice(0, 1),
     {
-      route: "/post/",
+      route: "/post",
       index: false,
       metadata: { title: "Post", description: "A post.", date: "2026-02-03" },
     },

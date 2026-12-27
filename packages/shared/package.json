@@ -11,6 +11,7 @@
     "./frontmatter": "./src/content/frontmatter.ts",
     "./guestbook": "./src/content/guestbook.ts",
     "./markdown": "./src/content/markdown.ts",
+    "./page-routes": "./src/content/page-routes.ts",
     "./built-site": "./src/node/built-site.ts",
     "./bundle": "./src/node/bundle.ts",
     "./duration": "./src/node/duration.ts",

@@ -1,3 +1,4 @@
+import { pageFile, pageRoute } from "@pulkit/shared/page-routes";
 import type { Entry } from "../scripts/lib/finder.ts";
 import { type Build, directoryPath, isExperiment } from "./builds.ts";
 import type { Entry as Document } from "./library.ts";
@@ -26,35 +27,29 @@ const pages: Entry[] = [
   page(
     "Work with me",
     "What I build, how long it takes",
-    "/work-with-me/",
+    "/work-with-me",
     "hire services freelance price",
     true,
   ),
-  page("Projects", "Everything I made in public", "/projects/", "builds work"),
-  page("Writing", "All posts", "/writing/", "blog articles"),
-  page(
-    "Tools",
-    "Things I built that you can use",
-    "/tools/",
-    "free install download command",
-    true,
-  ),
+  page("Projects", "Everything I made in public", "/projects", "builds work"),
+  page("Writing", "All posts", "/writing", "blog articles"),
+  page("Tools", "Things I built that you can use", "/tools", "free install download command", true),
   page(
     "How I use AI",
     "Tokens, models and the story",
-    "/ai/",
+    "/ai",
     "claude codex cursor opus usage",
     true,
   ),
-  page("About", "How I got here", "/about/", "story bio journey"),
-  page("Experience", "Teams I have worked with", "/exp/", "jobs career"),
-  page("Events", "Hackathons, talks and meetups", "/events/", "photos"),
+  page("About", "How I got here", "/about", "story bio journey"),
+  page("Experience", "Teams I have worked with", "/exp", "jobs career"),
+  page("Events", "Hackathons, talks and meetups", "/events", "photos"),
   page("Claude directory", "Every interface I made with Claude", directoryPath, "experiments"),
-  page("Résumé", "One page, as a PDF", "/resume/", "resume cv"),
-  page("Contact", "Every way to reach me", "/contact/", "email call"),
-  page("Tools I use", "Desk, laptop and software", "/gears/", "setup uses gear"),
-  page("Old versions", "This site since 2023", "/designs/", "portfolio designs"),
-  page("Guestbook", "Leave a note", "/guestbook/", "sign"),
+  page("Résumé", "One page, as a PDF", "/resume", "resume cv"),
+  page("Contact", "Every way to reach me", "/contact", "email call"),
+  page("Tools I use", "Desk, laptop and software", "/gears", "setup uses gear"),
+  page("Old versions", "This site since 2023", "/designs", "portfolio designs"),
+  page("Guestbook", "Leave a note", "/guestbook", "sign"),
 ];
 
 const usualShare = 0.3;
@@ -75,11 +70,11 @@ function mainOf(markup: string): string {
 
 function withText(entries: readonly Entry[], outputs: ReadonlyMap<string, string>): Entry[] {
   const lists = (href: string) =>
-    entries.some((other) => other.href !== href && other.href.startsWith(href));
+    entries.some(
+      (other) => other.href !== href && other.href.startsWith(href === "/" ? "/" : `${href}/`),
+    );
   const read = entries.map((entry) => {
-    const markup = lists(entry.href)
-      ? ""
-      : mainOf(outputs.get(`${entry.href.slice(1)}index.html`) ?? "");
+    const markup = lists(entry.href) ? "" : mainOf(outputs.get(pageFile(entry.href)) ?? "");
     return { entry, words: wordsIn(markup), headings: outline(markup) };
   });
   const uses = new Map<string, number>();
@@ -112,8 +107,8 @@ function requireEveryPage(
     [...entries, ...experiments.map(({ path }) => ({ href: path }))].map(({ href }) => href),
   );
   const missing = [...outputs.keys()]
-    .filter((path) => path.endsWith("index.html"))
-    .map((path) => `/${path.slice(0, -"index.html".length)}`)
+    .filter((path) => path.endsWith(".html") && path !== "404.html")
+    .map(pageRoute)
     .filter((path) => !known.has(path));
   if (missing.length > 0) {
     throw new Error(`The search does not know these pages: ${missing.join(", ")}`);

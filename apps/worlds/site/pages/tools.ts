@@ -27,7 +27,7 @@ export function toolsPage(builds: readonly Shown[]): string {
   const grid = (entries: readonly Shown[]) =>
     html`<div class="grid">${entries.map((build) => buildCard(build))}</div>`;
   return shell({
-    path: "/tools/",
+    path: "/tools",
     title: "Tools by Pulkit",
     description:
       "Terminal tools, Mac apps, browsers and extensions that Pulkit built and gives away. Install one with a single command.",

@@ -4,7 +4,7 @@ import type { Request } from "./github.ts";
 
 export type ProfileStatus = "found" | "missing" | "unknown";
 
-const userAgent = "pulkit.page guestbook link check (https://pulkit.page/guestbook/)";
+const userAgent = "pulkit.page guestbook link check (https://pulkit.page/guestbook)";
 const npmSearch = z.object({
   objects: z.array(
     z.object({ package: z.object({ maintainers: z.array(z.object({ username: z.string() })) }) }),

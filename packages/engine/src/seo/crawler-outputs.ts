@@ -1,6 +1,6 @@
 import { escapeXml as xml } from "@pulkit/shared/html";
 import type { ListedPage, Site } from "../types.ts";
-import { articles, isArticle, isNotFound } from "./routes.ts";
+import { articles, feedId, isArticle, isNotFound } from "./routes.ts";
 
 function timestamp(date: string | undefined): string {
   return `${date}T00:00:00Z`;
@@ -24,7 +24,7 @@ ${entries
   .map(
     (page) => `  <entry>
     <title>${xml(page.metadata.title)}</title>
-    <id>${xml(site.url + page.route)}</id>
+    <id>${xml(feedId(page.route, site))}</id>
     <link href="${xml(site.url + page.route)}" />
     <published>${timestamp(page.metadata.date)}</published>
     <updated>${timestamp(page.metadata.date)}</updated>

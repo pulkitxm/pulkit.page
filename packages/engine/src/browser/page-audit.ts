@@ -1,6 +1,7 @@
 import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
+import { hasTrailingSlash } from "@pulkit/shared/page-routes";
 import type { Browser, Page } from "playwright";
 import {
   auditedViewports,
@@ -140,8 +141,8 @@ export function auditLinks(documents: ReadonlyMap<string, DocumentReport>, origi
       const scope = `links ${source}`;
       const target = documents.get(url.pathname);
       if (!target) {
-        if (documents.has(`${url.pathname}/`)) {
-          report(scope, `Link to ${url.pathname} is missing its trailing slash`);
+        if (hasTrailingSlash(url.pathname)) {
+          report(scope, `Link to ${url.pathname} has a trailing slash`);
         } else if (!isBuiltFile(url.pathname)) {
           report(scope, `Broken link to ${url.pathname}`);
         }

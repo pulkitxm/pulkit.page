@@ -47,10 +47,10 @@ const together = 4;
 const assets = join(import.meta.dir, "../assets");
 export const categories = {
   [directoryPath]: "Claude directory",
-  "/projects/": "Projects",
-  "/writing/": "Writing",
-  "/events/": "Events",
-  "/exp/": "Experience",
+  "/projects": "Projects",
+  "/writing": "Writing",
+  "/events": "Events",
+  "/exp": "Experience",
 };
 
 for (const [file, family] of [
@@ -199,8 +199,8 @@ export async function drawCards(cards: readonly Card[], dist: string): Promise<v
     const file = join(dist, cardOf(path));
     const canvas = createCanvas(size.width, size.height);
     const context = canvas.getContext("2d");
-    const category = Object.entries(categories).find(
-      ([start]) => path !== start && path.startsWith(start),
+    const category = Object.entries(categories).find(([start]) =>
+      path.startsWith(`${start}/`),
     )?.[1];
     context.drawImage(base, 0, 0);
     context.fillStyle = colors.label;

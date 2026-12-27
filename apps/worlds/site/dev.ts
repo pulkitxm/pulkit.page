@@ -2,6 +2,7 @@ import { statSync, watch } from "node:fs";
 import { connect } from "node:net";
 import { join, normalize } from "node:path";
 import process from "node:process";
+import { withoutTrailingSlash } from "@pulkit/shared/page-routes";
 import { mounts } from "./mounts.ts";
 
 const root = join(import.meta.dir, "..");
@@ -94,14 +95,15 @@ async function respond(request: Request): Promise<Response> {
     return subscribe();
   }
   await building;
-  const file = await find(path.endsWith("/") ? `${path}index.html` : path);
+  const file = (await find(path === "/" ? "/index.html" : path)) ?? (await find(`${path}.html`));
   if (file) {
     return file.type.startsWith("text/html")
       ? page(file, 200)
       : new Response(file, { headers: { "Cache-Control": "no-cache" } });
   }
-  return (await find(`${path}/index.html`))
-    ? Response.redirect(`${path}/${url.search}`, 307)
+  const clean = withoutTrailingSlash(path);
+  return clean !== path && (await find(`${clean}.html`))
+    ? Response.redirect(`${clean}${url.search}`, 307)
     : page(Bun.file(join(dist, "404.html")), 404);
 }
 

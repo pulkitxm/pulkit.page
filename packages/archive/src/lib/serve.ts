@@ -13,8 +13,11 @@ function resolveFile(root: string, pathname: string): string | undefined {
   if (!candidate.startsWith(root)) {
     return undefined;
   }
-  if (existsSync(candidate) && statSync(candidate).isFile()) {
-    return candidate;
+  const file = [candidate, `${candidate}.html`].find(
+    (path) => existsSync(path) && statSync(path).isFile(),
+  );
+  if (file) {
+    return file;
   }
   const index = join(candidate, "index.html");
   return existsSync(index) ? index : undefined;

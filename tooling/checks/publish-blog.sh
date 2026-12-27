@@ -23,7 +23,7 @@ for command in git gh python3 "$publisher"; do
     exit 1
   fi
 done
-for file in index.html 404.html CNAME feed.xml sitemap.xml my-first-talk/index.html; do
+for file in index.html 404.html CNAME feed.xml sitemap.xml my-first-talk.html; do
   if [ ! -f "$build/$file" ]; then
     printf '%s\n' "Missing verified blog artifact: $file" >&2
     exit 1
@@ -53,7 +53,7 @@ receipt = {
     "source_repository": "pulkitxm/pulkit.page",
     "source_revision": sys.argv[2],
     "index_sha256": hashlib.sha256((root / "index.html").read_bytes()).hexdigest(),
-    "article_sha256": hashlib.sha256((root / "my-first-talk/index.html").read_bytes()).hexdigest(),
+    "article_sha256": hashlib.sha256((root / "my-first-talk.html").read_bytes()).hexdigest(),
 }
 (root / "publication.json").write_text(json.dumps(receipt, sort_keys=True) + "\n")
 PYCODE

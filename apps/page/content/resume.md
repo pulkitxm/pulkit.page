@@ -7,4 +7,4 @@ description: View or download my résumé and explore my experience.
 {"title":"Résumé","documentUrl":"/assets/content/resume.pdf"}
 :::
 
-For more context, read about my [experience](/exp/) or [get in touch](/contact/).
+For more context, read about my [experience](/exp) or [get in touch](/contact).

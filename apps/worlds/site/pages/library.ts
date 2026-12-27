@@ -13,6 +13,8 @@ const day = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   timeZone: "UTC",
 });
+const loading = (visible: boolean) =>
+  raw(visible ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"');
 const profileNames: Readonly<Record<string, string>> = {
   "github.com": "GitHub",
   "instagram.com": "Instagram",
@@ -43,14 +45,14 @@ export function experiencePage(entries: readonly Entry[]): string {
       actions: html`<a class="key dark" href="/work-with-me">Work with me</a><a class="key" href="/resume">Résumé</a>`,
       content: html`<ol class="jobs">
           ${entries.map(
-            (entry) => html`<li><a href="${entry.path}">
+            (entry, index) => html`<li><a href="${entry.path}">
             <span class="job-words">
               <small>${entry.period ?? ""}</small>
               <strong>${entry.title}</strong>
               <span class="role">${entry.role ?? ""}</span>
               <span class="tagline">${entry.description}</span>
             </span>
-            ${entry.banner && html`<span class="job-picture" data-picture="${entry.path}"><img src="${bannerOf(entry.banner).image}" srcset="${bannerOf(entry.banner).small} 840w, ${bannerOf(entry.banner).image} 1280w" sizes="(width <= 700px) 92vw, 440px" width="1280" height="800" alt="" loading="lazy" decoding="async" /></span>`}
+            ${entry.banner && html`<span class="job-picture" data-picture="${entry.path}"><img src="${bannerOf(entry.banner).image}" srcset="${bannerOf(entry.banner).small} 840w, ${bannerOf(entry.banner).image} 1280w" sizes="(width <= 700px) 92vw, 440px" width="1280" height="800" alt="" ${loading(index === 0)} /></span>`}
           </a></li>`,
           )}
         </ol>
@@ -71,8 +73,8 @@ export function eventsPage(entries: readonly Entry[]): string {
       intro: "Hackathons, contests, talks and a lot of free pizza.",
       content: html`<ul class="photo-wall">
           ${entries.map(
-            (entry) => html`<li><a href="${entry.path}">
-            <span class="wall-photo" data-picture="${entry.path}"><img src="${entry.cover ? smallPhoto(entry.cover) : ""}" alt="" loading="lazy" decoding="async" /></span>
+            (entry, index) => html`<li><a href="${entry.path}">
+            <span class="wall-photo" data-picture="${entry.path}"><img src="${entry.cover ? smallPhoto(entry.cover) : ""}" alt="" ${loading(index < 2)} /></span>
             <strong>${entry.title}</strong>
             <time datetime="${entry.date}">${day.format(new Date(entry.date))}</time>
           </a></li>`,

@@ -2156,15 +2156,11 @@ a:has(> img):focus-visible {
 
 .scene {
   position: relative;
-  height: 170svh;
-}
-
-.scene.hero {
-  height: 140svh;
+  height: 120svh;
 }
 
 .scene.handle {
-  height: 100svh;
+  height: 100lvh;
 }
 
 .pin {
@@ -2810,6 +2806,10 @@ a:has(> img):focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .js .scene:not(.handle) {
+    height: 60svh;
+  }
+
   *,
   ::before,
   ::after {

@@ -1,29 +1,79 @@
 import { loadActivity } from "./lib/activity.ts";
 import { type Spot, startBoard } from "./lib/board.ts";
-import { createPictures, type Placement } from "./lib/dots.ts";
-import { createScenes, type SceneName } from "./lib/scenes.ts";
-import { type Frame, still } from "./lib/surface.ts";
+import { createPictures, type Placement, type Showing } from "./lib/dots.ts";
+import { createScenes, fly, type SceneName } from "./lib/scenes.ts";
+import { approach, clamp, ramp, still } from "./lib/surface.ts";
 import { readColor } from "./lib/theme.ts";
 import { byHeat, loadTiles } from "./lib/tiles.ts";
 
 const root = document.documentElement;
 const sections = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
+const travel = 0.12;
 let active = sections[0];
-let changed = performance.now();
+let changed = 0;
 
-function follow(now: number): void {
-  const middle = innerHeight / 2;
-  const current = sections.find((section) => {
-    const box = section.getBoundingClientRect();
-    return box.top <= middle && box.bottom > middle;
-  });
+function isNarrow(): boolean {
+  return innerWidth <= 1000;
+}
+
+function readScroll(): number {
+  let place = 0;
+  for (const [index, section] of sections.entries()) {
+    const { top, height } = section.getBoundingClientRect();
+    if (top > 0.5) {
+      break;
+    }
+    place = index + (index < sections.length - 1 ? clamp(-top / height) : 0);
+  }
+  return still ? Math.round(place) : place;
+}
+
+function follow(place: number, now: number): void {
+  const current = sections[Math.round(place)];
   if (current && current !== active) {
     active?.classList.remove("on");
     current.classList.add("on");
     active = current;
-    changed = now;
     root.toggleAttribute("data-lights-off", current.dataset.scene === "feature");
   }
+  if (place < sections.length - 1.03) {
+    changed = now;
+  }
+}
+
+function drift(place: number): void {
+  const lowest = isNarrow() ? 0.5 : 0;
+  for (const index of [Math.floor(place), Math.ceil(place)]) {
+    const words = sections[index]?.querySelector<HTMLElement>(".about-it");
+    if (words) {
+      words.style.transform = `translateY(${((index - place + lowest) * travel * 100).toFixed(3)}svh)`;
+    }
+  }
+}
+
+function sourceOf(index: number): string | undefined {
+  return sections[index]?.querySelector<HTMLElement>("[data-source]")?.dataset.source;
+}
+
+function showingAt(place: number): Showing | undefined {
+  const index = Math.floor(place);
+  const share = place - index;
+  const [leaving, coming] = [sourceOf(index), sourceOf(index + 1)];
+  const before = leaving && {
+    picture: leaving,
+    shown: coming ? 1 : 1 - ramp(share, 0, 0.6),
+    pan: share * travel,
+  };
+  const after = coming && {
+    picture: coming,
+    shown: leaving ? 1 : ramp(share, 0.4, 1),
+    pan: (share - 1) * travel,
+  };
+  if (before && after) {
+    return { before, after, turned: ramp(share, 0.12, 0.88) };
+  }
+  const only = before || after;
+  return only ? { before: only, after: only, turned: 1 } : undefined;
 }
 
 function boxIn(section: HTMLElement) {
@@ -37,7 +87,7 @@ function boxIn(section: HTMLElement) {
 function placeFor(slot: HTMLElement): Placement {
   const { left, top, width, height, bottom } = slot.getBoundingClientRect();
   const words = slot.nextElementSibling?.getBoundingClientRect().right ?? 0;
-  if (innerWidth <= 1000) {
+  if (isNarrow()) {
     return {
       place: [left, top, width, height],
       window: [0, top, innerWidth, bottom],
@@ -68,12 +118,18 @@ async function start(field: HTMLCanvasElement, screen: HTMLCanvasElement): Promi
   const order = byHeat(tiles);
   const scenes = createScenes(tiles, order);
   const hole = document.querySelector<HTMLElement>("[data-hole]");
+  const filled = sections.findIndex((section) => section.dataset.scene === "activity");
+  const holeBox = () =>
+    new DOMRect(hole?.offsetLeft, hole?.offsetTop, hole?.offsetWidth, hole?.offsetHeight);
   const pointer = { x: -999, y: -999 };
   let activity: Awaited<ReturnType<typeof loadActivity>> | undefined;
   let cursor: Spot | undefined;
-  const showPicture = ({ delta, now }: Frame) => {
-    const slot = active?.querySelector<HTMLElement>("[data-source]") ?? undefined;
-    return pictures?.show(slot?.dataset.source, slot && placeFor(slot), delta, now) ?? false;
+  let place = readScroll();
+  const slotAt = (index: number) =>
+    sections[index]?.querySelector<HTMLElement>("[data-source]") ?? undefined;
+  const showPicture = (delta: number, now: number) => {
+    const slot = slotAt(Math.floor(place)) ?? slotAt(Math.ceil(place));
+    return pictures?.show(showingAt(place), slot && placeFor(slot), delta, now) ?? false;
   };
 
   const wake = startBoard({
@@ -81,22 +137,26 @@ async function start(field: HTMLCanvasElement, screen: HTMLCanvasElement): Promi
     tiles,
     falls: true,
     arrange({ width, height, now }) {
-      follow(now);
-      if (!active) {
-        return [];
-      }
+      const goal = readScroll();
+      follow(goal, now);
       const since = still ? Number.POSITIVE_INFINITY : now - changed;
-      const scene = scenes[active.dataset.scene as SceneName];
-      const arrangement = scene(active, { width, height, since, box: boxIn(active) });
-      cursor = arrangement.cursor;
-      return arrangement.spots;
+      const [here, next] = [Math.floor(goal), Math.ceil(goal)].map((index) => {
+        const section = sections[index] as HTMLElement;
+        const view = { width, height, since, box: boxIn(section) };
+        return scenes[section.dataset.scene as SceneName](section, view);
+      });
+      cursor = next?.cursor;
+      return fly(here?.spots ?? [], next?.spots ?? [], goal % 1);
     },
     before(frame) {
-      const drawing = showPicture(frame);
-      const here = active?.dataset.scene === "activity";
-      const box = hole ? boxIn(hole.closest<HTMLElement>("section") ?? hole)(hole) : new DOMRect();
-      const filling = activity?.draw(frame, here, box, pointer) ?? here;
-      return drawing || filling;
+      const goal = readScroll();
+      place = still ? goal : approach(place, goal, 1 - Math.exp(-frame.delta * 0.011));
+      const away = place - filled;
+      const amount = away < 0 ? ramp(away, -0.55, 0) : 1 - ramp(away, 0, 0.6);
+      const filling = activity?.draw(frame, amount, holeBox(), pointer) ?? false;
+      const drawing = showPicture(frame.delta, frame.now);
+      drift(place);
+      return drawing || filling || place !== goal;
     },
     after({ context, now }) {
       if (cursor && (still || Math.floor(now / 560) % 2 === 0)) {
@@ -119,8 +179,7 @@ async function start(field: HTMLCanvasElement, screen: HTMLCanvasElement): Promi
       wake();
     }
   };
-  follow(performance.now());
-  if (active === sections[0]) {
+  if (place === 0) {
     for (const name of ["scroll", "pointermove", "touchstart", "keydown"]) {
       addEventListener(name, prepare, { once: true, passive: true });
     }
@@ -150,7 +209,7 @@ async function start(field: HTMLCanvasElement, screen: HTMLCanvasElement): Promi
     if (!(event.viewTransition && pictures && slot)) {
       return;
     }
-    pictures.show(slot.dataset.source, placeFor(slot), 0, performance.now());
+    showPicture(0, performance.now());
     left = copyOf(screen, slot.getBoundingClientRect());
     slot.append(left);
     screen.hidden = true;
@@ -166,7 +225,7 @@ async function start(field: HTMLCanvasElement, screen: HTMLCanvasElement): Promi
 
 const canvas = document.querySelector<HTMLCanvasElement>(".field");
 const dots = document.querySelector<HTMLCanvasElement>(".dots");
-follow(performance.now());
+follow(readScroll(), performance.now());
 active?.classList.add("on");
 if (canvas && dots) {
   start(canvas, dots);

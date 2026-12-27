@@ -78,15 +78,20 @@ export async function loadActivity() {
   const pen = sheet.getContext("2d");
   let field: Field | undefined;
   let shown = 0;
+  let grown = 0;
+
+  const seen = (column: number, row: number, columns: number) =>
+    clamp((shown * 0.97 - (column / columns) * 0.55 - noise(column, row) * 0.3) / 0.12);
 
   const dayAt = (x: number, y: number) => {
-    if (!field || shown < 0.9) {
+    if (!field) {
       return -1;
     }
-    const cell =
-      Math.floor(y / field.size) * field.columns +
-      Math.min(field.columns - 1, Math.floor(x / field.size));
-    return field.days[cell] ?? -1;
+    const row = Math.floor(y / field.size);
+    const column = Math.min(field.columns - 1, Math.floor(x / field.size));
+    return seen(column, row, field.columns) < 1
+      ? -1
+      : (field.days[row * field.columns + column] ?? -1);
   };
 
   return {
@@ -103,30 +108,23 @@ export async function loadActivity() {
         blaze(amounts[day] ?? 0, true),
       ];
     },
-    get shown() {
-      return shown;
-    },
     draw(
       { context, width, height, delta }: Frame,
-      active: boolean,
+      amount: number,
       hole: DOMRect,
       pointer: { x: number; y: number },
     ): boolean {
-      const goal = Number(active);
-      const pace = active ? delta / 1700 : -delta / 700;
-      shown = still ? goal : clamp(shown + pace);
+      grown = still || amount === 0 ? 1 : clamp(grown + delta / 1700);
+      shown = Math.min(amount, grown);
       if (shown === 0 || !pen) {
         return false;
       }
       const key = [width, height, hole.left, hole.top, hole.right, hole.bottom]
         .map(Math.round)
         .join();
-      if (field?.key !== key && active) {
+      if (field?.key !== key) {
         field = { ...layOut(days, width, height, hole), key };
         [sheet.width, sheet.height] = [field.columns, field.rows];
-      }
-      if (!field) {
-        return false;
       }
       const { columns, rows, size } = field;
       const image = pen.createImageData(columns, rows);
@@ -139,8 +137,7 @@ export async function loadActivity() {
         const column = cell % columns;
         const row = Math.floor(cell / columns);
         const grain = noise(column, row);
-        const due = (column / columns) * 0.55 + grain * 0.3;
-        const alpha = clamp((shown - due) / 0.12);
+        const alpha = seen(column, row, columns);
         const light = day === chosen ? 70 : (grain - 0.5) * 26;
         const [to, source] = [cell * 4, day * 4];
         image.data[to] = (shade[source] ?? 0) + light;
@@ -163,7 +160,7 @@ export async function loadActivity() {
         context.fillRect(0, snap(row * size), width, gap);
       }
       context.globalCompositeOperation = "source-over";
-      return shown !== goal;
+      return grown < 1;
     },
   };
 }

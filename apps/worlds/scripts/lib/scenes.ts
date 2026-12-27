@@ -1,6 +1,7 @@
 import type { Spot } from "./board.ts";
 import { type Cell, setLetters } from "./glyphs.ts";
 import { noise } from "./noise.ts";
+import { ramp } from "./surface.ts";
 import type { Tile } from "./tiles.ts";
 
 export interface View {
@@ -42,6 +43,23 @@ function lettersIn(slot: DOMRect, lines: readonly string[], detail: number) {
 
 function leftToRight(cells: readonly Cell[]): Cell[] {
   return [...cells].sort((left, right) => left.x - right.x || left.y - right.y);
+}
+
+export function fly(from: readonly Spot[], to: readonly Spot[], share: number): readonly Spot[] {
+  if (share === 0) {
+    return from;
+  }
+  return from.map((start, index) => {
+    const end = to[index] ?? start;
+    const leaves = noise(index, 6) * 0.55;
+    const along = ramp(share, leaves, leaves + 0.45);
+    const eased = along * (0.4 + along * (1.8 - 1.2 * along));
+    return {
+      x: start.x + (end.x - start.x) * eased,
+      y: start.y + (end.y - start.y) * eased,
+      size: start.size + (end.size - start.size) * eased,
+    };
+  });
 }
 
 export function createScenes(tiles: readonly Tile[], order: readonly number[]) {

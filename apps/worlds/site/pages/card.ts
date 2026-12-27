@@ -8,7 +8,7 @@ export interface Shown extends Build {
 }
 
 export function picture(build: Build, sizes: string, eager: boolean, alt = ""): Markup {
-  return html`<img src="${build.image}" srcset="${build.small} 720w, ${build.image} 1280w" sizes="${sizes}" width="1280" height="800" alt="${alt}" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"')} />`;
+  return html`<img src="${build.image}" srcset="${build.small} 840w, ${build.image} 1280w" sizes="${sizes}" width="1280" height="800" alt="${alt}" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"')} />`;
 }
 
 export function starred(stars: number): string {

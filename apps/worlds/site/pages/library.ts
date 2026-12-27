@@ -3,7 +3,7 @@ import type { Entry } from "../library.ts";
 import { outline } from "../markdown.ts";
 import { bannerOf, resume, smallPhoto } from "../photos.ts";
 import { minutes } from "../posts.ts";
-import { bannerPicture, fact, opening, pageSteps, step } from "./opening.ts";
+import { bannerPicture, fact, opening, pageSteps, sizedPicture, step } from "./opening.ts";
 import { readingRail } from "./rail.ts";
 import { footer, frame, shell } from "./shell.ts";
 
@@ -50,7 +50,7 @@ export function experiencePage(entries: readonly Entry[]): string {
               <span class="role">${entry.role ?? ""}</span>
               <span class="tagline">${entry.description}</span>
             </span>
-            ${entry.banner && html`<span class="job-picture" data-picture="${entry.path}"><img src="${bannerOf(entry.banner).image}" width="1280" height="800" alt="" loading="lazy" decoding="async" /></span>`}
+            ${entry.banner && html`<span class="job-picture" data-picture="${entry.path}"><img src="${bannerOf(entry.banner).image}" srcset="${bannerOf(entry.banner).small} 840w, ${bannerOf(entry.banner).image} 1280w" sizes="(width <= 700px) 92vw, 440px" width="1280" height="800" alt="" loading="lazy" decoding="async" /></span>`}
           </a></li>`,
           )}
         </ol>
@@ -140,19 +140,36 @@ const actions: Readonly<Record<string, Markup>> = {
   "/resume/": html`<a class="key dark" href="${resume.file}" download>Download the PDF</a><a class="key" href="/exp/">Experience</a>`,
 };
 
-const pictures: Readonly<Record<string, string>> = {
-  "/work-with-me/": "/assets/builds/claude-directory.webp",
-  "/designs/": "/assets/content/designs/v4.webp",
+const pictures: Readonly<Record<string, { image: string; small: string }>> = {
+  "/work-with-me/": {
+    image: "/assets/builds/claude-directory.webp",
+    small: "/assets/covers/claude-directory.webp",
+  },
+  "/designs/": {
+    image: "/assets/content/designs/v4.webp",
+    small: smallPhoto("/assets/content/designs/v4.webp"),
+  },
 };
+
+function withSmallPictures(body: string): string {
+  return body
+    .replace(' loading="eager" fetchpriority="high"', ' loading="lazy"')
+    .replace(
+      /src="(\/assets\/content\/designs\/[^"]+)"/g,
+      (source, path: string) =>
+        `${source} srcset="${smallPhoto(path)} 840w, ${path} 1440w" sizes="(width <= 800px) 92vw, 760px"`,
+    );
+}
 
 export function documentPage(entry: Entry): string {
   const first = firstParagraph.exec(entry.body)?.[1];
   const sheet = entry.path === "/resume/";
+  const cover = pictures[entry.path];
   return shell({
     path: entry.path,
     title: `${entry.title.replace(/\.$/, "")}, Pulkit`,
     description: entry.description,
-    ...(pictures[entry.path] && { script: "build" }),
+    ...(cover && { script: "build" }),
     current: "about",
     markdown: true,
     head: headOf(entry),
@@ -161,14 +178,17 @@ export function documentPage(entry: Entry): string {
         path: entry.path,
         title: entry.title,
         line: first && !sheet ? raw(first) : entry.description,
-        image: pictures[entry.path],
+        ...(cover && sizedPicture(cover, 840, entry.title)),
         keys: actions[entry.path],
       })}
       ${
         sheet
-          ? html`<a class="sheet enter" href="${resume.file}" aria-label="Open the résumé as a PDF"><img src="${resume.picture}" width="${resume.width}" height="${resume.height}" alt="The résumé, one page" fetchpriority="high" /></a>`
+          ? html`<a class="sheet enter" href="${resume.file}" aria-label="Open the résumé as a PDF"><img src="${resume.picture}" srcset="${resume.small} 700w, ${resume.picture} ${resume.width}w" sizes="(width <= 1000px) 92vw, 900px" width="${resume.width}" height="${resume.height}" alt="The résumé, one page" /></a>`
           : article(
-              { ...entry, body: entry.body.replace(firstParagraph, "") },
+              {
+                ...entry,
+                body: withSmallPictures(entry.body.replace(firstParagraph, "")),
+              },
               `enter ${entry.path.slice(1, -1)}`,
             )
       }

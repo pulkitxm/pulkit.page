@@ -16,10 +16,17 @@ export function bannerPicture(source: string | undefined, title: string) {
   if (!source) {
     return {};
   }
-  const { image, small } = bannerOf(source);
+  return sizedPicture(bannerOf(source), 840, title);
+}
+
+export function sizedPicture(
+  { image, small }: { image: string; small: string },
+  width: number,
+  title: string,
+) {
   return {
     image,
-    picture: html`<img src="${image}" srcset="${small} 720w, ${image} 1280w" sizes="(width <= 1000px) 116vw, 1280px" width="1280" height="800" alt="${title}" fetchpriority="high" />`,
+    picture: html`<img src="${image}" srcset="${small} ${width}w, ${image} 1280w" sizes="(width <= 1000px) 116vw, 1280px" width="1280" height="800" alt="${title}" fetchpriority="high" />`,
   };
 }
 

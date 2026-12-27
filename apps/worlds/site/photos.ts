@@ -13,6 +13,10 @@ export function smallPhoto(path: string): string {
   return path.replace("/assets/content/", "/assets/small/");
 }
 
+export function tinyPhoto(path: string): string {
+  return path.replace("/assets/content/", "/assets/tiny/");
+}
+
 export function bannerOf(path: string): { image: string; small: string } {
   const image = path.replace("/assets/content/", "/assets/banners/");
   return { image, small: image.replace(".webp", "-small.webp") };
@@ -68,17 +72,26 @@ export function rowsOf(photos: readonly Photo[]): Photo[][] {
 }
 
 export async function drawPhotos(dist: string): Promise<void> {
-  const files = readdirSync(join(folder, "events"), { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith(".webp"))
-    .map((file) => `events/${file}`);
+  const files = ["events", "designs"].flatMap((name) =>
+    readdirSync(join(folder, name), { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith(".webp"))
+      .map((file) => `${name}/${file}`),
+  );
   await Promise.all(
     [...files, "pulkit-portrait.webp"].map(async (file) => {
-      const output = join(dist, "assets/small", file);
-      mkdirSync(dirname(output), { recursive: true });
-      await sharp(locate(`/assets/content/${file}`))
-        .resize({ width: 760, withoutEnlargement: true })
-        .webp({ quality: 74 })
-        .toFile(output);
+      const path = `/assets/content/${file}`;
+      await Promise.all(
+        [
+          { output: join(dist, smallPhoto(path)), width: 840, quality: 66 },
+          { output: join(dist, tinyPhoto(path)), width: 540, quality: 62 },
+        ].map(async ({ output, width, quality }) => {
+          mkdirSync(dirname(output), { recursive: true });
+          await sharp(locate(path))
+            .resize({ width, withoutEnlargement: true })
+            .webp({ quality })
+            .toFile(output);
+        }),
+      );
     }),
   );
 }
@@ -101,8 +114,8 @@ export async function drawBanners(paths: readonly string[], dist: string): Promi
           .toFile(join(dist, image)),
         source
           .clone()
-          .resize(720, 450, { position })
-          .webp({ quality: 74 })
+          .resize(840, 525, { position })
+          .webp({ quality: 58, effort: 6 })
           .toFile(join(dist, small)),
       ]);
     }),
@@ -112,6 +125,7 @@ export async function drawBanners(paths: readonly string[], dist: string): Promi
 export const resume = {
   file: "/assets/content/resume.pdf",
   picture: "/assets/resume.webp",
+  small: "/assets/resume-small.webp",
   width: 1600,
   height: 2263,
 };
@@ -124,7 +138,9 @@ export async function drawResume(dist: string): Promise<void> {
   const viewport = page.getViewport({ scale: resume.width / width });
   const canvas = createCanvas(resume.width, Math.round(viewport.height));
   await page.render({ canvas: canvas as unknown as HTMLCanvasElement, viewport }).promise;
-  await sharp(await canvas.encode("png"))
-    .webp({ quality: 88 })
-    .toFile(join(dist, resume.picture));
+  const drawn = sharp(await canvas.encode("png"));
+  await Promise.all([
+    drawn.clone().webp({ quality: 88 }).toFile(join(dist, resume.picture)),
+    drawn.clone().resize(700).webp({ quality: 60, effort: 6 }).toFile(join(dist, resume.small)),
+  ]);
 }

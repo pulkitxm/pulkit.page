@@ -1,4 +1,5 @@
 import process from "node:process";
+import { setTimeout as pause } from "node:timers/promises";
 import { readExperimentCatalog } from "@pulkit/shared/experiment-catalog";
 import { experimentIndexSchema } from "@pulkit/shared/experiments";
 import { repositoryRoot } from "@pulkit/shared/repository";
@@ -61,13 +62,29 @@ export async function fetchDirectoryStars({
     }
     return body.stargazers_count;
   } catch (error) {
-    throw new Error("Could not retrieve the GitHub repository star count", { cause: error });
+    throw new Error(`Could not retrieve the GitHub repository star count: ${error}`, {
+      cause: error,
+    });
   }
+}
+
+export async function readDirectoryStars(
+  read: () => Promise<number> = fetchDirectoryStars,
+  waits: readonly number[] = [1000, 4000],
+): Promise<number> {
+  for (const wait of waits) {
+    try {
+      return await read();
+    } catch {
+      await pause(wait);
+    }
+  }
+  return await read();
 }
 
 export async function loadDirectory(root = repositoryRoot): Promise<Directory> {
   const catalog = readExperimentCatalog(root);
-  return { ...catalog, stars: await fetchDirectoryStars() };
+  return { ...catalog, stars: await readDirectoryStars() };
 }
 
 const directoryPageLine = /^:::experiment-gallery[ \t]*$/m;

@@ -13,6 +13,7 @@ import { forwardingFile, forwardingPage, pageFile, pageRoute } from "@pulkit/sha
 import { repositoryRoot } from "@pulkit/shared/repository";
 import { compileTailwind } from "@pulkit/shared/tailwind";
 import { bundleAnalyticsScript } from "@pulkit/theme/analytics";
+import { moveBlog } from "./blog.ts";
 import { directoryPath, isExperiment, readBuilds } from "./builds.ts";
 import { type Card, drawCards } from "./cards.ts";
 import { crawlerFiles } from "./crawl.ts";
@@ -38,7 +39,7 @@ import { drawTiles, readTiles } from "./tiles.ts";
 
 const root = join(import.meta.dir, "..");
 const dist = join(root, process.env.SITE_OUTPUT ?? "dist");
-const steps = { assets, libraries, scripts, styles, tiles: pictures, pages, cards };
+const steps = { assets, libraries, scripts, styles, tiles: pictures, pages, cards, blog };
 type Step = keyof typeof steps;
 
 function assets(): void {
@@ -189,6 +190,10 @@ async function cards(): Promise<void> {
     };
   });
   await drawCards(found, dist);
+}
+
+async function blog(): Promise<void> {
+  moveBlog(dist, join(root, "blog/dist"), (await readPosts()).posts);
 }
 
 const startedAt = performance.now();

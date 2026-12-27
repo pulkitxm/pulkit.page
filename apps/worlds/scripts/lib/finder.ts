@@ -1,4 +1,5 @@
 import { announce, hush } from "./notch.ts";
+import { sites } from "./sites.ts";
 import { still } from "./surface.ts";
 import { thumbnailStyle } from "./tiles.ts";
 
@@ -156,7 +157,7 @@ function createRow(entry: Entry): HTMLLIElement {
   const link = document.createElement("a");
   link.href = entry.href;
   link.tabIndex = -1;
-  if (entry.href.startsWith("http")) {
+  if (entry.href.startsWith("http") && !sites.has(link.host)) {
     [link.target, link.rel] = ["_blank", "noopener"];
   }
   const icon = document.createElement("i");

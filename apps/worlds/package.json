@@ -9,9 +9,9 @@
     "screenshots": "bun site/screenshots.ts",
     "usage": "bun site/usage.ts",
     "clean": "archive clean",
-    "check:site": "archive check-site",
-    "check:html": "html-validate \"dist/**/*.html\"",
-    "check:browser": "archive check-browser"
+    "check:site": "archive check-site && cd blog && archive check-site",
+    "check:html": "html-validate \"dist/**/*.html\" \"blog/dist/**/*.html\"",
+    "check:browser": "archive check-browser && cd blog && archive check-browser"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1",

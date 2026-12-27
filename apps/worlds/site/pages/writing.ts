@@ -61,7 +61,6 @@ export function postPage(post: Post, posts: readonly Post[]): string {
   const index = family.indexOf(post);
   const newer = family[index - 1];
   const older = family[index + 1];
-  const address = `https://pulkit.page${post.path}`;
   return shell({
     path: post.path,
     canonical: post.original,
@@ -88,7 +87,7 @@ export function postPage(post: Post, posts: readonly Post[]): string {
           <span>${post.minutes} min read</span>`,
       rail: readingRail({
         title: post.title,
-        address,
+        address: post.original,
         minutes: post.minutes,
         headings: post.headings,
       }),

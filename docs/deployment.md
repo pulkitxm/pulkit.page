@@ -8,7 +8,7 @@ site, so each site uses its own repository while all code stays here:
 | Site        | Built from                     | Served by                                                       | Pages source          |
 | ----------- | ------------------------------ | --------------------------------------------------------------- | --------------------- |
 | pulkit.page | [apps/worlds](../apps/worlds/) | this repository                                                 | GitHub Actions        |
-| pulkit.blog | [apps/blog](../apps/blog/)     | [pulkitxm/pulkit.blog](https://github.com/pulkitxm/pulkit.blog) | the `gh-pages` branch |
+| pulkit.blog | [apps/worlds](../apps/worlds/) | [pulkitxm/pulkit.blog](https://github.com/pulkitxm/pulkit.blog) | the `gh-pages` branch |
 
 The earlier portfolio designs under `versions/` publish the same way to their own
 repositories, `pulkitxm/v1.pulkit.page` to `pulkitxm/v5.pulkit.page`; see
@@ -92,9 +92,10 @@ target `gh-pages` branch; the publisher never replaces its history or creates a
 new root.
 
 The pulkit.page build keeps every address of the earlier site, without its trailing
-slash; the slash form forwards. Copies of blog posts
-under `/writing/` name the pulkit.blog address as canonical and stay out of the
-sitemap, so the two sites do not compete in search results.
+slash; the slash form forwards. The same build makes pulkit.blog: its last step,
+[blog.ts](../apps/worlds/site/blog.ts), moves the posts from `apps/blog/content` out of
+`dist` into `blog/dist` and points the links between the two sites at the right domain,
+so pulkit.page has no `/writing` pages.
 
 Merging to `main` publishes. Both sites still pass all required checks first. The
 portfolio job publishes its checked Pages artifact; the blog job publishes with

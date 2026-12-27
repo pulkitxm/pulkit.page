@@ -1,3 +1,5 @@
+import { sites } from "./lib/sites.ts";
+
 const root = document.documentElement;
 const themeKey = "portfolio-theme";
 const flight = "flight";
@@ -18,6 +20,16 @@ function recall(store: Storage, key: string): string | null {
   }
 }
 
+function takeTheme(): void {
+  const address = new URL(location.href);
+  const brought = address.searchParams.get("theme");
+  if (brought === "light" || brought === "dark") {
+    remember(localStorage, themeKey, brought);
+    address.searchParams.delete("theme");
+    history.replaceState(history.state, "", address);
+  }
+}
+
 function applyTheme(): void {
   const chosen = recall(localStorage, themeKey);
   const theme = chosen === "light" || chosen === "dark" ? chosen : night.matches && "dark";
@@ -26,6 +38,16 @@ function applyTheme(): void {
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute("content", theme === "dark" ? "#0c0c0c" : "#e9e9e7");
   document.dispatchEvent(new Event("theme"));
+}
+
+function bringTheme({ target }: Event): void {
+  const link = (target as Element).closest<HTMLAnchorElement>("a[href]");
+  const chosen = recall(localStorage, themeKey);
+  if (link && chosen && link.host !== location.host && sites.has(link.host)) {
+    const address = new URL(link.href);
+    address.searchParams.set("theme", chosen);
+    link.href = address.href;
+  }
 }
 
 function findPicture(
@@ -89,8 +111,11 @@ function release(picture: HTMLElement): void {
   }
 }
 
+takeTheme();
 applyTheme();
 root.classList.add("js");
+addEventListener("click", bringTheme, { capture: true });
+addEventListener("auxclick", bringTheme, { capture: true });
 night.addEventListener("change", applyTheme);
 document.addEventListener("turn", () => {
   remember(localStorage, themeKey, root.dataset.theme === "dark" ? "light" : "dark");

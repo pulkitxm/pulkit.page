@@ -32,7 +32,7 @@ But some operations take time. Minutes. Hours. Making users stare at a spinner t
 
 ## Sync vs Async Processing
 
-![User sends request and server handles it immediately - this is synchronous](/assets/content/blogs/async-processing/sync.webp)
+![Timeline of a synchronous request: the user waits the whole time the server works](/assets/content/blogs/async-processing/sync.webp)
 
 Logging in is synchronous:
 
@@ -45,7 +45,7 @@ Milliseconds. Done. The request waited for completion.
 
 Now imagine ordering food on Zomato. The restaurant takes 30 minutes to prepare your biryani. Should the app freeze for 30 minutes? Should your HTTP connection stay open that long?
 
-![Long-running tasks shouldn't block the user](/assets/content/blogs/async-processing/async.webp)
+![Timeline of an asynchronous order: the user gets a confirmation at once and is free while the kitchen works](/assets/content/blogs/async-processing/async.webp)
 
 Instead:
 
@@ -84,7 +84,7 @@ Pattern is always the same: acknowledge immediately, process in background, upda
 
 ## How Async Processing Works
 
-![Typical async flow with API, broker, and workers](/assets/content/blogs/async-processing/async-flow.webp)
+![The API saves the order, queues a message, and answers the client; three workers take messages and update the status](/assets/content/blogs/async-processing/async-flow.webp)
 
 Let's trace through a food order:
 
@@ -103,7 +103,7 @@ You weren't blocked. You could close the app, come back later, and check status 
 
 The key component enabling async is the **message queue** (or message broker). SQS and RabbitMQ are popular examples.
 
-![Message queues help services communicate through messages](/assets/content/blogs/async-processing/message-queues.webp)
+![An orders service puts messages in a queue and an emails service reads them, without knowing about each other](/assets/content/blogs/async-processing/message-queues.webp)
 
 A queue sits between producers (who create tasks) and consumers (who process them). Two services communicate without knowing about each other.
 
@@ -123,7 +123,7 @@ Order Service ──→ Queue ──→ Notification Service
 
 **2. Load Buffering**
 
-![Brokers buffer messages - consumers process at their own pace](/assets/content/blogs/async-processing/message-buffering.webp)
+![Orders arrive at 50,000 per minute, SMS sends 1,000 per minute, and the queue holds the rest](/assets/content/blogs/async-processing/message-buffering.webp)
 
 IPL final night. Zomato gets 50,000 orders per minute. The SMS gateway handles 1,000 per minute.
 
@@ -160,7 +160,7 @@ Queues hold messages for a configurable period. SQS retains up to 14 days. Consu
 
 When you read a message, it's not deleted immediately. You must explicitly delete it after processing.
 
-![If consumer crashes before deleting, message reappears](/assets/content/blogs/async-processing/message-requque.webp)
+![Worker A reads a message and crashes; after the visibility timeout the message returns and worker B finishes it](/assets/content/blogs/async-processing/message-requque.webp)
 
 Flow:
 
@@ -316,7 +316,7 @@ Exactly-once requires coordination between producer, broker, and consumer. Kafka
 
 ## Example: Image Processing
 
-![Image upload triggers async processing for multiple sizes](/assets/content/blogs/async-processing/image-processing.webp)
+![An upload goes to storage and a queue; a worker downloads the original and creates 50, 200, and 800 pixel copies](/assets/content/blogs/async-processing/image-processing.webp)
 
 User uploads a profile picture on your app. You need to create multiple sizes: thumbnail (50x50), medium (200x200), large (800x800). Original might be 5MB, processing takes a few seconds per size.
 
@@ -406,7 +406,7 @@ Worker downloads original, creates resized versions, uploads them, updates statu
 
 ### AWS SQS
 
-![AWS SQS is a managed message queue](/assets/content/blogs/async-processing/amazon-sqs.webp)
+![Amazon SQS keeps messages for up to 14 days and moves the ones that keep failing to a dead letter queue](/assets/content/blogs/async-processing/amazon-sqs.webp)
 
 Managed queue. No servers. Auto-scales. Pay per request.
 
@@ -466,7 +466,7 @@ Key features:
 
 ### RabbitMQ
 
-![RabbitMQ is an open-source message broker](/assets/content/blogs/async-processing/rabbitmq.webp)
+![In RabbitMQ an exchange uses the routing key to send messages to the image, email, or SMS queue](/assets/content/blogs/async-processing/rabbitmq.webp)
 
 Open-source. Self-hosted or managed. More features, more control, more ops overhead.
 
@@ -610,7 +610,7 @@ Three different operations from one event.
 
 **Approach 1: One Queue, Consumer Does Everything**
 
-![One broker with consumer doing multiple things](/assets/content/blogs/async-processing/streams-approach-1.webp)
+![One consumer does three jobs: search is updated, the counts update fails, and training never runs](/assets/content/blogs/async-processing/streams-approach-1.webp)
 
 Single RabbitMQ queue. Consumer handles all three:
 
@@ -635,7 +635,7 @@ async function onProductListed(event: ProductListedEvent): Promise<void> {
 
 **Approach 2: Multiple Queues**
 
-![Two brokers with two sets of consumers](/assets/content/blogs/async-processing/streams-approach-2.webp)
+![The API writes to three queues; a crash after the first write means counts and training get nothing](/assets/content/blogs/async-processing/streams-approach-2.webp)
 
 Three separate queues. API writes to all three:
 
@@ -659,7 +659,7 @@ What we need: **write once, read by many**.
 
 ### Enter Message Streams
 
-![Message streams allow multiple consumer types to read the same message](/assets/content/blogs/async-processing/streams-vs-queues.webp)
+![A queue message is read once and deleted; a stream keeps messages and each consumer group has its own position](/assets/content/blogs/async-processing/streams-vs-queues.webp)
 
 Message streams (Kafka, Kinesis) differ from queues in one key way: **multiple consumer types read the same message**.
 
@@ -678,7 +678,7 @@ In a stream:
 
 **Approach 3: One Stream, Multiple Consumers**
 
-![Using Kafka with multiple consumer types](/assets/content/blogs/async-processing/streams-approach-3.webp)
+![The API writes once to Kafka, and search, counts, and training each read the same log](/assets/content/blogs/async-processing/streams-approach-3.webp)
 
 ```typescript
 async function listProduct(product: Product): Promise<void> {
@@ -717,7 +717,7 @@ Search consumer down? Category counter keeps working. Recommendations slow? Sear
 
 ### Kafka Basics
 
-![Kafka is a distributed streaming platform](/assets/content/blogs/async-processing/kafka.webp)
+![A Kafka log with offsets 0 to 7: the producer adds at the newest end while search and counts read at their own offsets](/assets/content/blogs/async-processing/kafka.webp)
 
 Kafka is the most popular stream. Core concepts every engineer should know:
 
@@ -731,7 +731,7 @@ That's where **partitions** come in.
 
 A partition is a subset of a topic. It's an ordered, immutable sequence of messages. Each message in a partition gets a sequential ID called an **offset**.
 
-![A topic split into multiple partitions, each with sequential offsets](/assets/content/blogs/async-processing/topics-partitions.webp)
+![A producer writes to three partitions, each with its own offsets; order holds inside a partition only](/assets/content/blogs/async-processing/topics-partitions.webp)
 
 Key insight: **ordering is guaranteed within a partition, not across partitions**.
 
@@ -861,7 +861,7 @@ That's real-time Pub/Sub.
 
 ### Push vs Pull
 
-![Pub/Sub pushes messages to subscribers instead of them pulling](/assets/content/blogs/async-processing/pubsub.webp)
+![With pull, a consumer keeps asking the queue for messages; with push, Redis sends each message to every subscriber](/assets/content/blogs/async-processing/pubsub.webp)
 
 In queues and streams:
 

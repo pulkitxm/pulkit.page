@@ -31,7 +31,7 @@ Caching is one of the most effective ways to get performance out of your system.
 
 ## What is Caching?
 
-![Caching is a technique to avoid expensive operations by storing frequently accessed data in faster storage](/assets/content/blogs/caching/cache-db.webp)
+![A server reads from a cache holding a fast copy of data and goes to the slow database only when needed](/assets/content/blogs/caching/cache-db.webp)
 
 A cache is anything that helps you avoid an expensive network I/O, disk I/O, or computation. In any computer system, there are only three things that can be expensive:
 
@@ -89,7 +89,7 @@ The first request still hits the database. But every subsequent request for the 
 
 The typical caching architecture looks like this:
 
-![The typical caching architecture looks like this](/assets/content/blogs/caching/request-flow.webp)
+![The API checks the cache first, reads the database only on a miss, and stores the result in the cache](/assets/content/blogs/caching/request-flow.webp)
 
 Here's the flow:
 
@@ -312,7 +312,7 @@ Origin Server (far) → CDN Edge (near) → User
 
 ### Redis
 
-![Redis is the most popular caching solution today](/assets/content/blogs/caching/redis.webp)
+![Redis data types: string, list, set, sorted set, and hash](/assets/content/blogs/caching/redis.webp)
 
 Redis is the most popular caching solution today. It's an in-memory data store that supports:
 
@@ -346,7 +346,7 @@ await redis.lpush("notifications:abc", JSON.stringify(notification));
 
 ### Memcached
 
-![Memcached is simpler than Redis. It's a pure key-value store without the advanced data structures. It's lightweight and fast, good for simple caching needs](/assets/content/blogs/caching/memcached.webp)
+![Memcached maps each key to one value and nothing else](/assets/content/blogs/caching/memcached.webp)
 
 Memcached is simpler than Redis. It's a pure key-value store without the advanced data structures. It's lightweight and fast, good for simple caching needs.
 
@@ -383,7 +383,7 @@ Add caching when you've identified a clear pattern of repeated expensive operati
 
 ## Populating the Cache
 
-![Populating the cache](/assets/content/blogs/caching/populating-cache.webp)
+![Lazy caching fills the cache after a read misses; eager caching fills it when the data is written](/assets/content/blogs/caching/populating-cache.webp)
 
 Cache typically sits between your API server and your database. Logically, that's where it belongs. When a request comes in, the API server checks the cache first. If the data exists, return it. If not, query the database, store the result in cache, then return to the user.
 
@@ -391,7 +391,7 @@ But how does data get into the cache in the first place? There are two main appr
 
 ### Lazy Population (Most Common)
 
-![Lazy population means you don't proactively push data into the cache. Instead, you let requests come in, experience cache misses, and then populate the cache.](/assets/content/blogs/caching/lazy-update.webp)
+![The API misses in the cache, queries the database, and saves the row in the cache with a TTL](/assets/content/blogs/caching/lazy-update.webp)
 
 Lazy population means you don't proactively push data into the cache. Instead, you let requests come in, experience cache misses, and then populate the cache.
 
@@ -443,7 +443,7 @@ Once the TTL expires, the key is automatically deleted. This ensures your cache 
 
 ### Eager Population
 
-![Eager population](/assets/content/blogs/caching/eager-update.webp)
+![A new score is written to MySQL and Redis in the same request, so readers always get a fresh value from Redis](/assets/content/blogs/caching/eager-update.webp)
 
 Sometimes lazy population isn't enough. You know certain data will be accessed heavily, so you proactively push it to the cache. This is eager population.
 
@@ -559,7 +559,7 @@ Most applications use lazy population for 90% of their caching. Eager population
 
 ## Scaling the Cache
 
-![Scaling the cache](/assets/content/blogs/caching/scaling.webp)
+![Three ways to scale a cache: a bigger node, replicas for more reads, and shards for more writes](/assets/content/blogs/caching/scaling.webp)
 
 Cache is just a faster database. The scaling techniques are identical to how you'd scale any database. I wrote about scaling databases in depth here as well -> "[Before You Scale](/system-design/understanding-database-scaling-sharding/#before-you-scale)".
 
@@ -651,7 +651,7 @@ The scaling techniques for caches are identical to databases because caches are 
 
 ## Caching at Different Levels
 
-![Caching at different levels](/assets/content/blogs/caching/caching-at-different-levels.webp)
+![Caching layers from nearest to farthest: browser, CDN, API, Redis, and database](/assets/content/blogs/caching/caching-at-different-levels.webp)
 
 Redis is the most common cache, but it's not the only place where you can cache. Literally every component in your infrastructure can cache something. The question is: should it?
 
@@ -675,7 +675,7 @@ Bank account balances, financial summaries, real-time inventory - these need the
 
 ### Client-Side Caching
 
-![Client-side caching](/assets/content/blogs/caching/client-side-cache.webp)
+![Images, scripts, settings, and progress are kept on your device, so no request goes to the server](/assets/content/blogs/caching/client-side-cache.webp)
 
 The closest cache to the user is on the user's device itself: browser storage, mobile app storage.
 
@@ -708,7 +708,7 @@ function saveUserPreferences(prefs: UserPreferences): void {
 
 ### Content Delivery Networks (CDN)
 
-![Content Delivery Networks](/assets/content/blogs/caching/cdn.webp)
+![A user in India is served by the Mumbai edge, which asks the origin in Sydney only on a miss](/assets/content/blogs/caching/cdn.webp)
 
 CDNs are geographically distributed caching servers. They're designed to serve static content (images, videos, JS bundles) from a location close to the user.
 
@@ -762,7 +762,7 @@ Like any cache, CDN entries have TTL. After expiration, the next request goes to
 
 ### Remote Cache (Redis)
 
-![Remote cache](/assets/content/blogs/caching/remote-cache.webp)
+![Three API servers share one Redis cache, which sits in front of the database](/assets/content/blogs/caching/remote-cache.webp)
 
 This is what we've been discussing throughout this article. A centralized cache accessible by all your API servers over the network.
 

@@ -53,7 +53,7 @@ A typical session looks like this:
 <center>
 
 :::embed image
-{"src":"/assets/content/blogs/mcp-server-that-writes-itself/typical-session.webp","alt":"MCP session sequence: Client and Server exchange initialize, serverInfo, notifications/initialized, tools/list, resources/list, prompts/list, and tools/call with JSON-RPC style messages.","loading":"lazy","decoding":"async","style":{"borderRadius":"0.5rem","width":"auto","height":"auto","maxWidth":"100%"}}
+{"src":"/assets/content/blogs/mcp-server-that-writes-itself/typical-session.webp","alt":"MCP session: the client sends initialize, gets serverInfo and capabilities, confirms, lists tools, resources, and prompts, then sends tools/call and receives content.","loading":"lazy","decoding":"async","style":{"borderRadius":"0.5rem","width":"auto","height":"auto","maxWidth":"100%"}}
 :::
 
 </center>

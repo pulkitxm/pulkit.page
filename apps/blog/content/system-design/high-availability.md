@@ -70,7 +70,7 @@ If this fails catastrophically, you're done.
 
 When your database disk fails, you can't just "spin up another one." There's no other copy. The data doesn't exist anywhere else. You're not debugging a bug. You're explaining to customers why their accounts vanished.
 
-![API servers are stateless and replaceable, databases are stateful and critical](/assets/content/blogs/high-availability/stateless-vs-stateful.webp)
+![A failed stateless API server is replaced by a new one; a database that holds the only copy loses the data](/assets/content/blogs/high-availability/stateless-vs-stateful.webp)
 
 This isn't theoretical. [GitLab famously lost 6 hours of production data in 2017](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31). A combination of human error and incomplete backups. They had 5 different backup mechanisms. None worked correctly when needed.
 
@@ -78,7 +78,7 @@ The lesson: redundancy isn't optional. It's how your business survives the inevi
 
 ## Levels of Redundancy
 
-![Redundancy can be implemented at different granularities](/assets/content/blogs/high-availability/redundancy-levels.webp)
+![Redundancy can copy one row, one table, or the whole database](/assets/content/blogs/high-availability/redundancy-levels.webp)
 
 When you think about making data redundant, the first question is: at what level?
 
@@ -123,7 +123,7 @@ Most systems use database-level redundancy as the foundation, with additional ro
 
 ## Backup and Restore
 
-![Backup strategy with daily incremental and weekly full backups](/assets/content/blogs/high-availability/backup-strategy.webp)
+![Small backups of changes from Monday to Saturday, a full backup on Sunday, and one copy sent to Singapore](/assets/content/blogs/high-availability/backup-strategy.webp)
 
 The simplest form of redundancy. Take copies of your data regularly. Store them somewhere safe. If disaster strikes, restore from the most recent backup.
 
@@ -187,7 +187,7 @@ Each step takes time. For faster recovery, you need something more than backups.
 
 ## Continuous Redundancy
 
-![Primary database with standby replica maintaining real-time sync](/assets/content/blogs/high-availability/continuous-redundancy.webp)
+![The app uses the primary database, which streams every change to a standby](/assets/content/blogs/high-availability/continuous-redundancy.webp)
 
 Backups are point-in-time snapshots. Between backups, new data exists only in one place. If that place fails, recent data is lost.
 
@@ -298,7 +298,7 @@ You should see your replica listed with `state = streaming`. The `sent_lsn` and 
 
 ## Disaster Recovery
 
-![Cross-region backup for disaster recovery](/assets/content/blogs/high-availability/disaster-recovery.webp)
+![Mumbai runs the primary, standby, and app servers; Singapore holds an async replica, backups, and app servers that stay off until needed](/assets/content/blogs/high-availability/disaster-recovery.webp)
 
 A standby replica protects against database crashes. But what if the entire data center goes down?
 
@@ -359,7 +359,7 @@ Choose based on what your business can afford to lose and how long it can be off
 
 ## Automatic Failover
 
-![Automatic failover detecting primary failure and promoting replica](/assets/content/blogs/high-availability/automatic-failover.webp)
+![Automatic failover in four steps: detect the failure, fence the primary, promote the replica, and redirect traffic](/assets/content/blogs/high-availability/automatic-failover.webp)
 
 Having a replica is useless if nobody promotes it when the primary dies. Manual failover means someone needs to wake up at 3 AM, assess the situation, and execute the promotion. That's slow and error-prone.
 
@@ -535,7 +535,7 @@ Server 2 crashes. What happens? Nothing automatic. Someone needs to detect the f
 
 Enter the **orchestrator**: a component whose job is to monitor your servers. When one goes down, it spins up a new one and puts it behind the load balancer.
 
-![Orchestrator monitoring servers and handling failures](/assets/content/blogs/high-availability/orchestrator-problem.webp)
+![An orchestrator watches three servers behind a load balancer and starts server 4 when server 2 fails](/assets/content/blogs/high-availability/orchestrator-problem.webp)
 
 The orchestrator continuously pings servers. If one stops responding, it marks it unhealthy, removes it from the load balancer, provisions a new server, and adds it back. No human intervention needed.
 
@@ -545,7 +545,7 @@ But here's the question: **who monitors the orchestrator?**
 
 If the orchestrator crashes, servers can fail without replacement. You need something to monitor the orchestrator. But what monitors that? And what monitors the thing that monitors the orchestrator?
 
-![The infinite recursion of orchestrators monitoring orchestrators](/assets/content/blogs/high-availability/recursion-problem.webp)
+![Orchestrators watching orchestrators in an endless staircase, with nobody watching the last one](/assets/content/blogs/high-availability/recursion-problem.webp)
 
 This is infinite recursion. Every monitoring layer needs its own monitor. You could have orchestrators all the way down, but that's impractical and expensive.
 
@@ -577,7 +577,7 @@ With leader election:
 
 Instead of a single orchestrator, you run multiple orchestrator nodes in a leader-follower configuration.
 
-![Leader-follower orchestrator setup with workers monitoring servers](/assets/content/blogs/high-availability/leader-follower-setup.webp)
+![A leader watches two workers, and each worker watches two servers](/assets/content/blogs/high-availability/leader-follower-setup.webp)
 
 Here's how the responsibilities break down:
 
@@ -649,7 +649,7 @@ System recovered ✓
 
 No human intervention. The system self-heals.
 
-![Failure scenarios and how they are handled with leader election](/assets/content/blogs/high-availability/failure-scenarios.webp)
+![A worker replaces a dead server, the leader replaces a dead worker, and the workers elect a new leader](/assets/content/blogs/high-availability/failure-scenarios.webp)
 
 ## Leader Election Algorithms
 

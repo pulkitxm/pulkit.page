@@ -57,7 +57,7 @@ In this money transfer, both updates must succeed. If the first update executes 
 
 ACID is the cornerstone of transactional databases. These four properties ensure data integrity even when things go wrong. Let's understand each property and how databases implement them.
 
-![ACID properties diagram showing Atomicity, Consistency, Isolation, and Durability](/assets/content/blogs/db-transaction-internals/acid-properties.webp)
+![ACID: atomicity, consistency, isolation, and durability](/assets/content/blogs/db-transaction-internals/acid-properties.webp)
 
 ### Atomicity
 

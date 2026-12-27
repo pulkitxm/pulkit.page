@@ -63,7 +63,7 @@ async function getUser(id: string) {
 
 The simplest approach to scaling is vertical scaling, making your existing database server more powerful.
 
-![Diagram showing vertical scaling by adding more CPU, RAM, and disk to a single server](/assets/content/blogs/database-scaling/vertical-scaling.webp)
+![Vertical scaling: the same server gets more CPU, RAM, and disk](/assets/content/blogs/database-scaling/vertical-scaling.webp)
 
 **What it means:**
 
@@ -91,7 +91,7 @@ Vertical scaling is usually your first step. It's simple and effective until you
 
 Instead of making one server bigger, horizontal scaling means adding more servers to distribute the load.
 
-![Diagram showing horizontal scaling by adding multiple servers to distribute load](/assets/content/blogs/database-scaling/horizontal-scaling.webp)
+![Horizontal scaling: one server becomes three servers of the same size](/assets/content/blogs/database-scaling/horizontal-scaling.webp)
 
 **What it means:**
 
@@ -122,7 +122,7 @@ When your application is read-heavy (common scenario: 90% reads, 10% writes), yo
 
 **How it works:**
 
-![Diagram showing primary database with multiple read replicas for scaling read operations](/assets/content/blogs/database-scaling/read-replicas.webp)
+![The app writes to the primary and reads from two replicas, which receive a copy of every write](/assets/content/blogs/database-scaling/read-replicas.webp)
 
 1. You have a primary (master) database that handles all writes
 2. One or more replica databases receive copies of the data
@@ -252,7 +252,7 @@ Most systems aren't purely one or the other. You might use synchronous replicati
 
 ### Sharding
 
-![Diagram showing data distributed across multiple database shards](/assets/content/blogs/database-scaling/sharding.webp)
+![3 million rows are split by letter across three shards of 1 million rows each](/assets/content/blogs/database-scaling/sharding.webp)
 
 When one node cannot handle all your data or load, you split the data into multiple exclusive subsets called **shards**.
 
@@ -301,7 +301,7 @@ async function getUser(userId: string) {
 
 ## Sharding vs Partitioning
 
-![Diagram comparing sharding across servers vs partitioning within a single server](/assets/content/blogs/database-scaling/sharding-vs-partioning.webp)
+![Partitioning splits data into parts inside one server; sharding puts each part on its own server](/assets/content/blogs/database-scaling/sharding-vs-partioning.webp)
 
 These terms are often mixed up. Here’s the clean way to think about them:
 
@@ -399,7 +399,7 @@ When we "split" the 100GB data, we could use either approach. Deciding which one
 
 ### Horizontal Partitioning (Row-based Split)
 
-![Diagram showing horizontal partitioning splitting data by rows](/assets/content/blogs/database-scaling/horizontal-partitioning.webp)
+![Rows are split into five partitions from A to Z, and each keeps every column](/assets/content/blogs/database-scaling/horizontal-partitioning.webp)
 
 This is the most common approach. You split data by **rows** based on some criteria.
 
@@ -464,7 +464,7 @@ async function getProduct(name: string) {
 
 ### Vertical Partitioning (Column-based Split)
 
-![Diagram showing vertical partitioning splitting data by columns](/assets/content/blogs/database-scaling/vertical-partitioning.webp)
+![Columns are split into a hot 20 GB part with name and email and a cold 80 GB part with address, bio, and avatar](/assets/content/blogs/database-scaling/vertical-partitioning.webp)
 
 Split data by **columns**, keeping frequently accessed columns together and separating rarely used ones.
 

@@ -31,7 +31,7 @@ This is exactly what load balancers solve. They're the infrastructure that makes
 
 ## What is a Load Balancer?
 
-![Load balancer sits between clients and backend servers, distributing traffic](/assets/content/blogs/load-balancers/overview.webp)
+![Three clients connect to a load balancer, which passes their requests to three servers](/assets/content/blogs/load-balancers/overview.webp)
 
 A load balancer is infrastructure that sits between your clients and your backend servers. It's the only point of contact for any client trying to reach your application.
 
@@ -41,7 +41,7 @@ This is messy. Load balancers solve this by providing a single, stable endpoint.
 
 ### The Single Point of Contact
 
-![Clients connect to load balancer's static IP or DNS name](/assets/content/blogs/load-balancers/single-point-of-contact.webp)
+![Clients use one address, api.pulkitxm.com, that stays the same while the servers behind it change](/assets/content/blogs/load-balancers/single-point-of-contact.webp)
 
 Every load balancer has either:
 
@@ -76,7 +76,7 @@ The load balancer hides the distributed nature of your system, making it appear 
 
 ## How Load Balancers Work
 
-![Request flow through a load balancer](/assets/content/blogs/load-balancers/request-flow.webp)
+![GET /login goes from the client to the load balancer to server 2, and the response comes back the same way](/assets/content/blogs/load-balancers/request-flow.webp)
 
 Let's trace through a typical request:
 
@@ -144,7 +144,7 @@ Different algorithms optimize for different scenarios. Let's look at the most co
 
 ### Round Robin
 
-![Round robin distributes requests sequentially across servers](/assets/content/blogs/load-balancers/round-robin.webp)
+![Round robin gives requests 1, 4, 7 to server 1, 2, 5, 8 to server 2, and 3, 6, 9 to server 3](/assets/content/blogs/load-balancers/round-robin.webp)
 
 The simplest algorithm. Requests are distributed in order:
 
@@ -174,7 +174,7 @@ This is the default algorithm for most load balancers, and it works well for the
 
 ### Weighted Round Robin
 
-![Weighted round robin distributes requests based on server capacity](/assets/content/blogs/load-balancers/weighted-round-robin.webp)
+![The 8 GB server with weight 2 gets twice as many requests as each 4 GB server with weight 1](/assets/content/blogs/load-balancers/weighted-round-robin.webp)
 
 What if your servers aren't identical? Maybe you have:
 
@@ -228,7 +228,7 @@ const servers = [
 
 ### Least Connections
 
-![Least connections picks the server with fewest active connections](/assets/content/blogs/load-balancers/least-connections.webp)
+![With 5, 2, and 8 open connections, the next request goes to server 2](/assets/content/blogs/load-balancers/least-connections.webp)
 
 Every time a load balancer forwards a request to a backend server, it creates a connection. When the server responds, the connection closes.
 
@@ -260,7 +260,7 @@ When response times vary significantly, you want to send new requests to servers
 
 ### Hash-Based Routing
 
-![Hash-based routing ensures requests from the same user go to the same server](/assets/content/blogs/load-balancers/hash-based.webp)
+![The user ID is hashed modulo 3, so user 123 always lands on server 2](/assets/content/blogs/load-balancers/hash-based.webp)
 
 Sometimes you need **stickiness**: requests from the same user should always go to the same server.
 
@@ -305,7 +305,7 @@ Hash-based routing gives you stickiness but sacrifices even distribution. If one
 
 ### Scalability
 
-![Adding servers behind a load balancer scales capacity](/assets/content/blogs/load-balancers/scalability.webp)
+![At 150 requests a second, one server that handles 100 drops 50, while two servers handle 200](/assets/content/blogs/load-balancers/scalability.webp)
 
 This is the big one. Load balancers enable horizontal scalability.
 
@@ -344,7 +344,7 @@ This is why load balancers are essential for horizontal scalability. They let yo
 
 ### Availability
 
-![Load balancer routes around failed servers](/assets/content/blogs/load-balancers/availability.webp)
+![Server 2 has crashed, so the load balancer sends requests only to servers 1 and 3](/assets/content/blogs/load-balancers/availability.webp)
 
 Even if one server crashes, your system stays up.
 

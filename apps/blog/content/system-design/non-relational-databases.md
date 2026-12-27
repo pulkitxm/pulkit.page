@@ -12,7 +12,7 @@ tags:
   - Neo4j
 ---
 
-![Non-Relational Databases](/assets/content/blogs/non-relational-databases/types.webp)
+![Three kinds of non-relational database: document such as MongoDB, key-value such as Redis, and graph such as Neo4j](/assets/content/blogs/non-relational-databases/types.webp)
 
 Non-relational databases, often called NoSQL databases, represent a broad category of databases that differ from traditional relational databases like MySQL, PostgreSQL, or Oracle. But here's the catch: while all relational databases share similar characteristics (SQL queries, rows and columns, ACID transactions), non-relational databases are not all alike. Each type has its own query language, storage mechanism, and set of guarantees.
 
@@ -38,7 +38,7 @@ Think of it as a trade-off: relational databases give you strong guarantees and 
 
 ## Document Databases
 
-![Document DB](/assets/content/blogs/non-relational-databases/document-db.webp)
+![A database holds a collection, and each document in it has its own fields](/assets/content/blogs/non-relational-databases/document-db.webp)
 
 Document databases are the closest to relational databases in the NoSQL world. They're mostly JSON-based and support complex queries including aggregations, filters, and sorting.
 
@@ -132,7 +132,7 @@ Different products have different attributes. A laptop has RAM and storage specs
 
 ## Key-Value Stores
 
-![Key-Value DB](/assets/content/blogs/non-relational-databases/key-value-db.webp)
+![Keys such as user:emma each point to one value, read and written with GET, PUT, and DEL](/assets/content/blogs/non-relational-databases/key-value-db.webp)
 
 Key-value stores are the simplest databases. They restrict access to basic operations: GET a key, PUT a key, DELETE a key. That's it.
 
@@ -257,7 +257,7 @@ If you limit your access patterns, you can use any database as a key-value store
 
 ## Graph Databases
 
-![Graph DB](/assets/content/blogs/non-relational-databases/graph-db.webp)
+![A graph of friends Emma, Alex, and Olivia, linked to where they live and what they like](/assets/content/blogs/non-relational-databases/graph-db.webp)
 
 Graph databases are for when you actually need graph algorithms. They store data as nodes, edges, and relationships, just like the graph data structures you studied in algorithms class.
 

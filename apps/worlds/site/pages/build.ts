@@ -1,8 +1,8 @@
-import { type Build, directoryPath } from "../builds.ts";
-import { html, type Markup, raw } from "../html.ts";
+import { type Build, directoryPath, isExperiment } from "../builds.ts";
+import { html, raw } from "../html.ts";
 import { origin } from "../lib/origin.ts";
-import { isExperiment } from "./builds.ts";
 import { buildCard, picture, type Shown } from "./card.ts";
+import { fact, opening, step } from "./opening.ts";
 import { footer, person, shell } from "./shell.ts";
 
 const monthYear = new Intl.DateTimeFormat("en-US", {
@@ -23,20 +23,6 @@ function related(build: Shown, builds: readonly Shown[]): Shown[] {
     .filter((other) => other !== build)
     .sort((left, right) => score(right) - score(left) || distance(left) - distance(right))
     .slice(0, 3);
-}
-
-function fact(name: string, value: Markup | string | undefined | false): Markup | false {
-  return Boolean(value) && html`<div><dt>${name}</dt><dd>${value || ""}</dd></div>`;
-}
-
-function step(build: Build | undefined, label: string, direction: "previous" | "next") {
-  return (
-    build &&
-    html`<a class="${direction}" href="${build.path}" rel="${raw(direction === "next" ? "next" : "prev")}">
-          <span>${label}</span>
-          <strong>${build.title}</strong>
-        </a>`
-  );
 }
 
 export function buildPage(build: Shown, builds: readonly Shown[]): string {
@@ -61,29 +47,22 @@ export function buildPage(build: Shown, builds: readonly Shown[]): string {
     },
     current: "builds",
     body: html`<main id="main" class="build-page">
-      <header class="banner">
-        <canvas aria-hidden="true"></canvas>
-        <div class="stage" data-picture="${build.path}" data-source="${build.image}">
-          ${picture(build, "(width <= 1000px) 116vw, 1280px", true, build.title)}
-          ${build.video && html`<video src="${build.video}" muted loop playsinline preload="none" aria-hidden="true"></video>`}
-        </div>
-        <div class="banner-words">
-          <div>
-            <h1>${build.title}</h1>
-            <p>${build.tagline}</p>
-          </div>
-          <div class="keys">
-            ${build.live && html`<a class="key dark" href="${build.live}"${outside && raw(' target="_blank" rel="noopener"')}>${build.liveLabel}</a>`}
+      ${opening({
+        path: build.path,
+        title: build.title,
+        line: build.tagline,
+        image: build.image,
+        picture: html`${picture(build, "(width <= 1000px) 116vw, 1280px", true, build.title)}
+          ${build.video && html`<video src="${build.video}" muted loop playsinline preload="none" aria-hidden="true"></video>`}`,
+        keys: html`${build.live && html`<a class="key dark" href="${build.live}"${outside && raw(' target="_blank" rel="noopener"')}>${build.liveLabel}</a>`}
             <a class="key${!build.live && " dark"}" href="${build.source}" target="_blank" rel="noopener">See the code</a>
-            ${build.video && html`<button type="button" class="key" data-playback>Play recording</button>`}
-          </div>
-        </div>
-      </header>
+            ${build.video && html`<button type="button" class="key" data-playback>Play recording</button>`}`,
+      })}
       <dl class="facts enter">
-        ${fact("Type", html`<a href="${experiment ? `${directoryPath}?kind=${build.group}` : `/builds/?kind=${build.shelf}`}">${build.type}</a>`)}
-        ${build.stack.length > 0 && fact("Built with", html`${build.stack.map((item) => html`<a href="/builds/?q=${encodeURIComponent(item)}">${item}</a> `)}`)}
+        ${fact("Type", html`<a href="${experiment ? `${directoryPath}?kind=${build.group}` : `/projects/?kind=${build.shelf}`}">${build.type}</a>`)}
+        ${build.stack.length > 0 && fact("Built with", html`${build.stack.map((item) => html`<a href="/projects/?q=${encodeURIComponent(item)}">${item}</a> `)}`)}
         ${fact("Started", build.started && monthYear.format(new Date(build.started)))}
-        ${fact("Stars", build.stars ? build.stars.toLocaleString("en-US") : false)}
+        ${fact("Stars", build.stars?.toLocaleString("en-US"))}
         ${fact("Repository", build.repo && html`<a href="${build.source}" target="_blank" rel="noopener">${build.repo}</a>`)}
         ${fact("Licences", build.notices && html`<a href="${build.notices}">Source notices</a>`)}
       </dl>

@@ -56,6 +56,13 @@ function name(picture: HTMLElement): void {
   picture.querySelector("img")?.classList.add("shown", "whole");
 }
 
+function shapeOf(picture: HTMLElement): string {
+  if (picture.matches(".stage, .slot")) {
+    return picture.matches(".stage") ? "banner" : "dots";
+  }
+  return picture.matches(".ghost, .wall *") ? "crop" : "";
+}
+
 function findTitle(address: string | null | undefined): HTMLElement | undefined {
   const path = address && new URL(address, location.href).pathname;
   return [
@@ -85,21 +92,9 @@ function release(picture: HTMLElement): void {
 applyTheme();
 root.classList.add("js");
 night.addEventListener("change", applyTheme);
-document.addEventListener("click", (event) => {
-  if (!(event.target as Element).closest?.("[data-theme-toggle]")) {
-    return;
-  }
+document.addEventListener("turn", () => {
   remember(localStorage, themeKey, root.dataset.theme === "dark" ? "light" : "dark");
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    applyTheme();
-    return;
-  }
-  root.dataset.change = "theme";
-  const change = document.startViewTransition(applyTheme);
-  change.ready.catch(() => undefined);
-  change.finished.finally(() => {
-    delete root.dataset.change;
-  });
+  applyTheme();
 });
 
 if (document.referrer.startsWith(`${location.origin}/`)) {
@@ -135,10 +130,14 @@ addEventListener("pageswap", (event) => {
   if (picture) {
     name(picture);
   }
-  if (title) {
+  if (title && !picture) {
     title.style.viewTransitionName = "title";
   }
-  remember(sessionStorage, flight, `${picture ? "picture" : ""} ${link ? "link" : "heading"}`);
+  remember(
+    sessionStorage,
+    flight,
+    `${picture ? `picture ${shapeOf(picture)}` : ""} ${link ? "link" : "heading"}`,
+  );
 });
 
 addEventListener("pagereveal", (event) => {
@@ -163,7 +162,7 @@ addEventListener("pagereveal", (event) => {
     name(picture);
     event.viewTransition?.finished.finally(() => release(picture));
   }
-  if (flown && title) {
+  if (flown && title && !picture) {
     title.style.viewTransitionName = "title";
     event.viewTransition?.finished.finally(() => {
       title.style.viewTransitionName = "";
@@ -171,7 +170,10 @@ addEventListener("pagereveal", (event) => {
   }
   root.classList.toggle("flying", Boolean(flown));
   root.classList.toggle("carried", Boolean(picture));
-  root.classList.toggle("to-banner", Boolean(picture?.closest(".banner")));
+  for (const shape of ["banner", "dots", "crop"]) {
+    root.classList.toggle(`from-${shape}`, Boolean(picture) && flown.includes(shape));
+    root.classList.toggle(`to-${shape}`, picture !== undefined && shapeOf(picture) === shape);
+  }
   if (arrivals > 1) {
     root.classList.toggle("again", arrivals % 2 === 0);
     document.dispatchEvent(new Event("arrive"));

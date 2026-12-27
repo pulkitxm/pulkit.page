@@ -14,6 +14,4 @@ The site is two HTML files with system fonts. A Python script reads both, reject
 
 Nothing goes live on a push. Publishing needs a review, the owner's approval and a deployment started by hand.
 
-## Good to know
-
 The review is tied to the one for the collection itself. A public preview does not give anyone the right to redistribute the work, and generated designs can still involve other people's rights. The script only checks what is in the files. It cannot say whether something is legally fine, so any future version of the deck needs a separate review. Until then, the collection is the better place to look.

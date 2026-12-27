@@ -318,7 +318,6 @@
 
 .progress .minutes i:hover {
   background: var(--ink);
-  scale: 1.5;
 }
 
 .progress small {

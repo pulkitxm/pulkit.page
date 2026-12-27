@@ -17,6 +17,4 @@ A locked drive does not even show its real partition. It appears only after the 
 
 A read-write mount counts as a success only after a test file has been written, synced, read back and deleted. A health check runs every 30 seconds. If another program is holding a broken mount open, it names that program and tries again later. It never kills apps and never forces a lazy unmount.
 
-## Good to know
-
 Setup targets Ubuntu and Debian. APFS writing in the driver is experimental, so keep backups, or set `APFS_READONLY=1`. The drive password sits in a plain text `.env` file, and the mount script refuses to run unless only you can read it. After a kernel upgrade you need to run setup again. GPL-2.0, and not affiliated with SanDisk, Western Digital or Apple.

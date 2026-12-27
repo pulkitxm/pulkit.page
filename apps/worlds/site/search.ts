@@ -1,7 +1,6 @@
 import type { Entry } from "../scripts/lib/finder.ts";
-import { type Build, directoryPath } from "./builds.ts";
+import { type Build, directoryPath, isExperiment } from "./builds.ts";
 import type { Entry as Document } from "./library.ts";
-import { isExperiment } from "./pages/builds.ts";
 import type { Post } from "./posts.ts";
 
 interface Contents {
@@ -28,7 +27,7 @@ const pages: Entry[] = [
     "hire services freelance price",
     true,
   ),
-  page("Builds", "Everything I made in public", "/builds/", "projects work"),
+  page("Builds", "Everything I made in public", "/projects/", "projects work"),
   page("Writing", "All posts", "/writing/", "blog articles"),
   page(
     "Tools",

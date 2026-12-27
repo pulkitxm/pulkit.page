@@ -19,6 +19,4 @@ A random course could trap the player, so there is a small pilot that looks ahea
 
 The picture comes from Three.js with ground reflections, ambient occlusion, bloom and a blur that grows with speed. Phones get fewer raindrops and a lower resolution. Rain, footsteps and crashes are synthesized in the browser with no audio files.
 
-## Good to know
-
 It installs as a web app and caches its files for offline play. Skies, surfaces and small props are from Poly Haven. The courier is built with MPFB and MakeHuman assets, and the running and leaping come from the CMU motion capture database. MIT licensed.

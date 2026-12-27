@@ -2,14 +2,9 @@ import { heat } from "../../scripts/lib/heat.ts";
 import type { Build } from "../builds.ts";
 import { html, type Markup, raw } from "../html.ts";
 import { goal, type Usage } from "../lib/usage-schema.ts";
+import { starred } from "./card.ts";
 import { footer, shell } from "./shell.ts";
 
-const day = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
 const month = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
 const making = [
@@ -21,8 +16,8 @@ const making = [
   { slug: "pukbot", kind: "Automations" },
 ] as const;
 
-function shade(amount: number): Markup {
-  return raw(`--color: light-dark(${heat(amount, false)}, ${heat(amount, true)})`);
+function shade(strength: number): Markup {
+  return raw(`--color: light-dark(${heat(strength, false)}, ${heat(strength, true)})`);
 }
 
 function edge(turn: number, radius = 100): string {
@@ -37,11 +32,10 @@ function pie({ models }: Usage): Markup {
     const from = turned;
     turned += share / total;
     const rest = index === models.length - 1;
-    const amount = 1 - index / (models.length - 1);
     return {
       name,
       share,
-      color: rest ? raw("--color: var(--rest)") : shade(amount),
+      color: rest ? raw("--color: var(--rest)") : shade(1 - index / (models.length - 1)),
       path: `M0 0L${edge(from)}A100 100 0 ${turned - from > 0.5 ? 1 : 0} 1 ${edge(turned)}Z`,
       push: edge((from + turned) / 2, 5).replace(" ", "px, "),
     };
@@ -56,19 +50,44 @@ function pie({ models }: Usage): Markup {
         </div>`;
 }
 
+const firstTile = 0.01;
+
+function amount(billions: number): string {
+  if (billions < 1) {
+    return `${Math.round(billions * 1000)} million`;
+  }
+  return `${billions < 10 ? billions.toFixed(1).replace(".0", "") : Math.round(billions)} billion`;
+}
+
+function nameOf(entry: Usage["months"][number] | undefined): string {
+  return month.format(new Date(`${entry?.month}-01`));
+}
+
 function growth({ months }: Usage): Markup {
-  const most = Math.max(...months.map(({ billions }) => billions));
-  const last = months.at(-1);
-  return html`<div class="growth" role="img" aria-label="Tokens for each month, from ${months[0]?.billions} billion in ${month.format(new Date(`${months[0]?.month}-01`))} to ${last?.billions} billion in ${month.format(new Date(`${last?.month}-01`))}">
-          ${months.map(({ month: name, billions }) => html`<i style="${raw(`--size: ${((100 * billions) / most).toFixed(1)}%`)}; ${shade(billions / most)}" data-say="${month.format(new Date(`${name}-01`))}" data-note="${billions} billion tokens"></i>`)}
-        </div>
-        <p class="scale"><span>${month.format(new Date(`${months[0]?.month}-01`))}</span><span>${month.format(new Date(`${last?.month}-01`))}</span></p>`;
+  const tilesOf = (billions: number) => Math.max(1, Math.round(Math.log2(billions / firstTile)));
+  const rows = Math.max(...months.map(({ billions }) => tilesOf(billions)));
+  const labelled = new Set([
+    0,
+    months.findIndex(({ billions }) => billions >= 1),
+    months.findIndex(({ billions }) => billions >= 10),
+    months.length - 1,
+  ]);
+  return html`<ol class="growth">
+          ${months.map(
+            (
+              entry,
+              index,
+            ) => html`<li data-say="${nameOf(entry)}" data-note="${amount(entry.billions)} tokens">
+              <span${!labelled.has(index) && raw(' class="sr-only"')}><span class="sr-only">${nameOf(entry)}: </span>${amount(entry.billions)}</span>
+              ${Array.from({ length: tilesOf(entry.billions) }, (_, row) => html`<i style="${shade(0.2 + (0.8 * (row + 1)) / rows)}"></i>`).reverse()}
+            </li>`,
+          )}
+        </ol>
+        <p class="scale"><span>${nameOf(months[0])}</span><span>${nameOf(months.at(-1))}</span></p>`;
 }
 
 export function aiPage(usage: Usage, builds: readonly Build[]): string {
-  const top = usage.models[0];
-  const sum = (list: Usage["months"]) => list.reduce((total, { billions }) => total + billions, 0);
-  const recent = Math.round((100 * sum(usage.months.slice(-3))) / sum(usage.months));
+  const stars = builds.find((build) => build.slug === "claude-directory")?.stars;
   return shell({
     path: "/ai/",
     title: "How Pulkit uses AI",
@@ -80,34 +99,26 @@ export function aiPage(usage: Usage, builds: readonly Build[]): string {
       <header class="count-up enter">
         <canvas data-letters="${goal.billions}" data-detail="2" aria-hidden="true"></canvas>
         <h1><span class="sr-only">${goal.billions} </span>billion tokens</h1>
-        <p>That is my total with AI agents by the end of 2026. Here is where it went, and how I got here.</p>
+        <p>My total with AI agents by the end of 2026.</p>
       </header>
       <section class="telling enter">
-        <h2>It started with Cursor</h2>
-        <p>Cursor was my first one. It had the best feel of anything I had tried, and at the time it was also the best deal you could get.</p>
-        <h2>Then I followed the plans</h2>
-        <p>When the AI labs began to sell subscriptions that gave you far more than you paid for, I moved to Claude. After that I kept going back and forth between Claude and Codex, to whichever one was ahead.</p>
-        <h2>Now it is Opus 5.6</h2>
-        <p>It is the best model I have ever used. I run more and more agents next to each other, to build things and to make my own workflow as smooth as I can.</p>
+        <p>Cursor came first. It had the best feel of anything I had tried, and at the time it was also the best deal you could get. Then the AI labs began to sell subscriptions that gave you far more than you paid for, so I moved to Claude, and for a while I went back and forth between Claude and Codex, to whichever one was ahead.</p>
+        <p>Now it is Opus 5.6, the best model I have ever used. I run more and more agents next to each other, and part of the work is making that smoother: automations, MCP servers that give agents real tools, and <a href="/projects/orbweave/">a browser</a> that they can drive.</p>
       </section>
       <section class="wide-part">
         <div class="telling">
           <h2>Where ${goal.billions} billion tokens went</h2>
-          <p>${top?.name} alone did ${top?.share}% of the work.</p>
         </div>
         ${pie(usage)}
-      </section>
-      <section class="wide-part">
         <div class="telling">
-          <h2>Most of it is recent</h2>
-          <p>${recent}% of it was in the last three months. I do not type any faster than before. I run more agents.</p>
+          <p>I do not type any faster than I did in 2025. I run more agents.</p>
         </div>
         ${growth(usage)}
       </section>
       <section class="wide-part">
         <div class="telling">
           <h2>What came out of it</h2>
-          <p>Things that I used to put off because they were a month of evenings. I build far more now than I did a year ago, and this is only the start of it.</p>
+          <p>Games, browsers, Mac apps, command line tools and MCP servers. Many of them are things that I used to put off, because each was a month of evenings. I build far more now than I did a year ago, and this is only the start of it.</p>
         </div>
         <ul class="making">
           ${making.map(({ slug, kind }) => {
@@ -118,12 +129,9 @@ export function aiPage(usage: Usage, builds: readonly Build[]): string {
             );
           })}
         </ul>
-      </section>
-      <section class="telling">
-        <h2>Use what I built</h2>
-        <p>Most of it is open source, and some of it installs with one line.</p>
-        <div class="keys"><a class="key dark" href="/tools/">See the tools</a><a class="key" href="/claude-directory/">See the experiments</a></div>
-        <p class="fine">Total to ${day.format(new Date(goal.by))}, projected from my count on ${day.format(new Date(usage.counted))}, over all of my tools and accounts.</p>
+        <div class="telling">
+          <p>Most of it is open source. Some of it <a href="/tools/">installs with one line</a>, and the interface experiments are in the <a href="/claude-directory/">Claude directory</a>${stars && `, which has ${starred(stars)} on GitHub`}.</p>
+        </div>
       </section>
     </main>
     ${footer}`,

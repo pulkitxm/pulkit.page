@@ -2,6 +2,8 @@
 
 Sher Tasveer is a small web app for cricket fans. The name comes from the Hindi for "a picture with the lion". You pick one of the ten IPL teams, upload a photo, and it places you on the team's template image.
 
+This is a small project. All ten teams still share one template image, and the public deployment is offline. You can run it yourself with a Postgres database.
+
 ## What it does
 
 - Lists the teams, sorted by how many pictures fans have made for each
@@ -18,7 +20,3 @@ The picture is made in your browser. The app draws the template and your photo o
 The server only counts. Each time someone makes a picture, a server action adds one to that team's row in Postgres. The home page reads the counts every five seconds and sorts the teams again, so it works like a live scoreboard.
 
 There is one small trick in the code. The first render waits five seconds on purpose, so it feels like real work is going on.
-
-## Good to know
-
-This is a small project. All ten teams still share one template image, and the public deployment is offline. You can run it yourself with a Postgres database.

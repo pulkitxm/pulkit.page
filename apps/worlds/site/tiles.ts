@@ -43,6 +43,10 @@ export async function drawTiles(builds: readonly Build[], dist: string): Promise
       .flatten({ background: "#000" })
       .png()
       .toFile(join(folder, "touch-icon.png")),
+    sharp(locate("/assets/favicon.svg"), { density: 900 })
+      .resize(32, 32)
+      .png()
+      .toFile(join(dist, "favicon.ico")),
     ...builds.map((build) =>
       sharp(locate(build.image))
         .resize({ width: 720 })

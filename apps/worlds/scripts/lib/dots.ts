@@ -86,6 +86,7 @@ export interface Placement {
 }
 
 interface Pictures {
+  ready: (picture: string) => boolean;
   film: (picture: string, video: HTMLVideoElement) => void;
   show: (
     picture: string | undefined,
@@ -176,6 +177,7 @@ export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined 
   };
 
   return {
+    ready: (picture) => textures.get(picture) !== undefined,
     film(picture, video) {
       films.set(picture, { video, seen: 0 });
     },

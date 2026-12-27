@@ -76,4 +76,20 @@ const github = githubSchema.parse({
 });
 await Promise.all(github.listed.map(({ repo }) => drawCover(repo)));
 writeFileSync(join(root, githubPath), `${JSON.stringify(github, null, 2)}\n`);
+const counted = /\[[\d,]+ stars on GitHub\]\(https:\/\/github\.com\/([^)]+)\/stargazers\)/g;
+for (const site of ["page", "blog"]) {
+  const folder = join(root, "..", site, "content");
+  for (const name of new Bun.Glob("**/*.md").scanSync(folder)) {
+    const text = readFileSync(join(folder, name), "utf8");
+    const renewed = text.replace(counted, (link, repo: string) => {
+      const stars = github.stars[repo];
+      return stars === undefined
+        ? link
+        : `[${stars.toLocaleString("en-US")} stars on GitHub](https://github.com/${repo}/stargazers)`;
+    });
+    if (renewed !== text) {
+      writeFileSync(join(folder, name), renewed);
+    }
+  }
+}
 process.stdout.write(`${open.length} repositories, ${added.length} new\n`);

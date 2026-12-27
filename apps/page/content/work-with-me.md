@@ -18,27 +18,34 @@ Taking on new projects right now. [Book a call](https://cal.com/pulkitxm) or [te
 
 ## What I build
 
-:::embed card-grid
-{"cards":[{"title":"Landing pages","body":"One page with one job. Message and structure agreed first, then designed and built around it. Usually live in one to two weeks."},{"title":"Websites","body":"Multi-page sites with a real design system behind them, so the tenth page still looks like the first. A CMS if you want to edit things yourself."},{"title":"Web and mobile apps","body":"Accounts, dashboards, backend APIs, payments, integrations. Mobile is React Native, so iOS and Android come out of one codebase."},{"title":"Performance work","body":"Your product exists and it's slow. Core Web Vitals, bundle size, render blocking, with the before and after numbers."},{"title":"Design","body":"Wireframes through to a component library and a clean handoff."},{"title":"The odd jobs","body":"Automation, internal tooling, third-party integrations, and short video cuts for a launch."}]}
+Most projects start as a landing page, a website or an app, and I take them from the first sketch to production.
+
+- **Landing pages** have one job. We agree on the message and the structure first, then I design and build around it. They are usually live in one to two weeks.
+- **Websites** get a real design system behind them, so the tenth page still looks like the first, and a CMS if you want to edit things yourself.
+- **Web and mobile apps** cover accounts, dashboards, backend APIs, payments and integrations. Mobile is React Native, so iOS and Android come out of one codebase.
+- **Performance work** is for a product that exists and is slow. I fix Core Web Vitals, bundle size and render blocking, with the before and after numbers.
+
+I also take on design by itself, from wireframes to a component library and a clean handoff, and the odd jobs around a product: automation, internal tooling, third-party integrations, and short video cuts for a launch.
+
+:::embed tech-badges
+{"groups":[{"label":"Frontend","technologies":["React","Next.js","TypeScript","Tailwind CSS","Framer Motion"]},{"label":"Mobile","technologies":["React Native","Expo","iOS","Android"]},{"label":"Backend","technologies":["Node.js","Python","FastAPI","PostgreSQL","MongoDB","Prisma"]},{"label":"Infrastructure","technologies":["Docker","AWS","Vercel","Cloudflare","GitHub Actions"]}]}
 :::
 
 ## Shipped in public
 
-### Claude directory
+You can look at my work before you talk to me. Start with the [Claude directory](/claude-directory/), my library of more than 140 interface experiments. Each one has a recording, a live preview and its full source, and the project has [705 stars on GitHub](https://github.com/pulkitxm/claude-directory/stargazers). If you want to know what your site could look like, pick the ones you like and send them to me.
 
-The [Claude directory](/claude-directory/) presents interface studies with project recordings, interactive previews, source folders, and accompanying license notices.
+:::embed blog-gallery
+{"label":"Claude directory","images":[{"src":"/assets/project-previews/3d-games--sidi-bou-said-3d-walk/poster.webp","width":1280,"height":800,"alt":"Sidi Bou Said 3D Walk, a hillside town you can walk through."},{"src":"/assets/project-previews/landing-pages--obsidian-meridian-h85/poster.webp","width":1280,"height":800,"alt":"Obsidian Meridian, a landing page experiment."},{"src":"/assets/project-previews/hero-sections--prisma-noir-h52/poster.webp","width":1280,"height":800,"alt":"Prisma Noir, a hero section experiment."},{"src":"/assets/project-previews/landing-pages--concrete-bazaar-h87/poster.webp","width":1280,"height":800,"alt":"Concrete Bazaar, a landing page experiment."},{"src":"/assets/project-previews/landing-pages--lantern-broth-midnight-ramen-h8/poster.webp","width":1280,"height":800,"alt":"Lantern Broth Midnight Ramen, a landing page experiment."},{"src":"/assets/project-previews/components-ui--terminal-cli-control-deck/poster.webp","width":1280,"height":800,"alt":"Terminal CLI Control Deck, an interface component."}]}
+:::
 
-### Hinge
-
-Someone wanted an open-source version of a tool they were paying for. Built and up the same day, free, at [hinge.noveum.ai](https://hinge.noveum.ai).
+Hinge shows how fast I can move. Someone wanted an open-source version of a tool they were paying for. Built and up the same day, free, at [hinge.noveum.ai](https://hinge.noveum.ai).
 
 :::embed tweet-embed
 {"tweetUrl":"https://x.com/puulkit/status/2098105499879416040","content":"here you go, free and open sourced ✌🏻\n\nhttps://hinge.noveum.ai","stats":{"likes":2206,"bookmarks":0,"comments":57,"retweets":61,"views":"170k"},"timestamp":"September 10, 2026"}
 :::
 
-### Warden
-
-Eight hours at the OpenAI Codex Hackathon: diff an npm package against its last trusted release, run malware heuristics and an LLM verdict, block a risky install before its scripts execute.
+Warden took eight hours at the OpenAI Codex Hackathon. It compares an npm package with its last trusted release, runs malware heuristics and an LLM verdict, and blocks a risky install before its scripts execute.
 
 :::embed tweet-embed
 {"tweetUrl":"https://x.com/puulkit/status/2076984717640114315","content":"Built Warden during the OpenAI Codex Hackathon.\n\nnpm install is still a blind trust fall, so we built Warden to diff packages against their last trusted release, run malware heuristics + an LLM verdict, and block high-risk installs before scripts execute.\n\nWe also got Codex credits as part of the hackathon, which made it an awesome experience to build with.","stats":{"likes":19,"bookmarks":0,"comments":2,"retweets":2,"views":"6.4k"},"timestamp":"July 14, 2026"}
@@ -58,17 +65,12 @@ Every project ships with readable code, responsive design, search metadata and C
 
 ## How we work
 
-:::embed card-grid
-{"cards":[{"step":1,"title":"Discovery","body":"The goal, how you'll know it worked, the real constraints, and what fits in a first release."},{"step":2,"title":"Design","body":"Structure and UI direction, agreed before anything gets built."},{"step":3,"title":"Build","body":"Performance and accessibility as we go, and progress you can look at rather than take on trust."},{"step":4,"title":"Launch and iterate","body":"QA, deploy, handoff, then changes driven by what real usage shows."}]}
-:::
+1. **Discovery.** We settle the goal, how you will know it worked, the real constraints, and what fits in a first release.
+2. **Design.** We agree on the structure and the direction of the UI before anything gets built.
+3. **Build.** I handle performance and accessibility as I go, and you get progress you can look at rather than take on trust.
+4. **Launch and iterate.** I test, deploy and hand over, and then real usage decides what changes next.
 
 This works best if you have a clear vision or are happy to be guided to one, can make a decision when one is needed, and would rather get it right than get it fast.
-
-## The stack
-
-:::embed tech-badges
-{"groups":[{"label":"Frontend","technologies":["React","Next.js","TypeScript","Tailwind CSS","Framer Motion"]},{"label":"Mobile","technologies":["React Native","Expo","iOS","Android"]},{"label":"Backend","technologies":["Node.js","Python","FastAPI","PostgreSQL","MongoDB","Prisma"]},{"label":"Infrastructure","technologies":["Docker","AWS","Vercel","Cloudflare","GitHub Actions"]}]}
-:::
 
 ## Questions
 
@@ -113,8 +115,6 @@ Thirty days of support for fixes and small adjustments comes with every project.
 A [thirty minute call](https://cal.com/pulkitxm), free. We go through the project, the timeline, and the budget, and I tell you honestly whether I'm the right person for it.
 
 </details>
-
-## Start a project
 
 Tell me what you're building and what it needs to do. If it's a fit, you'll have a proposal within a couple of days.
 

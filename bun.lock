@@ -37,7 +37,10 @@
         "@pulkit/demos": "workspace:*",
         "@pulkit/embeds": "workspace:*",
         "@pulkit/engine": "workspace:*",
+        "@pulkit/profile": "workspace:*",
         "@pulkit/shared": "workspace:*",
+        "@pulkit/theme": "workspace:*",
+        "glimm": "0.5.0",
         "html-validate": "11.16.0",
         "marked": "18.0.13",
         "pdfjs-dist": "6.5.438",
@@ -914,6 +917,8 @@
     "get-east-asian-width": ["get-east-asian-width@1.7.0", "", {}, "sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q=="],
 
     "get-tsconfig": ["get-tsconfig@4.14.3", "", { "dependencies": { "resolve-pkg-maps": "^1.0.0" } }, "sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA=="],
+
+    "glimm": ["glimm@0.5.0", "", { "peerDependencies": { "next": ">=14", "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["next", "react", "react-dom"] }, "sha512-TtTR8VpanBiLCk3wN7iaEMhyAQgbp2qupe/p7eQlKCZX6ZcZF5YbAj1z7varXIIgSVTk3m3CX5nRlqNjF1B6aA=="],
 
     "google-auth-library": ["google-auth-library@11.1.0", "", { "dependencies": { "base64-js": "^1.3.0", "ecdsa-sig-formatter": "^1.0.11", "gaxios": "^7.1.4", "gcp-metadata": "^9.0.0", "google-logging-utils": "^2.0.0", "jws": "^4.0.0" } }, "sha512-YIBq5KNoHQrZ9PM4PeodDBqqBGlSTIxh1zibN8u3zNIO9UJg8gvKuCpdKV7fWXhsZ2zRkU6FhGrgKNgLJ2IRgw=="],
 

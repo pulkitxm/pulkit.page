@@ -1,5 +1,5 @@
 import { escapeXml } from "@pulkit/shared/html";
-import { type Build, directoryPath } from "./builds.ts";
+import { type Build, directoryPath, isExperiment } from "./builds.ts";
 import { origin } from "./lib/origin.ts";
 import type { Entry } from "./library.ts";
 import type { Post } from "./posts.ts";
@@ -10,6 +10,7 @@ interface Library {
   experience: readonly Entry[];
   events: readonly Entry[];
   documents: readonly Entry[];
+  about: string;
 }
 
 interface Listed {
@@ -18,13 +19,7 @@ interface Listed {
   description: string;
 }
 
-const moved = new Map([
-  ["/projects/", "/builds/"],
-  ...[2, 3, 4, 5, 6, 7].map((page): [string, string] => [
-    `${directoryPath}pages/${page}/`,
-    directoryPath,
-  ]),
-]);
+const retiredPages = [2, 3, 4, 5, 6, 7].map((page) => `${directoryPath}pages/${page}/`);
 
 function sitemap(paths: readonly string[], dates: ReadonlyMap<string, string>): string {
   const rows = paths.map((path) => {
@@ -66,7 +61,6 @@ function redirect(to: string): string {
     <meta charset="utf-8" />
     <title>This page has moved</title>
     <link rel="canonical" href="${origin}${to}" />
-    <meta name="robots" content="noindex" />
     <meta http-equiv="refresh" content="0; url=${to}" />
   </head>
   <body>
@@ -77,40 +71,67 @@ function redirect(to: string): string {
 }
 
 export function markdownOf(path: string): string {
-  return `${path.slice(0, -1)}.md`;
+  return path === "/" ? "/index.md" : `${path.slice(0, -1)}.md`;
+}
+
+function list(title: string, entries: readonly Listed[], address = markdownOf): string {
+  return `${title}\n\n${entries.map((entry) => `- [${entry.title}](${origin}${address(entry.path)}): ${entry.description}`).join("\n")}\n`;
 }
 
 function guide(library: Library): string {
-  const list = (title: string, entries: readonly Listed[], address = markdownOf) =>
-    `## ${title}\n\n${entries.map((entry) => `- [${entry.title}](${origin}${address(entry.path)}): ${entry.description}`).join("\n")}\n`;
   const { builds, posts, experience, documents } = library;
   return [
     "# Pulkit\n\n> Engineer. Builds developer tools, Mac apps, games and interfaces, and writes about them.\n",
-    list("Experience", experience),
-    list("Documents", documents),
+    list("## Experience", experience),
+    list("## Documents", documents),
     list(
-      "Builds",
+      "## Builds",
       builds.filter(({ repo }) => repo),
       (path) => path,
     ),
-    list("Writing", posts),
+    list("## Writing", posts),
   ].join("\n");
 }
 
 export function crawlerFiles(paths: readonly string[], library: Library): [string, string][] {
   const { posts, experience, events, documents } = library;
-  const dates = new Map(posts.map(({ path, date }) => [path, date]));
+  const { builds } = library;
+  const samePath = (path: string) => path;
+  const mirrored = new Set(posts.map(({ path }) => path));
+  const dates = new Map(events.map(({ path, date }) => [path, date]));
   return [
-    ["sitemap.xml", sitemap(paths, dates)],
+    [
+      "sitemap.xml",
+      sitemap(
+        paths.filter((path) => !mirrored.has(path)),
+        dates,
+      ),
+    ],
     ["robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`],
     ["feed.xml", feed(posts)],
     ["llms.txt", guide(library)],
+    ["index.md", guide(library)],
+    ["about.md", library.about],
+    ["exp.md", list("# Experience", experience)],
+    ["events.md", list("# Events", events)],
+    [
+      "projects.md",
+      list(
+        "# Projects",
+        builds.filter(({ repo }) => repo),
+        samePath,
+      ),
+    ],
+    [
+      markdownOf(directoryPath).slice(1),
+      list("# Claude directory", builds.filter(isExperiment), samePath),
+    ],
     ...[...posts, ...experience, ...events, ...documents].map(
       ({ path, text }): [string, string] => [markdownOf(path).slice(1), text],
     ),
-    ...[...moved].map(([from, to]): [string, string] => [
-      `${from.slice(1)}index.html`,
-      redirect(to),
+    ...retiredPages.map((path): [string, string] => [
+      `${path.slice(1)}index.html`,
+      redirect(directoryPath),
     ]),
   ];
 }

@@ -1,0 +1,59 @@
+import { html, type Markup, raw } from "../html.ts";
+import { bannerOf } from "../photos.ts";
+
+interface Opening {
+  path: string;
+  title: string;
+  line?: Markup | string;
+  image?: string;
+  picture?: Markup;
+  keys?: Markup | "" | false;
+}
+
+export function bannerPicture(source: string | undefined, title: string) {
+  if (!source) {
+    return {};
+  }
+  const { image, small } = bannerOf(source);
+  return {
+    image,
+    picture: html`<img src="${image}" srcset="${small} 720w, ${image} 1280w" sizes="(width <= 1000px) 116vw, 1280px" width="1280" height="800" alt="${title}" fetchpriority="high" />`,
+  };
+}
+
+export function opening({ path, title, line, image, picture, keys }: Opening): Markup {
+  return html`<header class="banner${!image && " plain"}">
+        ${
+          image &&
+          html`<div class="stage" data-picture="${path}" data-source="${image}">
+          ${picture ?? html`<img src="${image}" width="1280" height="800" alt="${title}" fetchpriority="high" />`}
+          <canvas aria-hidden="true"></canvas>
+        </div>`
+        }
+        <div class="banner-words">
+          <div>
+            <h1>${title}</h1>
+            ${line && html`<p>${line}</p>`}
+          </div>
+          ${keys && html`<div class="keys">${keys}</div>`}
+        </div>
+      </header>`;
+}
+
+export function fact(name: string, value: Markup | string | undefined | false): Markup | false {
+  return Boolean(value) && html`<div><dt>${name}</dt><dd>${value || ""}</dd></div>`;
+}
+
+export function step(
+  target: { path: string; title: string } | undefined,
+  label: string,
+  direction: "previous" | "next",
+): Markup | undefined {
+  return (
+    target &&
+    html`<a class="${direction}" href="${target.path}" rel="${raw(direction === "next" ? "next" : "prev")}">
+          <span>${label}</span>
+          <strong>${target.title}</strong>
+        </a>`
+  );
+}

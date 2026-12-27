@@ -1,3 +1,4 @@
+import { unshrink } from "unshrink";
 import { startBoard } from "./lib/board.ts";
 import { createPictures, type Placement } from "./lib/dots.ts";
 import { still } from "./lib/surface.ts";
@@ -5,22 +6,21 @@ import { loadTiles } from "./lib/tiles.ts";
 
 const root = document.documentElement;
 
-function placeIn(banner: HTMLElement, stage: HTMLElement): Placement {
-  const outer = banner.getBoundingClientRect();
-  const { left, top, width, height } = stage.getBoundingClientRect();
-  const y = top - outer.top;
+function placeIn(stage: HTMLElement): Placement {
+  const { left, width } = stage.getBoundingClientRect();
+  const height = width / 1.6;
   const small = innerWidth <= 1000;
   const side = small ? width * 0.1 : width * 0.12;
   return {
-    place: [left, y, width, height],
-    window: [Math.max(0, left), y, Math.min(innerWidth, left + width), y + height],
+    place: [0, 0, width, height],
+    window: [Math.max(0, -left), 0, Math.min(width, innerWidth - left), height],
     soft: [side, small ? 70 : height * 0.18, side, small ? 80 : height * 0.26],
     pitch: small ? 6 : Math.max(7, innerWidth / 190),
   };
 }
 
-function startBanner(banner: HTMLElement, stage: HTMLElement): void {
-  const canvas = banner.querySelector("canvas");
+function startBanner(stage: HTMLElement): void {
+  const canvas = stage.querySelector("canvas");
   const video = stage.querySelector("video");
   const button = document.querySelector<HTMLButtonElement>("[data-playback]");
   const pictures = canvas && createPictures(canvas);
@@ -39,7 +39,8 @@ function startBanner(banner: HTMLElement, stage: HTMLElement): void {
     }
     const delta = Math.min(50, now - previous);
     previous = now;
-    running = pictures.show(source, placeIn(banner, stage), delta, now);
+    running = pictures.show(source, placeIn(stage), delta, now);
+    stage.classList.toggle("drawn", pictures.ready(source));
     if (running) {
       requestAnimationFrame(tick);
     }
@@ -78,7 +79,7 @@ function startBanner(banner: HTMLElement, stage: HTMLElement): void {
     seen = entry?.isIntersecting ?? false;
     wake();
     play();
-  }).observe(banner);
+  }).observe(stage);
 }
 
 function layOut(count: number, width: number) {
@@ -109,10 +110,10 @@ async function startStrip(canvas: HTMLCanvasElement): Promise<void> {
   });
 }
 
-const top = document.querySelector<HTMLElement>(".banner");
-const frame = document.querySelector<HTMLElement>(".stage");
-if (top && frame) {
-  startBanner(top, frame);
+unshrink("[data-photo]", { backdrop: "blur", radius: 14 });
+const banner = document.querySelector<HTMLElement>(".stage");
+if (banner) {
+  startBanner(banner);
 }
 const strip = document.querySelector<HTMLCanvasElement>("[data-strip]");
 if (strip) {

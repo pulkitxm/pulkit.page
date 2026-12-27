@@ -1,7 +1,8 @@
 import { html, type Markup, raw } from "../html.ts";
 import type { Entry } from "../library.ts";
-import { resume, smallPhoto } from "../photos.ts";
-import { frame, shell } from "./shell.ts";
+import { bannerOf, resume, smallPhoto } from "../photos.ts";
+import { bannerPicture, fact, opening, step } from "./opening.ts";
+import { footer, frame, shell } from "./shell.ts";
 
 const day = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
@@ -9,6 +10,13 @@ const day = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   timeZone: "UTC",
 });
+const profileNames: Readonly<Record<string, string>> = {
+  "github.com": "GitHub",
+  "instagram.com": "Instagram",
+  "linkedin.com": "LinkedIn",
+  "x.com": "X",
+  "youtube.com": "YouTube",
+};
 const articleStyles = '<link rel="stylesheet" href="/writing.css" />';
 
 function article(entry: Entry, name = ""): Markup {
@@ -22,13 +30,13 @@ function headOf(entry: Entry): string {
 export function experiencePage(entries: readonly Entry[]): string {
   return shell({
     path: "/exp/",
+    markdown: true,
     title: "Where Pulkit has worked",
     description: "Teams Pulkit has worked with, and what he built for each of them.",
     current: "about",
     body: frame({
       title: "Experience",
-      intro:
-        "The teams I have worked with, newest first. Each page says what I built, what broke and what I learned.",
+      intro: "The teams I have worked with, newest first.",
       actions: html`<a class="key dark" href="/work-with-me/">Work with me</a><a class="key" href="/resume/">Résumé</a>`,
       content: html`<ol class="jobs">
           ${entries.map(
@@ -39,7 +47,7 @@ export function experiencePage(entries: readonly Entry[]): string {
               <span class="role">${entry.role ?? ""}</span>
               <span class="tagline">${entry.description}</span>
             </span>
-            ${entry.priorityImage && html`<span class="job-picture" data-picture="${entry.path}"><img src="${entry.priorityImage}" alt="" loading="lazy" decoding="async" /></span>`}
+            ${entry.banner && html`<span class="job-picture" data-picture="${entry.path}"><img src="${bannerOf(entry.banner).image}" width="1280" height="800" alt="" loading="lazy" decoding="async" /></span>`}
           </a></li>`,
           )}
         </ol>`,
@@ -50,13 +58,13 @@ export function experiencePage(entries: readonly Entry[]): string {
 export function eventsPage(entries: readonly Entry[]): string {
   return shell({
     path: "/events/",
+    markdown: true,
     title: "Events with Pulkit",
     description: "Hackathons, contests, talks and meetups that Pulkit has been to or organised.",
     current: "about",
     body: frame({
       title: "Events",
-      intro:
-        "Hackathons, contests, talks and a lot of free pizza. Every photo opens the rest of that day.",
+      intro: "Hackathons, contests, talks and a lot of free pizza.",
       content: html`<ul class="photo-wall">
           ${entries.map(
             (entry) => html`<li><a href="${entry.path}">
@@ -70,53 +78,88 @@ export function eventsPage(entries: readonly Entry[]): string {
   });
 }
 
-export function jobPage(entry: Entry): string {
+export function jobPage(entry: Entry, entries: readonly Entry[]): string {
+  const index = entries.indexOf(entry);
+  const [site, ...profiles] = entry.links ?? [];
   return shell({
     path: entry.path,
     title: `Pulkit at ${entry.title}`,
     description: entry.description,
+    script: "build",
     current: "about",
     type: "article",
     markdown: true,
     head: headOf(entry),
-    body: frame({
-      split: true,
-      title: entry.title,
-      intro: html`<span>${entry.role ?? ""}</span> <span>${entry.period ?? ""}</span> <a href="/exp/">All experience</a>`,
-      actions: entry.links?.[0]
-        ? html`<a class="key" href="${entry.links[0]}" target="_blank" rel="noopener">Visit the site</a>`
-        : false,
-      content: html`${entry.priorityImage && html`<div class="lead-photo" data-picture="${entry.path}"><img src="${entry.priorityImage}" alt="${entry.title}" fetchpriority="high" /></div>`}
-        ${article(entry)}`,
-    }),
+    body: html`<main id="main" class="build-page">
+      ${opening({
+        path: entry.path,
+        title: entry.title,
+        line: entry.role,
+        ...bannerPicture(entry.banner, entry.title),
+        keys:
+          site &&
+          html`<a class="key dark" href="${site}" target="_blank" rel="noopener">Visit the site</a>`,
+      })}
+      <dl class="facts enter">
+        ${fact("When", entry.period)}
+        ${fact("Elsewhere", profiles.length > 0 && html`${profiles.map((link) => html`<a href="${link}" target="_blank" rel="noopener">${profileName(link)}</a> `)}`)}
+        ${fact("More", html`<a href="/exp/">All experience</a>`)}
+      </dl>
+      ${article(entry, "enter")}
+      <nav class="steps" aria-label="More experience">
+        ${step(entries[index + 1], "Before that", "previous")}
+        ${step(entries[index - 1], "After that", "next")}
+      </nav>
+    </main>
+    ${footer}`,
   });
 }
 
-const opening = /^\s*<p[^>]*>([\s\S]*?)<\/p>/;
+function profileName(link: string): string {
+  const host = new URL(link).hostname.replace("www.", "");
+  return profileNames[host] ?? host;
+}
+
+const firstParagraph = /^\s*<p[^>]*>([\s\S]*?)<\/p>/;
 
 const actions: Readonly<Record<string, Markup>> = {
   "/work-with-me/": html`<a class="key dark" href="https://cal.com/pulkitxm" target="_blank" rel="noopener">Book a call</a><a class="key" href="mailto:me@pulkit.page">Email me</a>`,
   "/resume/": html`<a class="key dark" href="${resume.file}" download>Download the PDF</a><a class="key" href="/exp/">Experience</a>`,
 };
 
+const pictures: Readonly<Record<string, string>> = {
+  "/work-with-me/": "/assets/builds/claude-directory.webp",
+  "/designs/": "/assets/content/designs/v5.webp",
+};
+
 export function documentPage(entry: Entry): string {
-  const first = opening.exec(entry.body)?.[1];
+  const first = firstParagraph.exec(entry.body)?.[1];
   const sheet = entry.path === "/resume/";
   return shell({
     path: entry.path,
     title: `${entry.title}, Pulkit`,
     description: entry.description,
+    ...(pictures[entry.path] && { script: "build" }),
     current: "about",
     markdown: true,
     head: headOf(entry),
-    body: frame({
-      split: true,
-      title: entry.title,
-      intro: first && !sheet ? raw(first) : entry.description,
-      actions: actions[entry.path],
-      content: sheet
-        ? html`<a class="sheet" href="${resume.file}" aria-label="Open the résumé as a PDF"><img src="${resume.picture}" width="${resume.width}" height="${resume.height}" alt="The résumé, one page" fetchpriority="high" /></a>`
-        : article({ ...entry, body: entry.body.replace(opening, "") }, entry.path.slice(1, -1)),
-    }),
+    body: html`<main id="main" class="build-page">
+      ${opening({
+        path: entry.path,
+        title: entry.title,
+        line: first && !sheet ? raw(first) : entry.description,
+        image: pictures[entry.path],
+        keys: actions[entry.path],
+      })}
+      ${
+        sheet
+          ? html`<a class="sheet enter" href="${resume.file}" aria-label="Open the résumé as a PDF"><img src="${resume.picture}" width="${resume.width}" height="${resume.height}" alt="The résumé, one page" fetchpriority="high" /></a>`
+          : article(
+              { ...entry, body: entry.body.replace(firstParagraph, "") },
+              `enter ${entry.path.slice(1, -1)}`,
+            )
+      }
+    </main>
+    ${footer}`,
   });
 }

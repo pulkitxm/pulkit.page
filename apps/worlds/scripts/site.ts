@@ -1,6 +1,11 @@
 import { toggleFinder } from "./lib/finder.ts";
 import { hush, say } from "./lib/notch.ts";
 import { startPictures } from "./lib/pictures.ts";
+import { still } from "./lib/surface.ts";
+
+const turn = () => document.dispatchEvent(new Event("turn"));
+const toggle = document.querySelector("[data-theme-toggle]");
+const loadSweep = () => import("./lib/sweep.ts");
 
 async function copy(button: HTMLButtonElement, text: string): Promise<void> {
   const label = button.textContent;
@@ -33,10 +38,28 @@ document.addEventListener("click", (event) => {
   }
 });
 
+for (const kind of ["pointerenter", "focus"]) {
+  toggle?.addEventListener(kind, loadSweep, { once: true });
+}
+toggle?.addEventListener("click", async () => {
+  if (still || !document.startViewTransition) {
+    turn();
+    return;
+  }
+  const { sweep } = await loadSweep();
+  sweep(toggle, turn);
+});
+
 for (const mark of document.querySelectorAll<HTMLElement | SVGElement>("[data-say]")) {
   mark.addEventListener("pointermove", () => {
     say(mark.dataset.say ?? "", mark.dataset.note, getComputedStyle(mark).backgroundColor);
   });
   mark.addEventListener("pointerleave", hush);
 }
+document.addEventListener("focusin", ({ target, relatedTarget }) => {
+  const viewer = (relatedTarget as Element | null)?.closest(".unshrink");
+  if (viewer && !viewer.contains(target as Element)) {
+    (target as HTMLElement).blur();
+  }
+});
 startPictures();

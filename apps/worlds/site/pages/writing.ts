@@ -1,5 +1,4 @@
 import { html, raw } from "../html.ts";
-import { origin } from "../lib/origin.ts";
 import type { Post, Series } from "../posts.ts";
 import { minuteTiles, postRows } from "./post-rows.ts";
 import { frame, person, shell } from "./shell.ts";
@@ -44,7 +43,7 @@ export function writingPage(posts: readonly Post[], series: readonly Series[], c
       title: current?.title ?? "Writing",
       intro:
         current?.description ??
-        "What I learned while building things, from system design to the way a button should move. One tile is one minute of reading.",
+        "What I learned while building things, from system design to the way a button should move.",
       content: html`<nav class="chips" aria-label="Series">
           <a href="/writing/"${!current && raw(' aria-current="page"')}><span>All</span><small>${posts.length}</small></a>
           ${series.map((entry) => html`<a href="${entry.path}"${entry === current && raw(' aria-current="page"')}><span>${entry.title}</span><small>${inSeries(entry).length}</small></a>`)}
@@ -63,6 +62,7 @@ export function postPage(post: Post, posts: readonly Post[]): string {
   const address = `https://pulkit.page${post.path}`;
   return shell({
     path: post.path,
+    canonical: post.original,
     title: post.title,
     description: post.description,
     script: "writing",
@@ -74,7 +74,7 @@ export function postPage(post: Post, posts: readonly Post[]): string {
       headline: post.title,
       description: post.description,
       datePublished: post.date,
-      url: `${origin}${post.path}`,
+      url: post.original,
       author: person,
     },
     layout: "post",

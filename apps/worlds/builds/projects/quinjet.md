@@ -2,6 +2,8 @@
 
 Quinjet is a keyboard-first Git interface for the terminal. It finds the repository you are in, watches it for changes, and puts the changes list, diffs, history and pull requests on one screen. The changes list is inspired by the one in VS Code.
 
+It runs on macOS, Linux and Windows, and is in most package managers. Git is required, and pull requests need the GitHub CLI. A true-color terminal and a Nerd Font are recommended. MIT licensed.
+
 ## What it does
 
 - Shows live changes with staging, branches, stashes and commit history
@@ -19,7 +21,3 @@ The render path never starts Git or walks the filesystem. The interface only cha
 The terminal interface and the subcommands share one command vocabulary. Pressing a key and running `quinjet status --json` go through the same code, so the two cannot drift apart. File watcher events settle for 250 milliseconds before one status refresh, and patch reads have a size cap so a huge diff cannot eat all the memory.
 
 It drives your own Git. Your config, credentials, SSH keys and hooks work as they are.
-
-## Good to know
-
-It runs on macOS, Linux and Windows, and is in most package managers. Git is required, and pull requests need the GitHub CLI. A true-color terminal and a Nerd Font are recommended. MIT licensed.

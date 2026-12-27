@@ -2,6 +2,8 @@
 
 Opus in Motion is a 15-second motion design reel. Every frame and every sound comes from code. There is no editing timeline and no stock audio.
 
+You need Node 23.6 or newer, because the music script uses Node's built-in TypeScript support. Run `npm run studio` to scrub through the reel in a browser, or `npm run render` to make the audio and the MP4.
+
 ## What it does
 
 - Opens with a bouncing ball that shows squash, stretch and spacing
@@ -19,7 +21,3 @@ The piece is exactly 32 beats long: eight bars at 128 BPM, with one chapter per 
 The soundtrack is made by a small synthesizer script. It writes a WAV file and puts every hit, whoosh and pop on that grid. Remotion renders the React scenes frame by frame, and Three.js handles the 3D chapter. SVG filters make the blobs, the smears and the film grain. Motion blur is added only to the fastest moves.
 
 Each chapter hands its last shape to the next one. At the end, everything collapses back into the dot that started the reel.
-
-## Good to know
-
-You need Node 23.6 or newer, because the music script uses Node's built-in TypeScript support. Run `npm run studio` to scrub through the reel in a browser, or `npm run render` to make the audio and the MP4.

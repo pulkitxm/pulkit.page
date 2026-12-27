@@ -99,7 +99,7 @@ function createDialog(): HTMLDialogElement {
   const dialog = document.createElement("dialog");
   dialog.className = "finder";
   dialog.setAttribute("aria-label", "Search");
-  dialog.innerHTML = `<div class="finder-panel"><input type="search" role="combobox" aria-label="Search the site" aria-expanded="true" aria-controls="found" placeholder="Search builds, posts, resources" autocomplete="off" spellcheck="false" autofocus /><div class="found"><div class="pill"></div><ul id="found" role="listbox" aria-label="Results"></ul></div><p class="finder-foot with-mouse"><span>Arrows to move</span><span>Return to open</span><span>Escape to close</span></p></div>`;
+  dialog.innerHTML = `<div class="finder-panel"><input type="search" role="combobox" aria-label="Search the site" aria-expanded="true" aria-controls="found" placeholder="Search builds, posts, resources" autocomplete="off" spellcheck="false" autofocus /><div class="found"><div class="pill"></div><ul id="found" role="listbox" aria-label="Results"></ul></div></div>`;
   document.body.append(dialog);
   return dialog;
 }

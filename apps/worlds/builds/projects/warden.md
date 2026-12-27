@@ -18,6 +18,4 @@ A plan copies the manifest and lockfile to a temporary folder and asks your own 
 
 Coverage is part of the answer. If Warden could only check some of the packages, the plan says so and cannot return allow. Applying replays the exact command that was planned, and refuses if the project's graph has moved since then.
 
-## Good to know
-
 We built Warden as a hackathon team: me, Manas-thakur, Bhavishya-Chaturvedi and menacethakur. It works with npm, pnpm, Yarn and Bun. The docs are honest about the prompt check: its claim matching is not precise enough to block merges. MIT licensed.

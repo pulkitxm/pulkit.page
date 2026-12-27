@@ -13,6 +13,11 @@ export function smallPhoto(path: string): string {
   return path.replace("/assets/content/", "/assets/small/");
 }
 
+export function bannerOf(path: string): { image: string; small: string } {
+  const image = path.replace("/assets/content/", "/assets/banners/");
+  return { image, small: image.replace(".webp", "-small.webp") };
+}
+
 export interface Photo {
   path: string;
   width: number;
@@ -74,6 +79,32 @@ export async function drawPhotos(dist: string): Promise<void> {
         .resize({ width: 760, withoutEnlargement: true })
         .webp({ quality: 74 })
         .toFile(output);
+    }),
+  );
+}
+
+export async function drawBanners(paths: readonly string[], dist: string): Promise<void> {
+  await Promise.all(
+    paths.map(async (path) => {
+      const { image, small } = bannerOf(path);
+      const source = sharp(locate(path));
+      const { width, height } = await source.metadata();
+      const upright = width < height;
+      const flat = path.includes("/exp/") ? "left" : "top";
+      const position = upright ? sharp.strategy.attention : flat;
+      mkdirSync(dirname(join(dist, image)), { recursive: true });
+      await Promise.all([
+        source
+          .clone()
+          .resize(1280, 800, { position })
+          .webp({ quality: 80 })
+          .toFile(join(dist, image)),
+        source
+          .clone()
+          .resize(720, 450, { position })
+          .webp({ quality: 74 })
+          .toFile(join(dist, small)),
+      ]);
     }),
   );
 }

@@ -6,6 +6,7 @@ import { repositoryRoot } from "@pulkit/shared/repository";
 import { Marked } from "marked";
 import { parse } from "yaml";
 import { z } from "zod";
+import { joinShortSections } from "./lib/flow.ts";
 import { githubSchema } from "./lib/github-schema.ts";
 
 const content = join(import.meta.dir, "../builds");
@@ -27,6 +28,8 @@ export const shelves = [
 ] as const;
 
 type Shelf = (typeof shelves)[number]["id"];
+
+const fewestStars = 30;
 
 export interface Build {
   slug: string;
@@ -138,13 +141,21 @@ function shorten(text: string): string {
   return first.length > 70 ? `${first.slice(0, first.lastIndexOf(" ", 67))}...` : first;
 }
 
+export function isExperiment(build: Build): boolean {
+  return build.group !== undefined;
+}
+
+function starsOf(stars = 0): { stars?: number } {
+  return stars > fewestStars ? { stars } : {};
+}
+
 function readListed(): Build[] {
   const { listed, stars } = readGithub();
   return listed.map((entry) => {
     const slug = slugOf(entry.repo);
     return {
       slug,
-      path: `/builds/${slug}/`,
+      path: `/projects/${slug}/`,
       title: entry.title,
       tagline: shorten(entry.description),
       description: entry.description,
@@ -156,7 +167,7 @@ function readListed(): Build[] {
       source: `https://github.com/${entry.repo}`,
       repo: entry.repo,
       started: entry.started,
-      stars: stars[entry.repo] ?? 0,
+      ...starsOf(stars[entry.repo]),
       ...(entry.site && { live: entry.site, liveLabel: "Open the site", refreshed: true }),
     };
   });
@@ -173,7 +184,7 @@ function readProjects(): Build[] {
       const { title, body } = readStory(`projects/${slug}`);
       return {
         slug,
-        path: `/builds/${slug}/`,
+        path: `/projects/${slug}/`,
         title,
         tagline: project.tagline,
         description: summarize(body),
@@ -181,10 +192,10 @@ function readProjects(): Build[] {
         image: `/assets/builds/${slug}.webp`,
         small: `/assets/covers/${slug}.webp`,
         stack: project.stack,
-        body: markdown.parse(body, { async: false }),
+        body: joinShortSections(markdown.parse(body, { async: false })),
         source: `https://github.com/${project.repo}`,
         repo: project.repo,
-        stars: stars[project.repo] ?? 0,
+        ...starsOf(stars[project.repo]),
         ...(project.started && { started: project.started }),
         ...(project.site && {
           live: project.site,
@@ -223,7 +234,7 @@ function readExperiments(): Build[] {
       notices: `${assets}/source-notices.txt`,
       stack: record?.stack ?? [],
       ...(record && { started: record.started }),
-      body: markdown.parse(body, { async: false }),
+      body: joinShortSections(markdown.parse(body, { async: false })),
       source: project.source,
       live: project.preview,
       liveLabel: "Try it live",

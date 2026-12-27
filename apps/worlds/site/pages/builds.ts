@@ -1,8 +1,8 @@
 import type { z } from "zod";
-import { type Build, directoryPath, shelves } from "../builds.ts";
+import { directoryPath, isExperiment, shelves } from "../builds.ts";
 import { html, type Markup, raw } from "../html.ts";
 import type { activitySchema } from "../lib/activity-schema.ts";
-import { buildCard, type Shown } from "./card.ts";
+import { buildCard, type Shown, starred } from "./card.ts";
 import { frame, shell } from "./shell.ts";
 
 interface Kind {
@@ -50,6 +50,24 @@ function shelfOf(kinds: readonly Kind[], builds: readonly Shown[], links: boolea
         </div>`;
 }
 
+export function directoryBand(builds: readonly Shown[]): Markup {
+  const experiments = builds.filter(isExperiment);
+  const stars = builds.find((build) => build.slug === "claude-directory")?.stars;
+  const step = Math.floor(experiments.length / 8);
+  const shown = experiments.filter((_, index) => index % step === 0).slice(0, 8);
+  return html`<section class="band">
+          <div>
+            <h2>Claude directory</h2>
+            <p>${experiments.length} interface experiments, all open source.${stars && html` <strong>${starred(stars)} on GitHub.</strong>`}</p>
+            <div class="keys">
+              <a class="key dark" href="${directoryPath}">Open the directory</a>
+              <a class="key" href="https://github.com/pulkitxm/claude-directory" target="_blank" rel="noopener">Star it on GitHub</a>
+            </div>
+          </div>
+          <ul>${shown.map((build) => html`<li><a href="${build.path}" aria-label="${build.title}"><span class="cover" data-picture="${build.path}"><img src="${build.small}" width="720" height="450" alt="" loading="lazy" decoding="async" /></span></a></li>`)}</ul>
+        </section>`;
+}
+
 export function buildsPage(builds: readonly Shown[]): string {
   const kinds = shelves.map(({ id, label }) => ({
     id,
@@ -57,17 +75,17 @@ export function buildsPage(builds: readonly Shown[]): string {
     count: builds.filter((build) => build.shelf === id).length,
   }));
   return shell({
-    path: "/builds/",
-    title: "Builds by Pulkit",
+    path: "/projects/",
+    title: "Projects by Pulkit",
     description: `All ${builds.length} of Pulkit's public builds: developer tools, Mac apps, browser games and interface experiments.`,
     script: "builds",
+    markdown: true,
     current: "builds",
     body: frame({
       title: "Builds",
-      intro:
-        "Mac apps, terminal tools, browsers, games and a lot of interface experiments. All of it is public, and every one has a page that explains how it works.",
-      actions: html`<a class="key" href="${directoryPath}">Open the Claude directory</a>`,
-      content: shelfOf(kinds, builds, false),
+      intro: "Mac apps, terminal tools, browsers, games and a lot of interface experiments.",
+      content: html`${directoryBand(builds)}
+        ${shelfOf(kinds, builds, false)}`,
     }),
   });
 }
@@ -89,12 +107,12 @@ export function directoryPage(
     description:
       "Interactive interfaces, motion studies and developer tools, with recordings, live previews and source code.",
     script: "builds",
+    markdown: true,
     current: "builds",
     body: frame({
       title: "Claude directory",
-      intro:
-        "Interactive interfaces, motion studies and developer tools. Watch a recording, open a live preview, or take the source.",
-      actions: html`<a class="key dark" href="${repository}" target="_blank" rel="noopener">${activity.directoryStars} stars on GitHub</a>
+      intro: "Interactive interfaces, motion studies and developer tools.",
+      actions: html`<a class="key dark" href="${repository}" target="_blank" rel="noopener">${starred(activity.directoryStars)} on GitHub</a>
           <a class="key" href="${repository}/issues/new" target="_blank" rel="noopener">Report an issue</a>`,
       content: shelfOf(
         kinds.toSorted((left, right) => right.count - left.count),
@@ -103,8 +121,4 @@ export function directoryPage(
       ),
     }),
   });
-}
-
-export function isExperiment(build: Build): boolean {
-  return build.group !== undefined;
 }

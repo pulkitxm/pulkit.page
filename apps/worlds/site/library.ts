@@ -7,6 +7,7 @@ import { readGuestbook } from "@pulkit/engine/src/site/guestbook.ts";
 import { readPage } from "@pulkit/engine/src/site/read-page.ts";
 import type { Page, PageMetadata, SiteInventory } from "@pulkit/engine/src/types.ts";
 import { repositoryRoot } from "@pulkit/shared/repository";
+import { joinShortSections } from "./lib/flow.ts";
 import { cacheFolder, cacheName, renderPage } from "./markdown.ts";
 import { type Photo, readClips, readPhotos } from "./photos.ts";
 import { blogLinks } from "./posts.ts";
@@ -15,7 +16,7 @@ const folder = join(repositoryRoot, "apps/page");
 const documents = ["work-with-me", "gears", "designs", "resume", "contact", "guestbook"];
 const papers = /^:::embed (?:document-viewer|document-tabs|stat-row)\n[\s\S]*?\n:::\n?/gm;
 const galleries = /^:::gallery\n[\s\S]*?\n:::\n?/gm;
-const emptyEndings = /^## Documents\n+(?=\n*$|## )/gm;
+const emptySections = /^##+ .+\n+(?=\n*$(?![\s\S])|## )/gm;
 
 export interface Entry extends PageMetadata {
   path: string;
@@ -27,6 +28,7 @@ export interface Entry extends PageMetadata {
   photos: readonly Photo[];
   clips: readonly string[];
   described: boolean;
+  banner?: string;
 }
 
 function namesIn(name: string): string[] {
@@ -42,11 +44,15 @@ function readSource(name: string): Page {
   const shown = name.startsWith("events/") ? page.body.replace(galleries, "") : page.body;
   const body = shown
     .replace(papers, "")
-    .replace(emptyEndings, "")
+    .replace(emptySections, "")
     .split("\n")
     .filter((line) => !(line.startsWith("![") && line.endsWith(lead)))
     .join("\n");
   return { ...page, body, text, source: `content/${name}.md`, route: `/${name}/`, index: false };
+}
+
+function markdownText(page: Page): string {
+  return `# ${page.metadata.title}\n\n${page.body.replace(/^:::.*$[\s\S]*?^:::$\n?/gm, "").trim()}\n`;
 }
 
 function summary(page: Page): string {
@@ -75,19 +81,22 @@ export async function readLibrary() {
     const entries: Entry[] = [];
     for (const page of pages) {
       const { body, head } = await renderPage(page, inventory, cache);
+      const photos = page.route.startsWith("/events/")
+        ? await readPhotos(page.text, page.metadata.cover)
+        : [];
+      const wide = photos.find(({ width, height }) => width >= height) ?? photos[0];
       entries.push({
         ...page.metadata,
         path: page.route,
         description: summary(page),
         described: Boolean(page.metadata.description),
         date: page.metadata.date ?? "",
-        body: blogLinks(body).replaceAll(' href="/projects/', ' href="/builds/'),
+        body: joinShortSections(blogLinks(body)),
         head,
         clips: page.route.startsWith("/events/") ? readClips(page.text) : [],
-        photos: page.route.startsWith("/events/")
-          ? await readPhotos(page.text, page.metadata.cover)
-          : [],
-        text: `# ${page.metadata.title}\n\n${page.body.replace(/^:::.*$[\s\S]*?^:::$\n?/gm, "").trim()}\n`,
+        photos,
+        banner: wide?.path ?? page.metadata.priorityImage,
+        text: markdownText(page),
       });
     }
     cache.save();
@@ -99,6 +108,7 @@ export async function readLibrary() {
       experience: under("/exp/"),
       events: under("/events/"),
       documents: entries.filter((entry) => documents.some((name) => entry.path === `/${name}/`)),
+      about: markdownText(readSource("about")),
     };
   } finally {
     process.chdir(start);

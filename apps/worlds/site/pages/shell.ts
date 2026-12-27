@@ -1,3 +1,4 @@
+import { analyticsScript } from "@pulkit/engine/src/render/layouts.ts";
 import { cardOf } from "../cards.ts";
 import { markdownOf } from "../crawl.ts";
 import { html, type Markup, raw } from "../html.ts";
@@ -8,6 +9,7 @@ type Section = "builds" | "writing" | "tools" | "about";
 
 interface Shell {
   path: string;
+  canonical?: string;
   title: string;
   description: string;
   body: Markup;
@@ -26,12 +28,11 @@ interface Frame {
   intro: Markup | string;
   actions?: Markup | false;
   rail?: Markup;
-  split?: boolean;
   content: Markup;
 }
 
 const sections = [
-  { id: "builds", href: "/builds/", label: "Builds" },
+  { id: "builds", href: "/projects/", label: "Builds" },
   { id: "writing", href: "/writing/", label: "Writing" },
   { id: "tools", href: "/tools/", label: "Tools" },
   { id: "about", href: "/about/", label: "About" },
@@ -69,7 +70,7 @@ const columns = [
   {
     label: "Work",
     links: [
-      { href: "/builds/", label: "Builds" },
+      { href: "/projects/", label: "Builds" },
       { href: "/claude-directory/", label: "Claude directory" },
       { href: "/tools/", label: "Tools" },
       { href: "/designs/", label: "Old versions" },
@@ -114,8 +115,8 @@ export const person = {
   sameAs: profiles.map(({ href }) => href),
 };
 
-export function frame({ title, intro, actions, rail, split, content }: Frame): Markup {
-  return html`<main id="main" class="page${rail && " railed"}${split && " split"}">
+export function frame({ title, intro, actions, rail, content }: Frame): Markup {
+  return html`<main id="main" class="page${rail && " railed"}">
       <header class="page-top enter">
         <div>
           <h1>${title}</h1>
@@ -130,7 +131,7 @@ export function frame({ title, intro, actions, rail, split, content }: Frame): M
 }
 
 export function shell(page: Shell): string {
-  const address = `${origin}${page.path}`;
+  const address = page.canonical ?? `${origin}${page.path}`;
   return html`<!doctype html>
 <html lang="en" data-theme="light"${page.script && html` data-script="${page.script}"`}${page.layout && raw(` class="${page.layout}"`)}>
   <head>
@@ -147,11 +148,14 @@ export function shell(page: Shell): string {
     <meta property="og:image" content="${origin}${cardOf(page.path)}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${page.title}" />
+    <meta property="og:site_name" content="Pulkit" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@puulkit" />
     <link rel="alternate" type="application/atom+xml" title="Pulkit" href="/feed.xml" />
     ${page.markdown && html`<link rel="alternate" type="text/markdown" href="${markdownOf(page.path)}" />`}
     ${page.data && html`<script type="application/ld+json">${raw(JSON.stringify({ "@context": "https://schema.org", ...page.data }).replaceAll("<", "\\u003c"))}</script>`}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/covers/touch-icon.png" />
     <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
@@ -163,6 +167,7 @@ export function shell(page: Shell): string {
     ${raw(page.head ?? "")}
     <script type="module" src="/scripts/site.js"></script>
     ${page.script && html`<script type="module" src="/scripts/${page.script}.js"></script>`}
+    ${raw(analyticsScript())}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

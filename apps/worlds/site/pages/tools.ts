@@ -1,4 +1,5 @@
 import { html, type Markup } from "../html.ts";
+import { directoryBand } from "./builds.ts";
 import { buildCard, picture, type Shown } from "./card.ts";
 import { frame, shell } from "./shell.ts";
 
@@ -9,9 +10,9 @@ function installRow(build: Shown): Markup {
             </li>`;
 }
 
-function part(title: string, note: string, content: Markup): Markup {
+function part(title: string, content: Markup): Markup {
   return html`<section class="shelf-part">
-          <div class="shelf-words"><h2>${title}</h2><p>${note}</p></div>
+          <h2>${title}</h2>
           ${content}
         </section>`;
 }
@@ -34,10 +35,11 @@ export function toolsPage(builds: readonly Shown[]): string {
     current: "tools",
     body: frame({
       title: "Tools",
-      intro: "I built these because I needed them. Take any of them and use it.",
-      content: html`${part("Install with one line", "Copy the command, paste it in your terminal.", html`<ul class="installs">${installed.map(installRow)}</ul>`)}
-        ${part("Open the site", "Play it, try it or download it there.", grid(online))}
-        ${part("Get it from GitHub", "Each page says what it does and links to the code.", grid(code))}`,
+      intro: "I built these because I needed them. Take any of them.",
+      content: html`${part("Install with one line", html`<ul class="installs">${installed.map(installRow)}</ul>`)}
+        ${part("Open the site", grid(online))}
+        ${part("Get it from GitHub", grid(code))}
+        ${directoryBand(builds)}`,
     }),
   });
 }

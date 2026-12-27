@@ -3,7 +3,7 @@ title: Designs
 description: Every earlier version of this portfolio, rebuilt on the current stack and kept online.
 ---
 
-Every earlier version of this site, from the first hand-written HTML page to the last Next.js app. Each one now lives on its own subdomain, rebuilt as static HTML with Tailwind CSS from this repository and kept visually identical to the original. The screenshots refresh automatically whenever a design changes.
+Every earlier version of this site, from the first hand-written HTML page in 2023 to the last Next.js app. All of them are still online.
 
 ## v5
 

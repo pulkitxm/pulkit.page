@@ -4,12 +4,14 @@ import { generationCache } from "@pulkit/engine/src/lib/generation-cache.ts";
 import { renderMarkdown } from "@pulkit/engine/src/markdown/markdown-export.ts";
 import { readSite } from "@pulkit/engine/src/site/site-inventory.ts";
 import { repositoryRoot } from "@pulkit/shared/repository";
+import { joinShortSections } from "./lib/flow.ts";
 import { cacheFolder, cacheName, type Heading, outline, renderPage } from "./markdown.ts";
 
 const blog = join(repositoryRoot, "apps/blog");
 
 export interface Post {
   path: string;
+  original: string;
   title: string;
   description: string;
   date: string;
@@ -73,10 +75,11 @@ export async function readPosts(): Promise<{ posts: Post[]; series: Series[] }> 
         continue;
       }
       const rendered = await renderPage(page, inventory, cache);
-      const body = localLinks(rendered.body, routes);
+      const body = joinShortSections(localLinks(rendered.body, routes));
       const group = series.find((entry) => `/writing${page.route}`.startsWith(entry.path));
       posts.push({
         path: `/writing${page.route}`,
+        original: `https://pulkit.blog${page.route}`,
         title: page.metadata.title,
         description: page.metadata.description ?? "",
         date: page.metadata.date,

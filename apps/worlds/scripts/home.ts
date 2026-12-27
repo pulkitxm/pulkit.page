@@ -53,6 +53,15 @@ function placeFor(slot: HTMLElement): Placement {
   };
 }
 
+function copyOf(screen: HTMLCanvasElement, box: DOMRect): HTMLCanvasElement {
+  const ratio = screen.width / screen.clientWidth;
+  const copy = document.createElement("canvas");
+  copy.width = Math.round(box.width * ratio);
+  copy.height = Math.round(box.height * ratio);
+  copy.getContext("2d")?.drawImage(screen, -box.left * ratio, -box.top * ratio);
+  return copy;
+}
+
 async function start(field: HTMLCanvasElement, screen: HTMLCanvasElement): Promise<void> {
   const tiles = await loadTiles();
   let pictures: ReturnType<typeof createPictures>;
@@ -110,6 +119,7 @@ async function start(field: HTMLCanvasElement, screen: HTMLCanvasElement): Promi
       wake();
     }
   };
+  follow(performance.now());
   if (active === sections[0]) {
     for (const name of ["scroll", "pointermove", "touchstart", "keydown"]) {
       addEventListener(name, prepare, { once: true, passive: true });
@@ -134,8 +144,21 @@ async function start(field: HTMLCanvasElement, screen: HTMLCanvasElement): Promi
       scrollTo({ top: section.offsetTop, behavior: "instant" });
     }
   });
+  let left: HTMLCanvasElement | undefined;
+  addEventListener("pageswap", (event) => {
+    const slot = active?.querySelector<HTMLElement>("[data-source]");
+    if (!(event.viewTransition && pictures && slot)) {
+      return;
+    }
+    pictures.show(slot.dataset.source, placeFor(slot), 0, performance.now());
+    left = copyOf(screen, slot.getBoundingClientRect());
+    slot.append(left);
+    screen.hidden = true;
+  });
   document.addEventListener("arrive", () => {
     changed = performance.now();
+    left?.remove();
+    screen.hidden = false;
   });
   activity = await loadActivity();
   wake();

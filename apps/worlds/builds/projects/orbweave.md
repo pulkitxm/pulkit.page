@@ -2,6 +2,8 @@
 
 orbweave is a small browser built in Rust on the web engine your system already has. People get a vertical sidebar and Spaces. Coding agents get the same browser through a command line and MCP. I plan to use it as my own daily browser.
 
+This is not a final release. It is in active development and not ready to be your personal browser yet. Builds exist for macOS, Linux and Windows. MIT licensed.
+
 ## What it does
 
 - Keeps cookies, storage, theme, pinned tabs and folders separate in each Space
@@ -19,7 +21,3 @@ One binary plays several roles, chosen by its arguments. It can be the browser, 
 Every action is a command in one registry. The CLI, its help text and the MCP tools are all built from it. Browser state lives in one place on the main thread, and there is no async runtime.
 
 The dependency list is short on purpose: serde, serde\_json and thin bindings to system APIs. Encryption, compression and secret storage come from the operating system. Idle tabs go to sleep and old ones get archived.
-
-## Good to know
-
-This is not a final release. It is in active development and not ready to be your personal browser yet. Builds exist for macOS, Linux and Windows. MIT licensed.

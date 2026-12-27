@@ -1,13 +1,18 @@
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import process from "node:process";
 import { buildDemoAssets } from "@pulkit/demos/assets";
 import { buildEmbedAssets } from "@pulkit/embeds/bundle";
+import { longDate } from "@pulkit/engine/src/render/html.ts";
+import { resolveAnalytics } from "@pulkit/engine/src/site/analytics.ts";
+import profile from "@pulkit/profile";
 import { bundleBrowserScripts } from "@pulkit/shared/bundle";
 import { logDuration } from "@pulkit/shared/duration";
 import { unescapeHtml } from "@pulkit/shared/html";
+import { repositoryRoot } from "@pulkit/shared/repository";
 import { compileTailwind } from "@pulkit/shared/tailwind";
-import { directoryPath, readBuilds } from "./builds.ts";
+import { bundleAnalyticsScript } from "@pulkit/theme/analytics";
+import { directoryPath, isExperiment, readBuilds } from "./builds.ts";
 import { type Card, drawCards } from "./cards.ts";
 import { crawlerFiles } from "./crawl.ts";
 import { activityPath, activitySchema } from "./lib/activity-schema.ts";
@@ -18,13 +23,13 @@ import { mounts } from "./mounts.ts";
 import { aboutPage, notFoundPage } from "./pages/about.ts";
 import { aiPage } from "./pages/ai.ts";
 import { buildPage } from "./pages/build.ts";
-import { buildsPage, directoryPage, isExperiment } from "./pages/builds.ts";
+import { buildsPage, directoryPage } from "./pages/builds.ts";
 import { eventPage } from "./pages/event.ts";
 import { homePage } from "./pages/home.ts";
 import { documentPage, eventsPage, experiencePage, jobPage } from "./pages/library.ts";
 import { toolsPage } from "./pages/tools.ts";
 import { postPage, writingPage } from "./pages/writing.ts";
-import { drawPhotos, drawResume } from "./photos.ts";
+import { drawBanners, drawPhotos, drawResume } from "./photos.ts";
 import { readPosts } from "./posts.ts";
 import { readSearch } from "./search.ts";
 import { drawTiles, readTiles } from "./tiles.ts";
@@ -41,6 +46,7 @@ function assets(): void {
       filter: (file) => !file.endsWith("provenance.json"),
     });
   }
+  copyFileSync(join(repositoryRoot, "apps/page/CNAME"), join(dist, "CNAME"));
 }
 
 async function libraries(): Promise<void> {
@@ -49,13 +55,16 @@ async function libraries(): Promise<void> {
 }
 
 async function scripts(): Promise<void> {
-  const names = ["site", "home", "builds", "build", "writing", "letters", "event"];
+  const names = ["site", "home", "builds", "build", "writing", "letters"];
   await bundleBrowserScripts({
     entrypoints: names.map((name) => join(root, `scripts/${name}.ts`)),
     outdir: join(dist, "scripts"),
     minify: true,
     label: "site scripts",
   });
+  if (resolveAnalytics()) {
+    await bundleAnalyticsScript(join(dist, "assets"));
+  }
 }
 
 function styles(): void {
@@ -67,16 +76,21 @@ function styles(): void {
 async function pictures(): Promise<void> {
   await drawTiles(readBuilds(), dist);
   await drawPhotos(dist);
+  const { experience, events } = await readLibrary();
+  await drawBanners(
+    [...experience, ...events].flatMap(({ banner }) => banner ?? []),
+    dist,
+  );
   await drawResume(dist);
 }
 
 function fileOf(path: string): string {
-  return `${path.slice(1)}index.html`;
+  return path.endsWith(".html") ? path.slice(1) : `${path.slice(1)}index.html`;
 }
 
 async function pages(): Promise<void> {
   const { posts, series } = await readPosts();
-  const { experience, events, documents } = await readLibrary();
+  const { experience, events, documents, about } = await readLibrary();
   const usage = usageSchema.parse(JSON.parse(readFileSync(join(root, usagePath), "utf8")));
   const known = readBuilds();
   const tiles = readTiles(known, posts);
@@ -84,7 +98,7 @@ async function pages(): Promise<void> {
   const activity = activitySchema.parse(JSON.parse(readFileSync(join(root, activityPath), "utf8")));
   const outputs = new Map<string, string>([
     ["index.html", homePage(builds, posts, activity)],
-    ["builds/index.html", buildsPage(builds)],
+    ["projects/index.html", buildsPage(builds)],
     [`${directoryPath.slice(1)}index.html`, directoryPage(builds.filter(isExperiment), activity)],
     ["writing/index.html", writingPage(posts, series)],
     ["about/index.html", aboutPage(builds, activity)],
@@ -99,7 +113,10 @@ async function pages(): Promise<void> {
       writingPage(posts, series, entry),
     ]),
     ...posts.map((post): [string, string] => [fileOf(post.path), postPage(post, posts)]),
-    ...experience.map((entry): [string, string] => [fileOf(entry.path), jobPage(entry)]),
+    ...experience.map((entry): [string, string] => [
+      fileOf(entry.path),
+      jobPage(entry, experience),
+    ]),
     ...events.map((entry): [string, string] => [fileOf(entry.path), eventPage(entry, events)]),
     ...documents.map((entry): [string, string] => [fileOf(entry.path), documentPage(entry)]),
     ["tiles.json", JSON.stringify(tiles)],
@@ -109,7 +126,7 @@ async function pages(): Promise<void> {
   const paths = [...outputs.keys()]
     .filter((path) => path.endsWith("index.html"))
     .map((path) => `/${path.slice(0, -"index.html".length)}`);
-  const library = { builds, posts, experience, events, documents };
+  const library = { builds, posts, experience, events, documents, about };
   for (const [path, text] of crawlerFiles(paths, library)) {
     outputs.set(path, text);
   }
@@ -127,21 +144,25 @@ async function pages(): Promise<void> {
 }
 
 async function cards(): Promise<void> {
-  const { experience } = await readLibrary();
-  const images = new Map([
-    ...readBuilds().map((build): [string, string] => [build.path, build.image]),
-    ...experience.map((entry): [string, string] => [entry.path, entry.priorityImage ?? ""]),
+  const { experience, events } = await readLibrary();
+  const { posts } = await readPosts();
+  const times = new Map([
+    ...[...posts, ...events].map(({ path, date }): [string, string] => [path, longDate(date)]),
+    ...experience.map(({ path, period }): [string, string] => [path, period ?? ""]),
   ]);
   const listed = readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g);
-  const found = [...listed].map(([, address]): Card => {
-    const path = new URL(address ?? "").pathname;
+  const paths = [
+    ...[...listed].map(([, address]) => new URL(address ?? "").pathname),
+    ...posts.map(({ path }) => path),
+  ];
+  const found = [...paths, "/404.html"].map((path): Card => {
     const text = readFileSync(join(dist, fileOf(path)), "utf8");
-    const image = images.get(path);
+    const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(text)?.[1] ?? "";
+    const description = /<meta name="description" content="([^"]*)"/.exec(text)?.[1] ?? "";
     return {
       path,
-      title: unescapeHtml(/<title>([^<]*)/.exec(text)?.[1] ?? ""),
-      note: unescapeHtml(/<meta name="description" content="([^"]*)"/.exec(text)?.[1] ?? ""),
-      ...(image && { image }),
+      title: unescapeHtml(heading.replace(/<[^>]+>/g, "")).trim(),
+      note: times.get(path) || (path === "/" ? profile.role : unescapeHtml(description)),
     };
   });
   await drawCards(found, dist);

@@ -2,6 +2,8 @@
 
 Kimoyo puts more than 400 tools for images, PDFs, audio, video, data and code into one native binary. It replaces the habit of uploading a file to a random website just to resize, merge or convert it. Everything runs on your machine and nothing is uploaded.
 
+It runs on macOS, Linux and Windows, and is MIT licensed. A format is supported only when a mature Rust implementation exists, so some video profiles and audio codecs are out of reach.
+
 ## What it does
 
 - Resizes images, merges PDFs, compresses video and converts CSV to JSON from the command line
@@ -19,7 +21,3 @@ Every tool is declared once in a registry: its name, typed parameters, limits an
 Formats are handled by Rust crates linked into the binary. Where a format allows it, Kimoyo edits the file instead of re-encoding it. Trimming an MP4 rewrites the container index and copies the frames as they are.
 
 Hundreds of schemas would fill an agent's context, so by default the MCP server exposes four tools that search, describe, run and chain the rest.
-
-## Good to know
-
-It runs on macOS, Linux and Windows, and is MIT licensed. A format is supported only when a mature Rust implementation exists, so some video profiles and audio codecs are out of reach.

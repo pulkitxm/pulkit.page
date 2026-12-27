@@ -52,7 +52,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          git add apps/worlds/builds apps/worlds/assets/builds
+          git add apps/worlds/builds apps/worlds/assets/builds apps/page/content apps/blog/content
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

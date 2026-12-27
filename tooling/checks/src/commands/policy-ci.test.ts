@@ -207,7 +207,7 @@ test("independent checks start immediately and every check blocks deployment", (
   );
   expect(new Set(job(jobs, "ci").needs)).toEqual(new Set(checks));
   for (const id of checks) {
-    if (["source", "tests", "guestbook", "sites", "versions"].includes(id)) {
+    if (["source", "tests", "guestbook", "sites", "portfolio", "versions"].includes(id)) {
       expect(job(jobs, id).needs).toBe("media");
     } else {
       expect(job(jobs, id).needs).toBeUndefined();
@@ -361,7 +361,7 @@ test("called CI verifies the requested revision in every job", () => {
             );
           } else if (["deploy-blog", "deploy-versions"].includes(id)) {
             expect(step.with?.ref).toMatch(/^\$\{\{ needs.ci.outputs.revision \}\}$/);
-          } else if (["source", "tests", "guestbook", "versions"].includes(id)) {
+          } else if (["source", "tests", "guestbook", "portfolio", "versions"].includes(id)) {
             expect(step.with?.ref).toMatch(/^\$\{\{ needs.media.outputs.revision \}\}$/);
           } else {
             expect(step.with?.ref).toMatch(/^\$\{\{ inputs.revision \|\| github.sha \}\}$/);

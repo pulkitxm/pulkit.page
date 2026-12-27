@@ -195,6 +195,40 @@ jobs:
       POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
       POSTHOG_IGNORE_KEY: ${{ secrets.POSTHOG_IGNORE_KEY }}
     needs: media
+  portfolio:
+    name: Portfolio
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ needs.media.outputs.revision }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.2
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - name: Build and check the portfolio
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PLAYWRIGHT_CHANNEL: chrome
+          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+          POSTHOG_IGNORE_KEY: ${{ secrets.POSTHOG_IGNORE_KEY }}
+        run: bunx turbo run build check:site check:html check:browser --filter="./apps/worlds"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: built-portfolio
+          path: apps/worlds/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 1
+    needs: media
   versions:
     name: Version (${{ matrix.version }})
     strategy:
@@ -319,6 +353,7 @@ jobs:
       - tests
       - guestbook
       - sites
+      - portfolio
       - versions
       - workflows
       - workflow-security
@@ -387,12 +422,12 @@ jobs:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         if: steps.revision.outputs.current == 'true'
         with:
-          name: built-page
-          path: apps/page/dist
+          name: built-portfolio
+          path: apps/worlds/dist
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         if: steps.revision.outputs.current == 'true'
         with:
-          path: apps/page/dist
+          path: apps/worlds/dist
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
         if: steps.revision.outputs.current == 'true'
       - id: deploy

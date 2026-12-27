@@ -19,6 +19,9 @@ try {
   for (const viewport of viewports) {
     const context = await browser.newContext({ viewport, reducedMotion: "no-preference" });
     await context.route(/^(?:https?|wss?):\/\/(?!127\.0\.0\.1:)/, (route) => {
+      if (new URL(route.request().url()).hostname.endsWith(".posthog.com")) {
+        return route.fulfill({ status: 204 });
+      }
       failures.push(`${viewport.name}: external request ${route.request().url()}`);
       return route.abort();
     });

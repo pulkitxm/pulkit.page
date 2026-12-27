@@ -76,7 +76,7 @@ export function buildsPage(builds: readonly Shown[]): string {
     count: builds.filter((build) => build.shelf === id).length,
   }));
   return shell({
-    path: "/projects/",
+    path: "/projects",
     title: "Projects by Pulkit",
     description: `${rounded(builds.length)} public projects by Pulkit: developer tools, Mac apps, browser games and interface experiments.`,
     script: "builds",

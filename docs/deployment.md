@@ -91,7 +91,8 @@ deployment environment. The old `BLOG_DEPLOY_KEY` is unused. Keep the existing
 target `gh-pages` branch; the publisher never replaces its history or creates a
 new root.
 
-The pulkit.page build keeps every address of the earlier site. Copies of blog posts
+The pulkit.page build keeps every address of the earlier site, without its trailing
+slash; the slash form forwards. Copies of blog posts
 under `/writing/` name the pulkit.blog address as canonical and stay out of the
 sitemap, so the two sites do not compete in search results.
 

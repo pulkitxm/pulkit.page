@@ -48,7 +48,7 @@ function readSource(name: string): Page {
     .split("\n")
     .filter((line) => !(line.startsWith("![") && line.endsWith(lead)))
     .join("\n");
-  return { ...page, body, text, source: `content/${name}.md`, route: `/${name}/`, index: false };
+  return { ...page, body, text, source: `content/${name}.md`, route: `/${name}`, index: false };
 }
 
 function markdownText(page: Page): string {
@@ -107,7 +107,7 @@ export async function readLibrary() {
     return {
       experience: under("/exp/"),
       events: under("/events/"),
-      documents: entries.filter((entry) => documents.some((name) => entry.path === `/${name}/`)),
+      documents: entries.filter((entry) => documents.some((name) => entry.path === `/${name}`)),
       about: markdownText(readSource("about")),
     };
   } finally {

@@ -36,7 +36,7 @@ export function collectionItems(
   } else if (collection === "all") {
     entries = articles(pages, site);
   } else {
-    entries = pages.filter((page) => !page.index && parentRoute(page.route) === `/${collection}/`);
+    entries = pages.filter((page) => !page.index && parentRoute(page.route) === `/${collection}`);
   }
   return entries
     .filter((page) => page.route !== route)

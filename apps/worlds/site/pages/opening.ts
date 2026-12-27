@@ -68,15 +68,15 @@ export function step(
 }
 
 const story = [
-  { path: "/about/", title: "About" },
-  { path: "/exp/", title: "Experience" },
-  { path: "/resume/", title: "Résumé" },
-  { path: "/events/", title: "Events" },
-  { path: "/designs/", title: "Old versions" },
-  { path: "/gears/", title: "Tools I use" },
-  { path: "/guestbook/", title: "Guestbook" },
-  { path: "/work-with-me/", title: "Work with me" },
-  { path: "/contact/", title: "Contact" },
+  { path: "/about", title: "About" },
+  { path: "/exp", title: "Experience" },
+  { path: "/resume", title: "Résumé" },
+  { path: "/events", title: "Events" },
+  { path: "/designs", title: "Old versions" },
+  { path: "/gears", title: "Tools I use" },
+  { path: "/guestbook", title: "Guestbook" },
+  { path: "/work-with-me", title: "Work with me" },
+  { path: "/contact", title: "Contact" },
 ];
 
 export function pageSteps(path: string): Markup {

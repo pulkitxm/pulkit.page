@@ -42,14 +42,14 @@ async function valid(html: string): Promise<boolean> {
 }
 
 test("renders the owned gallery layout with fresh project posters, filters and current links", async () => {
-  const html = await renderPage(source(":::experiment-gallery"), { site, route: "/directory/" });
+  const html = await renderPage(source(":::experiment-gallery"), { site, route: "/directory" });
   expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
   expect(html.match(/data-card-link/g)).toHaveLength(25);
   expect(html).toContain(">Claude directory</h1>");
   expect(html).toContain('data-filter="category:hero-sections"');
-  expect(html).toContain('href="/directory/experiments/hero-sections--mock-0/"');
+  expect(html).toContain('href="/directory/experiments/hero-sections--mock-0"');
   expect(html).toContain('src="/assets/project-previews/hero-sections--mock-0/poster.webp"');
-  expect(html).toContain('href="/directory/pages/2/"');
+  expect(html).toContain('href="/directory/pages/2"');
   expect(html).toContain(`data-index="/directory/reviewed-projects.json?v=${revision}"`);
   expect(html).toContain("https://claude-directory.pulkitxm.com/hero-sections/mock-0/");
   expect(html).toContain(
@@ -81,14 +81,14 @@ test("renders the owned gallery layout with fresh project posters, filters and c
 test("renders later pages and an explicit preparing state without requesting absent images", async () => {
   const html = await renderPage(source(":::experiment-gallery page=2"), {
     site,
-    route: "/directory/pages/2/",
+    route: "/directory/pages/2",
   });
   expect(html).toContain(">Sample project 24<");
   expect(html).not.toContain(">Sample project 23<");
   expect(html).toContain("Preview preparing");
   expect(html).not.toContain("Original artwork");
   expect(html).not.toContain('src=""');
-  expect(html).toContain('href="/directory/pages/2/" aria-current="page"');
+  expect(html).toContain('href="/directory/pages/2" aria-current="page"');
   const displayed = html.replace(/<template\b[\s\S]*?<\/template>/g, "");
   const previews = displayed.match(/<video\b[^>]*data-card-preview-video[^>]*>/g) ?? [];
   expect(previews).toHaveLength(1);
@@ -98,12 +98,12 @@ test("renders later pages and an explicit preparing state without requesting abs
 
 test("fails instead of generating pages outside the approved catalog", async () => {
   await expect(
-    renderPage(source(":::experiment-gallery page=4"), { site, route: "/directory/pages/4/" }),
+    renderPage(source(":::experiment-gallery page=4"), { site, route: "/directory/pages/4" }),
   ).rejects.toThrow("no page 4");
   await expect(
     renderPage(source(":::experiment-gallery project=missing"), {
       site,
-      route: "/directory/experiments/missing/",
+      route: "/directory/experiments/missing",
     }),
   ).rejects.toThrow("no project missing");
 });
@@ -111,16 +111,16 @@ test("fails instead of generating pages outside the approved catalog", async () 
 test("project details provide chrome-free lazy recordings with source and neighbour navigation", async () => {
   const html = await renderPage(source(":::experiment-gallery project=hero-sections--mock-30"), {
     site,
-    route: "/directory/experiments/hero-sections--mock-30/",
+    route: "/directory/experiments/hero-sections--mock-30",
   });
   expect(html).toContain(">Sample project 30<");
   expect(html).toContain(`src="${directoryScript}"`);
-  expect(html).toContain('href="/directory/"');
+  expect(html).toContain('href="/directory"');
   expect(html).toContain(
-    'href="/directory/experiments/hero-sections--mock-29/" aria-label="Previous project"',
+    'href="/directory/experiments/hero-sections--mock-29" aria-label="Previous project"',
   );
   expect(html).toContain(
-    'href="/directory/experiments/hero-sections--mock-31/" aria-label="Next project"',
+    'href="/directory/experiments/hero-sections--mock-31" aria-label="Next project"',
   );
   expect(html).toContain("Open current preview");
   expect(html).toContain("Source folder");
@@ -178,10 +178,10 @@ test("project details provide chrome-free lazy recordings with source and neighb
 });
 
 test("Markdown exports link to reviewed current sources without prompt or archive copying", () => {
-  const pages = [{ route: "/directory/", metadata: { title: "Claude directory" } }];
+  const pages = [{ route: "/directory", metadata: { title: "Claude directory" } }];
   const markdown = renderMarkdown(
     {
-      route: "/directory/experiments/hero-sections--mock-30/",
+      route: "/directory/experiments/hero-sections--mock-30",
       metadata: { title: "Sample project" },
       body: ":::experiment-gallery project=hero-sections--mock-30\n",
     },

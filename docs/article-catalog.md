@@ -6,7 +6,7 @@ This catalog covers all 51 posts published on pulkit.blog from `apps/blog/conten
 
 ## Standalone writing
 
-28 posts. Each source in `apps/blog/content/` maps to the root route `/<filename-without-md>/`, so `git-worktrees.md` becomes `/git-worktrees/`.
+28 posts. Each source in `apps/blog/content/` maps to the root route `/<filename-without-md>`, so `git-worktrees.md` becomes `/git-worktrees`.
 
 | Article and source                                                                                    | Date       | What it covers                                                                                                                                                                                                                                              | Tags                                                                                                        |
 | ----------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -41,7 +41,7 @@ This catalog covers all 51 posts published on pulkit.blog from `apps/blog/conten
 
 ## Design engineering series
 
-10 posts. Each source in `apps/blog/content/design-engineering/` maps to `/design-engineering/<filename-without-md>/`; the series index is the `/design-engineering/` category page.
+10 posts. Each source in `apps/blog/content/design-engineering/` maps to `/design-engineering/<filename-without-md>`; the series index is the `/design-engineering` category page.
 
 | Article and source                                                                                                | Date       | What it covers                                                                                                                                                                                                                                                                         | Tags                                                              |
 | ----------------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -58,7 +58,7 @@ This catalog covers all 51 posts published on pulkit.blog from `apps/blog/conten
 
 ## System design series
 
-13 posts. Each source in `apps/blog/content/system-design/` maps to `/system-design/<filename-without-md>/`; the series index is the `/system-design/` category page.
+13 posts. Each source in `apps/blog/content/system-design/` maps to `/system-design/<filename-without-md>`; the series index is the `/system-design` category page.
 
 | Article and source                                                                                                                    | Date       | What it covers                                                                                                                                                                                                                                                                            | Tags                                                                                        |
 | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |

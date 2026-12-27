@@ -117,7 +117,7 @@ function fill(card: HTMLElement, item: Item, position: number): void {
   const path = repoPath(item);
   card.querySelector("[data-cd-position]")?.setAttribute("content", String(position));
   const link = card.querySelector("[data-cd-link]");
-  link?.setAttribute("href", `/claude-directory/${item.n}/`);
+  link?.setAttribute("href", `/claude-directory/${item.n}`);
   link?.setAttribute("aria-label", title);
   const image = card.querySelector("[data-cd-img]");
   if (item.b) {

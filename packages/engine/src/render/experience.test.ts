@@ -12,7 +12,7 @@ const metadata: PageMetadata = {
   role: "Engineer",
   icon: "/assets/exp/example.webp",
 };
-const entry: ListedPage = { route: "/exp/example/", metadata };
+const entry: ListedPage = { route: "/exp/example", metadata };
 const home: PageRecord = { route: "/", metadata: { title: "Home" }, body: ":::list exp" };
 const site: Site = { url: "https://example.com", brand: "Example" };
 const source = "---\ntitle: Home\n---\n\n:::list exp\n";

@@ -15,11 +15,11 @@ function fixture(run: (root: string) => void): void {
   }
 }
 
-test("routes map page files to clean directory URLs", () => {
+test("routes map page files to clean URLs", () => {
   expect(pageFor("index.html")).toEqual({ source: "index.html", route: "/", output: "index.html" });
-  expect(pageFor("about.html").output).toBe("about/index.html");
-  expect(pageFor("exp/index.html").route).toBe("/exp/");
-  expect(pageFor("exp/acme.html").route).toBe("/exp/acme/");
+  expect(pageFor("about.html").output).toBe("about.html");
+  expect(pageFor("exp/index.html").route).toBe("/exp");
+  expect(pageFor("exp/acme.html").route).toBe("/exp/acme");
   expect(pageFor("404.html")).toEqual({
     source: "404.html",
     route: "/404.html",
@@ -35,7 +35,7 @@ test("pages require a home page and render nested partials", () => {
     writeFileSync(join(root, "partials/shell.html"), "<nav>{{ > link }}</nav>\n");
     writeFileSync(join(root, "partials/link.html"), '<a href="/">home</a>\n');
     const pages = discoverPages(root);
-    expect(pages.map((page) => page.route)).toEqual(["/", "/about/"]);
+    expect(pages.map((page) => page.route)).toEqual(["/", "/about"]);
     expect(renderPage(root, pages[0] ?? pageFor("index.html"))).toBe(
       '<main><nav><a href="/">home</a></nav></main>\n',
     );

@@ -103,7 +103,7 @@ export async function drawBanners(paths: readonly string[], dist: string): Promi
       const source = sharp(locate(path));
       const { width, height } = await source.metadata();
       const upright = width < height;
-      const flat = path.includes("/exp/") ? "left" : "top";
+      const flat = path.includes("/exp") ? "left" : "top";
       const position = upright ? sharp.strategy.attention : flat;
       mkdirSync(dirname(join(dist, image)), { recursive: true });
       await Promise.all([

@@ -543,7 +543,7 @@ Most applications use lazy population for 90% of their caching. Eager population
 
 ![Three ways to scale a cache: a bigger node, replicas for more reads, and shards for more writes](/assets/content/blogs/caching/scaling.webp)
 
-Cache is just a faster database. The scaling techniques are identical to how you'd scale any database. I wrote about scaling databases in depth here as well -> "[Before You Scale](/system-design/understanding-database-scaling-sharding/#before-you-scale)".
+Cache is just a faster database. The scaling techniques are identical to how you'd scale any database. I wrote about scaling databases in depth here as well -> "[Before You Scale](/system-design/understanding-database-scaling-sharding#before-you-scale)".
 
 ### Vertical Scaling
 

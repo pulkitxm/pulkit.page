@@ -109,7 +109,7 @@ export function setupExperimentGallery(root: HTMLElement): void {
   const fill = (project: ExperimentProject): Node => {
     const item = clone(card, HTMLElement);
     requireElement(item, "[data-card-link]", HTMLAnchorElement).href =
-      `${base}experiments/${project.name}/`;
+      `${base}/experiments/${project.name}`;
     requireElement(item, "[data-card-title]", HTMLElement).textContent = project.title;
     requireElement(item, "[data-card-category]", HTMLElement).textContent = project.category;
     requireElement(item, "[data-card-preview]", HTMLAnchorElement).href = project.preview;

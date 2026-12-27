@@ -6,13 +6,17 @@ test("the gallery accepts only current approved pages and exact social-card vari
     Array.from({ length: 25 }, (_, index) => `hero-sections--mock-${index}`),
   );
   expect(paths.pages.has("index.html")).toBe(true);
+  expect(paths.pages.has("pages/2.html")).toBe(true);
   expect(paths.pages.has("pages/2/index.html")).toBe(true);
+  expect(paths.pages.has("experiments/hero-sections--mock-0.html")).toBe(true);
   expect(paths.pages.has("experiments/hero-sections--mock-0/index.html")).toBe(true);
   expect(paths.pages.has("reviewed-projects.json")).toBe(true);
   for (const path of [
     "projects.json",
     "old-template/index.html",
+    "pages/3.html",
     "pages/3/index.html",
+    "experiments/unapproved.html",
     "experiments/unapproved/index.html",
   ]) {
     expect(paths.pages.has(path)).toBe(false);

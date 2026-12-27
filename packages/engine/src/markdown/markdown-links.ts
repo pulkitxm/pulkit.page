@@ -45,8 +45,6 @@ export function entryLine(page: ListedPage, resolve: ResolveUrl): string {
   const detail = metadata.role
     ? [metadata.role, metadata.period].filter(Boolean).join(", ")
     : dated;
-  const href = /^https?:\/\//.test(page.route)
-    ? page.route.replace(/\/$/, ".md")
-    : resolve(page.route);
+  const href = /^https?:\/\//.test(page.route) ? `${page.route}.md` : resolve(page.route);
   return `- ${linkTo(metadata.title, href)}${detail ? `: ${detail}` : ""}`;
 }

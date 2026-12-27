@@ -54,15 +54,15 @@ export function directoryPageCount(projects: readonly DirectoryProject[]): numbe
 }
 
 export function directoryPageRoute(base: string, page: number): string {
-  return page === 1 ? base : `${base}pages/${page}/`;
+  return page === 1 ? base : `${base}/pages/${page}`;
 }
 
 export function directoryProjectRoute(base: string, project: DirectoryProject): string {
-  return `${base}experiments/${project.name}/`;
+  return `${base}/experiments/${project.name}`;
 }
 
 export function directoryIndexPath(base: string): string {
-  return `${base}reviewed-projects.json`;
+  return `${base}/reviewed-projects.json`;
 }
 
 export function directoryPage(
@@ -76,7 +76,7 @@ export function directoryPage(
 }
 
 export function directoryBase(route: string, page: number): string {
-  return page === 1 ? route : route.replace(/(?:pages\/[0-9]+|experiments\/[^/]+)\/$/, "");
+  return page === 1 ? route : route.replace(/\/(?:pages\/[0-9]+|experiments\/[^/]+)$/, "");
 }
 
 function humanize(value: string): string {

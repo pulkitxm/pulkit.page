@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { timed, timedAsync } from "@pulkit/shared/duration";
+import { forwardingFile, forwardingPage, pageFile } from "@pulkit/shared/page-routes";
 import { buildProjectSources } from "@pulkit/shared/project-source-build";
 import { repositoryRoot } from "@pulkit/shared/repository";
 import {
@@ -14,14 +15,10 @@ import { renderDependencies } from "../render/render-dependencies.ts";
 import { renderPage } from "../render/render-page.ts";
 import { crawlerOutputs } from "../seo/crawler-outputs.ts";
 import { cardOutputs } from "../seo/og-images.ts";
-import { isNotFound, notFoundFile } from "../seo/routes.ts";
+import { isNotFound } from "../seo/routes.ts";
 import type { Page, SiteInventory } from "../types.ts";
 import { directoryOutputs } from "./experiment-gallery.ts";
 import { readSite } from "./site-inventory.ts";
-
-function outputFor(route: string): string {
-  return route === "/" ? "index.html" : `${route.slice(1)}index.html`;
-}
 
 export function renderSitePage(
   page: Page,
@@ -56,9 +53,9 @@ export async function generateSite(outputDirectory: string, origin: string): Pro
       const rendered = new Map<string, string | Buffer>();
       for (const page of pages) {
         const html = await renderSitePage(page, inventory, cache);
-        rendered.set(outputFor(page.route), html);
-        if (isNotFound(page.route)) {
-          rendered.set(notFoundFile, html);
+        rendered.set(pageFile(page.route), html);
+        if (page.route !== "/" && !isNotFound(page.route)) {
+          rendered.set(forwardingFile(page.route), forwardingPage(page.route, site.url));
         }
       }
       return rendered;

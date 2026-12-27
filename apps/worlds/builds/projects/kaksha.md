@@ -2,7 +2,7 @@
 
 My mother teaches at a government school in India, and she was making the timetable for the whole school on paper. Kaksha is the app I built for her. It does not generate a timetable. It lets her build one the way she always has, and tells her when a teacher is booked in two places at once.
 
-The spec was a handwritten list on school notepaper, and the first version came together in one night. Android builds are on the GitHub releases page. The web version is offline right now. I wrote the full story on [my blog](https://pulkit.blog/kaksha/).
+The spec was a handwritten list on school notepaper, and the first version came together in one night. Android builds are on the GitHub releases page. The web version is offline right now. I wrote the full story on [my blog](https://pulkit.blog/kaksha).
 
 ## What it does
 

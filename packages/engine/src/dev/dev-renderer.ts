@@ -3,6 +3,7 @@ import { join } from "node:path";
 import profile from "@pulkit/profile";
 import { developmentOutputName } from "@pulkit/shared/built-site";
 import { formatDuration } from "@pulkit/shared/duration";
+import { withoutTrailingSlash } from "@pulkit/shared/page-routes";
 import {
   type CacheAccess,
   type GenerationCache,
@@ -177,8 +178,9 @@ export function developmentRenderer(origin: () => string): DevelopmentRenderer {
           description: "generated",
         };
       }
-      if (!pathname.endsWith("/") && pages.some((entry) => entry.route === `${pathname}/`)) {
-        return { kind: "redirect", location: `${pathname}/` };
+      const clean = withoutTrailingSlash(route);
+      if (clean !== pathname && pages.some((entry) => entry.route === clean)) {
+        return { kind: "redirect", location: clean };
       }
       const missing = pages.find((entry) => isNotFound(entry.route));
       return missing ? renderHtml(missing, 404) : undefined;

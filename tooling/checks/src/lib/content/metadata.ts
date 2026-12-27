@@ -40,12 +40,13 @@ function isRealDate(value: unknown): boolean {
 function requiredFields(site: boolean, file: string, root: string): string[] {
   const required: string[] = site ? [...requiredSiteFields] : ["title", "description"];
   const articles = articleRoot(root);
-  const route = `/${file.slice(8, -3).replace(/(?:^|\/)index$/, "")}/`.replace(/\/+/g, "/");
+  const route = `/${file.slice(8, -3).replace(/(?:^|\/)index$/, "")}`;
   if (
     !site &&
     !file.endsWith("/index.md") &&
     file !== "content/home.md" &&
-    ((articles && route.startsWith(articles)) || file.startsWith("content/exp/"))
+    ((articles && route.startsWith(articles === "/" ? "/" : `${articles}/`)) ||
+      file.startsWith("content/exp/"))
   ) {
     required.push("date");
   }
@@ -97,8 +98,11 @@ function valueErrors(
       errors.push(`${field} must be a trimmed, nonempty string`);
     }
   }
-  if (data.articles !== undefined && !/^\/(?:[a-z0-9-]+\/)*$/.test(String(data.articles))) {
-    errors.push("articles must be a root-relative directory such as / or /notes/");
+  if (
+    data.articles !== undefined &&
+    !/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(String(data.articles))
+  ) {
+    errors.push("articles must be a root-relative directory such as / or /notes");
   }
   if (typeof data.title === "string" && data.title.length > 120) {
     errors.push("title must be at most 120 characters");

@@ -8,13 +8,13 @@ description: Pulkit is a software engineer based in India, building products for
 
 I'm Pulkit, a software engineer based in India. I build products for the web at **Noveum.ai** and share what I learn along the way.
 
-[More about me](/about/) · [Get in touch](/contact/)
+[More about me](/about) · [Get in touch](/contact)
 
 ## Experience
 
 :::list exp limit=3
 
-[All experience →](/exp/)
+[All experience →](/exp)
 
 ## Writing
 

@@ -9,6 +9,7 @@ import profile from "@pulkit/profile";
 import { bundleBrowserScripts } from "@pulkit/shared/bundle";
 import { logDuration } from "@pulkit/shared/duration";
 import { unescapeHtml } from "@pulkit/shared/html";
+import { forwardingFile, forwardingPage, pageFile, pageRoute } from "@pulkit/shared/page-routes";
 import { repositoryRoot } from "@pulkit/shared/repository";
 import { compileTailwind } from "@pulkit/shared/tailwind";
 import { bundleAnalyticsScript } from "@pulkit/theme/analytics";
@@ -17,6 +18,7 @@ import { type Card, drawCards } from "./cards.ts";
 import { crawlerFiles } from "./crawl.ts";
 import { activityPath, activitySchema } from "./lib/activity-schema.ts";
 import { colourCode } from "./lib/code.ts";
+import { origin } from "./lib/origin.ts";
 import { usagePath, usageSchema } from "./lib/usage-schema.ts";
 import { readLibrary } from "./library.ts";
 import { mounts } from "./mounts.ts";
@@ -100,7 +102,7 @@ function withVersions(page: string): string {
 }
 
 function fileOf(path: string): string {
-  return path.endsWith(".html") ? path.slice(1) : `${path.slice(1)}index.html`;
+  return path.endsWith(".html") ? path.slice(1) : pageFile(path);
 }
 
 async function pages(): Promise<void> {
@@ -113,14 +115,14 @@ async function pages(): Promise<void> {
   const activity = activitySchema.parse(JSON.parse(readFileSync(join(root, activityPath), "utf8")));
   const outputs = new Map<string, string>([
     ["index.html", homePage(builds, posts, activity)],
-    ["projects/index.html", buildsPage(builds)],
-    [`${directoryPath.slice(1)}index.html`, directoryPage(builds.filter(isExperiment), activity)],
-    ["writing/index.html", writingPage(posts, series)],
-    ["about/index.html", aboutPage(builds, activity)],
-    ["ai/index.html", aiPage(usage, builds)],
-    ["exp/index.html", experiencePage(experience)],
-    ["events/index.html", eventsPage(events)],
-    ["tools/index.html", toolsPage(builds)],
+    ["projects.html", buildsPage(builds)],
+    [pageFile(directoryPath), directoryPage(builds.filter(isExperiment), activity)],
+    ["writing.html", writingPage(posts, series)],
+    ["about.html", aboutPage(builds, activity)],
+    ["ai.html", aiPage(usage, builds)],
+    ["exp.html", experiencePage(experience)],
+    ["events.html", eventsPage(events)],
+    ["tools.html", toolsPage(builds)],
     ["404.html", notFoundPage()],
     ...builds.map((build): [string, string] => [fileOf(build.path), buildPage(build, builds)]),
     ...series.map((entry): [string, string] => [
@@ -142,11 +144,14 @@ async function pages(): Promise<void> {
     JSON.stringify(readSearch({ builds, posts, series, experience, events }, outputs)),
   );
   const paths = [...outputs.keys()]
-    .filter((path) => path.endsWith("index.html"))
-    .map((path) => `/${path.slice(0, -"index.html".length)}`);
+    .filter((path) => path.endsWith(".html") && path !== "404.html")
+    .map(pageRoute);
   const library = { builds, posts, experience, events, documents, about };
   for (const [path, text] of crawlerFiles(paths, library)) {
     outputs.set(path, text);
+  }
+  for (const path of paths.filter((entry) => entry !== "/")) {
+    outputs.set(forwardingFile(path), forwardingPage(path, origin));
   }
   for (const [path, text] of outputs) {
     const file = join(dist, path);

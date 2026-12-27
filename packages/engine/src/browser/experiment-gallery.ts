@@ -108,7 +108,7 @@ export async function auditExperimentGallery(
     const next = root.locator("[data-directory-pages] a").filter({ hasText: /^Next$/ });
     if (await next.count()) {
       await next.click();
-      await page.waitForURL(new URL(`${route}pages/2/`, origin).href);
+      await page.waitForURL(new URL(`${route}/pages/2`, origin).href);
       expect(
         label,
         (await page.locator("[data-directory-list] [data-card]").count()) > 0,

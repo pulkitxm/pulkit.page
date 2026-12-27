@@ -9,7 +9,10 @@ test("built routes and files skip development output and assets", () => {
   try {
     for (const path of [
       "index.html",
+      "404.html",
+      "about.html",
       "about/index.html",
+      "blog/post.html",
       "blog/post/index.html",
       "assets/embeds/index.html",
       "assets/styles.css",
@@ -21,17 +24,20 @@ test("built routes and files skip development output and assets", () => {
     }
     expect(builtRoutes(root).toSorted((a, b) => a.localeCompare(b))).toEqual([
       "/",
-      "/about/",
-      "/blog/post/",
+      "/about",
+      "/blog/post",
     ]);
     expect(
       builtFiles(root)
         .map((file) => relative(root, file))
         .toSorted((a, b) => a.localeCompare(b)),
     ).toEqual([
+      "404.html",
+      "about.html",
       "about/index.html",
       "assets/embeds/index.html",
       "assets/styles.css",
+      "blog/post.html",
       "blog/post/index.html",
       "feed.xml",
       "index.html",

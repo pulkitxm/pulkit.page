@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { walkFiles } from "@pulkit/shared/files";
+import { pageFile } from "@pulkit/shared/page-routes";
 
 export interface Page {
   source: string;
@@ -9,7 +10,7 @@ export interface Page {
 }
 
 const partialPattern = /\{\{\s*>\s*([a-z0-9-]+(?:\/[a-z0-9-]+)*)\s*\}\}/g;
-const notFoundSource = "404.html";
+export const notFoundSource = "404.html";
 
 export function discoverPages(root: string): Page[] {
   const directory = join(root, "pages");
@@ -36,7 +37,7 @@ export function pageFor(source: string): Page {
     return { source, route: "/", output: "index.html" };
   }
   const path = segments.join("/");
-  return { source, route: `/${path}/`, output: `${path}/index.html` };
+  return { source, route: `/${path}`, output: pageFile(`/${path}`) };
 }
 
 function renderPartials(root: string, template: string, trail: readonly string[] = []): string {

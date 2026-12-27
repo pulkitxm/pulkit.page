@@ -185,7 +185,7 @@ commit with Pukbot. Videos need FFmpeg and ffprobe installed locally. See
 quality settings, and the icon exceptions.
 
 The optional `articles` field in `_site.md` is a root-relative prefix such as `/`
-or `/notes/` that marks which non-index pages are posts. pulkit.page has none;
+or `/notes` that marks which non-index pages are posts. pulkit.page has none;
 pulkit.blog sets `articles: /`. Posts get the article layout, a meta line with the
 date, reading time, and category, related writing, BlogPosting JSON-LD, and an Atom
 feed at `/feed.xml`, and the site's social links gain an RSS entry. Every post
@@ -217,10 +217,10 @@ and month for this year's posts.
 Routes come from file paths:
 
 - `apps/page/content/home.md` becomes `/` on pulkit.page
-- `apps/page/content/exp/magicapi.md` becomes `/exp/magicapi/` on pulkit.page
-- `apps/blog/content/git-worktrees.md` becomes `/git-worktrees/` on pulkit.blog
-- `apps/blog/content/system-design/index.md` becomes the `/system-design/` category
-- `apps/blog/content/system-design/caching.md` becomes `/system-design/caching/`
+- `apps/page/content/exp/magicapi.md` becomes `/exp/magicapi` on pulkit.page
+- `apps/blog/content/git-worktrees.md` becomes `/git-worktrees` on pulkit.blog
+- `apps/blog/content/system-design/index.md` becomes the `/system-design` category
+- `apps/blog/content/system-design/caching.md` becomes `/system-design/caching`
 
 The [authoring guide](docs/authoring-guide.md) covers the full schema, adding a
 post, embeds, demos, layouts, and appearance.
@@ -238,7 +238,7 @@ social cards, sitemap, feed, and robots output are never committed. See [SEO and
 origins and `SITE_URL`.
 
 Every page on both sites is also published as Markdown beside its HTML:
-`/about/` has `/about.md`, and `/` has `/index.md`. Each site's `/llms.txt`
+`/about` has `/about.md`, and `/` has `/index.md`. Each site's `/llms.txt`
 indexes those copies. See
 [Markdown copies and llms.txt](docs/seo-and-environments.md#markdown-copies-and-llmstxt).
 

@@ -37,8 +37,8 @@ versions/vN/
 ```
 
 [packages/archive](../packages/archive/) is the builder. `pages/index.html`
-becomes `/`, `pages/about.html` becomes `/about/`, `pages/exp/acme.html` becomes
-`/exp/acme/`, and `pages/404.html` becomes the `404.html` that GitHub Pages
+becomes `/`, `pages/about.html` becomes `/about`, `pages/exp/acme.html` becomes
+`/exp/acme`, and `pages/404.html` becomes the `404.html` that GitHub Pages
 serves for unknown paths. A partial placeholder `{{ > name }}` inserts
 `partials/name.html`; nested partials are allowed, while circular or unknown
 placeholders fail the build. Every top-level file in `scripts/` is a browser

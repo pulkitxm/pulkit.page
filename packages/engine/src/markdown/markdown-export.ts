@@ -1,6 +1,6 @@
 import { markdownProcessor as markdown } from "@pulkit/shared/markdown";
 import { longDate } from "../render/html.ts";
-import { childCollections, isArticle, markdownPath, relatedPages } from "../seo/routes.ts";
+import { childCollections, isArticle, isUnder, markdownPath, relatedPages } from "../seo/routes.ts";
 import type { ListedPage, PageRecord, Site } from "../types.ts";
 import { replaceDirectives } from "./directive-markdown.ts";
 import { transformTree } from "./html-fallback.ts";
@@ -31,10 +31,7 @@ function header(
     facts.push(`- Tags: ${metadata.tags.join(", ")}`);
   }
   const [parent] = pages
-    .filter(
-      (candidate) =>
-        candidate.index && candidate.route !== page.route && page.route.startsWith(candidate.route),
-    )
+    .filter((candidate) => candidate.index && isUnder(page.route, candidate.route))
     .sort((a, b) => b.route.length - a.route.length);
   if (parent) {
     facts.push(`- Part of: ${linkTo(parent.metadata.title, resolve(parent.route))}`);

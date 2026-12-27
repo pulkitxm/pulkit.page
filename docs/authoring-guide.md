@@ -30,7 +30,7 @@ Unknown fields, including `draft`, `slug`, author, and custom SEO fields, fail t
 
 `social` is optional because the engine's `readSiteConfig` merges the shared [@pulkit/profile](../packages/profile/profile.json) under each site's `_site.md`: the profile supplies the author name, the author URL (`https://pulkit.page/`), and the GitHub, X, and LinkedIn links, and a site's own `social` list replaces the profile's links when present. Neither site sets `social` today.
 
-`articles` is a root-relative directory prefix such as `/` or `/notes/`; the content checker rejects any other shape. It marks which pages are posts: every non-index page whose route starts with the prefix, except home. pulkit.page has no `articles` field, so it has no posts. pulkit.blog sets `articles: /`, so every non-index page other than home is a post. For a site with articles:
+`articles` is a root-relative directory prefix such as `/` or `/notes`; the content checker rejects any other shape. It marks which pages are posts: every non-index page whose route starts with the prefix, except home. pulkit.page has no `articles` field, so it has no posts. pulkit.blog sets `articles: /`, so every non-index page other than home is a post. For a site with articles:
 
 - posts use the `article` layout unless they set `layout`;
 - each post shows a meta line with its long date (for example "May 29, 2026"), reading time at about 230 words per minute excluding fenced code, and a link to its category index when it has one;
@@ -69,7 +69,7 @@ Standard Markdown supports paragraphs, emphasis, lists, blockquotes, tables, ima
 
 ## Links, images, headings, and lists
 
-Page links must be root-relative, HTTP(S), mailto, or fragments; use trailing slashes on root-relative page links (paths ending in a file extension, such as `/feed.xml`, are exempt). Documentation may use relative file links. Unsafe schemes and protocol-relative links fail content checks. Images require nonempty alt text and should live under assets, for example `/assets/content/blogs/example/diagram.webp` on pulkit.blog. The renderer's image URL policy accepts HTTPS but not HTTP even though the broader content URL check accepts HTTP; prefer local images or HTTPS.
+Page links must be root-relative, HTTP(S), mailto, or fragments; never end a root-relative page link in a slash or `.html`, which the content and site checks reject. Documentation may use relative file links. Unsafe schemes and protocol-relative links fail content checks. Images require nonempty alt text and should live under assets, for example `/assets/content/blogs/example/diagram.webp` on pulkit.blog. The renderer's image URL policy accepts HTTPS but not HTTP even though the broader content URL check accepts HTTP; prefer local images or HTTPS.
 
 The renderer promotes body headings to at least H2 and assigns IDs from lowercase text stripped of HTML tags and non-ASCII-alphanumeric runs. IDs not beginning with a letter get `section-`; collisions receive numeric suffixes, and `main` is reserved. The strict authoring checker rejects duplicate heading labels even though the renderer can disambiguate IDs. Heading wording changes may break inbound fragment links, which the local link checker does not verify.
 
@@ -202,7 +202,7 @@ bun run ci
 
 ### Adding a post to pulkit.blog
 
-1. Create a lowercase kebab-case Markdown file. A standalone post goes directly in `apps/blog/content/`, so `apps/blog/content/a-useful-post.md` becomes `/a-useful-post/` on pulkit.blog. A post in a series goes in its category directory, so `apps/blog/content/system-design/a-useful-post.md` becomes `/system-design/a-useful-post/`. The categories are `system-design/` and `design-engineering/`; a new category is a directory with an `index.md` whose body holds a list directive naming that directory.
+1. Create a lowercase kebab-case Markdown file. A standalone post goes directly in `apps/blog/content/`, so `apps/blog/content/a-useful-post.md` becomes `/a-useful-post` on pulkit.blog. A post in a series goes in its category directory, so `apps/blog/content/system-design/a-useful-post.md` becomes `/system-design/a-useful-post`. The categories are `system-design/` and `design-engineering/`; a new category is a directory with an `index.md` whose body holds a list directive naming that directory.
 2. Add frontmatter with `title`, `description`, and `date` (required on every post), plus `tags` to feed related writing and JSON-LD keywords.
 3. Put images under `apps/blog/assets/content/`, for example `apps/blog/assets/content/blogs/a-useful-post/diagram.webp`, and reference them as `/assets/content/blogs/a-useful-post/diagram.webp` with alt text.
 4. For interactive motion demos, add a demo directive naming a showcase from `packages/demos/showcases/` (see [interactive demos](#interactive-demos)).

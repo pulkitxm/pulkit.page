@@ -1,5 +1,5 @@
 import { existsSync, statSync } from "node:fs";
-import { join, normalize } from "node:path";
+import { basename, join, normalize } from "node:path";
 
 export interface StaticServer {
   url: string;
@@ -13,8 +13,11 @@ function resolveFile(root: string, pathname: string): string | undefined {
   if (!candidate.startsWith(root)) {
     return undefined;
   }
-  if (existsSync(candidate) && statSync(candidate).isFile()) {
-    return candidate;
+  const file = [candidate, `${candidate}.html`].find(
+    (path) => existsSync(path) && statSync(path).isFile(),
+  );
+  if (file) {
+    return file;
   }
   const index = join(candidate, "index.html");
   return existsSync(index) ? index : undefined;
@@ -25,7 +28,7 @@ function respond(root: string, request: Request): Response {
   const file = resolveFile(root, url.pathname);
   if (file) {
     const directory = !(url.pathname.endsWith("/") || /\.[a-z0-9]+$/i.test(url.pathname));
-    if (directory && file.endsWith("index.html")) {
+    if (directory && basename(file) === "index.html") {
       return Response.redirect(`${url.pathname}/${url.search}`, 301);
     }
     return new Response(Bun.file(file));

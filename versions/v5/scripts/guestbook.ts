@@ -88,7 +88,7 @@ function card(entry: Entry, last: boolean): HTMLElement {
   const meta = element("div", "min-w-0");
   const line = element("div", "flex flex-wrap items-baseline");
   const link = element("a", "truncate font-medium text-sm sm:text-base", entry.name);
-  link.href = `/guestbook/#${id}`;
+  link.href = `/guestbook#${id}`;
   line.append(link);
   meta.append(
     line,

@@ -58,12 +58,12 @@ def verify():
     receipt = json.loads(body)
     if not isinstance(receipt, dict) or receipt.get("source_repository") != "pulkitxm/pulkit.page" or receipt.get("source_revision") != args.revision:
         raise ValueError("The deployed receipt does not match the verified source revision")
-    for path, key in [("/", "index_sha256"), ("/my-first-talk/", "article_sha256")]:
+    for path, key in [("/", "index_sha256"), ("/my-first-talk", "article_sha256")]:
         status, body = fetch(path)
         if status != 200 or hashlib.sha256(body).hexdigest() != receipt.get(key):
             raise ValueError(f"Deployed content does not match the receipt: {path}, HTTP {status}")
-        if path == "/my-first-talk/" and not all(marker in body for marker in (
-            b'href="https://pulkit.page/claude-directory/"',
+        if path == "/my-first-talk" and not all(marker in body for marker in (
+            b'href="https://pulkit.page/claude-directory"',
             b"responsive interface experiments",
             b"screenshots, short recordings",
         )):

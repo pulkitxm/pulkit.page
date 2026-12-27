@@ -214,7 +214,7 @@ async function auditTransitions(
     ]);
     for (const collection of collections) {
       await page.goto(new URL(collection, origin).href);
-      const entry = page.locator(`main a[href^="${collection}"]:has([data-title])`);
+      const entry = page.locator(`main a[href^="${collection}/"]:has([data-title])`);
       if ((await entry.count()) === 0) {
         report(`${label} ${collection}`, "No entry links to navigate to");
         continue;

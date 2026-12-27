@@ -12,7 +12,7 @@ import { githubSchema } from "./lib/github-schema.ts";
 const content = join(import.meta.dir, "../builds");
 const markdown = new Marked({ async: false });
 
-export const directoryPath = "/claude-directory/";
+export const directoryPath = "/claude-directory";
 
 export const shelves = [
   { id: "tools", label: "Tools and apps" },
@@ -157,7 +157,7 @@ function readListed(): Build[] {
     const slug = slugOf(entry.repo);
     return {
       slug,
-      path: `/projects/${slug}/`,
+      path: `/projects/${slug}`,
       title: entry.title,
       tagline: shorten(entry.description),
       description: entry.description,
@@ -186,7 +186,7 @@ function readProjects(): Build[] {
       const { title, body } = readStory(`projects/${slug}`);
       return {
         slug,
-        path: `/projects/${slug}/`,
+        path: `/projects/${slug}`,
         title,
         tagline: project.tagline,
         description: summarize(body),
@@ -224,7 +224,7 @@ function readExperiments(): Build[] {
     const cover = `/assets/builds/${project.name}.webp`;
     return {
       slug: project.name,
-      path: `${directoryPath}experiments/${project.name}/`,
+      path: `${directoryPath}/experiments/${project.name}`,
       title: project.title,
       tagline: project.summary.replace(/\.$/, ""),
       description: project.description,

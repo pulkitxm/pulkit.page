@@ -32,10 +32,10 @@ interface Frame {
 }
 
 const sections = [
-  { id: "builds", href: "/projects/", label: "Projects" },
-  { id: "writing", href: "/writing/", label: "Writing" },
-  { id: "tools", href: "/tools/", label: "Tools" },
-  { id: "about", href: "/about/", label: "About" },
+  { id: "builds", href: "/projects", label: "Projects" },
+  { id: "writing", href: "/writing", label: "Writing" },
+  { id: "tools", href: "/tools", label: "Tools" },
+  { id: "about", href: "/about", label: "About" },
 ] as const;
 
 const profiles = [
@@ -70,29 +70,29 @@ const columns = [
   {
     label: "Work",
     links: [
-      { href: "/projects/", label: "Projects" },
-      { href: "/claude-directory/", label: "Claude directory" },
-      { href: "/tools/", label: "Tools" },
-      { href: "/designs/", label: "Old versions" },
+      { href: "/projects", label: "Projects" },
+      { href: "/claude-directory", label: "Claude directory" },
+      { href: "/tools", label: "Tools" },
+      { href: "/designs", label: "Old versions" },
     ],
   },
   {
     label: "Me",
     links: [
-      { href: "/about/", label: "About" },
-      { href: "/exp/", label: "Experience" },
-      { href: "/ai/", label: "How I use AI" },
-      { href: "/events/", label: "Events" },
-      { href: "/gears/", label: "Tools I use" },
+      { href: "/about", label: "About" },
+      { href: "/exp", label: "Experience" },
+      { href: "/ai", label: "How I use AI" },
+      { href: "/events", label: "Events" },
+      { href: "/gears", label: "Tools I use" },
     ],
   },
   {
     label: "Say hello",
     links: [
-      { href: "/work-with-me/", label: "Work with me" },
-      { href: "/contact/", label: "Contact" },
-      { href: "/guestbook/", label: "Guestbook" },
-      { href: "/resume/", label: "Résumé" },
+      { href: "/work-with-me", label: "Work with me" },
+      { href: "/contact", label: "Contact" },
+      { href: "/guestbook", label: "Guestbook" },
+      { href: "/resume", label: "Résumé" },
     ],
   },
   { label: "Elsewhere", links: profiles },
@@ -136,9 +136,7 @@ function structured(data: object): Markup {
 }
 
 function trail({ path, title }: Shell): object {
-  const section = Object.entries(categories).find(
-    ([start]) => path !== start && path.startsWith(start),
-  );
+  const section = Object.entries(categories).find(([start]) => path.startsWith(`${start}/`));
   const steps = [
     { name: "Pulkit", item: `${origin}/` },
     ...(section ? [{ name: section[1], item: origin + section[0] }] : []),

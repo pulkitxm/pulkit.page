@@ -7,7 +7,7 @@ const cleanups = new WeakMap<HTMLElement, () => void>();
 let current: HTMLElement | null = null;
 
 function normalize(path: string): string {
-  return path.endsWith("/") ? path : `${path}/`;
+  return path.replace(/\/+$/, "") || "/";
 }
 
 function load(path: string): Promise<string> {
@@ -113,7 +113,7 @@ export function initRouter(): void {
     navigate(location.pathname, false).catch(() => location.reload());
   });
   addEventListener("load", () => {
-    for (const path of ["/", "/about/", "/projects/", "/resume/", "/contact/"]) {
+    for (const path of ["/", "/about", "/projects", "/resume", "/contact"]) {
       load(path).catch(() => undefined);
     }
   });

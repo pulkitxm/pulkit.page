@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isArticle, isNotFound } from "../seo/routes.ts";
+import { hasTrailingSlash, pageFile } from "@pulkit/shared/page-routes";
+import { feedId, isArticle, isNotFound } from "../seo/routes.ts";
 import { validateSeo } from "../seo/validate-seo.ts";
 import { readSite } from "../site/site-inventory.ts";
 import { resolveSiteOrigin } from "../site/site-origin.ts";
@@ -13,14 +14,17 @@ function sortedText(values: readonly string[]): string {
 }
 
 function checkPage(page: Page, site: Site): void {
-  const html = readFileSync(join(root, page.route, "index.html"), "utf8");
+  const html = readFileSync(join(root, pageFile(page.route)), "utf8");
   validateSeo(html, page.route, page.metadata, site, (path) => readFileSync(join(root, path)));
   for (const [, href = ""] of html.matchAll(/href="(https?:\/\/[^"#]+)(?:#[^"]*)?"/g)) {
     const target = new URL(href);
     if (
       target.origin === site.url &&
-      !existsSync(join(root, target.pathname, "index.html")) &&
-      !existsSync(join(root, target.pathname))
+      (hasTrailingSlash(target.pathname) ||
+        !(
+          existsSync(join(root, pageFile(target.pathname))) ||
+          existsSync(join(root, target.pathname))
+        ))
     ) {
       throw new Error(`${page.source}: unresolved canonical link ${target.href}`);
     }
@@ -37,7 +41,7 @@ function checkFeed(pages: readonly Page[], site: Site): void {
   }
   const expected = pages
     .filter((page) => isArticle(page.route, pages, site))
-    .map((page) => site.url + page.route);
+    .map((page) => feedId(page.route, site));
   const feed = existsSync(feedPath) ? readFileSync(feedPath, "utf8") : "";
   const ids = [...feed.matchAll(/<entry>\s*<title>[^<]*<\/title>\s*<id>([^<]+)<\/id>/g)].map(
     ([, id = ""]) => id,

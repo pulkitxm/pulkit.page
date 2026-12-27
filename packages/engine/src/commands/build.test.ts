@@ -35,18 +35,20 @@ test("build renders nested routes, crawler files, cards, assets and fingerprinte
   expect(result.status).toBe(0);
   expect(result.stdout).toMatch(/Rendered 3 pages \([\d.]+ (?:ms|s)\)/);
   expect(result.stdout).toMatch(/Built dist for https:\/\/example.com \([\d.]+ (?:ms|s)\)/);
-  expect(readFileSync(join(cwd, "dist/notes/example/index.html"), "utf8")).toContain("data-title");
+  expect(readFileSync(join(cwd, "dist/notes/example.html"), "utf8")).toContain("data-title");
+  expect(readFileSync(join(cwd, "dist/notes/example/index.html"), "utf8")).toContain(
+    "url=/notes/example",
+  );
   expect(readFileSync(join(cwd, "dist/sitemap.xml"), "utf8")).toContain(
-    "<loc>https://example.com/notes/example/</loc>",
+    "<loc>https://example.com/notes/example</loc>",
   );
   expect(readFileSync(join(cwd, "dist/robots.txt"), "utf8")).toContain(
     "https://example.com/sitemap.xml",
   );
   const notFound = readFileSync(join(cwd, "dist/404.html"), "utf8");
-  expect(notFound).toBe(readFileSync(join(cwd, "dist/404/index.html"), "utf8"));
   expect(notFound).toContain("Page not found");
   expect(notFound).toContain('content="noindex, follow"');
-  expect(readFileSync(join(cwd, "dist/sitemap.xml"), "utf8")).not.toContain("/404/");
+  expect(readFileSync(join(cwd, "dist/sitemap.xml"), "utf8")).not.toContain("/404");
   expect(readFileSync(join(cwd, "dist/llms.txt"), "utf8")).not.toContain("404");
   expect(readFileSync(join(cwd, "dist/og/home/card.png")).subarray(1, 4).toString()).toBe("PNG");
   expect(readFileSync(join(cwd, "dist/og/home/card-x.png")).subarray(1, 4).toString()).toBe("PNG");
@@ -68,8 +70,9 @@ test("build renders nested routes, crawler files, cards, assets and fingerprinte
   expect(built).toContain("portfolio-theme");
   rmSync(join(cwd, "content/notes/example.md"));
   expect(build(cwd).status).toBe(0);
+  expect(existsSync(join(cwd, "dist/notes/example.html"))).toBe(false);
   expect(existsSync(join(cwd, "dist/notes/example/index.html"))).toBe(false);
-  expect(readFileSync(join(cwd, "dist/sitemap.xml"), "utf8")).not.toContain("/notes/");
+  expect(readFileSync(join(cwd, "dist/sitemap.xml"), "utf8")).not.toContain("/notes");
 }, 30_000);
 
 test("math styles render inline only where needed and every font URL remains valid", () => {
@@ -79,7 +82,7 @@ test("math styles render inline only where needed and every font URL remains val
   expect(build(cwd).status).toBe(0);
   const css = readFileSync(join(cwd, "dist/assets/katex/katex-swap.min.css"), "utf8");
   const expected = css.replaceAll("url(fonts/", "url(/assets/katex/fonts/");
-  const html = readFileSync(join(cwd, "dist/math/index.html"), "utf8");
+  const html = readFileSync(join(cwd, "dist/math.html"), "utf8");
   expect(html).toContain(`<style>${expected}</style>`);
   expect(html).not.toContain('href="/assets/katex/katex-swap.min.css"');
   expect(readFileSync(join(cwd, "dist/index.html"), "utf8")).not.toContain(expected);
@@ -96,7 +99,7 @@ test("demo placeholders retain inline styling and valid font URLs without a bloc
   });
   expect(build(cwd).status).toBe(0);
   const css = readFileSync(join(cwd, "dist/assets/demos/document.css"), "utf8");
-  const html = readFileSync(join(cwd, "dist/demo/index.html"), "utf8");
+  const html = readFileSync(join(cwd, "dist/demo.html"), "utf8");
   expect(html).toContain(`<style>${css}</style>`);
   expect(html).not.toContain('href="/assets/demos/document.css"');
   expect(css).toContain("demo-showcase:not([data-ready])");
@@ -195,11 +198,11 @@ test("guestbook JSON changes invalidate cached HTML and Markdown copies", () => 
     }),
   });
   expect(build(cwd).status).toBe(0);
-  expect(readFileSync(join(cwd, "dist/guestbook/index.html"), "utf8")).toContain("First message");
+  expect(readFileSync(join(cwd, "dist/guestbook.html"), "utf8")).toContain("First message");
   const added = { ...first, id: "google-2", message: "Second message" };
   writeFileSync(join(cwd, "data/guestbook.json"), JSON.stringify([first, added]));
   expect(build(cwd).status).toBe(0);
-  expect(readFileSync(join(cwd, "dist/guestbook/index.html"), "utf8")).toContain("Second message");
+  expect(readFileSync(join(cwd, "dist/guestbook.html"), "utf8")).toContain("Second message");
   expect(readFileSync(join(cwd, "dist/guestbook.md"), "utf8")).toContain("Second message");
   writeFileSync(join(cwd, "data/guestbook.json"), JSON.stringify([first, first]));
   expect(build(cwd).status).not.toBe(0);
@@ -220,7 +223,7 @@ test("rebuilds reuse cached renders and invalidate on content and layout edits",
   const post = (title: string, date: string) =>
     `---\ntitle: ${title}\ndescription: Example article.\ndate: ${date}\ntags: [web]\n---\n\nExample body.\n\n\`\`\`js\nconst x=1;\n\`\`\`\n`;
   const cwd = buildProject({
-    "content/_site.md": "---\nbrand: Pulkit\narticles: /blogs/\n---\n",
+    "content/_site.md": "---\nbrand: Pulkit\narticles: /blogs\n---\n",
     "content/home.md": `${source}\n:::list blogs limit=1\n`,
     "content/blogs/index.md": `${source.replace("Building things", "Writing")}\n:::list blogs\n`,
     "content/blogs/first.md": post("First", "2026-01-01"),

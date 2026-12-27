@@ -32,10 +32,10 @@ test("metadata is escaped, heading IDs are unique, and code examples stay litera
 
 test("collections list direct posts, keep nested posts in their category, and respect limits", async () => {
   const pages: ListedPage[] = [
-    { route: "/blogs/older/", metadata: { title: "Older", date: "2025-01-01" } },
-    { route: "/blogs/oldest/", metadata: { title: "Oldest", date: "2024-01-01" } },
-    { route: "/blogs/series/new/", metadata: { title: "Newer", date: "2026-01-01" } },
-    { route: "/blogs/series/", index: true, metadata: { title: "Series" } },
+    { route: "/blogs/older", metadata: { title: "Older", date: "2025-01-01" } },
+    { route: "/blogs/oldest", metadata: { title: "Oldest", date: "2024-01-01" } },
+    { route: "/blogs/series/new", metadata: { title: "Newer", date: "2026-01-01" } },
+    { route: "/blogs/series", index: true, metadata: { title: "Series" } },
   ];
   const html = await renderPage(`${source}\n:::list blogs limit=1\n`, { pages });
   expect(html).toContain("Older");
@@ -44,7 +44,7 @@ test("collections list direct posts, keep nested posts in their category, and re
   const category = await renderPage(`${source}\n:::list blogs/series\n`, { pages });
   expect(category).toContain("Newer");
   expect(category).not.toContain("Older");
-  expect(html).not.toContain('href="/blogs/series/"');
+  expect(html).not.toContain('href="/blogs/series"');
   await expect(renderPage(`${source}\n:::list missing\n`, { pages })).rejects.toThrow(
     "Empty or unknown collection",
   );
@@ -139,11 +139,11 @@ test("galleries support a single photo or video without creating idle video elem
 test("grid lists render cover cards and require a cover on every entry", async () => {
   const pages: ListedPage[] = [
     {
-      route: "/events/old/",
+      route: "/events/old",
       metadata: { title: "Old", date: "2024-03-07", cover: "/assets/old.webp" },
     },
     {
-      route: "/events/new/",
+      route: "/events/new",
       metadata: {
         title: "New",
         description: "A <new> event.",
@@ -152,34 +152,34 @@ test("grid lists render cover cards and require a cover on every entry", async (
       },
     },
   ];
-  const html = await renderPage(`${source}\n:::list events grid\n`, { pages, route: "/events/" });
+  const html = await renderPage(`${source}\n:::list events grid\n`, { pages, route: "/events" });
   expect(html.match(/data-gallery-image/g)).toHaveLength(2);
   expect(html).toContain('src="/assets/new.webp"');
   expect(html).toContain("A &lt;new&gt; event.");
   expect(html).toContain('datetime="2025-04-11">Apr 2025</time>');
-  expect(html.indexOf('href="/events/new/"')).toBeLessThan(html.indexOf('href="/events/old/"'));
+  expect(html.indexOf('href="/events/new"')).toBeLessThan(html.indexOf('href="/events/old"'));
   const grouped = await renderPage(`${source}\n:::list events by-year grid\n`, { pages });
   expect(grouped).toMatch(/<h2\s+class="[^"]+"\s*>\s*2025\s*<\/h2>/);
-  const uncovered: ListedPage[] = [{ route: "/events/bare/", metadata: { title: "Bare" } }];
+  const uncovered: ListedPage[] = [{ route: "/events/bare", metadata: { title: "Bare" } }];
   await expect(
     renderPage(`${source}\n:::list events grid\n`, { pages: uncovered }),
-  ).rejects.toThrow("Grid list entry needs a cover image: /events/bare/");
+  ).rejects.toThrow("Grid list entry needs a cover image: /events/bare");
 });
 
 test("by-year lists group newest first with day and month dates", async () => {
   const pages: ListedPage[] = [
-    { route: "/blogs/old/", metadata: { title: "Old", date: "2024-12-31" } },
-    { route: "/blogs/new/", metadata: { title: "New", date: "2025-01-01" } },
-    { route: "/blogs/later/", metadata: { title: "Later", date: "2025-03-02" } },
+    { route: "/blogs/old", metadata: { title: "Old", date: "2024-12-31" } },
+    { route: "/blogs/new", metadata: { title: "New", date: "2025-01-01" } },
+    { route: "/blogs/later", metadata: { title: "Later", date: "2025-03-02" } },
   ];
-  const html = await renderPage(`${source}\n:::list blogs by-year\n`, { pages, route: "/blogs/" });
+  const html = await renderPage(`${source}\n:::list blogs by-year\n`, { pages, route: "/blogs" });
   const years = [...html.matchAll(/<h2\s+class="[^"]+"\s*>\s*(\d{4})\s*<\/h2>/g)].map(
     (match) => match[1],
   );
   expect(years).toEqual(["2025", "2024"]);
   expect(html).toContain('datetime="2025-01-01">Jan 1</time>');
   expect(html).toContain('datetime="2024-12-31">Dec 31</time>');
-  expect(html.indexOf('href="/blogs/later/"')).toBeLessThan(html.indexOf('href="/blogs/new/"'));
+  expect(html.indexOf('href="/blogs/later"')).toBeLessThan(html.indexOf('href="/blogs/new"'));
   const plain = await renderPage(`${source}\n:::list blogs\n`, { pages });
   expect(plain).not.toMatch(/<h2\s+class="[^"]+"\s*>\s*\d{4}\s*<\/h2>/);
   expect(plain).toContain('datetime="2025-01-01">Jan 2025</time>');
@@ -189,23 +189,23 @@ test("sites with articles list every post, render article meta and publish a fee
   const site: Site = { url: "https://example.com", brand: "Example", articles: "/" };
   const pages: ListedPage[] = [
     { route: "/", metadata: { title: "Home" } },
-    { route: "/topic/", index: true, metadata: { title: "Topic" } },
-    { route: "/first/", metadata: { title: "First", description: "One.", date: "2025-01-01" } },
+    { route: "/topic", index: true, metadata: { title: "Topic" } },
+    { route: "/first", metadata: { title: "First", description: "One.", date: "2025-01-01" } },
     {
-      route: "/topic/second/",
+      route: "/topic/second",
       metadata: { title: "Second", description: "Two.", date: "2026-02-03" },
     },
   ];
   const home = await renderPage(`${source}\n:::list all by-year\n`, { pages, site });
-  expect(home.indexOf('href="/topic/second/"')).toBeLessThan(home.indexOf('href="/first/"'));
-  expect(home).not.toContain('href="/topic/"');
+  expect(home.indexOf('href="/topic/second"')).toBeLessThan(home.indexOf('href="/first"'));
+  expect(home).not.toContain('href="/topic"');
   const article = await renderPage(
     "---\ntitle: Second\ndescription: Two.\ndate: 2026-02-03\n---\n\nShort body.\n",
-    { pages, site, route: "/topic/second/" },
+    { pages, site, route: "/topic/second" },
   );
   expect(article).toContain("February 3, 2026");
   expect(article).toContain("1 min read");
-  expect(article).toContain('href="/topic/"');
+  expect(article).toContain('href="/topic"');
   const feed = String(crawlerOutputs(pages, site).get("feed.xml"));
   expect(feed.match(/<entry>/g)).toHaveLength(2);
   expect(feed).toContain("<id>https://example.com/topic/second/</id>");

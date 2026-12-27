@@ -4,6 +4,7 @@ import process from "node:process";
 import { builtFiles } from "@pulkit/shared/built-site";
 import { errorMessage, reportFailures } from "@pulkit/shared/failures";
 import { unescapeHtml } from "@pulkit/shared/html";
+import { hasTrailingSlash } from "@pulkit/shared/page-routes";
 import { stylesheetClasses } from "../lib/mangle-classes.ts";
 
 const root = resolve(process.argv[2] ?? "dist");
@@ -40,6 +41,9 @@ function localTarget(file: string, value: string): string | null {
   const clean = value.split(/[?#]/, 1)[0];
   if (!clean) {
     return null;
+  }
+  if (hasTrailingSlash(clean)) {
+    throw new Error(`${file}: link has a trailing slash: ${value}`);
   }
   const base = value.startsWith("/") ? root : dirname(file);
   const target = resolve(base, clean.replace(/^\//, ""));
@@ -78,7 +82,7 @@ for (const file of files) {
     if (!target) {
       continue;
     }
-    const candidates = extname(target) ? [target] : [target, join(target, "index.html")];
+    const candidates = target === root ? [join(root, "index.html")] : [target, `${target}.html`];
     if (!candidates.some((candidate) => files.includes(candidate))) {
       failures.push(`${file}: unresolved local reference ${value}`);
     }

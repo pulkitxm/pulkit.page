@@ -42,20 +42,20 @@ async function exerciseServer(directory: string, server: RunningServer): Promise
   expect(home).toContain("Original");
   expect(home).toContain("/@vite/client");
   expect(home).toContain(`href="${origin}"`);
-  expect((await fetch(`${origin}blogs/post/`)).status).toBe(500);
+  expect((await fetch(`${origin}blogs/post`)).status).toBe(500);
   writeFileSync(join(directory, "content/blogs/post.md"), source("Updated", "Fixed body."));
-  await eventually(`${origin}blogs/post/`, "Fixed body.");
+  await eventually(`${origin}blogs/post`, "Fixed body.");
   await eventually(origin, "Updated");
   const responses = await Promise.all(
-    Array.from({ length: 4 }, () => fetch(`${origin}blogs/post/`)),
+    Array.from({ length: 4 }, () => fetch(`${origin}blogs/post`)),
   );
   expect(responses.every((response) => response.ok)).toBe(true);
-  expect((await fetch(`${origin}blogs/post/`, { method: "HEAD" })).status).toBe(200);
+  expect((await fetch(`${origin}blogs/post`, { method: "HEAD" })).status).toBe(200);
   expect(await (await fetch(origin, { method: "HEAD" })).text()).toBe("");
-  const redirect = await fetch(`${origin}blogs/post?test=1`, { redirect: "manual" });
+  const redirect = await fetch(`${origin}blogs/post/?test=1`, { redirect: "manual" });
   expect(redirect.status).toBe(302);
-  expect(redirect.headers.get("location")).toBe("/blogs/post/?test=1");
-  const notFound = await fetch(`${origin}missing/`);
+  expect(redirect.headers.get("location")).toBe("/blogs/post?test=1");
+  const notFound = await fetch(`${origin}missing`);
   expect(notFound.status).toBe(404);
   expect(await notFound.text()).toContain("Page not found");
   expect((await fetch(`${origin}%ZZ`)).status).toBe(400);
@@ -69,16 +69,16 @@ async function exerciseServer(directory: string, server: RunningServer): Promise
   expect((await fetch(`${origin}og/blogs/post/card.png`)).headers.get("content-type")).toBe(
     "image/png",
   );
-  expect(await (await fetch(`${origin}sitemap.xml`)).text()).toContain(`${origin}blogs/post/`);
+  expect(await (await fetch(`${origin}sitemap.xml`)).text()).toContain(`${origin}blogs/post`);
   writeFileSync(
     join(directory, "layouts/partials/footer.html"),
     "<footer>Updated footer</footer>\n",
   );
   await eventually(origin, "Updated footer");
   rmSync(join(directory, "content/blogs/post.md"));
-  await until(async () => (await fetch(`${origin}blogs/post/`)).status === 404);
-  expect((await fetch(`${origin}blogs/post/`)).status).toBe(404);
-  expect(await (await fetch(`${origin}sitemap.xml`)).text()).not.toContain(`${origin}blogs/post/`);
+  await until(async () => (await fetch(`${origin}blogs/post`)).status === 404);
+  expect((await fetch(`${origin}blogs/post`)).status).toBe(404);
+  expect(await (await fetch(`${origin}sitemap.xml`)).text()).not.toContain(`${origin}blogs/post`);
   expect(existsSync(join(directory, "dist"))).toBe(false);
 }
 
@@ -94,18 +94,18 @@ test("Vite serves pages on demand, refreshes dependencies, and recovers after er
     server = await startServer("dev", directory, /Development server: (http:\/\/[^\s]+)/);
     await exerciseServer(directory, server);
     const { output } = server;
-    await until(() => output().includes("GET /blogs/post/ | 404"));
+    await until(() => output().includes("GET /blogs/post | 404"));
     expect(output()).toMatch(
       /\[\d{2}:\d{2}:\d{2}\.\d{3}\] GET \/ \| 200 \| compiled in \d+(?:\.\d+)? (?:ms|s) \| total \d+(?:\.\d+)? (?:ms|s)/,
     );
-    expect(output()).toContain("GET /blogs/post/ | 200 | cached");
+    expect(output()).toContain("GET /blogs/post | 200 | cached");
     expect(output()).toContain("GET / | 200 | rebuilt in");
     expect(output()).toContain("Changed content/blogs/post.md. Pages rebuild when requested.");
     expect(output()).toContain(
-      "GET /blogs/post/ | 500 | failed: Empty or unknown collection: missing",
+      "GET /blogs/post | 500 | failed: Empty or unknown collection: missing",
     );
-    expect(output()).toContain("302 | redirect to /blogs/post/?test=1");
-    expect(output()).toContain("GET /missing/ | 404 | not found,");
+    expect(output()).toContain("302 | redirect to /blogs/post?test=1");
+    expect(output()).toContain("GET /missing | 404 | not found,");
     expect(output()).toContain("GET /og/blogs/post/card.png | 200 | compiled in");
     expect(output()).not.toContain("GET /styles.css");
     expect(output()).not.toContain("INVENTORY");

@@ -60,8 +60,8 @@ export function buildPage(build: Shown, builds: readonly Shown[]): string {
             ${build.video && html`<button type="button" class="key" data-playback>Play recording</button>`}`,
       })}
       <dl class="facts enter">
-        ${fact("Type", html`<a href="${experiment ? `${directoryPath}?kind=${build.group}` : `/projects/?kind=${build.shelf}`}">${build.type}</a>`)}
-        ${build.stack.length > 0 && fact("Built with", html`${build.stack.map((item) => html`<a href="/projects/?q=${encodeURIComponent(item)}">${item}</a> `)}`)}
+        ${fact("Type", html`<a href="${experiment ? `${directoryPath}?kind=${build.group}` : `/projects?kind=${build.shelf}`}">${build.type}</a>`)}
+        ${build.stack.length > 0 && fact("Built with", html`${build.stack.map((item) => html`<a href="/projects?q=${encodeURIComponent(item)}">${item}</a> `)}`)}
         ${fact("Started", build.started && monthYear.format(new Date(build.started)))}
         ${fact("Stars", build.stars ? rounded(build.stars) : undefined)}
         ${fact("Repository", build.repo && html`<a href="${build.source}" target="_blank" rel="noopener">${build.repo}</a>`)}

@@ -24,7 +24,7 @@ import { validateSeo } from "./validate-seo.ts";
 
 const site: Site = {
   ...siteSettings(readFrontmatter(readFileSync("content/_site.md", "utf8")).data),
-  articles: "/blogs/",
+  articles: "/blogs",
   url: resolveSiteOrigin({}),
 };
 const metadata: PageMetadata = {
@@ -35,10 +35,10 @@ const metadata: PageMetadata = {
 };
 const pages: ListedPage[] = [
   { route: "/", metadata: { title: "Home" } },
-  { route: "/blogs/", index: true, metadata: { title: "Writing" } },
-  { route: "/blogs/example/", metadata },
-  { route: "/blogs/related/", metadata: { title: "Related", tags: ["CSS"] } },
-  { route: "/blogs/unrelated/", metadata: { title: "Unrelated", tags: ["Databases"] } },
+  { route: "/blogs", index: true, metadata: { title: "Writing" } },
+  { route: "/blogs/example", metadata },
+  { route: "/blogs/related", metadata: { title: "Related", tags: ["CSS"] } },
+  { route: "/blogs/unrelated", metadata: { title: "Unrelated", tags: ["Databases"] } },
 ];
 test("JSON-LD escapes script termination without changing data", () => {
   const value = { title: `</script>${String.fromCharCode(8232)}&` };
@@ -48,30 +48,30 @@ test("JSON-LD escapes script termination without changing data", () => {
 });
 test("graphs distinguish collections, posts, contact and experience without invented dates", () => {
   for (const [route, type] of [
-    ["/blogs/", "CollectionPage"],
-    ["/contact/", "ContactPage"],
-    ["/about/", "AboutPage"],
-    ["/exp/example/", "WebPage"],
+    ["/blogs", "CollectionPage"],
+    ["/contact", "ContactPage"],
+    ["/about", "AboutPage"],
+    ["/exp/example", "WebPage"],
   ]) {
     const graph = structuredData(route ?? "", metadata, site, pages)["@graph"];
     expect(graph.at(-1)?.["@type"]).toBe(type);
     expect(graph.some((entry) => entry["@type"] === "BlogPosting")).toBe(false);
     expect(JSON.stringify(graph)).not.toContain("dateModified");
   }
-  const article = structuredData("/blogs/example/", metadata, site, pages)["@graph"].find(
+  const article = structuredData("/blogs/example", metadata, site, pages)["@graph"].find(
     (entry) => entry["@type"] === "BlogPosting",
   );
   expect(article?.datePublished).toBe(metadata.date);
   expect(article?.author).toEqual({ "@id": `${site.url}/#person` });
 });
 test("navigation selects ancestors and related topics, excluding unrelated posts", () => {
-  expect(ancestors("/blogs/example/", pages).map((page) => page.route)).toEqual(["/", "/blogs/"]);
-  expect(relatedPages("/blogs/example/", metadata, pages, site).map((page) => page.route)).toEqual([
-    "/blogs/related/",
+  expect(ancestors("/blogs/example", pages).map((page) => page.route)).toEqual(["/", "/blogs"]);
+  expect(relatedPages("/blogs/example", metadata, pages, site).map((page) => page.route)).toEqual([
+    "/blogs/related",
   ]);
 });
 test("cards render deterministically and preserve long titles", () => {
-  const page = { route: "/blogs/example/", metadata };
+  const page = { route: "/blogs/example", metadata };
   expect(renderCard(page, "Writing", site).equals(renderCard(page, "Writing", site))).toBe(true);
   const title =
     "Understanding distributed systems with practical examples and useful implementation details";
@@ -81,7 +81,7 @@ test("cards render deterministically and preserve long titles", () => {
 });
 test("Open Graph cards keep the footer while X cards clear the bottom-left corner", () => {
   const page = {
-    route: "/blogs/example/",
+    route: "/blogs/example",
     metadata: {
       title: "Database Transaction Internals: ACID, WAL, MVCC & Locking",
       date: "2026-01-02",
@@ -102,19 +102,19 @@ test("card subtitles follow the page kind instead of a global role fallback", ()
   expect(cardSubtitle({ route: "/", metadata: { title: "Pulkit" } })).toBe("Software engineer");
   expect(
     cardSubtitle({
-      route: "/exp/example/",
+      route: "/exp/example",
       metadata: { title: "Example", period: "Mar 2025 – present", role: "Software Engineer" },
     }),
   ).toBe("Mar 2025 – present");
   expect(
     cardSubtitle({
-      route: "/blogs/example/",
+      route: "/blogs/example",
       metadata: { title: "Example", date: "2026-01-15" },
     }),
   ).toBe("January 15, 2026");
   expect(
     cardSubtitle({
-      route: "/claude-directory/altitude/",
+      route: "/claude-directory/altitude",
       metadata: {
         title: "Altitude Index H38",
         layout: "directory",
@@ -125,14 +125,14 @@ test("card subtitles follow the page kind instead of a global role fallback", ()
   ).toBe("Hero sections");
   expect(
     cardSubtitle({
-      route: "/about/",
+      route: "/about",
       metadata: {
         title: "About",
         description: "About Pulkit, a software engineer based in India.",
       },
     }),
   ).toBe("About Pulkit, a software engineer based in India.");
-  expect(cardSubtitle({ route: "/blank/", metadata: { title: "Blank" } })).toBeUndefined();
+  expect(cardSubtitle({ route: "/blank", metadata: { title: "Blank" } })).toBeUndefined();
 });
 test("card subtitles wrap instead of truncating mid-phrase", () => {
   const text =
@@ -146,10 +146,10 @@ test("validator rejects wrong canonicals, missing metadata, broken JSON and wron
   const source =
     "---\ntitle: Example\ndescription: Example description\ndate: 2025-01-02\n---\n\nText.\n";
   const data = readPage(source).metadata;
-  const html = await renderPage(source, { site, pages, route: "/blogs/example/" });
-  const png = renderCard({ route: "/blogs/example/", metadata: data }, "Writing", site);
+  const html = await renderPage(source, { site, pages, route: "/blogs/example" });
+  const png = renderCard({ route: "/blogs/example", metadata: data }, "Writing", site);
   const validate = (value: string, buffer = png) =>
-    validateSeo(value, "/blogs/example/", data, site, () => buffer);
+    validateSeo(value, "/blogs/example", data, site, () => buffer);
   expect(() => validate(html)).not.toThrow();
   expect(() => validate(html.replace('rel="canonical"', 'rel="alternate"'))).toThrow("canonical");
   expect(() => validate(html.replace('name="twitter:card"', 'name="missing"'))).toThrow(
@@ -176,18 +176,18 @@ test("the not-found page stays out of the sitemap, the feed and search results",
   expect(String(outputs.get("sitemap.xml"))).not.toContain(notFoundRoute);
   expect(String(outputs.get("feed.xml"))).not.toContain(notFoundRoute);
   expect(robots(notFoundRoute)).toBe("noindex, follow");
-  expect(robots("/blogs/example/")).toBe("index, follow, max-image-preview:large");
+  expect(robots("/blogs/example")).toBe("index, follow, max-image-preview:large");
 });
 test("sitemap dates articles by publication and leaves other pages undated", () => {
   const dated = pages.map((page) =>
-    page.route.startsWith("/blogs/") && !page.index
+    page.route.startsWith("/blogs") && !page.index
       ? { ...page, metadata: { date: "2025-01-02", ...page.metadata } }
       : page,
   );
   const sitemap = String(crawlerOutputs(dated, site).get("sitemap.xml"));
   expect(sitemap).toContain(
-    `<url><loc>${site.url}/blogs/example/</loc><lastmod>2025-01-02</lastmod></url>`,
+    `<url><loc>${site.url}/blogs/example</loc><lastmod>2025-01-02</lastmod></url>`,
   );
-  expect(sitemap).toContain(`<url><loc>${site.url}/blogs/</loc></url>`);
+  expect(sitemap).toContain(`<url><loc>${site.url}/blogs</loc></url>`);
   expect(sitemap).toContain(`<url><loc>${site.url}/</loc></url>`);
 });

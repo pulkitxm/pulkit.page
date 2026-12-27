@@ -98,7 +98,7 @@ prints the duration of each one.
    rejects routes that collide after NFC and lowercase normalization, and
    requires a homepage. It then appends the shared not-found page from
    [not-found.ts](../packages/engine/src/site/not-found.ts), so both sites
-   render the same `/404/` without a content file of their own. `readSiteConfig` merges
+   render the same `/404` without a content file of their own. `readSiteConfig` merges
    [@pulkit/profile](../packages/profile/profile.json) under the app's
    `content/_site.md` and appends an RSS link when the site sets `articles`.
    `loadLayouts` reads the app's `layouts/` when it exists and the shared theme
@@ -135,8 +135,11 @@ prints the duration of each one.
     hexadecimal characters of their SHA-256 digest, and every built HTML file is
     rewritten to reference the hashed names.
 
-The not-found page is also written to `dist/404.html`, which is the file
-GitHub Pages serves for every unmatched path.
+Each page is written as `<route>.html`, which GitHub Pages serves at the route
+without a slash or an extension. A small page at `<route>/index.html` forwards the
+old slash address. [page-routes.ts](../packages/shared/src/content/page-routes.ts)
+holds these rules for every site. The not-found page is written to `dist/404.html`,
+which is the file GitHub Pages serves for every unmatched path.
 
 A build of this repository writes 46 files for pulkit.page (14 pages plus the
 `404.html` copy, 14 cards, 14 Markdown copies, `llms.txt`, `sitemap.xml`,
@@ -170,7 +173,7 @@ flowchart TD
 [dev-renderer.ts](../packages/engine/src/dev/dev-renderer.ts) reads the inventory
 on the first request and keeps it until a watched file changes. It answers page
 routes, social cards, `sitemap.xml`, `robots.txt`, `feed.xml`, every Markdown
-copy and `llms.txt`, redirects a missing trailing slash, and renders the
+copy and `llms.txt`, redirects a trailing slash, and renders the
 not-found page with status 404 for anything else. It uses the same renderer, layouts, SEO helpers and render cache
 as the build, so a page looks the same in both, except that its canonical URLs
 use the bound loopback origin and Vite injects its client.

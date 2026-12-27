@@ -1,6 +1,6 @@
 # Guestbook
 
-The portfolio's `/guestbook/` page reads `apps/page/data/guestbook.json` at build
+The portfolio's `/guestbook` page reads `apps/page/data/guestbook.json` at build
 time. The initial import contains the 28 visible messages from the previous
 guestbook. Their Google profile photos are stored locally as 64-by-64 WebP images.
 Account emails, authentication data, and remote Google photo URLs are not stored.

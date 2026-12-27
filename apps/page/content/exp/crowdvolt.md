@@ -20,10 +20,6 @@ At CrowdVolt, I focused on maintaining and enhancing their web platform, resolvi
 
 ![CrowdVolt Website](/assets/content/exp/crowdvolt/website.webp)
 
-:::embed tech-badges
-{"technologies":["NextJs","TypeScript","React","TailwindCSS","ESLint","Prettier","Git"]}
-:::
-
 ## Key Contributions
 
 - Implemented code quality tools (ESLint, Prettier) to enforce consistent coding standards

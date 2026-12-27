@@ -266,12 +266,6 @@ The post where I open sourced it went viral, crossing 170k views:
 {"tweetUrl":"https://x.com/puulkit/status/2098105499879416040","content":"here you go, free and open sourced ✌🏻\n\nhttps://hinge.noveum.ai","stats":{"likes":2206,"bookmarks":0,"comments":57,"retweets":61,"views":"170k"},"timestamp":"September 10, 2026"}
 :::
 
-## What I used
-
-:::embed tech-badges
-{"technologies":["TypeScript","JavaScript","Python","Nextjs (Pages Router)","Next.js (App Router)","React","Next Auth (Auth.js)","Hono","Stripe","AWS Marketplace","Tailwind CSS","Elasticsearch","PostgreSQL","Prisma","Drizzle","ClickHouse","Redis","BullMQ","WebSockets","MCP","Bun","Turborepo","Docker","Kubernetes","Helm","KEDA","Git","AWS","EKS","S3","ECR","CodeBuild","WAF","IAM","VPC","SQS","GCP","GKE","Cloud SQL","OpenTofu","Chromium","Swift"]}
-:::
-
 ## Documents
 
 :::embed document-tabs

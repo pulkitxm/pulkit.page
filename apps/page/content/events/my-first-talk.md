@@ -2,7 +2,7 @@
 title: My First Talk
 description: ""
 date: 2026-06-13
-cover: /assets/content/events/my-first-talk/10.webp
+cover: /assets/content/events/my-first-talk/11.webp
 ---
 
 [Read about my first talk](https://pulkit.blog/my-first-talk/)

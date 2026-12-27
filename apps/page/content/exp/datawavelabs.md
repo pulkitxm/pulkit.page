@@ -31,10 +31,6 @@ I automated how clusters are created. An API deployed the Docker containers, so 
 
 The frontend was React and Tailwind CSS, with Recoil for state. The backend was FastAPI, where I also moved the database code from psycopg2 to the SQLAlchemy ORM, which made the schema easier to manage. Docker kept the backend services consistent between environments, Kubernetes handled availability and load balancing, and CI/CD pipelines built and deployed each release.
 
-:::embed tech-badges
-{"technologies":["ReactJS","Tailwind CSS","Recoil","react-cookie","FastAPI","Redis Pub/Sub","psycopg2","SQLAlchemy ORM","Docker","Kubernetes","Terraform","AWS SDK (boto3)","Azure SDK","GCP SDK","Postman","Event Source Polyfill"]}
-:::
-
 This internship was a comprehensive learning experience, blending practical development with exposure to modern technologies. It equipped me with a solid understanding of cloud integrations, real-time systems, and scalable application development, laying a strong foundation for future professional endeavors.
 
 ## Documents

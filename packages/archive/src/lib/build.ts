@@ -20,6 +20,11 @@ interface BuildOptions {
   production: boolean;
 }
 
+interface ArchiveSettings {
+  assets?: Record<string, string>;
+  omit?: string[];
+}
+
 function scriptEntries(root: string): string[] {
   const directory = join(root, "scripts");
   if (!existsSync(directory)) {
@@ -31,11 +36,18 @@ function scriptEntries(root: string): string[] {
     .sort();
 }
 
-function sharedAssets(root: string): [string, string][] {
-  const manifest: { archive?: { assets?: Record<string, string> } } = JSON.parse(
+function archiveSettings(root: string): ArchiveSettings {
+  const manifest: { archive?: ArchiveSettings } = JSON.parse(
     readFileSync(join(root, "package.json"), "utf8"),
   );
-  return Object.entries(manifest.archive?.assets ?? {}).map(([target, source]) => {
+  return manifest.archive ?? {};
+}
+
+function sharedAssets(
+  root: string,
+  assets: Readonly<Record<string, string>> = {},
+): [string, string][] {
+  return Object.entries(assets).map(([target, source]) => {
     if (!/^[a-z0-9-]+$/.test(target)) {
       throw new Error(`${root}: shared asset folder ${target} must be one kebab-case name`);
     }
@@ -73,12 +85,16 @@ export async function buildSite({ root, minify, production }: BuildOptions): Pro
   if (existsSync(join(root, "assets"))) {
     cpSync(join(root, "assets"), join(dist, "assets"), { recursive: true });
   }
-  for (const [target, directory] of sharedAssets(root)) {
+  const settings = archiveSettings(root);
+  for (const [target, directory] of sharedAssets(root, settings.assets)) {
     const output = join(dist, "assets", target);
     if (existsSync(output)) {
       throw new Error(`${root}: shared asset folder ${target} collides with assets/${target}`);
     }
     cpSync(directory, output, { recursive: true });
+  }
+  for (const file of settings.omit ?? []) {
+    rmSync(join(dist, "assets", file));
   }
   compileTailwind({
     input: join(root, "styles.css"),

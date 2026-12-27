@@ -8,6 +8,7 @@ on pulkit.page lists them, newest first, with a screenshot of each.
 
 | Version | Workspace                      | Domain           | Original stack             |
 | ------- | ------------------------------ | ---------------- | -------------------------- |
+| v6      | [versions/v6](../versions/v6/) | `v6.pulkit.page` | Static HTML and Tailwind   |
 | v5      | [versions/v5](../versions/v5/) | `v5.pulkit.page` | Next.js and Tailwind CSS   |
 | v4      | [versions/v4](../versions/v4/) | `v4.pulkit.page` | Next.js and Tailwind CSS   |
 | v3      | [versions/v3](../versions/v3/) | `v3.pulkit.page` | React, Vite and Sass       |
@@ -48,7 +49,9 @@ A version can reuse current pulkit.page content without any runtime request.
 Scripts may import JSON from the repository, such as the guestbook data, so Bun
 bundles it at build time, and an `archive.assets` map in the workspace's
 `package.json` copies a repository folder into `/assets/<name>/`. v5 uses both to
-show the current guestbook, read-only. The archived versions are static: they
+show the current guestbook, read-only. v6 shares the event and client work photos
+the same way, and `archive.omit` lists the shared files that stay out of its build.
+Its directory cards link to the pages on pulkit.page. The archived versions are static: they
 have no APIs, never submit forms to a server and never sign anyone in.
 
 ## Commands
@@ -65,7 +68,7 @@ Run these inside a version workspace, or through Turbo from the root with
 | `bun run check:html`    | Validate the built HTML with html-validate                                                                                                     |
 | `bun run check:browser` | Load every route at desktop and mobile sizes in Chromium, failing on console errors, page errors, HTTP errors or any request to another origin |
 
-Development servers prefer ports 4001 to 4005 for v1 to v5.
+Development servers prefer ports 4001 to 4006 for v1 to v6.
 
 ## Screenshots
 
@@ -122,7 +125,7 @@ One-time setup for each version:
 2. In its **Settings, Pages**, choose **Deploy from a branch**, `gh-pages`,
    `/ (root)`, set the custom domain `vN.pulkit.page`, and enforce HTTPS once the
    certificate is issued.
-3. Create a fine-grained token restricted to the five version repositories with
+3. Create a fine-grained token restricted to the six version repositories with
    **Contents: Read and write**, and save it as `VERSIONS_PUBLISH_TOKEN` in a
    `pulkit-versions` deployment environment of this repository with required
    owner reviewers.
@@ -135,6 +138,7 @@ One-time setup for each version:
 | `CNAME` | `v3` | `pulkitxm.github.io` |
 | `CNAME` | `v4` | `pulkitxm.github.io` |
 | `CNAME` | `v5` | `pulkitxm.github.io` |
+| `CNAME` | `v6` | `pulkitxm.github.io` |
 
 Verifying `pulkit.page` under the account's **Settings, Pages** also protects
 its immediate subdomains from being claimed by other accounts.

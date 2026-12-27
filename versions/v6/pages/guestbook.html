@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en" class="scheme-light-dark data-[theme=dark]:scheme-dark data-[theme=light]:scheme-light">
+  <head>
+    {{ > head }}
+    <title>Guestbook</title>
+    <meta name="description" content="A little corner of the internet for the people who stopped by. Leave a message and let me know you were here." />
+    <link rel="canonical" href="https://pulkit.page/guestbook" />
+  </head>
+  <body class="m-0 bg-bg font-sans text-base/relaxed text-fg antialiased **:box-border **:focus-visible:outline-2 **:focus-visible:outline-offset-5 **:focus-visible:outline-fg">
+    <div class="mx-auto max-w-190 px-7 max-sm:px-5.5">
+      <header class="flex items-center justify-between gap-6 py-9 max-sm:flex-col max-sm:items-start max-sm:gap-3.5 max-sm:py-6.5">
+        <a class="font-bold text-inherit no-underline" href="/">{{ > wordmark }}</a>
+        <nav class="flex flex-wrap gap-5 text-sm text-muted max-sm:gap-4.5" aria-label="Main navigation">
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="https://pulkit.blog/">Writing</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/exp">Experience</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/projects">Projects</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/claude-directory">Claude directory</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/contact">Contact</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/guestbook" aria-current="page">Guestbook</a>
+        </nav>
+      </header>
+      <main id="main" class="min-h-[56vh] pt-12 pb-18 max-sm:pt-7">
+        <nav class="mb-8 text-[0.8rem]" aria-label="Breadcrumb">
+          <ol class="mt-0 mb-6 flex list-none flex-wrap gap-2 p-0 [&>li+li]:before:mr-2 [&>li+li]:before:opacity-50 [&>li+li]:before:content-['/'] [&_a]:text-inherit [&_a]:decoration-muted [&_a]:underline-offset-4 [&_a:hover]:decoration-current">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Guestbook</li>
+          </ol>
+        </nav>
+        <article>
+          <header class="mb-7">
+            <h1 class="mt-0 mb-5 w-fit text-[clamp(30px,5vw,40px)] font-semibold leading-tight tracking-tight" data-title>Guestbook</h1>
+          </header>
+          <div class="wrap-break-word">
+            <p class="mt-0 mb-6">Hi there. Thanks for stopping by! Leave a note, say hello, or tell me what brought you here.</p>
+            <div class="my-7">
+              <a class="inline-flex rounded-md border border-line px-4 py-2 text-sm font-medium text-inherit no-underline hover:bg-line" href="https://github.com/pulkitxm/pulkit.page/issues/new?template=guestbook.yml&amp;title=Guestbook+message" rel="noopener">Sign my guestbook with GitHub</a>
+              <p class="mb-0 mt-3 text-xs text-muted">Don’t have a GitHub account? <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://forms.gle/Es9CijTgurxUZZkCA" rel="noopener">Leave a message with Google Forms</a>.</p>
+              <p class="mb-0 mt-3 text-xs text-muted">Messages are public and appear after the next hourly sync.</p>
+            </div>
+            <h2 class="mt-10 text-base font-medium">33 messages</h2>
+            <ul class="m-0 list-none border-t border-line p-0">
+              <li class="border-b border-line py-5" id="google-f79ac13a54acbffef2dc1d73">
+                <div class="flex items-center gap-3">
+                  <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-line text-xs text-muted" aria-hidden="true">K</span>
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Kritika Gandhi</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-12-21T13:03:33.943Z">21 Dec 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">From being a 17 year old scoring 100/100 in computer science to now being one of the best tech geeks I know, Pulkit, I’ve seen you grow and I couldn’t have been prouder! So happy to see your progress! Long road ahead✨</p>
+              </li>
+              <li class="border-b border-line py-5" id="google-0722fb2d7b7cfc36c0d853b1">
+                <div class="flex items-center gap-3">
+                  <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-line text-xs text-muted" aria-hidden="true">J</span>
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Joydeb</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-12-11T18:34:34.513Z">11 Dec 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Kaisa hai bhai</p>
+              </li>
+              <li class="border-b border-line py-5" id="github-140">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/github-user-174789015.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Akshit Bhandari</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-10-30T17:34:21.000Z">30 Oct 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">very bad jokes<br />but quite a good dev</p>
+              </li>
+              <li class="border-b border-line py-5" id="github-101">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/github-user-89341570.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Tushar Teotia</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/DegenerateUSER" rel="noopener nofollow ugc" title="github.com/DegenerateUSER">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/DegenerateUSER</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-10-12T18:44:25.000Z">12 Oct 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">amazing projects, kinda crazy tho</p>
+              </li>
+              <li class="border-b border-line py-5" id="github-79">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/github-user-163896084.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Sanidhya Vats</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/Sanidhya14321" rel="noopener nofollow ugc" title="github.com/Sanidhya14321">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/Sanidhya14321</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/sanidhya-vats-9344522b7" rel="noopener nofollow ugc" title="linkedin.com/in/sanidhya-vats-9344522b7">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/sanidhya-vats-9344522b7</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-10-07T20:13:33.000Z">7 Oct 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Met this guy in Trackshift Hackathon.<br />Peak Project.<br />Great teammates.<br />W time spent.</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cms2rwupx000004k02v0b7iq6">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cms2rwupx000004k02v0b7iq6.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">whaaat !?</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-07-26T23:45:30.309Z">26 Jul 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">watched your interview you seem to be nice guy.</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmqbfo28d0001jv04f6ibtrry">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmqbfo28d0001jv04f6ibtrry.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Trevor Gillette</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/trevor-commits" rel="noopener nofollow ugc" title="github.com/trevor-commits">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/trevor-commits</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-06-12T15:53:15.661Z">12 Jun 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Just a random guy who appreciates quality work and people who give of themselves. Thank you for all of your hard work. Take care!</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmo5z3ygh0001l704yg2qvx24">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmo5z3ygh0001l704yg2qvx24.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Promila Promila</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-04-19T10:51:28.241Z">19 Apr 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">
+                  FEEL PROUD TO HAVE A DEDICATED AND A PURE SOUL IN MY LIFE .REALLY FEEL MY HEARTLY GRATITUDE FOR BLESSING OF GOD IN FORM OF A HONEST AND OBIDIENT SON .KEEP GROWING ALWAYS AND YES I WISH VERY SOON YOU WILL BE ABLE TO ENTER THE GOOGLE DEFINITELY.MAY GOD ENLIGHTEN YOUR PATH TO GET YOUR GOAL AS WELL AS MY
+                  DREAM ALSO
+                </p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmmrv66gw0001l704zl8ssrzm">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmmrv66gw0001l704zl8ssrzm.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Rbanshi Bhandari</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/rbanshi-bhandari-991b04253" rel="noopener nofollow ugc" title="linkedin.com/in/rbanshi-bhandari-991b04253">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/rbanshi-bhandari-991b04253</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-03-15T09:12:44.672Z">15 Mar 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">I’ve known you since our 12th school days and I’ve seen you grow. You’ve always been really hardworking and dedicated to your goals. Seeing how far you’ve come makes me genuinely proud as a friend. Keep going and growing</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmmp3sth40001lk04o3wx96jz">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmmp3sth40001lk04o3wx96jz.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Anchal</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-03-13T10:50:59.321Z">13 Mar 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">You are superb bro . You are doing awesome and I am very proud of you . 🥲🥲 Just keep going like this , it is always great to have you with me .</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmmnwv8bf0001l2045kzh6bmv">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmmnwv8bf0001l2045kzh6bmv.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Vivek Chahal</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/Vivek09Chahal" rel="noopener nofollow ugc" title="github.com/Vivek09Chahal">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/Vivek09Chahal</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://x.com/vivekchahal09" rel="noopener nofollow ugc" title="x.com/vivekchahal09">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z" />
+                          </svg><span class="sr-only">x.com/vivekchahal09</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/vivekchahal09" rel="noopener nofollow ugc" title="linkedin.com/in/vivekchahal09">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/vivekchahal09</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-03-12T14:49:08.380Z">12 Mar 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">I am proud of bro, you are doing great in life and hope you keep continuing with this pace, and it is always a great to work with you.</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmmm2lu9n0001kw040uuyftau">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmmm2lu9n0001kw040uuyftau.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Nishchhal Srivastav</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/Nishchhal-26" rel="noopener nofollow ugc" title="github.com/Nishchhal-26">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/Nishchhal-26</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/nishchhalsrivastav" rel="noopener nofollow ugc" title="linkedin.com/in/nishchhalsrivastav">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/nishchhalsrivastav</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2026-03-11T07:54:15.611Z">11 Mar 2026</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Hey, thats really fascinating that you are already soo good in you initial phase of your carrier. I wish this portfolio will definitely become more advance in coming future. Keep hustling.</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbuhav70004qv0ixx0ga4hv">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbuhav70004qv0ixx0ga4hv.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">kunal verma</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/kunalverma06" rel="noopener nofollow ugc" title="github.com/kunalverma06">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/kunalverma06</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-07-20T10:11:44.132Z">20 Jul 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">The layout is super clean, the animations feel smooth, and the overall design shows a lot of thought and skill. Loved the subtle hover effects and the attention to detail, it’s professional and personal at the same time!</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne001lbkvthrnj7ots">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne001lbkvthrnj7ots.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Nihal soni</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/nihal-soni" rel="noopener nofollow ugc" title="github.com/nihal-soni">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/nihal-soni</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/nihalsoni23" rel="noopener nofollow ugc" title="linkedin.com/in/nihalsoni23">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/nihalsoni23</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-05-09T13:02:08.215Z">9 May 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Hey Bro , I just want to say , that you are doing great , and your portfolio website look awesome , keep building , keep growing , would love to connect with you ..</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne001kbkvt0zjngu1k">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne001kbkvt0zjngu1k.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Kaustav Gupta</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/kaustavxg" rel="noopener nofollow ugc" title="github.com/kaustavxg">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/kaustavxg</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/kaustav-gupta23" rel="noopener nofollow ugc" title="linkedin.com/in/kaustav-gupta23">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/kaustav-gupta23</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://x.com/kaustavxg" rel="noopener nofollow ugc" title="x.com/kaustavxg">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z" />
+                          </svg><span class="sr-only">x.com/kaustavxg</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-04-05T23:59:10.748Z">5 Apr 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Hi, bro, I just watched your podcast, and you&#39;re doing so well. I would love to connect with you and get some mentorship from you.</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne001jbkvtfyz8e6fp">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne001jbkvtfyz8e6fp.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Ayush Tiwari</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/ayushcodes1729" rel="noopener nofollow ugc" title="github.com/ayushcodes1729">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/ayushcodes1729</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/ayush-kumar-b0284b295" rel="noopener nofollow ugc" title="linkedin.com/in/ayush-kumar-b0284b295">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/ayush-kumar-b0284b295</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://x.com/ayushcodesweb" rel="noopener nofollow ugc" title="x.com/ayushcodesweb">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z" />
+                          </svg><span class="sr-only">x.com/ayushcodesweb</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-03-13T12:30:06.926Z">13 Mar 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Hey! I watched your podcast with Harkirat Bhaiya. You are really an inspiration, would love to connect with you 💝</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne001hbkvtbbylfp22">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne001hbkvtbbylfp22.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Ankit Singh</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-03-07T11:11:51.872Z">7 Mar 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Hii congratulations for getting a job in us</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne001ebkvt10f647qr">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne001ebkvt10f647qr.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Adnan Mirza</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-25T00:46:31.404Z">25 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">hi</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne001bbkvt9s9igl1s">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne001bbkvt9s9igl1s.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">yogesh devkate</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/yogeshdevkate28" rel="noopener nofollow ugc" title="github.com/yogeshdevkate28">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/yogeshdevkate28</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T21:27:51.742Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Great man and always kneen to help other 👍</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne001abkvtag3l855b">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne001abkvtag3l855b.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Kanak Tanwar</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/kanakOS01" rel="noopener nofollow ugc" title="github.com/kanakOS01">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/kanakOS01</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://x.com/kanaktwts" rel="noopener nofollow ugc" title="x.com/kanaktwts">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z" />
+                          </svg><span class="sr-only">x.com/kanaktwts</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/kanak-tanwar" rel="noopener nofollow ugc" title="linkedin.com/in/kanak-tanwar">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/kanak-tanwar</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T10:19:17.730Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Je t&#39;aime, bébé</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne0019bkvt9s518w43">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne0019bkvt9s518w43.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Ayush Goyal</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/agayushh" rel="noopener nofollow ugc" title="github.com/agayushh">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/agayushh</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/ayush-goyal-b4491324b" rel="noopener nofollow ugc" title="linkedin.com/in/ayush-goyal-b4491324b">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/ayush-goyal-b4491324b</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T07:32:14.438Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">ashwani sir bula rhe hai</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne0017bkvtaqwh9kzu">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne0017bkvtaqwh9kzu.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">redbulk 2026</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T04:55:25.170Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Skilled engineer for sure</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne0016bkvt3qmehcji">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne0016bkvt3qmehcji.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Husain Bhattiwala</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/HusainBhattiwala" rel="noopener nofollow ugc" title="github.com/HusainBhattiwala">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/HusainBhattiwala</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T04:36:41.132Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">great problem solver love to collaborate with him in future</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne0015bkvtgqpt3qof">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne0015bkvtgqpt3qof.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Rakaa Gaming</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T03:51:16.879Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Looks Gr8!</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne0014bkvt1w3a8oii">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne0014bkvt1w3a8oii.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Kakarot L2D</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T03:38:14.579Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">I am noticing you from a long time, I just watched you grow, keep hustling and keep reaching heights.</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne0013bkvtbwggfir2">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne0013bkvtbwggfir2.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Naman Dadhich</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/namannn04" rel="noopener nofollow ugc" title="github.com/namannn04">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/namannn04</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/namannn04" rel="noopener nofollow ugc" title="linkedin.com/in/namannn04">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/namannn04</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://x.com/namannn04" rel="noopener nofollow ugc" title="x.com/namannn04">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z" />
+                          </svg><span class="sr-only">x.com/namannn04</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T03:20:59.569Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Great going..<br />keep hustling!</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne0012bkvtekzf94pm">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne0012bkvtekzf94pm.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Jagadeesh Bashyam</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T03:05:57.033Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Your posts always motivates me thanks a lot and congratulations for your job 👏🏻</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne0011bkvt3cjn9ij9">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne0011bkvt3cjn9ij9.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Nikhil sirohi</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/Nikhil-Sirohi" rel="noopener nofollow ugc" title="github.com/Nikhil-Sirohi">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/Nikhil-Sirohi</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/nikhil-sirohi-959549173" rel="noopener nofollow ugc" title="linkedin.com/in/nikhil-sirohi-959549173">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/nikhil-sirohi-959549173</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T01:11:43.469Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Your posts motivate me alot. You are very hardworking and very humble person. Keep growing keep shining!!</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne0010bkvtcu2m01mz">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne0010bkvtcu2m01mz.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Mouli Vishnu</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-24T00:42:39.694Z">24 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Looking Great. Keep up the good work.</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne000zbkvt7v2356m3">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne000zbkvt7v2356m3.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Payloader</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-23T23:41:34.547Z">23 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Looks Great! Keep hustling..</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne000ybkvt4wtqdxdp">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne000ybkvt4wtqdxdp.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Pradeep Yadav</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/pradeepyd" rel="noopener nofollow ugc" title="github.com/pradeepyd">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/pradeepyd</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/pradeep-yadav-7b205b280" rel="noopener nofollow ugc" title="linkedin.com/in/pradeep-yadav-7b205b280">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/pradeep-yadav-7b205b280</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-23T23:05:59.377Z">23 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">just following you and learning from you.also don&#39;t show the visitors message publicly keep it up only to you ,only their name or profile should be shown that&#39;s my view</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne000xbkvt9v1g8wa7">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne000xbkvt9v1g8wa7.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Chess</span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-23T14:05:07.619Z">23 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Chess khel le</p>
+              </li>
+              <li class="border-b border-line py-5" id="legacy-cmdbu7jne000wbkvtbu1t10wp">
+                <div class="flex items-center gap-3">
+                  <img class="m-0 size-8 shrink-0 rounded-full object-cover" src="/assets/guestbook/legacy-cmdbu7jne000wbkvtbu1t10wp.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
+                  <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                      <span class="font-medium">Manas Thakur</span>
+                      <span class="-mx-1 flex items-center">
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/Manas-thakur" rel="noopener nofollow ugc" title="github.com/Manas-thakur">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                            />
+                          </svg><span class="sr-only">github.com/Manas-thakur</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://x.com/Menace_thakur" rel="noopener nofollow ugc" title="x.com/Menace_thakur">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z" />
+                          </svg><span class="sr-only">x.com/Menace_thakur</span></a
+                        >
+                        <a class="flex size-6 items-center justify-center rounded text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/in/manasthakur30" rel="noopener nofollow ugc" title="linkedin.com/in/manasthakur30">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-3.5" aria-hidden="true">
+                            <path
+                              d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                            />
+                          </svg><span class="sr-only">linkedin.com/in/manasthakur30</span></a
+                        >
+                      </span>
+                    </div>
+                    <time class="ml-auto shrink-0 text-2xs text-muted" datetime="2025-02-23T10:55:34.117Z">23 Feb 2025</time>
+                  </div>
+                </div>
+                <p class="mb-0 mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]">Hemlos, menace was here!!!</p>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </main>
+      {{ > footer }}
+    </div>
+  </body>
+</html>

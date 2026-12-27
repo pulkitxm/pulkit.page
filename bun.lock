@@ -256,6 +256,16 @@
         "tailwindcss": "4.3.3",
       },
     },
+    "versions/v6": {
+      "name": "@pulkit/v6",
+      "dependencies": {
+        "@pulkit/archive": "workspace:*",
+        "@pulkit/embeds": "workspace:*",
+        "@pulkit/theme": "workspace:*",
+        "html-validate": "11.16.0",
+        "tailwindcss": "4.3.3",
+      },
+    },
   },
   "overrides": {
     "@parcel/watcher": "2.6.0",
@@ -582,6 +592,8 @@
     "@pulkit/v4": ["@pulkit/v4@workspace:versions/v4"],
 
     "@pulkit/v5": ["@pulkit/v5@workspace:versions/v5"],
+
+    "@pulkit/v6": ["@pulkit/v6@workspace:versions/v6"],
 
     "@pulkit/worlds": ["@pulkit/worlds@workspace:apps/worlds"],
 

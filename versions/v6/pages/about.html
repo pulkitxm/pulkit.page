@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="scheme-light-dark data-[theme=dark]:scheme-dark data-[theme=light]:scheme-light">
+  <head>
+    {{ > head }}
+    <title>About</title>
+    <meta name="description" content="About Pulkit, a software engineer based in India." />
+    <link rel="canonical" href="https://pulkit.page/about" />
+  </head>
+  <body class="m-0 bg-bg font-sans text-base/relaxed text-fg antialiased **:box-border **:focus-visible:outline-2 **:focus-visible:outline-offset-5 **:focus-visible:outline-fg">
+    <div class="mx-auto max-w-190 px-7 max-sm:px-5.5">
+      <header class="flex items-center justify-between gap-6 py-9 max-sm:flex-col max-sm:items-start max-sm:gap-3.5 max-sm:py-6.5">
+        <a class="font-bold text-inherit no-underline" href="/">{{ > wordmark }}</a>
+        <nav class="flex flex-wrap gap-5 text-sm text-muted max-sm:gap-4.5" aria-label="Main navigation">
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="https://pulkit.blog/">Writing</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/exp">Experience</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/projects">Projects</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/claude-directory">Claude directory</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/contact">Contact</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/guestbook">Guestbook</a>
+        </nav>
+      </header>
+      <main id="main" class="min-h-[56vh] pt-12 pb-18 max-sm:pt-7">
+        <nav class="mb-8 text-[0.8rem]" aria-label="Breadcrumb">
+          <ol class="mt-0 mb-6 flex list-none flex-wrap gap-2 p-0 [&>li+li]:before:mr-2 [&>li+li]:before:opacity-50 [&>li+li]:before:content-['/'] [&_a]:text-inherit [&_a]:decoration-muted [&_a]:underline-offset-4 [&_a:hover]:decoration-current">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">About</li>
+          </ol>
+        </nav>
+        <article>
+          <header class="mb-7">
+            <h1 class="mt-0 mb-5 w-fit text-[clamp(30px,5vw,40px)] font-semibold leading-tight tracking-tight" data-title>About</h1>
+          </header>
+          <div class="wrap-break-word">
+            <p class="mt-0 mb-6">
+              <img class="mx-0 mt-0 mb-7 block size-36 max-w-full rounded-[50%] object-cover" src="/assets/content/pulkit-portrait.webp" alt="Portrait of Pulkit" width="432" height="432" loading="eager" fetchpriority="high" />
+            </p>
+            <p class="mt-0 mb-6">I&#39;m Pulkit, a software engineer based in India, working at <strong>Noveum.ai</strong>. I like turning ideas into useful software, exploring how things work, and sharing what I learn.</p>
+            <p class="mt-0 mb-6">My work spans full-stack development, developer tools, and interfaces. I&#39;ve also led the Deviators developer community and worked with teams at MagicAPI, CrowdVolt, and DatawaveLabs.</p>
+            <p class="mt-0 mb-6">
+              You can browse my <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/projects">projects</a>, read my <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://pulkit.blog/">writing</a>, explore my
+              <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/exp">experience</a>, or look through the <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/events">events</a> I&#39;ve been to.
+            </p>
+            <p class="mt-0 mb-6">Outside of work, I&#39;m usually experimenting with a new idea or talking to people who are building something interesting.</p>
+            <p class="mt-0 mb-6"><a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/contact">Let&#39;s talk →</a></p>
+            <p class="mt-0 mb-6">
+              <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/work-with-me">Work with me</a>
+              · <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/resume">Résumé</a> · <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/gears">Tools I use</a> ·
+              <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/designs">Designs</a>
+            </p>
+          </div>
+        </article>
+      </main>
+      {{ > footer }}
+    </div>
+  </body>
+</html>

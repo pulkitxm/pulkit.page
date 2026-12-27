@@ -248,6 +248,7 @@ jobs:
           - v3
           - v4
           - v5
+          - v6
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
@@ -525,6 +526,7 @@ jobs:
           - v3
           - v4
           - v5
+          - v6
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     concurrency:

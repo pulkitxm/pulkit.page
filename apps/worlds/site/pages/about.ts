@@ -73,7 +73,7 @@ function chapters(shown: Markup, stars: number): readonly Chapter[] {
       year: "2023",
       title: "One page of HTML",
       body: html`<p>In my first year of college I made a calculator and a portfolio, each of them one page of HTML and CSS. Then I rebuilt the things that I used every day, to find out how they worked: a weather app, YouTube, WhatsApp, Quora.</p>
-          <p>That first portfolio is <a href="https://v1.pulkit.page/">still online</a>. So are the <a href="/designs">next four</a>. You are reading the seventh.</p>
+          <p>That first portfolio is <a href="https://v1.pulkit.page/">still online</a>. So are the <a href="/designs">next five</a>. You are reading the seventh.</p>
           <p>I also got into competitive programming, and it took a few of us all the way to Kerala for the ICPC regionals.</p>`,
       photos: [
         { event: "icpc-amritapuri", file: 1, alt: "Four of us on the way to ICPC Amritapuri." },

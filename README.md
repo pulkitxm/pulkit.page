@@ -19,7 +19,7 @@ apps/
   blog/               @pulkit/blog: the pulkit.blog writing (content, assets, styles.css, CNAME)
   worlds/             @pulkit/worlds: the pulkit.page portfolio, with one tile and one page for each build and post
 versions/
-  v1/ ... v5/         @pulkit/v1 to @pulkit/v5: earlier portfolio designs for v1.pulkit.page to v5.pulkit.page
+  v1/ ... v6/         @pulkit/v1 to @pulkit/v6: earlier portfolio designs for v1.pulkit.page to v6.pulkit.page
 packages/
   archive/            @pulkit/archive: the static builder and `archive` CLI for the portfolio versions
   engine/             @pulkit/engine: the static site generator and its `site` CLI

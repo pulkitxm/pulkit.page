@@ -1,5 +1,5 @@
 import type { EmbedProps, EscapeHtml, PageAssets } from "../types.ts";
-import { lightboxScript, lightboxStyle } from "./lightbox.ts";
+import { lightboxScript } from "./lightbox.ts";
 import { optionalString } from "./props.ts";
 
 const mediaScript = "/assets/embeds/blog-media.js";
@@ -32,7 +32,6 @@ export function zoomLink(
 }
 
 export function addMediaAssets(assets: PageAssets): void {
-  assets.style(lightboxStyle);
   assets.script(lightboxScript);
   assets.script(mediaScript);
 }

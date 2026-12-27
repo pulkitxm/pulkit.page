@@ -1,4 +1,4 @@
-import { lightboxScript, lightboxStyle, localImageSize } from "../lib/lightbox.ts";
+import { lightboxScript, localImageSize } from "../lib/lightbox.ts";
 import { zoomLink } from "../lib/media.ts";
 import { optionalNumber, optionalString, readString } from "../lib/props.ts";
 import type { EmbedRenderer } from "../types.ts";
@@ -9,7 +9,6 @@ export const render: EmbedRenderer = (props, { assets, escapeHtml }) => {
   const src = readString(props, "src", "blog-image");
   const maxHeight = optionalNumber(props, "maxHeight", "blog-image");
   const caption = optionalString(props, "caption", "blog-image");
-  assets.style(lightboxStyle);
   assets.script(lightboxScript);
   const measured = localImageSize(src);
   const shownWidth = optionalNumber(props, "width", "blog-image") ?? measured?.width;

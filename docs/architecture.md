@@ -128,7 +128,7 @@ prints the duration of each one.
 8. **Styles.** The Tailwind CLI compiles the app's one-line `styles.css` into
    minified `dist/styles.css`.
 9. **Bundles.** `buildEmbedAssets` always writes `dist/assets/embeds/` plus the
-   KaTeX and PhotoSwipe files it needs. `buildDemoAssets` runs only when some
+   KaTeX files it needs. `buildDemoAssets` runs only when some
    page body contains a demo directive, so pulkit.blog gets
    `dist/assets/demos/` and pulkit.page does not.
 10. **Fingerprints.** `styles.css` and `theme.js` are renamed with the first 12

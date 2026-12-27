@@ -4,9 +4,6 @@ import { fileURLToPath } from "node:url";
 import { bundleBrowserScripts } from "@pulkit/shared/bundle";
 import { writeGalleryLicenses } from "./gallery-licenses.ts";
 
-export const photoswipeStyles = fileURLToPath(
-  new URL("dist/photoswipe.css", import.meta.resolve("photoswipe/package.json")),
-);
 const plyrDirectory = fileURLToPath(new URL("dist", import.meta.resolve("plyr/package.json")));
 export const plyrStyles = join(plyrDirectory, "plyr.css");
 export const plyrIcons = join(plyrDirectory, "plyr.svg");
@@ -45,7 +42,6 @@ export async function bundleEmbedScripts(
 export async function buildEmbedAssets(outdir: string): Promise<Map<string, string>> {
   const emitted = await bundleEmbedScripts(join(outdir, "embeds"));
   writeGalleryLicenses(join(outdir, "embeds"));
-  cpSync(photoswipeStyles, join(outdir, "embeds/photoswipe.css"));
   cpSync(plyrStyles, join(outdir, "embeds/plyr.css"));
   cpSync(plyrIcons, join(outdir, "embeds/plyr.svg"));
   cpSync(join(katexDirectory, "katex-swap.min.css"), join(outdir, "katex/katex-swap.min.css"));

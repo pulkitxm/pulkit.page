@@ -437,6 +437,28 @@ h2 {
   font-size: clamp(28px, 3.2vw, 44px);
 }
 
+@layer base {
+  :where(
+    button,
+    summary,
+    select,
+    [role="button"],
+    [role="option"],
+    [role="tab"],
+    label:has(input:is([type="checkbox"], [type="radio"])),
+    input:is(
+      [type="button"],
+      [type="checkbox"],
+      [type="color"],
+      [type="radio"],
+      [type="range"],
+      [type="submit"]
+    )
+  ):not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 ::selection {
   background: var(--hot);
   color: var(--metal);

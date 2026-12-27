@@ -60,6 +60,7 @@ claude-directory:
   tagline: A library of UI experiments built with AI
   repo: pulkitxm/claude-directory
   site: https://pulkit.page/claude-directory/
+  cover: kept
   kind: site
   started: 2026-06-10
   stack:
@@ -252,6 +253,7 @@ quinjet:
   tagline: Git source control that lives in your terminal
   repo: pulkitxm/quinjet
   site: https://quinjet.pulkit.page
+  cover: kept
   kind: tool
   started: 2026-08-13
   stack:
@@ -291,6 +293,7 @@ slow-voyage:
   tagline: An endless scenic drive in your browser
   repo: KyzenDotSpace/slow.voyage
   site: https://slow.voyage
+  cover: kept
   kind: game
   started: 2026-11-02
   stack:
@@ -303,6 +306,7 @@ surfers:
   tagline: An endless runner in a stormy container port
   repo: KyzenDotSpace/surfers
   site: https://surfers.pulkit.page
+  cover: kept
   kind: game
   started: 2026-12-25
   stack:

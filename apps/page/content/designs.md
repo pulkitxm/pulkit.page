@@ -9,28 +9,28 @@ Every earlier version of this site, from the first hand-written HTML page to the
 
 [![Screenshot of the v5 portfolio](/assets/content/designs/v5.webp)](https://v5.pulkit.page/)
 
-2024 to 2026. Originally built with Next.js and Tailwind CSS. [Visit v5.pulkit.page](https://v5.pulkit.page/)
+Built with Next.js and Tailwind CSS, 2024 to 2026. [Visit v5.pulkit.page](https://v5.pulkit.page/)
 
 ## v4
 
 [![Screenshot of the v4 portfolio](/assets/content/designs/v4.webp)](https://v4.pulkit.page/)
 
-2024. Originally built with Next.js and Tailwind CSS. [Visit v4.pulkit.page](https://v4.pulkit.page/) · [Original source](https://github.com/pulkitxm/v4.pulkitxm.com)
+Built with Next.js and Tailwind CSS in 2024. [Visit v4.pulkit.page](https://v4.pulkit.page/) · [Original source](https://github.com/pulkitxm/v4.pulkitxm.com)
 
 ## v3
 
 [![Screenshot of the v3 portfolio](/assets/content/designs/v3.webp)](https://v3.pulkit.page/)
 
-2024. Originally built with React, Vite and Sass. [Visit v3.pulkit.page](https://v3.pulkit.page/) · [Original source](https://github.com/pulkitxm/v3.pulkitxm.com)
+Built with React, Vite and Sass in 2024. [Visit v3.pulkit.page](https://v3.pulkit.page/) · [Original source](https://github.com/pulkitxm/v3.pulkitxm.com)
 
 ## v2
 
 [![Screenshot of the v2 portfolio](/assets/content/designs/v2.webp)](https://v2.pulkit.page/)
 
-2023. Originally built with Create React App. [Visit v2.pulkit.page](https://v2.pulkit.page/) · [Original source](https://github.com/pulkitxm/v2.pulkitxm.com)
+Built with Create React App in 2023. [Visit v2.pulkit.page](https://v2.pulkit.page/) · [Original source](https://github.com/pulkitxm/v2.pulkitxm.com)
 
 ## v1
 
 [![Screenshot of the v1 portfolio](/assets/content/designs/v1.webp)](https://v1.pulkit.page/)
 
-2023. Originally a single HTML and CSS page. [Visit v1.pulkit.page](https://v1.pulkit.page/) · [Original source](https://github.com/pulkitxm/v1.pulkitxm.com)
+Built as a single HTML and CSS page in 2023. [Visit v1.pulkit.page](https://v1.pulkit.page/) · [Original source](https://github.com/pulkitxm/v1.pulkitxm.com)

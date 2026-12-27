@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 import { errorMessage, reportFailures } from "@pulkit/shared/failures";
-import { authoredFiles } from "@pulkit/shared/repository";
+import { repositoryFiles } from "@pulkit/shared/repository";
 import { checkContent, sitePath } from "../lib/content/check-content.ts";
 
 const args = process.argv.slice(2);
@@ -9,7 +9,7 @@ if (args.some((arg) => arg !== "--write") || args.length > 1) {
   throw new Error("Usage: check-content.ts [--write]");
 }
 const write = args.includes("--write");
-const files = authoredFiles().filter(
+const files = repositoryFiles().filter(
   (file) => /\.(md|mdx|ya?ml)$/i.test(file) || sitePath(file).file.startsWith("content/"),
 );
 const failures: string[] = [];

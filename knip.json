@@ -12,7 +12,7 @@
       "ignoreDependencies": ["@pulkit/theme"]
     },
     "apps/worlds": {
-      "entry": ["site/{build,dev}.ts", "scripts/*.ts", "*.css"]
+      "entry": ["site/{build,dev,activity,refresh,screenshots,usage}.ts", "scripts/*.ts", "*.css"]
     },
     "packages/engine": {
       "entry": ["src/commands/*.ts", "test/setup.ts", "src/captures/*.ts"],

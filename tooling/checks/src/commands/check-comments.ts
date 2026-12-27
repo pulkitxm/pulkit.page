@@ -1,11 +1,11 @@
 import { errorMessage, reportFailures } from "@pulkit/shared/failures";
-import { authoredFiles, readRepositoryText } from "@pulkit/shared/repository";
+import { readRepositoryText, repositoryFiles } from "@pulkit/shared/repository";
 import { scanText } from "../lib/comments/comment-ranges.ts";
 
 const allowedDirective = /^<!-- \[html-validate-(?:disable|enable)(?:-next|-block)? [a-z-]+\] -->$/;
 const errors: string[] = [];
 let total = 0;
-for (const file of authoredFiles()) {
+for (const file of repositoryFiles()) {
   try {
     const source = readRepositoryText(file);
     if (source === null) {

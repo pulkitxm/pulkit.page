@@ -12,9 +12,9 @@ export function clamp(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-export function noise(x: number, y: number): number {
-  const value = Math.sin(x * 127.1 + y * 311.7) * 43_758.5453;
-  return value - Math.floor(value);
+export function approach(value: number, goal: number, share: number): number {
+  const next = value + (goal - value) * share;
+  return Math.abs(goal - next) < 0.004 ? goal : next;
 }
 
 export function animate(canvas: HTMLCanvasElement, draw: (frame: Frame) => boolean): () => void {
@@ -39,7 +39,7 @@ export function animate(canvas: HTMLCanvasElement, draw: (frame: Frame) => boole
     }
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
-    const delta = Math.min(50, now - previous);
+    const delta = Math.min(50, Math.max(0, now - previous));
     previous = now;
     running = draw({ context, width, height, delta, now });
     if (running) {
@@ -58,5 +58,7 @@ export function animate(canvas: HTMLCanvasElement, draw: (frame: Frame) => boole
     wake();
   }).observe(canvas);
   addEventListener("resize", wake);
+  document.addEventListener("theme", wake);
+  document.addEventListener("arrive", wake);
   return wake;
 }

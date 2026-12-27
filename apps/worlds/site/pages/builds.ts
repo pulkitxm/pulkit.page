@@ -1,82 +1,110 @@
-import { type Build, shelves } from "../builds.ts";
+import type { z } from "zod";
+import { type Build, directoryPath, shelves } from "../builds.ts";
 import { html, type Markup, raw } from "../html.ts";
-import { atlasColumns } from "../tiles.ts";
-import { footer, shell } from "./shell.ts";
+import type { activitySchema } from "../lib/activity-schema.ts";
+import { buildCard, type Shown } from "./card.ts";
+import { frame, shell } from "./shell.ts";
 
-export function mosaic(index: number, total: number, color = ""): Markup {
-  const rows = Math.ceil(total / atlasColumns);
-  const across = ((index % atlasColumns) / (atlasColumns - 1)) * 100;
-  const down = (Math.floor(index / atlasColumns) / Math.max(1, rows - 1)) * 100;
-  return raw(
-    `style="--at: ${across.toFixed(3)}% ${down.toFixed(3)}%; --sheet: ${atlasColumns * 100}% ${rows * 100}%${color && `; --color: ${color}`}"`,
-  );
+interface Kind {
+  id: string;
+  label: string;
+  count: number;
 }
 
-function hue(color: string): number {
-  const [light = 0, chroma = 0, angle = 0] = (color.match(/[\d.]+/g) ?? []).map(Number);
-  return chroma < 0.05 ? light - 1 : angle;
+const views = [
+  { id: "cards", label: "Cards", icon: "M0 0h5v5H0zM7 0h5v5H7zM0 7h5v5H0zM7 7h5v5H7z" },
+  {
+    id: "wall",
+    label: "Wall",
+    icon: "M0 0h3v3H0zM4.5 0h3v3h-3zM9 0h3v3H9zM0 4.5h3v3H0zM4.5 4.5h3v3h-3zM9 4.5h3v3H9zM0 9h3v3H0zM4.5 9h3v3h-3zM9 9h3v3H9z",
+  },
+] as const;
+
+function toolbar(kinds: readonly Kind[], total: number): Markup {
+  const choices = [{ id: "all", label: "All", count: total }, ...kinds];
+  return html`<form class="toolbar" role="search" aria-label="Builds" data-shelf>
+          <label class="seek">
+            <span class="sr-only">Search builds</span>
+            <input type="search" name="q" placeholder="Search ${total} builds" autocomplete="off" data-seek />
+          </label>
+          <button type="submit" class="sr-only" tabindex="-1">Search</button>
+          <fieldset class="chips">
+            <legend class="sr-only">Kind</legend>
+            ${choices.map(({ id, label, count }) => html`<label><input type="radio" name="kind" value="${id}"${id === "all" && raw(" checked")} /><span>${label}</span><small>${count}</small></label>`)}
+          </fieldset>
+          <fieldset class="switch">
+            <legend class="sr-only">View</legend>
+            ${views.map(({ id, label, icon }) => html`<label title="${label}"><input type="radio" name="view" value="${id}"${id === "cards" && raw(" checked")} aria-label="${label}" /><svg viewBox="0 0 12 12" aria-hidden="true"><path d="${icon}" /></svg></label>`)}
+          </fieldset>
+        </form>`;
 }
 
-export function buildCard(
-  build: Build,
-  builds: readonly Build[],
-  color: string,
-  eager = false,
-): Markup {
-  return html`<article class="build" data-build data-shelf="${build.shelf}" data-hue="${hue(color)}" data-words="${[build.title, build.tagline, build.type, ...build.stack].join(" ").toLowerCase()}">
-            <a href="/builds/${build.slug}/" data-color="${color}"${build.video && html` data-video="${build.video}"`}>
-              <span class="cover" ${mosaic(builds.indexOf(build), builds.length, color)}><img src="${build.image}" width="1280" height="800" alt="" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"')} /></span>
-              <strong>${build.title}</strong>
-              <span class="tagline">${build.tagline}</span>
-            </a>
-          </article>`;
+function shelfOf(kinds: readonly Kind[], builds: readonly Shown[], links: boolean): Markup {
+  return html`${toolbar(kinds, builds.length)}
+        <output class="sr-only" data-status>${builds.length} builds</output>
+        <div class="shelf">
+          <div class="grid">
+            ${builds.map((build, index) => buildCard(build, index === 0, links))}
+          </div>
+          <p class="nothing" hidden>Nothing matches that. Try a language, like Rust or Swift.</p>
+        </div>`;
 }
 
-export function buildsPage(builds: readonly Build[], colors: readonly string[]): string {
-  const count = (shelf: string) => builds.filter((build) => build.shelf === shelf).length;
+export function buildsPage(builds: readonly Shown[]): string {
+  const kinds = shelves.map(({ id, label }) => ({
+    id,
+    label,
+    count: builds.filter((build) => build.shelf === id).length,
+  }));
   return shell({
     path: "/builds/",
     title: "Builds by Pulkit",
     description: `All ${builds.length} of Pulkit's public builds: developer tools, Mac apps, browser games and interface experiments.`,
     script: "builds",
     current: "builds",
-    image: "/assets/builds/claude-directory.webp",
-    body: html`<main id="main" class="page">
-      <header class="page-top">
-        <h1>${builds.length} builds</h1>
-        <p>My own projects first, then every public interface from the Claude directory. Drag the size down to see them all at once.</p>
-      </header>
-      <form class="filters" role="search" aria-label="Builds">
-        <label class="seek">
-          <span class="sr-only">Search builds</span>
-          <input type="search" name="q" placeholder="Search builds" autocomplete="off" />
-        </label>
-        <button type="submit" class="sr-only" tabindex="-1">Search</button>
-        <label>
-          <span>Kind</span>
-          <select name="shelf">
-            <option value="all">All kinds</option>
-            ${shelves.map(({ id, label }) => html`<option value="${id}">${label} (${count(id)})</option>`)}
-          </select>
-        </label>
-        <label>
-          <span>Order</span>
-          <select name="order">
-            <option value="usual">Projects first</option>
-            <option value="color">By colour</option>
-          </select>
-        </label>
-        <label class="size">
-          <span>Size</span>
-          <input type="range" name="size" min="0" max="3" step="1" value="2" />
-        </label>
-        <output data-status>${builds.length} builds</output>
-      </form>
-      <div class="grid medium">
-        ${builds.map((build, index) => buildCard(build, builds, colors[index] ?? "", index < 3))}
-      </div>
-      <p class="nothing" hidden>Nothing matches that. Try a language, like Rust or Swift.</p>
-    </main>
-    ${footer}`,
+    body: frame({
+      title: "Builds",
+      intro:
+        "Mac apps, terminal tools, browsers, games and a lot of interface experiments. All of it is public, and every one has a page that explains how it works.",
+      actions: html`<a class="key" href="${directoryPath}">Open the Claude directory</a>`,
+      content: shelfOf(kinds, builds, false),
+    }),
   });
+}
+
+export function directoryPage(
+  builds: readonly Shown[],
+  activity: z.infer<typeof activitySchema>,
+): string {
+  const groups = Map.groupBy(builds, (build) => build.group ?? "");
+  const kinds = [...groups].map(([id, members]) => ({
+    id,
+    label: members[0]?.type ?? id,
+    count: members.length,
+  }));
+  const repository = "https://github.com/pulkitxm/claude-directory";
+  return shell({
+    path: directoryPath,
+    title: "Claude directory by Pulkit",
+    description:
+      "Interactive interfaces, motion studies and developer tools, with recordings, live previews and source code.",
+    script: "builds",
+    current: "builds",
+    body: frame({
+      title: "Claude directory",
+      intro:
+        "Interactive interfaces, motion studies and developer tools. Watch a recording, open a live preview, or take the source.",
+      actions: html`<a class="key dark" href="${repository}" target="_blank" rel="noopener">${activity.directoryStars} stars on GitHub</a>
+          <a class="key" href="${repository}/issues/new" target="_blank" rel="noopener">Report an issue</a>`,
+      content: shelfOf(
+        kinds.toSorted((left, right) => right.count - left.count),
+        builds,
+        true,
+      ),
+    }),
+  });
+}
+
+export function isExperiment(build: Build): boolean {
+  return build.group !== undefined;
 }

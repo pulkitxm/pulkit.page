@@ -5,7 +5,8 @@ import process from "node:process";
 import { mounts } from "./mounts.ts";
 
 const root = join(import.meta.dir, "..");
-const dist = join(root, "dist");
+const output = ".cache/live";
+const dist = join(root, output);
 const listeners = new Set<ReadableStreamDefaultController<string>>();
 const client = `<script type="module">
 const events = new EventSource("/live-reload");
@@ -24,6 +25,7 @@ let seen = Date.now();
 async function build(steps: readonly string[]): Promise<boolean> {
   const task = Bun.spawn(["bun", join(import.meta.dir, "build.ts"), ...steps], {
     cwd: root,
+    env: { ...process.env, SITE_OUTPUT: output },
     stdout: "inherit",
     stderr: "inherit",
   });
@@ -81,7 +83,7 @@ async function find(path: string): Promise<Bun.BunFile | undefined> {
 async function page(file: Bun.BunFile, status: number): Promise<Response> {
   return new Response((await file.text()).replace("</head>", `${client}</head>`), {
     status,
-    headers: { "Cache-Control": "no-store", "Content-Type": "text/html;charset=utf-8" },
+    headers: { "Cache-Control": "no-cache", "Content-Type": "text/html;charset=utf-8" },
   });
 }
 
@@ -123,7 +125,7 @@ function stepsFor(file: string): string[] {
     return ["styles"];
   }
   if (file.startsWith("scripts/")) {
-    return ["scripts"];
+    return ["scripts", "pages"];
   }
   if (file.startsWith("assets/builds/") || file === "site/tiles.ts") {
     return ["tiles", "pages"];

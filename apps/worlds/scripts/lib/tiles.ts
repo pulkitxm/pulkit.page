@@ -2,11 +2,11 @@ export interface Tile {
   title: string;
   note: string;
   href: string;
-  shelf: string;
-  color: string;
-  image?: string;
+  heat: number;
+  pictured: boolean;
 }
 
+const atlas = "/assets/covers/thumbnails.webp";
 const atlasColumns = 16;
 const thumbnail = 56;
 
@@ -17,20 +17,25 @@ export async function loadTiles(): Promise<Tile[]> {
 
 export function loadThumbnails(): HTMLImageElement {
   const image = new Image();
-  image.src = "/assets/tiles/thumbnails.webp";
+  image.src = atlas;
   return image;
+}
+
+function cell(index: number) {
+  return { column: index % atlasColumns, row: Math.floor(index / atlasColumns) };
 }
 
 export function drawThumbnail(
   context: CanvasRenderingContext2D,
-  atlas: HTMLImageElement,
+  image: HTMLImageElement,
   index: number,
   [x, y, size]: readonly [number, number, number],
 ): void {
+  const { column, row } = cell(index);
   context.drawImage(
-    atlas,
-    (index % atlasColumns) * thumbnail,
-    Math.floor(index / atlasColumns) * thumbnail,
+    image,
+    column * thumbnail,
+    row * thumbnail,
     thumbnail,
     thumbnail,
     x,
@@ -40,13 +45,14 @@ export function drawThumbnail(
   );
 }
 
-export function byColor(tiles: readonly Tile[]): number[] {
-  const key = (tile: Tile) => {
-    const [light = 0, chroma = 0, hue = 0] = (tile.color.match(/[\d.]+/g) ?? []).map(Number);
-    return chroma < 0.05 ? light - 1 : hue + light / 10;
-  };
+export function thumbnailStyle(index: number, size: number): string {
+  const { column, row } = cell(index);
+  return `url(${atlas}) ${-column * size}px ${-row * size}px / ${atlasColumns * size}px auto`;
+}
+
+export function byHeat(tiles: readonly Tile[]): number[] {
   return tiles
-    .map((tile, index) => ({ index, value: key(tile) }))
-    .sort((left, right) => left.value - right.value)
+    .map((tile, index) => ({ index, heat: tile.heat }))
+    .sort((left, right) => left.heat - right.heat)
     .map(({ index }) => index);
 }

@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import { directoryPath, isExperiment, shelves } from "../builds.ts";
+import { directoryPath, isExperiment, pickBand, shelves, thumbOf } from "../builds.ts";
 import { html, type Markup, raw } from "../html.ts";
 import type { activitySchema } from "../lib/activity-schema.ts";
 import { rounded } from "../lib/round.ts";
@@ -45,7 +45,7 @@ function shelfOf(kinds: readonly Kind[], builds: readonly Shown[], links: boolea
         <output class="sr-only" data-status>${rounded(builds.length)} projects</output>
         <div class="shelf">
           <div class="grid">
-            ${builds.map((build, index) => buildCard(build, index === 0, links))}
+            ${builds.map((build, index) => buildCard(build, links && index === 0, links))}
           </div>
           <p class="nothing" hidden>Nothing matches that. Try a language, like Rust or Swift.</p>
         </div>`;
@@ -54,8 +54,7 @@ function shelfOf(kinds: readonly Kind[], builds: readonly Shown[], links: boolea
 export function directoryBand(builds: readonly Shown[]): Markup {
   const experiments = builds.filter(isExperiment);
   const stars = builds.find((build) => build.slug === "claude-directory")?.stars;
-  const step = Math.floor(experiments.length / 8);
-  const shown = experiments.filter((_, index) => index % step === 0).slice(0, 8);
+  const shown = pickBand(builds);
   return html`<section class="band">
           <div>
             <h2>Claude directory</h2>
@@ -65,7 +64,7 @@ export function directoryBand(builds: readonly Shown[]): Markup {
               <a class="key" href="https://github.com/pulkitxm/claude-directory" target="_blank" rel="noopener">Star it on GitHub</a>
             </div>
           </div>
-          <ul>${shown.map((build) => html`<li><a href="${build.path}" aria-label="${build.title}"><span class="cover" data-picture="${build.path}"><img src="${build.small}" width="720" height="450" alt="" loading="lazy" decoding="async" /></span></a></li>`)}</ul>
+          <ul>${shown.map((build) => html`<li><a href="${build.path}" aria-label="${build.title}"><span class="cover" data-picture="${build.path}"><img src="${thumbOf(build)}" srcset="${thumbOf(build)} 320w, ${build.small} 840w" sizes="(width <= 700px) 20vw, 190px" width="720" height="450" alt="" loading="lazy" decoding="async" /></span></a></li>`)}</ul>
         </section>`;
 }
 

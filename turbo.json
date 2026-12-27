@@ -10,6 +10,7 @@
     "POSTHOG_KEY",
     "SITE_URL"
   ],
+  "globalPassThroughEnv": ["UV_THREADPOOL_SIZE", "VIPS_CONCURRENCY"],
   "tasks": {
     "transit": {
       "dependsOn": ["^transit"]

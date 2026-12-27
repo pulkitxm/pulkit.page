@@ -147,6 +147,16 @@ export function isExperiment(build: Build): boolean {
   return build.group !== undefined;
 }
 
+export function thumbOf(build: Build): string {
+  return build.small.replace(".webp", "-thumb.webp");
+}
+
+export function pickBand<Entry extends Build>(builds: readonly Entry[]): Entry[] {
+  const experiments = builds.filter(isExperiment);
+  const step = Math.floor(experiments.length / 8);
+  return experiments.filter((_, index) => index % step === 0).slice(0, 8);
+}
+
 function starsOf(stars = 0): { stars?: number } {
   return stars > fewestStars ? { stars } : {};
 }

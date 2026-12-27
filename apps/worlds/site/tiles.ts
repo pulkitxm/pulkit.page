@@ -29,7 +29,7 @@ async function drawThumbnails(builds: readonly Build[], folder: string): Promise
     },
   })
     .composite(cells)
-    .webp({ quality: 74 })
+    .webp({ quality: 50, effort: 6 })
     .toFile(join(folder, "thumbnails.webp"));
 }
 
@@ -49,8 +49,8 @@ export async function drawTiles(builds: readonly Build[], dist: string): Promise
       .toFile(join(dist, "favicon.ico")),
     ...builds.map((build) =>
       sharp(locate(build.image))
-        .resize({ width: 720 })
-        .webp({ quality: 72 })
+        .resize({ width: 840 })
+        .webp({ quality: 60, effort: 6 })
         .toFile(join(dist, build.small)),
     ),
   ]);

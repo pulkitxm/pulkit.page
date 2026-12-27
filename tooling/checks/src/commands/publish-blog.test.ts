@@ -158,3 +158,49 @@ test("temporary publishing does not inherit repository-control Git variables", (
     ).toBe(0);
   });
 });
+
+test("new files are published before pages and old files are removed last", () => {
+  fixture((root, invoke) => {
+    const target = join(root, "target.git");
+    const seed = join(root, "seed");
+    const config = join(root, "gitconfig");
+    const git = (cwd: string, ...args: string[]) => {
+      const result = spawnSync("git", args, {
+        cwd,
+        encoding: "utf8",
+        env: { PATH: process.env.PATH, HOME: root, GIT_CONFIG_GLOBAL: config },
+      });
+      expect(result.stderr).not.toContain("fatal");
+      return result.stdout;
+    };
+    writeFileSync(
+      config,
+      `[user]\nname = Test\nemail = test@example.com\n[url "${target}"]\ninsteadOf = https://github.com/pulkitxm/pulkit.blog.git\n`,
+    );
+    mkdirSync(seed);
+    git(root, "init", "-q", "--bare", "-b", "gh-pages", target);
+    git(seed, "init", "-q", "-b", "gh-pages");
+    writeFileSync(join(seed, "a-retired.css"), "old\n");
+    git(seed, "add", "-A");
+    git(seed, "commit", "-q", "-m", "seed");
+    git(seed, "push", "-q", target, "gh-pages");
+    mkdirSync(join(root, "build/assets"));
+    writeFileSync(join(root, "build/assets/photo.webp"), "x".repeat(4_999_000));
+    rmSync(join(root, "bin/git"));
+    writeFileSync(
+      join(root, "bin/pukbot"),
+      '#!/bin/sh\nset -eu\ncase "$*" in *--dry-run*) exit 0 ;; esac\ngit commit -q -m part\ngit push -q origin gh-pages\n',
+      { mode: 0o755 },
+    );
+    expect(invoke({ HOME: root, GIT_CONFIG_GLOBAL: config }).status).toBe(0);
+    const parts = git(target, "log", "--reverse", "--format=%s", "--name-status", "gh-pages")
+      .split("part\n")
+      .slice(1);
+    expect(parts).toHaveLength(2);
+    expect(parts[0]).not.toContain(".html");
+    expect(parts[0]).not.toContain("D\t");
+    expect(parts[1]).toContain("A\tindex.html");
+    expect(parts[1]).toContain("D\ta-retired.css");
+    expect(parts[1]).toContain("A\tpublication.json");
+  });
+});

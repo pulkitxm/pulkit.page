@@ -351,7 +351,8 @@ jobs:
         with:
           tool: shellcheck
       - run: shellcheck tooling/checks/install-hooks.sh tooling/checks/install-media-tools.sh
-          tooling/checks/publish-blog.sh tooling/checks/publish-version.sh .githooks/pre-commit
+          tooling/checks/publish-blog.sh tooling/checks/publish-site.sh
+          tooling/checks/publish-version.sh .githooks/pre-commit
   ci:
     name: CI
     if: always()

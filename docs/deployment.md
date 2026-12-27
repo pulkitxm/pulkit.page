@@ -43,10 +43,12 @@ is retried on the next sync instead of leaving the live sites behind `main`.
 - **Deploy pulkit.blog** checks the artifact against the gallery route and asset allowlists, then
   runs [publish-blog.sh](../tooling/checks/publish-blog.sh). The script requires
   a run on `main`, a full verified source SHA, the production domain
-  and expected output files, and target repository access. It stages the entire
-  new build, including deletions, in an isolated temporary checkout based on the
-  existing `gh-pages` head. It rejects a changed target head, runs a Pukbot dry run,
-  and publishes the new commit through `pukbot commit create`. An unchanged build
+  and expected output files, and target repository access. It then runs
+  [publish-site.sh](../tooling/checks/publish-site.sh), which works in an isolated
+  temporary checkout based on the existing `gh-pages` head and rejects a changed
+  target head. Changes go out in commits of at most 200 files, because GitHub rejects
+  very large ones: new assets first, then pages, then deletions. Each commit passes a
+  Pukbot dry run and lands through `pukbot commit create`. An unchanged build
   makes no commit. The source workflow verifies the installed Pukbot binary's hash.
 
 Blog publishing uses default Pukbot mode with an existing authenticated local

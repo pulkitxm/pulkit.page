@@ -199,24 +199,21 @@ async function run(address: string): Promise<void> {
   }
 }
 
-function slide(list: HTMLElement, before: ReadonlyMap<string, number>, opening: boolean): void {
+function reveal(list: HTMLElement, before: ReadonlySet<string>, opening: boolean): void {
   if (still) {
     return;
   }
   for (const [index, item] of ([...list.children] as HTMLElement[]).entries()) {
-    const from = before.get(item.dataset.key ?? "");
-    const timing = {
-      duration: from === undefined ? 340 : 420,
-      delay: opening ? 70 + index * 16 : 0,
-      easing: "cubic-bezier(0.2, 0.9, 0.25, 1)",
-      fill: "backwards",
-    } as const;
-    item.animate(
-      from === undefined
-        ? [{ opacity: 0, transform: "translateY(10px) scale(0.98)" }, {}]
-        : [{ transform: `translateY(${from - item.offsetTop}px)` }, {}],
-      timing,
-    );
+    if (opening) {
+      item.animate([{ opacity: 0, transform: "translateY(10px) scale(0.98)" }, {}], {
+        duration: 340,
+        delay: 70 + index * 16,
+        easing: "cubic-bezier(0.2, 0.9, 0.25, 1)",
+        fill: "backwards",
+      });
+    } else if (!before.has(item.dataset.key ?? "")) {
+      item.animate([{ opacity: 0.4 }, {}], { duration: 160, easing: "ease-out" });
+    }
   }
 }
 
@@ -256,13 +253,8 @@ function createFinder(): () => void {
   };
 
   const search = (opening = false) => {
-    const before = new Map(
-      opening
-        ? []
-        : ([...list.children] as HTMLElement[]).map((item): [string, number] => [
-            item.dataset.key ?? "",
-            item.offsetTop,
-          ]),
+    const before = new Set(
+      ([...list.children] as HTMLElement[]).map((item) => item.dataset.key ?? ""),
     );
     const found = choose(entries, input.value);
     const rows: HTMLLIElement[] = [];
@@ -282,7 +274,7 @@ function createFinder(): () => void {
     list.replaceChildren(...rows);
     view.style.height = `${list.offsetHeight}px`;
     mark(0);
-    slide(list, before, opening);
+    reveal(list, before, opening);
   };
 
   const load = () => {

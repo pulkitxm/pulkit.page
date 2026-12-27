@@ -5,6 +5,7 @@ import {
   directoryOutputs,
   fetchDirectoryStars,
   hasDirectory,
+  readDirectoryStars,
   withDirectoryPages,
 } from "./experiment-gallery.ts";
 import { readPage } from "./read-page.ts";
@@ -132,6 +133,21 @@ test("rejects invalid counts, mismatched repositories and failed responses witho
       "Could not retrieve the GitHub repository star count",
     );
   }
+});
+
+test("asks again after a failed star count and gives up after the last attempt", async () => {
+  let calls = 0;
+  const failing = (failures: number) => () => {
+    calls += 1;
+    return calls > failures
+      ? Promise.resolve(42)
+      : Promise.reject(new Error("Synthetic network failure"));
+  };
+  expect(await readDirectoryStars(failing(2), [0, 0])).toBe(42);
+  expect(calls).toBe(3);
+  calls = 0;
+  await expect(readDirectoryStars(failing(3), [0, 0])).rejects.toThrow("Synthetic network failure");
+  expect(calls).toBe(3);
 });
 
 test("aborts a stalled repository request and rejects unbounded timeout settings", async () => {

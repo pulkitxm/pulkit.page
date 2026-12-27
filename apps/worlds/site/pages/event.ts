@@ -1,6 +1,6 @@
 import { html, type Markup, raw } from "../html.ts";
 import type { Entry } from "../library.ts";
-import { type Photo, rowsOf, smallPhoto } from "../photos.ts";
+import { type Photo, rowsOf, smallPhoto, tinyPhoto } from "../photos.ts";
 import { bannerPicture, opening, step } from "./opening.ts";
 import { footer, shell } from "./shell.ts";
 
@@ -15,13 +15,14 @@ function shape({ width, height }: Photo): number {
   return width / height;
 }
 
-function photo(entry: Entry, item: Photo, index: number, share: number): Markup {
-  return html`<a href="${item.path}" data-photo data-width="${item.width}" data-height="${item.height}" style="${raw(`--shape: ${shape(item).toFixed(3)}`)}"><img src="${item.path}" srcset="${smallPhoto(item.path)} ${Math.min(760, item.width)}w, ${item.path} ${item.width}w" sizes="(width <= 760px) 92vw, ${Math.ceil(share * 100)}vw" width="${item.width}" height="${item.height}" alt="${entry.title}, photo ${index + 1}" loading="lazy" decoding="async" /></a>`;
+function photo(entry: Entry, item: Photo, index: number, share: number, leading: boolean): Markup {
+  return html`<a href="${item.path}" data-photo data-width="${item.width}" data-height="${item.height}" style="${raw(`--shape: ${shape(item).toFixed(3)}`)}"><img src="${item.path}" srcset="${tinyPhoto(item.path)} ${Math.min(540, item.width)}w, ${smallPhoto(item.path)} ${Math.min(840, item.width)}w, ${item.path} ${item.width}w" sizes="(width <= 700px) ${Math.ceil(shape(item) * 230)}px, ${Math.ceil(share * 100)}vw" width="${item.width}" height="${item.height}" alt="${entry.title}, photo ${index + 1}" ${raw(leading ? 'fetchpriority="high"' : 'loading="lazy" decoding="async" fetchpriority="low"')} /></a>`;
 }
 
-function row(entry: Entry, items: readonly Photo[]): Markup {
+function row(entry: Entry, items: readonly Photo[], first: boolean): Markup {
+  const widest = items.toSorted((left, right) => shape(right) - shape(left))[0];
   const total = items.reduce((sum, item) => sum + shape(item), 0);
-  return html`<div class="photo-row">${items.map((item) => photo(entry, item, entry.photos.indexOf(item), shape(item) / total))}</div>`;
+  return html`<div class="photo-row">${items.map((item) => photo(entry, item, entry.photos.indexOf(item), shape(item) / total, first && item === widest))}</div>`;
 }
 
 export function eventPage(entry: Entry, entries: readonly Entry[]): string {
@@ -45,7 +46,7 @@ export function eventPage(entry: Entry, entries: readonly Entry[]): string {
         ...bannerPicture(entry.banner, entry.title),
       })}
       ${entry.body.trim() ? html`<div class="prose enter">${raw(entry.body)}</div>` : entry.described && html`<div class="prose enter"><p>${entry.description}</p></div>`}
-      <div class="photo-rows">${rowsOf(photos).map((items) => row(entry, items))}</div>
+      <div class="photo-rows">${rowsOf(photos).map((items, at) => row(entry, items, at === 0))}</div>
       ${entry.clips.length > 0 && html`<div class="clips">${entry.clips.map((path, at) => html`<video src="${path}" controls playsinline preload="metadata" aria-label="${entry.title}, video ${at + 1}"></video>`)}</div>`}
       <nav class="steps" aria-label="More events">
         ${step(entries[index + 1], "Before that", "previous")}

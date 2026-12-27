@@ -60,11 +60,11 @@ export function homePage(
         <div class="pin">
           <h1 class="sr-only">Pulkit</h1>
           <div class="slot" data-slot></div>
-          <div class="intro enter">
+          <div class="intro">
             <p class="makes">I build ${makes.map((name, index) => html`<s${raw(` style="--at: ${index}"`)}>${name}</s>${index < makes.length - 1 && ", "}`)} <strong>(anything that excites me)</strong></p>
-            <div class="keys">
-              <a class="key dark" href="/projects">See ${rounded(builds.length)} projects</a>
-              <a class="key" href="/writing">Read the posts</a>
+            <div class="keys enter">
+              <a class="key dark" href="/projects/">See ${rounded(builds.length)} projects</a>
+              <a class="key" href="/writing/">Read the posts</a>
             </div>
           </div>
         </div>
@@ -72,7 +72,7 @@ export function homePage(
       ${openings.map(
         (build) => html`<section class="scene opening" data-scene="feature">
         <div class="pin">
-          <a class="slot" href="${build.path}" data-picture="${build.path}" data-source="${build.image}" aria-label="${build.title}" tabindex="-1"><img src="${build.small}" width="1280" height="800" alt="" loading="lazy" decoding="async" /></a>
+          <a class="slot" href="${build.path}" data-picture="${build.path}" data-source="${build.image}" aria-label="${build.title}" tabindex="-1"><img src="${build.small}" width="1280" height="800" alt="" loading="lazy" decoding="async" fetchpriority="low" /></a>
           <div class="about-it">
             <h2 data-title="${build.path}">${build.title}</h2>
             <p>${build.tagline}.${build.stars && ` It has ${starred(build.stars)} on GitHub.`}</p>

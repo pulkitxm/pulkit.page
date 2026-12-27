@@ -114,7 +114,7 @@ async function pages(): Promise<void> {
   const builds = known.map((build, index) => ({ ...build, heat: tiles[index]?.heat ?? 0 }));
   const activity = activitySchema.parse(JSON.parse(readFileSync(join(root, activityPath), "utf8")));
   const outputs = new Map<string, string>([
-    ["index.html", homePage(builds, posts, activity)],
+    ["index.html", homePage(builds, posts, activity).replace(/href="(\/[a-z]+)\/"/g, 'href="$1"')],
     ["projects.html", buildsPage(builds)],
     [pageFile(directoryPath), directoryPage(builds.filter(isExperiment), activity)],
     ["writing.html", writingPage(posts, series)],

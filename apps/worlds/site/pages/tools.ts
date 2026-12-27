@@ -3,9 +3,9 @@ import { directoryBand } from "./builds.ts";
 import { buildCard, picture, type Shown } from "./card.ts";
 import { frame, shell } from "./shell.ts";
 
-function installRow(build: Shown): Markup {
+function installRow(build: Shown, index: number): Markup {
   return html`<li>
-              <a href="${build.path}"><span class="cover" data-picture="${build.path}">${picture(build, "(width <= 700px) 92vw, 440px", true)}</span><strong>${build.title}</strong><span class="tagline">${build.tagline}</span></a>
+              <a href="${build.path}"><span class="cover" data-picture="${build.path}">${picture(build, "(width <= 700px) 92vw, 440px", index === 0)}</span><strong>${build.title}</strong><span class="tagline">${build.tagline}</span></a>
               <div class="install"><code>${build.install}</code><button type="button" data-copy="${build.install}">Copy</button></div>
             </li>`;
 }

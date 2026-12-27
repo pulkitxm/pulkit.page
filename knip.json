@@ -66,6 +66,10 @@
     "tooling/designs": {
       "entry": ["src/commands/*.ts"],
       "project": ["src/**/*.ts"]
+    },
+    "tooling/diagrams": {
+      "entry": ["src/commands/*.ts"],
+      "project": ["src/**/*.ts"]
     }
   }
 }

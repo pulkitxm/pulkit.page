@@ -1,0 +1,13 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/blog/assets/content/blogs/**",
+        "$TURBO_ROOT$/apps/blog/content/**"
+      ]
+    }
+  }
+}

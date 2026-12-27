@@ -2,7 +2,8 @@
 
 [Documentation index](index.md)
 
-See [media budgets and optimization](media.md) before adding images or videos.
+See [media budgets and optimization](media.md) before adding images or videos, and
+[diagram design](diagram-design.md) before adding a diagram.
 `bun run check:media` enforces formats, dimensions, byte budgets, and video playback
 requirements. Use `bun run media:optimize <file>` to prepare an asset locally.
 

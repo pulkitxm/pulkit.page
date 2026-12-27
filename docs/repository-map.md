@@ -18,6 +18,7 @@ packages/demos/       @pulkit/demos       interactive motion demos
 packages/profile/     @pulkit/profile     shared author, profile URL, domains, social links
 tooling/checks/       @pulkit/checks      repository-wide gates and hook installer
 tooling/lighthouse/   @pulkit/lighthouse  parallel Lighthouse reports for both sites
+tooling/diagrams/     @pulkit/diagrams    drawings behind the blog diagrams and their renderer
 tooling/benchmarks/                       development server benchmark runner
 docs/                                     these guides and the migration audit
 ```
@@ -62,6 +63,8 @@ Packages have no build step of their own. Their exports point straight at source
 [tooling/checks](../tooling/checks/) holds the repository-wide gates run from the root: `src/commands/` (`check-content.ts`, `check-comments.ts`, `check-em-dashes.ts`, `check-imports.ts`, `check-repository.ts`), the reusable scanners and validators in `src/lib/`, their tests (including the policy CI and pre-commit tests), and `install-hooks.sh`, which the root `postinstall` script runs. Its [turbo.json](../tooling/checks/turbo.json) widens the inputs of its `test` task to `.github/`, `.githooks/`, and the root and workspace manifests, because those tests assert facts about them.
 
 [tooling/lighthouse](../tooling/lighthouse/) holds the Lighthouse runner: `src/commands/lighthouse.ts` discovers each app from its `CNAME`, previews its `dist/` (or reads the production sitemap with `--prod`), and distributes page audits across forked `src/commands/worker.ts` processes, each with its own headless Chrome. Every run writes its own folder under the ignored `reports/lighthouse/`. [tooling/benchmarks/benchmark-dev.py](../tooling/benchmarks/benchmark-dev.py) is the development server benchmark runner described in [development benchmarks](development-benchmarks.md).
+
+[tooling/diagrams](../tooling/diagrams/) draws the explanatory graphics in the posts: one file per post in `src/posts/`, the drawing kit in `src/lib/`, and `src/commands/render.ts`, which writes the images into `apps/blog/assets/content/blogs/`. See [diagram design](diagram-design.md).
 
 ## Outputs and deployment files
 

@@ -162,7 +162,7 @@ export class Studio {
       { markup: sketch.markup(), width: canvas.width },
     );
     const layout = await this.page.evaluate(measure, {
-      heights: [...canvas.heights],
+      heights: [...sketch.heights],
       margin: canvas.margin,
       width: canvas.width,
     });

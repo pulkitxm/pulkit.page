@@ -117,12 +117,6 @@ Understanding why some animations are smooth and others aren't requires understa
 
 The key insight is that these steps cascade. If you trigger Layout, you also trigger Paint and Composite. If you trigger Paint, you also trigger Composite. But if you only trigger Composite, you skip Layout and Paint entirely.
 
-```text
-width change:      Style → Layout → Paint → Composite  (slowest)
-background change: Style → Paint → Composite           (slow)
-transform change:  Style → Composite                   (fastest)
-```
-
 ## GPU Acceleration
 
 Modern browsers have a superpower. They can offload certain animations to the GPU, freeing up the main thread to do other work.

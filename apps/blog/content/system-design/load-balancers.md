@@ -128,9 +128,7 @@ When I draw a user icon in these diagrams, it doesn't just mean human users. It 
 
 In a microservices architecture, services talk to each other through load balancers:
 
-```text
-Order Service → Payment Service Load Balancer → Payment Service Servers
-```
+![The order service calls the payments load balancer, which passes requests to three payment servers](/assets/content/blogs/load-balancers/between-services.webp)
 
 The order service doesn't need to know which payment service server to connect to. It talks to the load balancer, and the load balancer routes the request appropriately.
 
@@ -146,17 +144,7 @@ Different algorithms optimize for different scenarios. Let's look at the most co
 
 ![Round robin gives requests 1, 4, 7 to server 1, 2, 5, 8 to server 2, and 3, 6, 9 to server 3](/assets/content/blogs/load-balancers/round-robin.webp)
 
-The simplest algorithm. Requests are distributed in order:
-
-```text
-Request 1 → Server 1
-Request 2 → Server 2
-Request 3 → Server 3
-Request 4 → Server 1
-Request 5 → Server 2
-Request 6 → Server 3
-...
-```
+The simplest algorithm. Requests are distributed in order.
 
 Each server gets an equal share of requests. If you have three servers, each handles roughly 33% of the traffic.
 
@@ -194,19 +182,7 @@ Server 2: weight = 2
 Server 3: weight = 1
 ```
 
-Now requests are distributed in a 1:2:1 ratio:
-
-```text
-Request 1 → Server 1
-Request 2 → Server 2
-Request 3 → Server 2
-Request 4 → Server 3
-Request 5 → Server 1
-Request 6 → Server 2
-Request 7 → Server 2
-Request 8 → Server 3
-...
-```
+Now requests are distributed in a 1:2:1 ratio.
 
 Server 2 gets twice as many requests because it has twice the capacity.
 
@@ -234,13 +210,7 @@ Every time a load balancer forwards a request to a backend server, it creates a 
 
 The number of active connections to a server indicates how busy it is. A server with 10 active connections is busier than one with 2 active connections.
 
-Least connections algorithm picks the server with the fewest active connections:
-
-```text
-Server 1: 5 connections
-Server 2: 2 connections  ← Pick this one
-Server 3: 8 connections
-```
+Least connections algorithm picks the server with the fewest active connections.
 
 **When to use it:**
 
@@ -276,14 +246,7 @@ function getServer(userId: string): Server {
 
 Because hash functions are deterministic, the same input always produces the same output. This means:
 
-```text
-User 123 → hash(123) % 3 = 1 → Server 2
-User 456 → hash(456) % 3 = 0 → Server 1
-User 789 → hash(789) % 3 = 2 → Server 3
-
-// Later...
-User 123 → hash(123) % 3 = 1 → Server 2 (same server!)
-```
+![User 123 hashes to 1 and goes to server 2, user 456 to server 1, and user 789 to server 3, the same every time](/assets/content/blogs/load-balancers/hash-examples.webp)
 
 **When to use it:**
 
@@ -356,14 +319,7 @@ Server 2: Crashed
 Server 3: Running
 ```
 
-The load balancer detects that Server 2 isn't responding (via health checks) and stops sending requests to it:
-
-```text
-Request 1 → Server 1
-Request 2 → Server 3
-Request 3 → Server 1
-Request 4 → Server 3
-```
+The load balancer detects that Server 2 isn't responding (via health checks) and stops sending requests to it.
 
 Server 2 is down, but your users don't notice. The load balancer seamlessly routes traffic to healthy servers.
 
@@ -455,11 +411,7 @@ You need intelligent routing based on request content.
 
 **Example:**
 
-```text
-/api/users/*    → User Service
-/api/orders/*   → Order Service
-/api/products/* → Product Service
-```
+![/api/users goes to the users service, /api/orders to orders, and /api/products to products](/assets/content/blogs/load-balancers/path-routing.webp)
 
 A Layer 7 load balancer can route requests to different backend services based on the URL path.
 

@@ -12,7 +12,7 @@ const articles = readdirSync(content, { recursive: true, encoding: "utf8" })
   .filter((file) => file.endsWith(".md"))
   .map((file) => readFileSync(join(content, file), "utf8"))
   .join("\n");
-const ratios = canvas.heights.map((height) => canvas.width / height);
+const ratios = canvas.shortHeights.map((height) => canvas.width / height);
 
 for (const [post, drawings] of Object.entries(posts)) {
   describe(post, () => {

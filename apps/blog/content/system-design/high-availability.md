@@ -44,29 +44,15 @@ This is why redundancy matters. You can't prevent failures. You can survive them
 
 API servers sit behind a load balancer. Request comes in, any server can handle it. If server 3 goes down, servers 1, 2, and 4 pick up the slack. The only impact? Requests mid-flight on server 3 fail. Users retry, life goes on.
 
-```text
-Load Balancer
-     │
-     ├── API Server 1 ✓
-     ├── API Server 2 ✓
-     ├── API Server 3 ✗ (crashed)
-     └── API Server 4 ✓
+![A load balancer sends requests to servers 1, 2, and 4 while server 3 is down](/assets/content/blogs/high-availability/crashed-server.webp)
 
 Traffic automatically routes to healthy servers.
-```
 
 This works because API servers don't remember anything. They're stateless. Every request carries all the information needed. Server 1 handles your login, server 4 handles your next page load. Neither server cares.
 
 Databases are the opposite. They hold your state. Your users. Your orders. Your payment history. Your entire business.
 
-```text
-Single Database
-     │
-     └── 💾 All your data
-         (users, orders, payments, everything)
-
 If this fails catastrophically, you're done.
-```
 
 When your database disk fails, you can't just "spin up another one." There's no other copy. The data doesn't exist anywhere else. You're not debugging a bug. You're explaining to customers why their accounts vanished.
 
@@ -143,12 +129,7 @@ pg_basebackup -D /backup/full_$(date +%Y%m%d) -Fp -Xs -P
 
 **Cross-region copy**: At least one copy in a different data center. Fire floods the building? Your data survives in another continent.
 
-```text
-Primary DC (Mumbai)
-├── Daily incremental (local)
-├── Weekly full (local)
-└── Weekly full (replicated to Singapore)
-```
+![Mumbai keeps daily and weekly backups, and the weekly one is copied to Singapore](/assets/content/blogs/high-availability/backup-copies.webp)
 
 ### The Recovery Point Objective
 
@@ -197,12 +178,7 @@ Continuous redundancy fixes this. You maintain a live copy of your database, syn
 
 A standby replica is a second database that mirrors your primary. Every write to the primary is replicated to the standby.
 
-```text
-Primary DB                      Standby DB
-├── users table     ──sync──→   ├── users table
-├── orders table    ──sync──→   ├── orders table
-└── payments table  ──sync──→   └── payments table
-```
+![The users, orders, and payments tables are each copied from the primary to the standby](/assets/content/blogs/high-availability/standby-tables.webp)
 
 The standby doesn't serve any traffic. No reads, no writes. It just sits there, maintaining an up-to-date copy of your data. Waiting for disaster.
 
@@ -310,28 +286,13 @@ If all your infrastructure is in one location, you're betting your business that
 
 The minimum: store one copy of your backups in a different geographic region.
 
-```text
-Primary DC (Mumbai)
-├── Production database
-├── Standby replica
-└── Local backups
-
-Secondary DC (Singapore)
-└── Weekly backup copy
-```
+![Mumbai holds the database, a standby, and backups; Singapore holds a weekly backup](/assets/content/blogs/high-availability/second-region.webp)
 
 If Mumbai is underwater, you have data in Singapore. Recovery takes longer (restore from backup, not failover to replica), but you can recover.
 
 ### Cross-Region Replication
 
 For faster recovery, run a replica in another region.
-
-```text
-Mumbai DC                        Singapore DC
-├── Primary DB ──────async──────→ DR Replica
-├── Standby                       (24/7 sync)
-└── App Servers                   └── Cold standby app servers
-```
 
 Network latency makes synchronous replication impractical across regions. Async replication with a small lag (seconds to minutes) is the standard.
 
@@ -431,15 +392,7 @@ What if the primary isn't actually dead? Maybe there was a network partition. Th
 
 Now you have two primaries. Two databases accepting writes independently. Data diverges. When the network heals, you have conflicting data. This is split-brain, and it's catastrophic.
 
-```text
-Network partition:
-
-Monitoring ──✗── Primary (still running, taking writes)
-     │
-     └── Promotes Replica (now also taking writes)
-
-Two primaries. Data diverging. Disaster.
-```
+![The monitor loses contact with the primary and promotes the replica, so both take writes](/assets/content/blogs/high-availability/split-brain.webp)
 
 Prevention:
 
@@ -449,12 +402,7 @@ Prevention:
 
 **Witness node**: Third node that breaks ties. If monitoring and witness both can't reach primary, it's probably really down.
 
-```text
-       Primary ───── Witness
-          │            │
-          └──── Monitoring
-               (needs 2/3 agreement)
-```
+![The monitor, the witness, and the primary watch each other, and two of the three must agree](/assets/content/blogs/high-availability/witness.webp)
 
 Split-brain is rare but devastating. Any automatic failover system must address it.
 
@@ -462,33 +410,7 @@ Split-brain is rare but devastating. Any automatic failover system must address 
 
 A production-ready setup combines multiple strategies:
 
-```text
-┌─────────────────────────────────────────────────┐
-│                  Mumbai DC                       │
-│  ┌─────────┐      ┌─────────┐                   │
-│  │ Primary │──────│ Standby │                   │
-│  │   DB    │ sync │   DB    │                   │
-│  └────┬────┘      └─────────┘                   │
-│       │                                          │
-│       │ async replication                        │
-│       │                                          │
-└───────┼─────────────────────────────────────────┘
-        │
-        │ cross-region
-        │
-┌───────┼─────────────────────────────────────────┐
-│       ▼            Singapore DC                  │
-│  ┌─────────┐                                    │
-│  │   DR    │                                    │
-│  │ Replica │                                    │
-│  └─────────┘                                    │
-│                                                  │
-│  ┌─────────┐                                    │
-│  │ Weekly  │                                    │
-│  │ Backup  │                                    │
-│  └─────────┘                                    │
-└─────────────────────────────────────────────────┘
-```
+![In Mumbai the primary syncs to a standby; Singapore holds an async replica and a weekly backup](/assets/content/blogs/high-availability/all-together.webp)
 
 **Normal operation**: Primary serves all traffic. Standby receives synchronous replication. DR replica receives async replication.
 
@@ -519,17 +441,7 @@ This is where leader election becomes essential. It's the mechanism that lets yo
 
 You have three servers behind a load balancer, handling HTTP requests:
 
-```text
-        User
-          │
-          ▼
-    Load Balancer
-          │
-    ┌─────┼─────┐
-    ▼     ▼     ▼
-Server  Server  Server
-   1       2       3
-```
+![A load balancer in front of three servers](/assets/content/blogs/high-availability/three-servers.webp)
 
 Server 2 crashes. What happens? Nothing automatic. Someone needs to detect the failure, spin up a new server, and add it to the load balancer.
 
@@ -559,19 +471,7 @@ Leader election is a distributed systems concept where nodes in a cluster can au
 
 This breaks the infinite recursion because you don't need external monitoring at the top level. The system monitors itself and self-heals.
 
-```text
-Traditional approach:
-  Component A monitors B
-  Component C monitors A
-  Component D monitors C
-  ... (infinite)
-
-With leader election:
-  Leader monitors workers
-  Workers monitor each other
-  If leader dies → workers elect new leader
-  System self-heals ✓
-```
+![In a chain of monitors nobody watches the last one; with leader election, the leader and workers watch each other](/assets/content/blogs/high-availability/who-watches.webp)
 
 ## The Leader-Follower Setup
 
@@ -599,33 +499,13 @@ Let's walk through each failure scenario:
 
 ### Scenario 1: Backend Server Dies
 
-```text
-Server 2 stops responding
-     ↓
-Worker detects failure
-     ↓
-Worker spins up Server 4
-     ↓
-Worker adds Server 4 to load balancer
-     ↓
-System recovered ✓
-```
+![Server 2 stops, its worker notices, starts server 4, adds it to the load balancer, and the system recovers](/assets/content/blogs/high-availability/server-dies.webp)
 
 No human intervention. The worker handles it.
 
 ### Scenario 2: Orchestrator Worker Dies
 
-```text
-Worker 1 stops responding
-     ↓
-Leader detects failure
-     ↓
-Leader spins up Worker 3
-     ↓
-Leader assigns servers to Worker 3
-     ↓
-System recovered ✓
-```
+![Worker 1 stops, the leader notices, starts worker 3, gives it the servers, and the system recovers](/assets/content/blogs/high-availability/worker-dies.webp)
 
 No human intervention. The leader handles it.
 
@@ -633,19 +513,7 @@ No human intervention. The leader handles it.
 
 This is where leader election kicks in:
 
-```text
-Leader stops responding
-     ↓
-Workers detect leader is gone
-     ↓
-Workers run leader election algorithm
-     ↓
-Worker 2 becomes new leader
-     ↓
-New leader takes over responsibilities
-     ↓
-System recovered ✓
-```
+![The leader stops, the workers notice, hold an election, worker 2 takes over, and the system recovers](/assets/content/blogs/high-availability/leader-dies.webp)
 
 No human intervention. The system self-heals.
 

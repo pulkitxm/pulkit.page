@@ -9,7 +9,7 @@ import {
   squares,
   toward,
 } from "./geometry.ts";
-import { fill, ink, type Level, theme, type } from "./theme.ts";
+import { canvas, fill, ink, type Level, theme, type } from "./theme.ts";
 
 interface TextOptions {
   size?: number;
@@ -65,7 +65,20 @@ function escapeText(text: string): string {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
+export function short(drawings: Readonly<Record<string, Draw>>): Record<string, Draw> {
+  return Object.fromEntries(
+    Object.entries(drawings).map(([name, draw]) => [
+      name,
+      (sketch: Sketch) => {
+        sketch.heights = canvas.shortHeights;
+        draw(sketch);
+      },
+    ]),
+  );
+}
+
 export class Sketch {
+  heights: readonly number[] = canvas.heights;
   private readonly panels: string[] = [];
   private readonly wires: string[] = [];
   private readonly shapes: string[] = [];

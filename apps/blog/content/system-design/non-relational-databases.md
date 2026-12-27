@@ -265,25 +265,6 @@ Graph databases are for when you actually need graph algorithms. They store data
 
 ### What Makes Graphs Special
 
-```text
-Emma ──FRIENDS──> Alex
-│                 │
-LIVES_IN       FRIENDS
-│                 │
-v                 v
-Los Angeles    Olivia
-               │   │
-            LIKES  LIKES
-               │   │
-               v   v
-          Shopping Movies
-               ^
-               │
-            LIKES
-               │
-             Alex
-```
-
 Graph databases excel at traversing relationships. Finding "friends of friends," "people who like what my friends like," or "shortest path between two entities" are natural operations.
 
 ### Graph Queries with Cypher (Neo4j)
@@ -358,9 +339,7 @@ Just because you can model something as a graph doesn't mean you should use a gr
 
 You could model users and orders as:
 
-```text
-User ──placed──> Order ──contains──> Product
-```
+![A user placed an order, and the order contains a product](/assets/content/blogs/non-relational-databases/orders-as-graph.webp)
 
 But if all you do is "given user ID, get their orders" or "given order ID, get order details," a key-value store or document DB is far better. Graph databases are optimized for traversing relationships and running graph algorithms, not for simple lookups.
 

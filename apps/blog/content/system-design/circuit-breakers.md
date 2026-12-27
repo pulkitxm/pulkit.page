@@ -42,14 +42,6 @@ Imagine you're building a ride-sharing app like Uber or Ola. When a user opens t
 5. **Surge Pricing Service** determines the fare multiplier
 6. **Wallet Service** checks user's payment balance
 
-```text
-User → API Gateway → Ride Service → Driver Service
-                          ↓
-                    Maps Service
-                          ↓
-                  Surge Pricing → Analytics DB
-```
-
 Everything talks to everything. This is normal in microservices. But it's also where the danger lies.
 
 ### When Things Go Wrong
@@ -111,28 +103,19 @@ Circuit breakers operate in three states:
 
 Everything is fine. Requests flow through normally. The circuit breaker monitors for failures.
 
-```text
-Service A ──[closed]──→ Service B
-           (calls pass)
-```
+![Closed: every call from service A reaches service B](/assets/content/blogs/circuit-breakers/closed.webp)
 
 **2. Open (Blocking Calls)**
 
 Too many failures detected. The circuit "opens" and blocks all calls to the failing service. Instead of waiting for timeouts, calls fail immediately.
 
-```text
-Service A ──[open]──✗ Service B
-         (instant failure)
-```
+![Open: calls fail at once and never reach service B](/assets/content/blogs/circuit-breakers/open.webp)
 
 **3. Half-Open (Testing Recovery)**
 
 After some time, the circuit breaker allows a few test requests through to see if the service has recovered. If they succeed, the circuit closes. If they fail, it stays open.
 
-```text
-Service A ──[half-open]──→ Service B
-              (limited test calls)
-```
+![Half-open: a few test calls reach service B](/assets/content/blogs/circuit-breakers/half-open.webp)
 
 ### How It Prevents Cascading Failures
 
@@ -140,22 +123,11 @@ Service A ──[half-open]──→ Service B
 
 Without circuit breaker:
 
-```text
-Surge Pricing is slow
-→ Ride Service waits and times out
-→ API Gateway waits and times out
-→ User waits 30 seconds, sees error
-```
+![Slow surge pricing makes the ride service and then the gateway time out, and after 30 seconds the user sees an error](/assets/content/blogs/circuit-breakers/slow-without.webp)
 
 With circuit breaker:
 
-```text
-Surge Pricing is slow
-→ Circuit breaker opens after detecting failures
-→ Ride Service gets instant "service unavailable"
-→ Ride Service uses base fare without surge
-→ User books ride in 200ms, pays normal price
-```
+![The circuit opens, the ride service gets an instant no, uses the base fare, and books the ride in 200 ms](/assets/content/blogs/circuit-breakers/slow-with.webp)
 
 The cascade is broken. The slow service is isolated. The rest of the system continues functioning.
 
@@ -496,12 +468,7 @@ This is often the most practical approach when starting out. Fully automated cir
 
 There's an obvious issue with the implementation so far. Every request to every service queries the circuit breaker database:
 
-```text
-Request 1 → Check circuit → Query DB → Make call
-Request 2 → Check circuit → Query DB → Make call
-Request 3 → Check circuit → Query DB → Make call
-...
-```
+![Every request queries the circuit database before it calls the service](/assets/content/blogs/circuit-breakers/query-per-call.webp)
 
 At 10,000 requests per second across 5 services, that's 50,000 circuit breaker queries per second. You've created a new bottleneck.
 

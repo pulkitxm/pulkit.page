@@ -301,12 +301,10 @@ When streaming a cricket match or football game, users are watching the most rec
 
 The last 10-15 minutes of the stream is cached on CDN edge servers. When millions of viewers request the same segment, it's served from the nearest CDN node, not the origin server.
 
-```text
-Origin Server (far) → CDN Edge (near) → User
+![A viewer gets the last 15 minutes from a CDN edge nearby; the far origin holds the whole stream](/assets/content/blogs/caching/live-stream.webp)
 
-* Most recent segments cached at edge
-* Older segments fetched from origin on demand
-```
+- Most recent segments are cached at the edge
+- Older segments are fetched from the origin on demand
 
 ## Popular Caching Solutions
 
@@ -479,24 +477,8 @@ async function updateScore(matchId: string, newScore: Score): Promise<void> {
 
 When the commentator updates the score, it goes to both database and cache simultaneously. The next read request gets the updated score immediately. No waiting for expiry.
 
-```text
-Commentator updates score
-         │
-         ▼
-    ┌─────────┐
-    │   API   │
-    └────┬────┘
-         │
-    ┌────┴────┐
-    │         │
-    ▼         ▼
-┌───────┐ ┌───────┐
-│ MySQL │ │ Redis │
-└───────┘ └───────┘
-
-* Both updated in the same request
-* Next read gets fresh data from cache
-```
+- Both are updated in the same request
+- The next read gets fresh data from the cache
 
 #### 2. Proactively Push Anticipated Data
 
@@ -577,18 +559,7 @@ This works until you hit hardware limits. A single Redis instance can handle a l
 
 When your cache is read-heavy (most caches are), add read replicas.
 
-```text
-              ┌─────────────┐
-              │   Master    │ ← All writes
-              └──────┬──────┘
-                     │
-           ┌─────────┼─────────┐
-           │         │         │
-           ▼         ▼         ▼
-      ┌─────────┐┌─────────┐┌─────────┐
-      │ Replica ││ Replica ││ Replica │ ← Reads distributed
-      └─────────┘└─────────┘└─────────┘
-```
+![A master takes all writes and three replicas serve the reads](/assets/content/blogs/caching/read-replicas.webp)
 
 - Writes go to master
 - Reads are distributed across replicas
@@ -601,19 +572,7 @@ This scales reads. If one replica can handle 100k reads/second, three replicas c
 
 When you have too much data for a single node, shard your cache.
 
-```text
-                    ┌─────────┐
-                    │   API   │
-                    └────┬────┘
-                         │
-           ┌─────────────┼─────────────┐
-           │             │             │
-           ▼             ▼             ▼
-      ┌─────────┐   ┌─────────┐   ┌─────────┐
-      │ Shard 1 │   │ Shard 2 │   │ Shard 3 │
-      │  (A-I)  │   │  (J-R)  │   │  (S-Z)  │
-      └─────────┘   └─────────┘   └─────────┘
-```
+![The API sends each key to one of three shards: A to I, J to R, or S to Z](/assets/content/blogs/caching/shards.webp)
 
 - Data is partitioned across multiple cache nodes
 - Each shard holds a mutually exclusive subset of data
@@ -716,29 +675,17 @@ CDNs are geographically distributed caching servers. They're designed to serve s
 
 Let's say your servers are in India. A user in the US makes a request:
 
-```text
-US User → Atlantic Ocean → India Server → Atlantic Ocean → US User
-```
+![A user in the US reaches a server in India, crossing the Atlantic twice](/assets/content/blogs/caching/far-server.webp)
 
 That's a round trip across the globe. Latency is high.
 
 With a CDN:
 
-```text
-US User → US CDN Server → Response
-```
+![A user in the US gets the answer from a CDN in the US, without reaching the server in India](/assets/content/blogs/caching/near-server.webp)
 
 The CDN server in the US has a cached copy. No trans-Atlantic trip needed.
 
 **How CDNs work:**
-
-```text
-User (India) ──→ Mumbai CDN ──→ (if miss) ──→ Origin Server (Sydney)
-                     │                              │
-                     │◄─────── cache response ──────┘
-                     │
-                     └──→ Return to user
-```
 
 1. User's request goes to the **nearest CDN server** (automatic, that's the magic of CDNs)
 2. If CDN has the data → serve immediately
@@ -772,25 +719,6 @@ This is what we've been discussing throughout this article. A centralized cache 
 - Accessible over network (not local to any single server)
 - Stores data in memory (fast)
 - Shared across your entire infrastructure
-
-```text
-┌──────────┐     ┌──────────┐     ┌──────────┐
-│ API 1    │     │ API 2    │     │ API 3    │
-└────┬─────┘     └────┬─────┘     └────┬─────┘
-     │                │                │
-     └────────────────┼────────────────┘
-                      │
-                      ▼
-               ┌─────────────┐
-               │    Redis    │
-               │   (Cache)   │
-               └─────────────┘
-                      │
-                      ▼
-               ┌─────────────┐
-               │  Database   │
-               └─────────────┘
-```
 
 All API servers share the same cache. User hits API Server 1, data gets cached. Next request hits API Server 2, cache hit - same data served.
 

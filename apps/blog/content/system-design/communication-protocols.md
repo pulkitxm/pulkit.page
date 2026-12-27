@@ -34,14 +34,7 @@ But how do they actually communicate? What format do they use? What happens at t
 
 The client-server model is straightforward. One machine (client) sends requests. Another machine (server) processes them and sends responses.
 
-```text
-Client                          Server
-  │                                │
-  │──── "Give me profile #123" ───→│
-  │                                │ (looks up profile)
-  │←─── "Here's profile #123" ─────│
-  │                                │
-```
+![The client asks for profile 123, and the server sends it back](/assets/content/blogs/communication-protocols/client-server.webp)
 
 The client could be anything: a mobile app, a web browser, a CLI tool, another server. The server could be your API, a database, a file storage service. The model is universal.
 
@@ -181,20 +174,6 @@ Connection: keep-alive
 ```
 
 If the server supports this (most modern servers do), the connection stays open. Subsequent requests reuse the same TCP connection.
-
-```text
-Without keep-alive:
-  Request 1: [handshake] [request] [response] [teardown]
-  Request 2: [handshake] [request] [response] [teardown]
-  Request 3: [handshake] [request] [response] [teardown]
-
-With keep-alive:
-  [handshake]
-  Request 1: [request] [response]
-  Request 2: [request] [response]
-  Request 3: [request] [response]
-  [teardown]
-```
 
 Massive reduction in overhead. This is why connection pooling exists in HTTP clients.
 

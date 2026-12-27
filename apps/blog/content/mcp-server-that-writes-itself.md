@@ -78,16 +78,7 @@ The catch is that vague docs hurt agents more than they hurt people. A summary t
 
 You can run the MCP handler inside the same Next.js app as your API. No second service, no extra port. The flow looks like this:
 
-```text
-┌────────────┐     ┌─────────────┐     ┌────────────────────┐     ┌─────────┐
-│    IDE     │────▶│  Next.js    │────▶│  withMcpAuth       │────▶│  Hono   │
-│ (Cursor)   │POST │  /api/mcp   │     │  + McpServer       │     │  app    │
-└────────────┘     └─────────────┘     └────────────────────┘     └─────────┘
-                                              │   │   │
-                                              │   │   └── prompts (hand-written)
-                                              │   └────── resources (curated GETs)
-                                              └────────── tools (from OpenAPI)
-```
+![The IDE posts to /api/mcp in Next.js, which passes through the MCP server with auth to the Hono app; the MCP server offers tools, resources, and prompts](/assets/content/blogs/mcp-server-that-writes-itself/architecture.webp)
 
 You need four pieces:
 

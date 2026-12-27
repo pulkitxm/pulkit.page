@@ -21,6 +21,7 @@ const ramp: Readonly<Record<Level, string>> = {
 export const canvas = {
   width: 760,
   heights: [475, 570],
+  shortHeights: [285, 380, 475, 570],
   margin: 40,
   scale: 2,
 } as const;

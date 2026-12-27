@@ -4,6 +4,8 @@
 
 Every explanatory graphic on pulkit.blog is drawn from code in [tooling/diagrams](../tooling/diagrams/), so they all share one look and can be redrawn together when the theme changes. Screenshots, photos, and recordings are not diagrams and stay as they are.
 
+Never draw a diagram with text characters in a code block. Code blocks are for text a reader would copy or see on a screen: code, commands, output, folder trees, and lists of API calls.
+
 ![A producer sends messages through an exchange to three queues](../apps/blog/assets/content/blogs/async-processing/rabbitmq.webp)
 
 ## The idea
@@ -76,11 +78,11 @@ Both Geist files come from the redesigned site, in `apps/worlds/assets/fonts/`.
 
 ## Size and spacing
 
-The canvas is 760 pixels wide, the width of an article, and 475 or 570 high. It is exported at twice that size. The renderer picks the height and centers the drawing, leaving at least 40 pixels around it, so a drawing has 680 by 395 or 680 by 490 to work with. Panels have a corner radius of 14, groups 16, and tiles none.
+The canvas is 760 pixels wide, the width of an article, and 475 or 570 high. It is exported at twice that size. The renderer picks the height and centers the drawing, leaving at least 40 pixels around it, so a drawing has 680 by 395 or 680 by 490 to work with. Small drawings that sit between two paragraphs are wrapped in `short()` and can also be 285 or 380 high. Panels have a corner radius of 14, groups 16, and tiles none.
 
 ## Add or change a diagram
 
-1. Add a drawing to the file for its post in [src/posts](../tooling/diagrams/src/posts/). The key is the file name of the image. A new post also needs an entry in [index.ts](../tooling/diagrams/src/posts/index.ts), keyed by its folder under `apps/blog/assets/content/blogs/`.
+1. Add a drawing to the file for its post in [src/posts](../tooling/diagrams/src/posts/), or in [src/posts/inline](../tooling/diagrams/src/posts/inline/) if it is a small one. Common layouts such as steps, pairs, and trees are in [patterns.ts](../tooling/diagrams/src/lib/patterns.ts). The key is the file name of the image. A new post also needs an entry in [index.ts](../tooling/diagrams/src/posts/index.ts), keyed by its folder under `apps/blog/assets/content/blogs/`.
 2. Render it.
 3. Look at it at full size and at 350 pixels wide, which is what a phone shows.
 4. Reference it in the post with alt text that says what the picture shows, not just its title.

@@ -22,10 +22,7 @@ By default, the browser scrolls in discrete steps. On most systems, each scroll 
 
 Smooth scrolling replaces the browser's native scroll with a virtual one. Instead of jumping, the page lerps (linearly interpolates) toward the target scroll position over time. The result is that buttery, weighted feeling where the page seems to coast to a stop instead of snapping.
 
-```text
-Native scroll:   Jump → Jump → Jump → Stop
-Smooth scroll:   Ease ~~~~ Glide ~~~~ Coast → Settle
-```
+![Native scroll jumps between a few stops; smooth scroll glides and settles](/assets/content/blogs/smooth-scroll/jump-or-glide.webp)
 
 Under the hood, most smooth scroll libraries do the same thing:
 

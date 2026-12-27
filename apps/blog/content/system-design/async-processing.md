@@ -113,14 +113,6 @@ A queue sits between producers (who create tasks) and consumers (who process the
 
 Your order service doesn't care how notifications work. It pushes a message and moves on.
 
-```text
-Order Service ──→ Queue ──→ Notification Service
-      │                            │
-      │    (don't know about       │
-      │     each other)            │
-      └────────────────────────────┘
-```
-
 **2. Load Buffering**
 
 ![Orders arrive at 50,000 per minute, SMS sends 1,000 per minute, and the queue holds the rest](/assets/content/blogs/async-processing/message-buffering.webp)
@@ -247,16 +239,7 @@ What happens when a message fails repeatedly? Maybe the payload is malformed. Ma
 
 Dead Letter Queues (DLQ) catch these poison messages. After N failed attempts, the message moves to a separate queue for inspection.
 
-```text
-Main Queue ──→ Consumer ──→ Success ──→ Delete
-                  │
-                  └──→ Fail (attempt 1)
-                  └──→ Fail (attempt 2)
-                  └──→ Fail (attempt 3)
-                          │
-                          ▼
-                    Dead Letter Queue
-```
+![A consumer deletes messages that succeed and moves a message to the dead letter queue after three failures](/assets/content/blogs/async-processing/dead-letter-queue.webp)
 
 SQS configuration:
 
@@ -527,13 +510,7 @@ Queue depth grows. Messages pile up. How do you scale?
 
 Add more workers. Each pulls from the same queue independently.
 
-```text
-Queue (1000 messages)
-  ├── Worker 1 (processing)
-  ├── Worker 2 (processing)
-  ├── Worker 3 (processing)
-  └── Worker 4 (processing)
-```
+![Four workers pull from the same queue of 1,000 messages](/assets/content/blogs/async-processing/more-workers.webp)
 
 Twice the workers = roughly half the time to clear the backlog. Works until you hit other bottlenecks (database, external APIs).
 
@@ -762,17 +739,7 @@ Using `categoryId` as the key means all products in the same category go to the 
 
 Imagine you're updating category counts. Product A (category: electronics) arrives, then Product B (category: electronics) arrives. If they go to different partitions and different consumers process them, the count might be wrong.
 
-```text
-Without key:
-  Product A → Partition 0 → Consumer 1 → count = 1
-  Product B → Partition 1 → Consumer 2 → count = 1  (doesn't see Product A's update)
-  Final count: 1 (wrong, should be 2)
-
-With category key:
-  Product A → Partition 0 → Consumer 1 → count = 1
-  Product B → Partition 0 → Consumer 1 → count = 2  (sees Product A's update)
-  Final count: 2 (correct)
-```
+![Without a key, two products go to different consumers and the count ends at 1; with a category key, one consumer gets both and the count ends at 2](/assets/content/blogs/async-processing/partition-key.webp)
 
 Same key = same partition = guaranteed ordering for that key. Different keys can process in parallel without conflicts.
 
@@ -780,18 +747,7 @@ Same key = same partition = guaranteed ordering for that key. Different keys can
 
 A **consumer group** is a set of consumers sharing work on a topic:
 
-```text
-Topic: product-listed (3 partitions)
-
-Search Group:
-├── Consumer 1 → Partition 0
-├── Consumer 2 → Partition 1
-└── Consumer 3 → Partition 2
-
-Category Counter Group:
-├── Consumer A → Partition 0, 1
-└── Consumer B → Partition 2
-```
+![The search group reads three partitions with three consumers; the counter group reads them with two, so one consumer has two partitions](/assets/content/blogs/async-processing/consumer-groups.webp)
 
 Rules:
 
@@ -831,13 +787,7 @@ Messages aren't deleted on read. They're kept based on **retention policy** (e.g
 - **Recovery**: Bug in consumer? Fix it, reprocess from the beginning
 - **Speed differences**: Fast consumers don't wait for slow ones
 
-```text
-Retention: 7 days
-
-Day 1: [msg1, msg2, msg3]
-Day 4: [msg1, msg2, msg3, ..., msg500]
-Day 8: [msg200, ..., msg700]  ← Old messages deleted
-```
+![Messages pile up from day 1 to day 4, and by day 8 the oldest ones are deleted](/assets/content/blogs/async-processing/retention.webp)
 
 ### Choosing Between Them
 
@@ -917,10 +867,7 @@ Publisher sends. All connected subscribers receive instantly.
 
 You have 50 API servers. An admin changes a feature flag. Instead of waiting for each server to poll for changes, push the update to all of them immediately.
 
-```text
-Admin Dashboard → Redis Pub/Sub → All 50 API Servers
-                                  (instantly updated)
-```
+![An admin flips a flag, and Redis Pub/Sub updates all 50 servers at once](/assets/content/blogs/async-processing/feature-flag.webp)
 
 **2. Message Broadcast**
 
@@ -964,16 +911,9 @@ Here's the critical difference. Queues and streams buffer messages. Consumer off
 
 Pub/Sub doesn't buffer anything.
 
-```text
-Timeline:
-  t=0: Subscriber A connects
-  t=1: Subscriber B connects
-  t=2: Publisher sends message → A and B receive it
-  t=3: Subscriber C connects
-  t=4: Publisher sends message → A, B, and C receive it
+![Subscribers A and B get the messages at t=2 and t=4; C connects at t=3 and gets only the second](/assets/content/blogs/async-processing/no-buffering.webp)
 
-  C never gets the message from t=2. It wasn't connected.
-```
+C never gets the message from t=2. It wasn't connected.
 
 If you're not connected when the message is sent, you don't get it. Ever. The message is gone.
 

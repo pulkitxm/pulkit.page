@@ -163,12 +163,7 @@ Let's say:
 - node 1 hashes to slot 12
 - node 2 hashes to slot 8
 
-```text
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [ ] [ ] [0] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-                    ↑                   ↑               ↑
-                  node0               node2           node1
-```
+![Sixteen slots in a row, with node 0 at slot 3, node 2 at slot 8, and node 1 at slot 12](/assets/content/blogs/consistent-hashing/slots-start.webp)
 
 **Step 2: Determine key ownership**
 
@@ -243,17 +238,7 @@ const node3Slot = sha128("node3_ip") % 16;
 
 Let's say node 3 hashes to slot 1.
 
-```text
-Before:
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [ ] [ ] [0] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-
-After:
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [3] [ ] [0] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-            ↑
-         new node
-```
+![Node 3 joins at slot 1, and only slots 13, 14, 15, 0, and 1 move to it](/assets/content/blogs/consistent-hashing/slots-scale-up.webp)
 
 **Which keys are affected?**
 
@@ -285,17 +270,7 @@ Similar process for removing a node.
 
 Let's remove node 0 (at slot 3).
 
-```text
-Before:
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [3] [ ] [0] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-
-After:
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [3] [ ] [ ] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-                    ↑
-               removed
-```
+![Node 0 leaves slot 3, and only slots 2 and 3 move, to node 2](/assets/content/blogs/consistent-hashing/slots-scale-down.webp)
 
 **Which keys are affected?**
 
@@ -339,11 +314,7 @@ There's one problem with basic consistent hashing: uneven distribution.
 
 If nodes hash to unevenly spaced slots, some nodes own much larger key ranges than others.
 
-```text
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [ ] [ ] [0] [ ] [1] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [2]
-                    ↑   ↑                                           ↑
-```
+![Nodes at slots 3, 5, and 15: node 2 owns far more slots than node 0 or node 1](/assets/content/blogs/consistent-hashing/slots-uneven.webp)
 
 Node 0 owns slots 16, 0, 1, 2, 3 (5 slots). Node 1 owns slots 4, 5 (2 slots). Node 2 owns slots 6-15 (10 slots).
 

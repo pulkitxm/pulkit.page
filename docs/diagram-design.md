@@ -52,12 +52,14 @@ One dark palette is used on both the light and the dark site, because each image
 
 | Name     | Value     | Use                             |
 | -------- | --------- | ------------------------------- |
-| `ground` | `#090c12` | Background                      |
-| `raised` | `#141a24` | Groups and failed panels        |
-| `lifted` | `#202938` | Ordinary panels and empty tiles |
-| `text`   | `#eef3fa` | Labels                          |
-| `soft`   | `#98a5b8` | Notes and gray lines            |
+| `ground` | `#0c0c0c` | Background                      |
+| `raised` | `#181818` | Groups and failed panels        |
+| `lifted` | `#262626` | Ordinary panels and empty tiles |
+| `text`   | `#f4f4f2` | Labels                          |
+| `soft`   | `#a2a29e` | Notes and gray lines            |
 | `accent` | `#6db6ff` | The line being explained        |
+
+The background is always the dark background of the portfolio, and ordinary panels are neutral grays. Never tint them blue: blue is only for the tiles, panels and lines that carry meaning.
 
 Filled tiles and panels use five blues, from level 1 (dark) to level 5 (nearly white). Brighter means more important, newer, or more. Most drawings need one or two bright panels; if everything is bright, nothing is.
 
@@ -102,7 +104,7 @@ Rendering uses headless Chromium. Set `PLAYWRIGHT_CHANNEL=chrome` to use an inst
 
 The renderer refuses to write an image when text leaves its box, words touch a line or each other, a line crosses a box, or the drawing is too large. Images that pass go through the same optimizer as `bun run media:optimize` and end up as lossless WebP, usually under 20 KiB. Moving drawings use `frames`, `delay`, and a `progress` from 0 to 1, as in [virtualized-list.ts](../tooling/diagrams/src/posts/virtualized-list.ts), and become an animated WebP.
 
-A full redraw should leave unchanged drawings byte for byte the same. Chromium very rarely smooths an edge differently, so if a file you did not edit shows up, restore it.
+A full redraw should leave unchanged drawings byte for byte the same. The renderer takes one throwaway capture first, because the first capture after Chromium starts can come out wrong.
 
 Tests check that every drawing has an image of the right shape and that a post uses it.
 

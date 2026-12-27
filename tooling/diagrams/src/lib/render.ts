@@ -116,6 +116,8 @@ function measure({
   return { width, height: canvasHeight, problems };
 }
 
+const tile = 2048;
+
 export class Studio {
   private readonly browser: Browser;
   private readonly page: Page;
@@ -127,7 +129,12 @@ export class Studio {
 
   static async open(): Promise<Studio> {
     const browser = await chromium.launch({
-      args: ["--disable-partial-raster", "--disable-gpu"],
+      args: [
+        "--disable-gpu",
+        "--disable-partial-raster",
+        `--default-tile-width=${tile}`,
+        `--default-tile-height=${tile}`,
+      ],
       headless: true,
       ...(process.env.PLAYWRIGHT_CHANNEL && { channel: process.env.PLAYWRIGHT_CHANNEL }),
     });
@@ -137,7 +144,9 @@ export class Studio {
     });
     await page.setContent(shell());
     await page.evaluate(() => Promise.all([...document.fonts].map((font) => font.load())));
-    return new Studio(browser, page);
+    const studio = new Studio(browser, page);
+    await studio.render((sketch) => sketch.title(0, 0, "Warm up"));
+    return studio;
   }
 
   async render(draw: Draw): Promise<{ png: Buffer; problems: string[] }> {

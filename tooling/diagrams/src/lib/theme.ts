@@ -1,9 +1,9 @@
 export const theme = {
-  ground: "#090c12",
-  raised: "#141a24",
-  lifted: "#202938",
-  text: "#eef3fa",
-  soft: "#98a5b8",
+  ground: "#0c0c0c",
+  raised: "#181818",
+  lifted: "#262626",
+  text: "#f4f4f2",
+  soft: "#a2a29e",
   accent: "#6db6ff",
 } as const;
 

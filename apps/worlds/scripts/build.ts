@@ -1,91 +1,71 @@
 import { startCards } from "./lib/cards.ts";
-import { createHalftone } from "./lib/gl/halftone.ts";
-import { createStage, still } from "./lib/stage.ts";
+import { drawPicture, loadPicture } from "./lib/picture.ts";
+import { startStrip } from "./lib/strip.ts";
+import { animate, still } from "./lib/surface.ts";
 
-function resume(video: HTMLVideoElement): void {
-  video.play().catch(() => video.pause());
-}
-
-function startStage(stage: HTMLElement): void {
+async function resolvePicture(stage: HTMLElement): Promise<void> {
   const canvas = stage.querySelector("canvas");
   const image = stage.querySelector("img");
-  const button = stage.querySelector<HTMLButtonElement>("[data-playback]");
-  if (!(canvas && image)) {
+  if (!(canvas && image) || still) {
+    canvas?.remove();
     return;
   }
-  const video = document.createElement("video");
-  video.muted = true;
-  video.loop = true;
-  video.playsInline = true;
-  let paused = still;
-  const label = () => {
-    if (button) {
-      button.textContent = paused ? "Play recording" : "Pause recording";
-      button.ariaPressed = String(!paused);
+  const picture = await loadPicture(image.src);
+  let progress = 0;
+  animate(canvas, ({ context, width, height, delta }) => {
+    progress = Math.min(1, progress + delta / 1100);
+    drawPicture(context, picture, [0, 0, width, height], progress);
+    if (progress === 1) {
+      canvas.remove();
     }
-  };
-  const source = canvas.dataset.video;
-  const start = async (play: (recording: HTMLVideoElement) => void) => {
-    video.src = source ?? "";
-    video.addEventListener("playing", () => play(video), { once: true });
-    try {
-      await video.play();
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "NotAllowedError") {
-        paused = true;
-        label();
-      }
-    }
-  };
-  createStage(canvas, ({ gl }) => {
-    const halftone = createHalftone(gl);
-    const open = async () => {
-      await halftone.show(image.getAttribute("src") ?? "");
-      stage.classList.add("drawn");
-      if (source && !paused) {
-        await start(halftone.play);
-      }
-    };
-    open();
-    button?.addEventListener("click", () => {
-      paused = !paused;
-      label();
-      if (paused) {
-        video.pause();
-      } else if (video.src) {
-        resume(video);
-      } else {
-        start(halftone.play);
-      }
-    });
-    return (frame) => {
-      const { width, height } = frame;
-      const reach = width > 860 ? 130 : 34;
-      const wide = Math.min(width - (width > 860 ? reach * 1.7 : 30), (height - reach) * 1.6);
-      const tall = wide / 1.6;
-      const top = (height - tall) / 2;
-      halftone.draw(
-        { left: (width - wide) / 2, top, width: wide, height: tall, reach },
-        frame,
-        still ? 0 : 1200,
-      );
-    };
+    return progress < 1;
   });
-  label();
-  new IntersectionObserver(([entry]) => {
-    if (!entry?.isIntersecting) {
+}
+
+function startRecording(stage: HTMLElement): void {
+  const video = stage.querySelector("video");
+  const button = document.querySelector<HTMLButtonElement>("[data-playback]");
+  if (!(video && button)) {
+    return;
+  }
+  let wanted = !still;
+  const update = () => {
+    button.textContent = wanted ? "Pause recording" : "Play recording";
+    if (wanted) {
+      video.play().catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "NotAllowedError") {
+          wanted = false;
+          button.textContent = "Play recording";
+        }
+      });
+    } else {
       video.pause();
-    } else if (!paused && video.src) {
-      resume(video);
+    }
+  };
+  video.addEventListener("playing", () => video.classList.add("playing"));
+  button.addEventListener("click", () => {
+    wanted = !wanted;
+    update();
+  });
+  new IntersectionObserver(([entry]) => {
+    if (entry?.isIntersecting) {
+      update();
+    } else {
+      video.pause();
     }
   }).observe(stage);
 }
 
-const main = document.querySelector<HTMLElement>("[data-stage]");
-if (main) {
-  startStage(main);
+const frame = document.querySelector<HTMLElement>("[data-stage]");
+if (frame) {
+  resolvePicture(frame);
+  startRecording(frame);
 }
-startCards([...document.querySelectorAll<HTMLElement>("[data-build]")]);
+const strip = document.querySelector<HTMLCanvasElement>("[data-strip]");
+if (strip) {
+  startStrip(strip);
+}
+startCards();
 document.addEventListener("keydown", (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey || document.querySelector("dialog[open]")) {
     return;

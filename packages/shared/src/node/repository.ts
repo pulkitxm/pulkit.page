@@ -15,6 +15,10 @@ export function repositoryFiles(): string[] {
     .filter((file) => file && existsSync(file));
 }
 
+export function authoredFiles(): string[] {
+  return repositoryFiles().filter((file) => !file.startsWith("apps/worlds/resources/files/"));
+}
+
 function isKnownBinary(file: string, bytes: Buffer): boolean {
   const header = bytes.subarray(0, 16).toString("latin1");
   const first = bytes[0] ?? -1;

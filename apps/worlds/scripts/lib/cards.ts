@@ -1,14 +1,28 @@
-import { still } from "./stage.ts";
+import { hush, say } from "./notch.ts";
+import { still } from "./surface.ts";
 
 function preview(link: HTMLAnchorElement): void {
-  const cover = link.querySelector(".cover");
+  const cover = link.querySelector<HTMLElement>(".cover");
   const source = link.dataset.video;
-  if (!(cover && source)) {
-    return;
-  }
   let timer: ReturnType<typeof setTimeout> | undefined;
+  link.addEventListener("click", (event) => {
+    if (cover && !(event.metaKey || event.ctrlKey || event.shiftKey)) {
+      cover.style.viewTransitionName = "picture";
+    }
+  });
   link.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse" || still) {
+    if (event.pointerType !== "mouse") {
+      return;
+    }
+    if (link.closest(".tiny")) {
+      say(
+        link.querySelector("strong")?.textContent ?? "",
+        link.querySelector(".tagline")?.textContent ?? "",
+        link.dataset.color,
+      );
+      return;
+    }
+    if (!(cover && source) || still) {
       return;
     }
     timer = setTimeout(() => {
@@ -23,35 +37,21 @@ function preview(link: HTMLAnchorElement): void {
     }, 220);
   });
   link.addEventListener("pointerleave", () => {
+    hush();
     clearTimeout(timer);
-    const video = cover.querySelector("video");
-    if (video) {
-      video.classList.remove("playing");
-      setTimeout(() => {
-        video.removeAttribute("src");
-        video.remove();
-      }, 260);
-    }
+    const video = cover?.querySelector("video");
+    video?.removeAttribute("src");
+    video?.remove();
   });
 }
 
-export function startCards(cards: readonly HTMLElement[]): void {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (isIntersecting) {
-          target.classList.add("developed");
-          observer.unobserve(target);
-        }
-      }
-    },
-    { threshold: 0.15 },
-  );
-  for (const card of cards) {
-    observer.observe(card);
-    const link = card.querySelector("a");
-    if (link) {
-      preview(link);
-    }
+export function startCards(): void {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-build] a")) {
+    preview(link);
   }
+  addEventListener("pageshow", () => {
+    for (const cover of document.querySelectorAll<HTMLElement>("[data-build] .cover")) {
+      cover.style.viewTransitionName = "";
+    }
+  });
 }

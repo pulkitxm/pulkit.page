@@ -21,10 +21,15 @@ export function validateRequestedRoutes(
 
 export function discoverSites(filters: readonly string[]): Site[] {
   return readdirSync("apps", { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join("apps", entry.name, "CNAME")))
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        (existsSync(join("apps", entry.name, "CNAME")) || filters.includes(entry.name)),
+    )
     .map((entry) => {
       const directory = join("apps", entry.name);
-      const domain = readFileSync(join(directory, "CNAME"), "utf8").trim();
+      const name = join(directory, "CNAME");
+      const domain = existsSync(name) ? readFileSync(name, "utf8").trim() : entry.name;
       return { name: entry.name, directory, domain };
     })
     .filter(

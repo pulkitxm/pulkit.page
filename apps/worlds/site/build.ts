@@ -14,10 +14,11 @@ import { buildsPage } from "./pages/builds.ts";
 import { homePage } from "./pages/home.ts";
 import { postPage, writingPage } from "./pages/writing.ts";
 import { readPosts } from "./posts.ts";
+import { drawTiles, readTiles } from "./tiles.ts";
 
 const root = join(import.meta.dir, "..");
 const dist = join(root, "dist");
-const steps = { assets, libraries, scripts, styles, pages };
+const steps = { assets, libraries, scripts, styles, tiles: pictures, pages };
 type Step = keyof typeof steps;
 
 function assets(): void {
@@ -35,7 +36,7 @@ async function libraries(): Promise<void> {
 }
 
 async function scripts(): Promise<void> {
-  const names = ["site", "home", "builds", "build", "writing", "about", "world-worker"];
+  const names = ["site", "home", "builds", "build", "writing", "about"];
   await bundleBrowserScripts({
     entrypoints: names.map((name) => join(root, `scripts/${name}.ts`)),
     outdir: join(dist, "scripts"),
@@ -50,18 +51,24 @@ function styles(): void {
   }
 }
 
+async function pictures(): Promise<void> {
+  await drawTiles(readBuilds(), dist);
+}
+
 async function pages(): Promise<void> {
   const builds = readBuilds();
   const { posts, series } = await readPosts();
+  const tiles = readTiles(builds, posts, dist);
+  const colors = tiles.map((tile) => tile.color);
   const outputs = new Map<string, string>([
     ["index.html", homePage(builds, posts)],
-    ["builds/index.html", buildsPage(builds)],
+    ["builds/index.html", buildsPage(builds, colors)],
     ["writing/index.html", writingPage(posts, series)],
     ["about/index.html", aboutPage()],
     ["404.html", notFoundPage()],
     ...builds.map((build): [string, string] => [
       `builds/${build.slug}/index.html`,
-      buildPage(build, builds),
+      buildPage(build, builds, colors),
     ]),
     ...series.map((entry): [string, string] => [
       `${entry.path.slice(1)}index.html`,
@@ -71,6 +78,7 @@ async function pages(): Promise<void> {
       `${post.path.slice(1)}index.html`,
       postPage(post, posts),
     ]),
+    ["tiles.json", JSON.stringify(tiles)],
     [
       "search.json",
       JSON.stringify([
@@ -96,7 +104,7 @@ async function pages(): Promise<void> {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, text.replace(/[ \t]+$/gm, ""));
   }
-  process.stdout.write(`${outputs.size - 1} pages\n`);
+  process.stdout.write(`${outputs.size - 2} pages\n`);
 }
 
 const startedAt = performance.now();

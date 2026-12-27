@@ -1,7 +1,7 @@
 import { html, raw } from "../html.ts";
 import type { Post, Series } from "../posts.ts";
-import { postRows } from "./post-rows.ts";
-import { arrow, footer, shell } from "./shell.ts";
+import { minuteTiles, postRows } from "./post-rows.ts";
+import { footer, shell } from "./shell.ts";
 
 const longDay = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
@@ -28,18 +28,16 @@ export function writingPage(posts: readonly Post[], series: readonly Series[], c
     description:
       current?.description ??
       "Notes by Pulkit on building software, system design and the craft of interfaces.",
-    script: "writing",
     current: "writing",
-    body: html`<main id="main" class="journal">
-      <section class="journal-top">
-        <canvas aria-hidden="true" data-pattern="${listed[0]?.path}"></canvas>
+    body: html`<main id="main" class="page journal">
+      <header class="page-top">
         <h1>${current?.title ?? "Writing"}</h1>
-        <p>${current?.description ?? "What I learned while building things, from system design to the way a button should move."}</p>
+        <p>${current?.description ?? "What I learned while building things, from system design to the way a button should move. One tile is one minute of reading."}</p>
         <nav class="chips" aria-label="Series">
           <a href="/writing/"${!current && raw(' aria-current="page"')}>All <small>${posts.length}</small></a>
           ${series.map((entry) => html`<a href="${entry.path}"${entry === current && raw(' aria-current="page"')}>${entry.title} <small>${posts.filter((post) => post.series?.path === entry.path).length}</small></a>`)}
         </nav>
-      </section>
+      </header>
       ${byYear(listed)}
     </main>
     ${footer}`,
@@ -62,13 +60,13 @@ export function postPage(post: Post, posts: readonly Post[]): string {
     head: `<link rel="stylesheet" href="/writing.css" />${post.head}`,
     body: html`<main id="main" class="reading">
       <header class="post-top">
-        <canvas aria-hidden="true" data-pattern="${post.path}"></canvas>
         <p>
           <a href="${post.series?.path ?? "/writing/"}">${post.series?.title ?? "Writing"}</a>
           <time datetime="${post.date}">${longDay.format(new Date(post.date))}</time>
           <span>${post.minutes} min read</span>
         </p>
         <h1>${post.title}</h1>
+        ${minuteTiles(post.minutes)}
       </header>
       ${
         contents &&
@@ -82,7 +80,7 @@ export function postPage(post: Post, posts: readonly Post[]): string {
       <nav class="steps" aria-label="More posts">
         ${older && html`<a class="previous" href="${older.path}" rel="prev"><span>Older</span><strong>${older.title}</strong></a>`}
         ${newer && html`<a class="next" href="${newer.path}" rel="next"><span>Newer</span><strong>${newer.title}</strong></a>`}
-        ${!(older || newer) && html`<a class="next" href="/writing/"><span>Back to</span><strong>All posts ${arrow}</strong></a>`}
+        ${!(older || newer) && html`<a class="next" href="/writing/"><span>Back to</span><strong>All posts</strong></a>`}
       </nav>
     </main>
     ${footer}`,

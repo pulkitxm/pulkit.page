@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import type { Tile } from "../scripts/lib/tiles.ts";
-import type { Build } from "./builds.ts";
+import { type Build, pickBand, thumbOf } from "./builds.ts";
 import { locate } from "./mounts.ts";
 import type { Post } from "./posts.ts";
 
@@ -52,6 +52,12 @@ export async function drawTiles(builds: readonly Build[], dist: string): Promise
         .resize({ width: 840 })
         .webp({ quality: 60, effort: 6 })
         .toFile(join(dist, build.small)),
+    ),
+    ...pickBand(builds).map((build) =>
+      sharp(locate(build.image))
+        .resize({ width: 320 })
+        .webp({ quality: 60, effort: 6 })
+        .toFile(join(dist, thumbOf(build))),
     ),
   ]);
 }

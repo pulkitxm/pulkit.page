@@ -1,0 +1,385 @@
+ac:
+  tagline: Docker-style commands for Apple's container tool
+  repo: pulkitxm/ac
+  kind: tool
+  started: 2026-07-27
+  stack:
+    - Rust
+    - Apple container
+  install: cargo install ac-cli
+apfs-unlock-linux:
+  tagline: Open a locked, Mac-formatted SanDisk drive on Linux
+  repo: pulkitxm/apfs-unlock-linux
+  kind: tool
+  started: 2026-08-10
+  stack:
+    - Shell
+    - Python
+    - systemd
+    - udev
+botch:
+  tagline: A tiny browser that lives in the MacBook notch
+  repo: getEdith/botch
+  kind: app
+  started: 2026-09-25
+  stack:
+    - Swift
+    - WebKit
+    - Tauri
+    - Rust
+  install: curl -fsSL https://raw.githubusercontent.com/pulkitxm/botch/main/install.sh | bash
+cards-bluff:
+  tagline: Realtime multiplayer Bluff with friends
+  repo: KyzenDotSpace/cards-bluff
+  kind: game
+  started: 2026-05-03
+  stack:
+    - TypeScript
+    - React
+    - Convex
+    - Tailwind CSS
+cards-rummy:
+  tagline: Multiplayer Rummy rooms in the browser
+  repo: KyzenDotSpace/cards-rummy
+  kind: game
+  started: 2026-05-03
+  stack:
+    - TypeScript
+    - React
+    - Convex
+    - Tailwind CSS
+claude-directory-ppt:
+  tagline: The slide deck for my AI-built UI collection
+  repo: pulkitxm/claude-directory-ppt
+  kind: site
+  started: 2026-06-28
+  stack:
+    - HTML
+    - Python
+claude-directory:
+  tagline: A library of UI experiments built with AI
+  repo: pulkitxm/claude-directory
+  site: https://pulkit.page/claude-directory/
+  kind: site
+  started: 2026-06-10
+  stack:
+    - TypeScript
+    - React
+    - CSS
+    - Three.js
+    - Node.js
+crowdflow:
+  tagline: Predicts crowd jams at big venues and tests fixes
+  repo: pulkitxm/crowdflow
+  kind: app
+  started: 2026-08-11
+  stack:
+    - TypeScript
+    - Next.js
+    - Expo
+    - Bun
+    - SQLite
+edith:
+  tagline: One Mac app built from extensions you choose
+  repo: getEdith/getedith.pro
+  site: https://getedith.pro
+  kind: app
+  stack:
+    - Swift
+    - SwiftUI
+    - MCP
+fable-is-back:
+  tagline: The Fable 5 announcement, rebuilt in code
+  repo: pulkitxm/fable-is-back
+  kind: motion
+  started: 2026-07-02
+  stack:
+    - TypeScript
+    - Remotion
+    - React
+hinge:
+  tagline: Your MacBook desktop bends with the lid
+  repo: getEdith/hinge
+  kind: app
+  started: 2026-09-10
+  stack:
+    - Swift
+    - Metal
+    - ScreenCaptureKit
+homebrew-tap:
+  tagline: My tools, one brew install away
+  repo: pulkitxm/homebrew-tap
+  kind: tool
+  started: 2026-08-11
+  stack:
+    - Ruby
+    - Homebrew
+    - GitHub Actions
+jev-chess-agent:
+  tagline: A decision model that plays chess.com bots
+  repo: pulkitxm/jev-chess-agent
+  kind: tool
+  started: 2026-09-19
+  stack:
+    - JavaScript
+    - Node.js
+    - Playwright
+    - chess.js
+    - Stockfish
+jev-form-filler:
+  tagline: Fills web forms from your own profiles
+  repo: pulkitxm/jev-form-filler
+  kind: extension
+  started: 2026-09-20
+  stack:
+    - JavaScript
+    - Chrome Extensions
+    - TypeSafe Jev
+jev-reader:
+  tagline: Explains hard words while you read
+  repo: pulkitxm/jev-reader
+  kind: extension
+  started: 2026-09-20
+  stack:
+    - JavaScript
+    - Chrome Extensions
+    - TypeSafe Jev
+kaksha:
+  tagline: The school timetable app I built for my mother
+  repo: pulkitxm/kaksha
+  kind: app
+  started: 2026-07-31
+  stack:
+    - TypeScript
+    - React Native
+    - Expo
+    - PostgreSQL
+    - Drizzle
+kimoyo:
+  tagline: Hundreds of file and data tools in one binary
+  repo: getEdith/kimoyo
+  site: https://kimoyo.pulkit.page
+  kind: tool
+  started: 2026-12-06
+  stack:
+    - Rust
+    - MCP
+  install: brew install pulkitxm/tap/kimoyo
+macos-starter-pack:
+  tagline: A small native Mac app template, ready to ship
+  repo: getEdith/macos-starter-pack
+  kind: tool
+  started: 2026-09-26
+  stack:
+    - Swift
+    - SwiftUI
+    - GitHub Actions
+mosaic-motion:
+  tagline: A travel film told in moving stone tiles
+  repo: pulkitxm/mosaic-motion
+  kind: motion
+  started: 2026-10-02
+  stack:
+    - TypeScript
+    - Remotion
+    - React
+    - Node.js
+opus-in-motion:
+  tagline: A 15-second showreel made entirely from code
+  repo: pulkitxm/opus-in-motion
+  kind: motion
+  started: 2026-09-25
+  stack:
+    - TypeScript
+    - Remotion
+    - Three.js
+    - React
+orbit:
+  tagline: A free, realtime, keyboard-first task manager
+  repo: Noveum/orbit
+  site: https://orbit.noveum.ai
+  kind: app
+  started: 2026-07-22
+  stack:
+    - TypeScript
+    - Next.js
+    - PostgreSQL
+    - Cloudflare Workers
+    - Bun
+orbweave:
+  tagline: A tiny, agent-first browser with Spaces
+  repo: pulkitxm/orbweave
+  site: https://orbweave.pulkit.page
+  kind: app
+  started: 2026-12-24
+  stack:
+    - Rust
+    - WebKit
+    - WebView2
+    - MCP
+  install: brew install --cask pulkitxm/tap/orbweave
+pukbot:
+  tagline: Typed GitHub operations for coding agents
+  repo: pulkitxm/pukbot
+  site: https://gitbot.pulkit.page
+  kind: tool
+  started: 2026-08-24
+  stack:
+    - Rust
+    - GitHub Actions
+  install: cargo install pukbot --locked
+pulkit-blog:
+  tagline: Where my blog is served from
+  repo: pulkitxm/pulkit.blog
+  site: https://pulkit.blog
+  kind: site
+  started: 2026-09-19
+  stack:
+    - HTML
+    - GitHub Pages
+pulkit-page:
+  tagline: My portfolio, built from Markdown
+  repo: pulkitxm/pulkit.page
+  site: https://pulkit.page
+  kind: site
+  started: 2026-08-30
+  stack:
+    - TypeScript
+    - Bun
+    - Turborepo
+    - Tailwind CSS
+quinjet:
+  tagline: Git source control that lives in your terminal
+  repo: pulkitxm/quinjet
+  site: https://quinjet.pulkit.page
+  kind: tool
+  started: 2026-08-13
+  stack:
+    - Rust
+    - Ratatui
+  install: brew install pulkitxm/tap/quinjet
+rasp:
+  tagline: One binary that keeps any project clean
+  repo: pulkitxm/rasp
+  site: https://rasp.pulkit.page
+  kind: tool
+  started: 2026-12-16
+  stack:
+    - Rust
+  install: brew install pulkitxm/tap/rasp
+scoop-bucket:
+  tagline: My command line tools for Windows
+  repo: pulkitxm/scoop-bucket
+  kind: tool
+  started: 2026-12-06
+  stack:
+    - Scoop
+    - GitHub Actions
+  install: scoop bucket add pulkitxm https://github.com/pulkitxm/scoop-bucket
+sher-tasveer:
+  tagline: Put your photo next to your cricket team
+  repo: pulkitxm/sher-tasveer
+  kind: app
+  started: 2025-05-21
+  stack:
+    - Next.js
+    - React
+    - Prisma
+    - PostgreSQL
+    - Tailwind CSS
+slow-voyage:
+  tagline: An endless scenic drive in your browser
+  repo: KyzenDotSpace/slow.voyage
+  site: https://slow.voyage
+  kind: game
+  started: 2026-11-02
+  stack:
+    - TypeScript
+    - Three.js
+    - React
+    - Blender
+    - Web Audio
+surfers:
+  tagline: An endless runner in a stormy container port
+  repo: KyzenDotSpace/surfers
+  site: https://surfers.pulkit.page
+  kind: game
+  started: 2026-12-25
+  stack:
+    - TypeScript
+    - Three.js
+    - Vite
+    - Web Audio
+v1-pulkit-page:
+  tagline: My first portfolio, one HTML page from 2023
+  repo: pulkitxm/v1.pulkit.page
+  site: https://v1.pulkit.page
+  kind: site
+  stack:
+    - HTML
+    - CSS
+v2-pulkit-page:
+  tagline: My 2023 portfolio, first built with React
+  repo: pulkitxm/v2.pulkit.page
+  site: https://v2.pulkit.page
+  kind: site
+  stack:
+    - HTML
+    - Tailwind CSS
+    - TypeScript
+v3-pulkit-page:
+  tagline: My 2024 portfolio with a working terminal
+  repo: pulkitxm/v3.pulkit.page
+  site: https://v3.pulkit.page
+  kind: site
+  stack:
+    - HTML
+    - Tailwind CSS
+    - TypeScript
+v4-pulkit-page:
+  tagline: My 2024 one-page portfolio with smooth scroll
+  repo: pulkitxm/v4.pulkit.page
+  site: https://v4.pulkit.page
+  kind: site
+  stack:
+    - HTML
+    - Tailwind CSS
+    - TypeScript
+v5-pulkit-page:
+  tagline: My biggest portfolio, live from 2024 to 2026
+  repo: pulkitxm/v5.pulkit.page
+  site: https://v5.pulkit.page
+  kind: site
+  stack:
+    - HTML
+    - Tailwind CSS
+    - TypeScript
+veronica:
+  tagline: A native control center for Ubuntu
+  repo: namannn04/veronica
+  site: https://veronica.namandadhich.in
+  kind: app
+  started: 2026-08-20
+  stack:
+    - Rust
+    - Tauri
+    - React
+    - TypeScript
+  install: curl -fsSL https://veronica.namandadhich.in/install | bash
+warden:
+  tagline: Checks dependency changes before they run
+  repo: pulkitxm/warden
+  kind: tool
+  started: 2026-07-11
+  stack:
+    - TypeScript
+    - Bun
+x-chat-exporter:
+  tagline: Save an X chat as an offline web page
+  repo: pulkitxm/x-chat-exporter
+  kind: extension
+  started: 2026-08-02
+  stack:
+    - TypeScript
+    - Bun
+    - Chrome Extensions

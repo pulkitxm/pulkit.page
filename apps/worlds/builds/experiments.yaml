@@ -1,0 +1,659 @@
+3d-games/sidi-bou-said-3d-walk:
+  - Three.js
+  - WebGL
+  - JavaScript
+  - HTML
+  - CSS
+animations-loaders/apex-scroll-hero:
+  - Next.js
+  - React
+  - TypeScript
+  - CSS
+components-ui/background-paths-hero:
+  - React
+  - TypeScript
+  - Framer Motion
+  - Tailwind CSS
+  - SVG
+components-ui/crimson-mill-supply-card-h61:
+  - HTML
+  - CSS
+  - JavaScript
+components-ui/lumen-aurora-vcard-h62:
+  - HTML
+  - CSS
+  - JavaScript
+components-ui/terminal-cli-control-deck:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Vite
+hero-sections/altitude-index-h38:
+  - HTML
+  - CSS
+  - JavaScript
+hero-sections/animated-text-rotate-hero:
+  - React
+  - TypeScript
+  - Framer Motion
+  - Tailwind CSS
+hero-sections/helix-vault-h55:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+hero-sections/monocrit-studio-h27:
+  - HTML
+  - CSS
+  - JavaScript
+hero-sections/prisma-noir-h52:
+  - HTML
+  - CSS
+  - JavaScript
+hero-sections/shape-landing-hero:
+  - React
+  - TypeScript
+  - Framer Motion
+  - Tailwind CSS
+hero-sections/verdant-advisory-h10:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/aegis-console-h39:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/almond-hours-h65:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/amber-foundry-h9:
+  - HTML
+  - CSS
+  - JavaScript
+  - Canvas
+landing-pages/amberhaus-pet-atelier-h31:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/archway-summit-h21:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/astral-veil-h6:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/atelier-noir-h7:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/atelier-press-h51:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/auric-clinic-glow-h37:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/axis-quotient-h30:
+  - HTML
+  - CSS
+  - JavaScript
+  - Canvas
+  - SVG
+landing-pages/azimuth-realty-engine-h36:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/carbon-bloom-h95:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/cartwright-relocation-h47:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/cerulean-precision-collective-h67:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/citron-atlas-h79:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/claywell-solene-h5:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/cobalt-repairworks-h78:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/concrete-bazaar-h87:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/crimson-cut-studio-h72:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/dhara-heritage-edit-h88:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/ember-quietude-h26:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/evergreen-ledger-h94:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/fernhollow-pet-wellness-h68:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/freightleaf-clean-haul-h80:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/graft-modular-h93:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/gridframe-precision-h74:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/gridwright-h48:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/grove-kitchen-fresh-h70:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/halcyon-mesh-h56:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/harbour-hearth-h64:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/hearthwell-homeware-h71:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/helix-strata-h76:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/ink-vermilion-personal-brand-h23:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/kairos-academy-h0:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/lantern-broth-midnight-ramen-h8:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/lantern-loft-tutoring-h1:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/lumen-grove-h63:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/lumen-launch-h44:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/lumen-vector-h92:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/lumina-maternite-h2:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/meridian-grid-systems-h81:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/meridian-precision-clinic-h35:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/monolith-grid-atelier-h59:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/noctis-aurum-h69:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/obsidian-lacquer-h57:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/obsidian-meridian-h85:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/ochre-stone-studio-h11:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/orbital-frequency-summit-h22:
+  - HTML
+  - CSS
+  - JavaScript
+  - Canvas
+landing-pages/paper-circuit-agentic-saas-h16:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/riso-rebel-fest-h20:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+landing-pages/saaj-heritage-bazaar-h90:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/sencha-atelier-h12:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/sentinel-meridian-h77:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/slate-stone-architectural-h73:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/slow-roast-atelier-h84:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/snip-and-snout-grooming-h18:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/solace-wellness-grid-h13:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/spectral-orbit-novascale-h17:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/terra-craft-editorial-h58:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/terra-siena-atelier-h14:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/tide-table-h82:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/vantix-precision-medicine-h34:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/vellum-apothecary-archive-h32:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/vellum-atelier-h33:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/velvet-vellum-agency-h4:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/verdant-atelier-h40:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/verdant-pledge-bento-h49:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/verdant-salon-h91:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/verdant-spine-clinic-h66:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/verdigris-trail-h50:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/vermillion-cram-h3:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/vermillion-table-h83:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/voltaic-grid-advisory-h75:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/voltframe-dev-h29:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/voltic-showroom-h89:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/voltline-automation-h60:
+  - HTML
+  - CSS
+  - JavaScript
+landing-pages/wayfare-expedition-journal-h86:
+  - HTML
+  - CSS
+  - JavaScript
+portfolios/circuit-ledger-h15:
+  - HTML
+  - CSS
+  - JavaScript
+  - Canvas
+portfolios/cobalt-bento-folio-h43:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+portfolios/crimson-press-kit-h25:
+  - HTML
+  - CSS
+  - JavaScript
+  - Canvas
+portfolios/electric-volt-folio-h45:
+  - HTML
+  - CSS
+  - JavaScript
+portfolios/inkpress-atelier-h46:
+  - HTML
+  - CSS
+  - JavaScript
+portfolios/lumen-folio-h19:
+  - HTML
+  - CSS
+  - JavaScript
+portfolios/meridian-drafthouse-h54:
+  - HTML
+  - CSS
+  - JavaScript
+portfolios/monogram-terminal-h42:
+  - HTML
+  - CSS
+  - JavaScript
+portfolios/nocturne-bento-h28:
+  - HTML
+  - CSS
+  - JavaScript
+portfolios/solstice-craft-studio-h41:
+  - HTML
+  - CSS
+  - JavaScript
+portfolios/voltline-resume-h53:
+  - HTML
+  - CSS
+  - JavaScript
+portfolios/voltmark-engineer-terminal-h24:
+  - HTML
+  - CSS
+  - JavaScript
+shaders/grain-gradient-corners-lab:
+  - React
+  - TypeScript
+  - WebGL
+  - Tailwind CSS
+  - Vite
+shaders/liquid-metal-foundry:
+  - React
+  - TypeScript
+  - WebGL
+  - Tailwind CSS
+  - Vite
+shaders/shader-animation-integration:
+  - React
+  - TypeScript
+  - Three.js
+  - Tailwind CSS
+  - Vite
+shaders/shader-flow-field-rings:
+  - React
+  - TypeScript
+  - Three.js
+  - Canvas
+  - Tailwind CSS
+shaders/shader-lines-showcase:
+  - React
+  - TypeScript
+  - Three.js
+  - Tailwind CSS
+  - Vite
+shaders/warp-checks-background-lab:
+  - React
+  - TypeScript
+  - WebGL
+  - Tailwind CSS
+  - Vite
+templates/cyber-serif-template:
+  - HTML
+  - CSS
+  - JavaScript
+templates/stacking-cards-portfolio:
+  - HTML
+  - CSS
+  - JavaScript
+templates/sticky-content-switch:
+  - HTML
+  - CSS
+  - JavaScript
+templates/synapse-design-system:
+  - HTML
+  - CSS
+  - JavaScript
+templates/vertical-clip-text-slide:
+  - HTML
+  - CSS
+  - JavaScript
+ui-design/academia-classical-showcase:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+ui-design/aperture-minimalist-dark:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Vite
+ui-design/art-deco-gatsby-showcase:
+  - HTML
+  - CSS
+  - JavaScript
+ui-design/aurora-flow-landing:
+  - React
+  - TypeScript
+  - Canvas
+  - Framer Motion
+  - Tailwind CSS
+ui-design/bauhaus-form-follows-function:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Vite
+ui-design/bitcoin-defi-aurum:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Vite
+ui-design/bold-typography-design-system:
+  - React
+  - TypeScript
+  - Framer Motion
+  - Tailwind CSS
+  - Vite
+ui-design/botanical-organic-serif:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - SVG
+ui-design/clay-design-system:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - CSS
+ui-design/copy-machine-pixel-perfect:
+  - React
+  - TypeScript
+  - SVG
+  - Framer Motion
+  - Tailwind CSS
+ui-design/copy-machine-setup:
+  - HTML
+  - CSS
+  - JavaScript
+  - React
+  - Vite
+ui-design/corporate-trust-design-system:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Motion
+ui-design/cyberpunk-glitch-design-system:
+  - HTML
+  - CSS
+  - JavaScript
+  - SVG
+ui-design/flatline-design-system:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Motion
+ui-design/handcraft-paper-ui:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - SVG
+ui-design/industrial-skeuomorphism:
+  - React
+  - TypeScript
+  - CSS
+  - Tailwind CSS
+  - Motion
+ui-design/kinetic-typography-poster:
+  - React
+  - TypeScript
+  - Framer Motion
+  - Tailwind CSS
+ui-design/lumen-design-system:
+  - React
+  - TypeScript
+  - Framer Motion
+  - Tailwind CSS
+ui-design/lumina-minimalist-modern:
+  - React
+  - TypeScript
+  - Framer Motion
+  - Tailwind CSS
+  - Vite
+ui-design/luxury-editorial-design-system:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Vite
+ui-design/material-you-showcase:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - CSS
+ui-design/maximalism-dopamine-system:
+  - HTML
+  - CSS
+  - JavaScript
+ui-design/neo-brutalism-loud-system:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - react-fast-marquee
+  - Vite
+ui-design/neumorphism-soft-ui:
+  - HTML
+  - CSS
+  - JavaScript
+ui-design/newsprint-editorial-press:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Vite
+ui-design/playful-geometric-design-system:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - SVG
+  - Vite
+ui-design/retro-90s-nostalgia-design-system:
+  - HTML
+  - CSS
+  - JavaScript
+  - Web Audio API
+ui-design/scaffold-ready-splash:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Framer Motion
+  - Vite
+ui-design/serif-editorial-design-system:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - SVG
+  - Vite
+ui-design/swiss-design-system:
+  - HTML
+  - CSS
+  - JavaScript
+ui-design/vaporwave-outrun-design-system:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Motion
+  - Vite
+ui-design/verdant-organic-design-system:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Framer Motion
+  - SVG

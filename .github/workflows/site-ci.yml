@@ -28,6 +28,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ inputs.revision }}
@@ -78,6 +87,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ inputs.revision }}
@@ -113,6 +131,15 @@ jobs:
         shard: ${{ fromJSON(inputs.shards) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ inputs.revision }}
@@ -145,6 +172,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ inputs.revision }}

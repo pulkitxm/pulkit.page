@@ -151,6 +151,11 @@ cancelled and skipped results to verify that only success permits deployment.
 It also checks that every local check, lint, format and test script is reachable
 from `verify` or named in a workflow.
 
+A checkout normally takes seconds but can occasionally hang. Each one in `ci.yml` and
+`site-ci.yml` is stopped after two minutes and tried once more.
+[policy-checkout.test.ts](../tooling/checks/src/commands/policy-checkout.test.ts)
+checks that every job has both steps.
+
 Bun is pinned to 1.4.2. Runner jobs use `ubuntu-26.04`, registered in
 [.github/actionlint.yaml](../.github/actionlint.yaml). Media jobs reuse existing FFmpeg
 and ffprobe binaries. When either is missing, the shared installer uses the Linux

@@ -1,0 +1,228 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../../packages/engine/src/render";
+@source not "../../packages/engine/src/render/*.test.ts";
+@source "../../packages/code/src/highlight/token-role.ts";
+@source "../../packages/embeds/src";
+@source "../../packages/embeds/client";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@property --pre-line {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@theme {
+  --*: initial;
+  --spacing: 0.25rem;
+  --breakpoint-sm: 35.0625rem;
+  --font-sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-2xs: 12px;
+  --text-xs: 14px;
+  --text-sm: 15px;
+  --text-md: 16px;
+  --text-base: 18px;
+  --text-lg: 22px;
+  --text-xl: 28px;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 650;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --color-bg: #000;
+  --color-fg: #f4f1ea;
+  --color-muted: #b5b1a9;
+  --color-line: #393733;
+  --color-surface: #161514;
+  --color-syn-k: #ff9d8a;
+  --color-syn-s: #a8dd9b;
+  --color-syn-c: #9a958b;
+  --color-syn-n: #f5c26b;
+  --color-syn-f: #8fc7ff;
+  --color-syn-t: #74dcc9;
+  --color-syn-p: #dcd8cf;
+  --color-syn-o: #b9b4aa;
+  --color-syn-u: #9a958b;
+  --color-syn-g: #a8dd9b;
+}
+
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(0, 1fr);
+}
+
+.reading > * {
+  grid-column: 1 / -1;
+}
+
+.reading > .article {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  padding: 30px 0 0;
+  font-size: 19px;
+  line-height: 1.68;
+  overflow-wrap: break-word;
+}
+
+.reading > .contents {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.contents ol {
+  position: sticky;
+  top: 40px;
+  display: grid;
+  gap: 2px;
+  max-width: 250px;
+  align-content: start;
+  height: max-content;
+  max-height: calc(100svh - 80px);
+  margin: 38px 24px 0 var(--gutter);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.contents a {
+  position: relative;
+  display: block;
+  padding: 5px 0 5px 24px;
+  font-size: 15px;
+  line-height: 1.35;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.contents a::before {
+  position: absolute;
+  top: 10px;
+  left: 3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  content: "";
+  opacity: 0.4;
+  scale: 0.45;
+  transition:
+    scale 0.45s var(--ease),
+    opacity 0.3s;
+}
+
+.contents a.read::before {
+  opacity: 1;
+  scale: 0.72;
+}
+
+.contents a[aria-current]::before {
+  scale: 1;
+}
+
+.contents a:is(:hover, [aria-current]) {
+  opacity: 1;
+}
+
+.article > p:first-child {
+  font-size: 1.16em;
+  line-height: 1.5;
+}
+
+.article > :is(h2, h3, h4) {
+  scroll-margin-top: 30px;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.article > h2 {
+  margin: 2em 0 0.6em;
+  font-size: clamp(28px, 2.6vw, 38px);
+}
+
+.article > h3 {
+  margin: 1.7em 0 0.5em;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.article > h4 {
+  margin: 1.4em 0 0.4em;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.article :is(p, li, td, blockquote) > a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.article strong {
+  font-weight: 650;
+}
+
+.article > :is(ul, ol),
+.article li > :is(ul, ol) {
+  padding-left: 1.35em;
+}
+
+.article ul {
+  list-style: disc;
+}
+
+.article ol {
+  list-style: decimal;
+}
+
+.article li + li,
+.article li > :is(ul, ol) {
+  margin-top: 0.4em;
+}
+
+.article > table {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.article th {
+  font-weight: 600;
+}
+
+.article demo-showcase {
+  display: block;
+  margin-block: 2rem;
+}
+
+@media (width >= 1180px) {
+  .article > :is(figure, demo-showcase, [data-code-block], [data-gallery]) {
+    margin-inline: -40px;
+  }
+}
+
+@media (width <= 1180px) {
+  .reading {
+    grid-template-columns: var(--gutter) minmax(0, 720px) var(--gutter);
+    justify-content: center;
+  }
+
+  .contents {
+    display: none;
+  }
+}
+
+@media (width <= 860px) {
+  .reading > .article {
+    font-size: 18px;
+  }
+}

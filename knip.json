@@ -11,6 +11,9 @@
       "project": [],
       "ignoreDependencies": ["@pulkit/theme"]
     },
+    "apps/worlds": {
+      "entry": ["site/{build,dev}.ts", "scripts/*.ts", "*.css"]
+    },
     "packages/engine": {
       "entry": ["src/commands/*.ts", "test/setup.ts", "src/captures/*.ts"],
       "project": ["src/**/*.{ts,css}", "test/**/*.ts"],

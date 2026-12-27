@@ -141,7 +141,12 @@
       }
     },
     {
-      "includes": ["packages/*/src/**", "packages/*/test/**", "tooling/*/src/**"],
+      "includes": [
+        "packages/*/src/**",
+        "packages/*/test/**",
+        "tooling/*/src/**",
+        "apps/worlds/site/**"
+      ],
       "linter": {
         "rules": {
           "suspicious": {
@@ -157,7 +162,12 @@
       }
     },
     {
-      "includes": ["packages/demos/**/*.ts", "packages/embeds/src/**"],
+      "includes": [
+        "packages/demos/**/*.ts",
+        "packages/embeds/src/**",
+        "apps/worlds/scripts/lib/gl/**",
+        "apps/worlds/site/pages/**"
+      ],
       "linter": {
         "rules": {
           "security": {
@@ -181,6 +191,19 @@
       "json": {
         "formatter": {
           "expand": "always"
+        }
+      }
+    },
+    {
+      "includes": ["apps/worlds/*.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
         }
       }
     }

@@ -17,6 +17,7 @@ or the [documentation index](docs/index.md).
 apps/
   page/               @pulkit/page: the pulkit.page portfolio (content, assets, styles.css, CNAME)
   blog/               @pulkit/blog: the pulkit.blog writing (content, assets, styles.css, CNAME)
+  worlds/             @pulkit/worlds: the dot-drawn portfolio redesign, with a page for every build and the blog (not deployed yet)
 versions/
   v1/ ... v5/         @pulkit/v1 to @pulkit/v5: earlier portfolio designs for v1.pulkit.page to v5.pulkit.page
 packages/
@@ -53,6 +54,11 @@ prefers `http://localhost:3000/` and pulkit.blog prefers `http://localhost:3001/
 binds. Set `PORT` to require a specific port or `PORT=0` to ask the OS for one. Vite renders HTML and
 social cards only when requested, reloads the browser after content and layout
 edits, and uses hot replacement for CSS.
+
+`apps/worlds` has its own small generator in `site/` and its own development server,
+which prefers `http://localhost:3002/`. It renders the posts from `apps/blog/content`,
+the recordings from `apps/page/assets/project-previews`, and the build write-ups in
+`apps/worlds/builds`.
 
 Development logs show one line per page request:
 

@@ -1,5 +1,5 @@
 import type { createPageAssets } from "@pulkit/embeds";
-import { lightboxScript, lightboxStyle, localImageSize } from "@pulkit/embeds/lightbox";
+import { lightboxScript, localImageSize } from "@pulkit/embeds/lightbox";
 import type { GenerationCache } from "../lib/generation-cache.ts";
 import type { ListedPage, SiteContext } from "../types.ts";
 
@@ -21,7 +21,6 @@ export function sizeAttributes(href: string): string {
 
 export function zoomAttributes(href: string, assets: PageAssets): string {
   const size = localImageSize(href);
-  assets.style(lightboxStyle);
   assets.script(lightboxScript);
   return size
     ? ` data-media-zoom data-width="${size.width}" data-height="${size.height}"`

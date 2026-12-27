@@ -60,6 +60,12 @@ which prefers `http://localhost:3002/`. It renders the posts from `apps/blog/con
 the recordings from `apps/page/assets/project-previews`, and the build write-ups in
 `apps/worlds/builds`.
 
+`.github/workflows/refresh.yml` runs every night. It reads the project list, stars and activity
+from GitHub, and takes new screenshots of project sites on Mondays. Projects with
+`cover: kept` keep the picture they have. Run it by hand with `bun run refresh` or
+`bun run screenshots` in `apps/worlds`. Token usage comes from a local tool, so update it with
+`bun run usage` on the machine that has the data.
+
 Development logs show one line per page request:
 
 ```text

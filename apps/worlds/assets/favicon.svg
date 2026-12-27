@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>A p made of tiles</title>
-  <rect width="64" height="64" rx="12" fill="#17191c" />
-  <path d="M15 8h10v10H15zM26 8h10v10H26zM37 8h10v10H37z" fill="#ff6a3d" />
-  <path d="M15 19h10v10H15zM39 19h10v10H39z" fill="#f5b81f" />
-  <path d="M15 30h10v10H15zM26 30h10v10H26zM37 30h10v10H37z" fill="#35b26a" />
-  <path d="M15 41h10v10H15z" fill="#3d7bff" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>A pixel p on a black tile</title>
+  <path fill="#000" d="M2 0h28v2h2v28h-2v2H2v-2H0V2h2z" />
+  <path fill="#fff" d="M9 5h9v5H9zM18 5h5v5h-5z" />
+  <path fill="#d2d2cf" d="M9 10h5v5H9zM18 10h5v5h-5z" />
+  <path fill="#a0a09c" d="M9 15h9v5H9zM18 15h5v5h-5z" />
+  <path fill="#73736f" d="M9 20h5v7H9z" />
 </svg>

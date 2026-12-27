@@ -1,13 +1,17 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readExperimentCatalog } from "@pulkit/shared/experiment-catalog";
+import { escapeHtml } from "@pulkit/shared/html";
 import { repositoryRoot } from "@pulkit/shared/repository";
 import { Marked } from "marked";
 import { parse } from "yaml";
 import { z } from "zod";
+import { githubSchema } from "./lib/github-schema.ts";
 
 const content = join(import.meta.dir, "../builds");
 const markdown = new Marked({ async: false });
+
+export const directoryPath = "/claude-directory/";
 
 export const shelves = [
   { id: "tools", label: "Tools and apps" },
@@ -26,12 +30,15 @@ type Shelf = (typeof shelves)[number]["id"];
 
 export interface Build {
   slug: string;
+  path: string;
   title: string;
   tagline: string;
   description: string;
   shelf: Shelf;
   type: string;
+  group?: string;
   image: string;
+  small: string;
   stack: readonly string[];
   body: string;
   source: string;
@@ -42,8 +49,11 @@ export interface Build {
   notices?: string;
   install?: string;
   started?: string;
+  stars?: number;
+  refreshed?: boolean;
 }
 
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const projectSchema = z.strictObject({
   tagline: z.string().min(1).max(70),
   repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
@@ -51,13 +61,14 @@ const projectSchema = z.strictObject({
   kind: z.enum(["tool", "app", "game", "extension", "motion", "site"]),
   stack: z.array(z.string()).min(1),
   install: z.string().optional(),
-  started: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/)
-    .optional(),
+  started: day.optional(),
+  cover: z.literal("kept").optional(),
 });
 const projectsSchema = z.record(z.string(), projectSchema);
-const stacksSchema = z.record(z.string(), z.array(z.string()).min(1));
+const experimentsSchema = z.record(
+  z.string(),
+  z.strictObject({ started: day, stack: z.array(z.string()).min(1) }),
+);
 
 const projectShelf = {
   tool: { shelf: "tools", type: "Developer tool" },
@@ -114,7 +125,45 @@ function summarize(body: string): string {
   return (sentences[0] ?? text).trim();
 }
 
+export function slugOf(repo: string): string {
+  return (repo.split("/")[1] ?? repo).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
+function readGithub() {
+  return githubSchema.parse(JSON.parse(readFileSync(join(content, "github.json"), "utf8")));
+}
+
+function shorten(text: string): string {
+  const first = text.split(/[.:;]\s/)[0] ?? text;
+  return first.length > 70 ? `${first.slice(0, first.lastIndexOf(" ", 67))}...` : first;
+}
+
+function readListed(): Build[] {
+  const { listed, stars } = readGithub();
+  return listed.map((entry) => {
+    const slug = slugOf(entry.repo);
+    return {
+      slug,
+      path: `/builds/${slug}/`,
+      title: entry.title,
+      tagline: shorten(entry.description),
+      description: entry.description,
+      ...projectShelf.tool,
+      image: `/assets/builds/${slug}.webp`,
+      small: `/assets/covers/${slug}.webp`,
+      stack: entry.stack,
+      body: `<p>${escapeHtml(entry.description)}</p>`,
+      source: `https://github.com/${entry.repo}`,
+      repo: entry.repo,
+      started: entry.started,
+      stars: stars[entry.repo] ?? 0,
+      ...(entry.site && { live: entry.site, liveLabel: "Open the site", refreshed: true }),
+    };
+  });
+}
+
 function readProjects(): Build[] {
+  const { stars } = readGithub();
   const rank = (slug: string) => {
     const place = leading.indexOf(slug);
     return place < 0 ? leading.length : place;
@@ -124,17 +173,25 @@ function readProjects(): Build[] {
       const { title, body } = readStory(`projects/${slug}`);
       return {
         slug,
+        path: `/builds/${slug}/`,
         title,
         tagline: project.tagline,
         description: summarize(body),
         ...projectShelf[project.kind],
         image: `/assets/builds/${slug}.webp`,
+        small: `/assets/covers/${slug}.webp`,
         stack: project.stack,
         body: markdown.parse(body, { async: false }),
         source: `https://github.com/${project.repo}`,
         repo: project.repo,
+        stars: stars[project.repo] ?? 0,
         ...(project.started && { started: project.started }),
-        ...(project.site && { live: project.site, liveLabel: "Open the site" }),
+        ...(project.site && {
+          live: project.site,
+          liveLabel: "Open the site",
+          refreshed: project.cover !== "kept",
+        }),
+        ...(slug === "claude-directory" && { live: directoryPath, liveLabel: "Browse them all" }),
         ...(project.install && { install: project.install }),
       };
     })
@@ -146,21 +203,26 @@ function readProjects(): Build[] {
 }
 
 function readExperiments(): Build[] {
-  const stacks = stacksSchema.parse(readData("experiments"));
+  const records = experimentsSchema.parse(readData("experiments"));
   return readExperimentCatalog(repositoryRoot).projects.map((project): Build => {
     const { body } = readStory(`experiments/${project.path}`);
     const assets = `/assets/project-previews/${project.name}`;
+    const record = records[project.path];
     return {
-      slug: project.path.split("/").at(-1) ?? project.name,
+      slug: project.name,
+      path: `${directoryPath}experiments/${project.name}/`,
       title: project.title,
       tagline: project.summary.replace(/\.$/, ""),
       description: project.description,
       shelf: experimentShelf[project.group] ?? "components",
       type: project.category,
+      group: project.group,
       image: `${assets}/poster.webp`,
+      small: `/assets/covers/${project.name}.webp`,
       video: `${assets}/demo.mp4`,
       notices: `${assets}/source-notices.txt`,
-      stack: stacks[project.path] ?? [],
+      stack: record?.stack ?? [],
+      ...(record && { started: record.started }),
       body: markdown.parse(body, { async: false }),
       source: project.source,
       live: project.preview,
@@ -170,7 +232,7 @@ function readExperiments(): Build[] {
 }
 
 export function readBuilds(): Build[] {
-  const builds = [...readProjects(), ...readExperiments()];
+  const builds = [...readProjects(), ...readListed(), ...readExperiments()];
   const slugs = new Set(builds.map((build) => build.slug));
   if (slugs.size !== builds.length) {
     throw new Error("Two builds share a page address");

@@ -1,6 +1,5 @@
 import { unescapeHtml as decode, escapeHtml } from "@pulkit/shared/html";
 import { readJson } from "./lib/embed-json.ts";
-import { lightboxStyle } from "./lib/lightbox.ts";
 import { readRecord } from "./lib/props.ts";
 import { openTag } from "./raw-html/open-tag.ts";
 import { allowedTags, outputTag, voidTags } from "./raw-html/tag-rules.ts";
@@ -8,8 +7,6 @@ import { renderers } from "./renderers/registry.ts";
 import type { EmbedMatch, EmbedProps, PageAssets } from "./types.ts";
 
 export type { EmbedMatch, EmbedProps, PageAssets };
-
-const interactionStyles = new Set([lightboxStyle]);
 
 function parseProps(value: unknown, name: string): EmbedProps {
   return readRecord(value, `${name} embed properties`);
@@ -39,9 +36,7 @@ export function matchBlockEmbed(source: string): EmbedMatch | undefined {
 }
 
 function styleTag(href: string): string {
-  return interactionStyles.has(href)
-    ? `<link rel="stylesheet" href="${href}" media="print" data-lightbox-style>`
-    : `<link rel="stylesheet" href="${href}">`;
+  return `<link rel="stylesheet" href="${href}">`;
 }
 
 export function createPageAssets(): PageAssets {

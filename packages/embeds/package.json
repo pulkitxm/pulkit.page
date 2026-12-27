@@ -24,8 +24,8 @@
     "image-size": "2.0.4",
     "katex": "0.18.7",
     "lucide": "1.49.0",
-    "photoswipe": "5.4.4",
     "plyr": "3.8.4",
-    "shiki": "4.4.3"
+    "shiki": "4.4.3",
+    "unshrink": "0.1.0"
   }
 }

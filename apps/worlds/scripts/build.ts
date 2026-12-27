@@ -1,71 +1,123 @@
-import { startCards } from "./lib/cards.ts";
-import { drawPicture, loadPicture } from "./lib/picture.ts";
-import { startStrip } from "./lib/strip.ts";
-import { animate, still } from "./lib/surface.ts";
+import { startBoard } from "./lib/board.ts";
+import { createPictures, type Placement } from "./lib/dots.ts";
+import { still } from "./lib/surface.ts";
+import { loadTiles } from "./lib/tiles.ts";
 
-async function resolvePicture(stage: HTMLElement): Promise<void> {
-  const canvas = stage.querySelector("canvas");
-  const image = stage.querySelector("img");
-  if (!(canvas && image) || still) {
-    canvas?.remove();
-    return;
-  }
-  const picture = await loadPicture(image.src);
-  let progress = 0;
-  animate(canvas, ({ context, width, height, delta }) => {
-    progress = Math.min(1, progress + delta / 1100);
-    drawPicture(context, picture, [0, 0, width, height], progress);
-    if (progress === 1) {
-      canvas.remove();
-    }
-    return progress < 1;
-  });
+const root = document.documentElement;
+
+function placeIn(banner: HTMLElement, stage: HTMLElement): Placement {
+  const outer = banner.getBoundingClientRect();
+  const { left, top, width, height } = stage.getBoundingClientRect();
+  const y = top - outer.top;
+  const small = innerWidth <= 1000;
+  const side = small ? width * 0.1 : width * 0.12;
+  return {
+    place: [left, y, width, height],
+    window: [Math.max(0, left), y, Math.min(innerWidth, left + width), y + height],
+    soft: [side, small ? 70 : height * 0.18, side, small ? 80 : height * 0.26],
+    pitch: small ? 6 : Math.max(7, innerWidth / 190),
+  };
 }
 
-function startRecording(stage: HTMLElement): void {
+function startBanner(banner: HTMLElement, stage: HTMLElement): void {
+  const canvas = banner.querySelector("canvas");
   const video = stage.querySelector("video");
   const button = document.querySelector<HTMLButtonElement>("[data-playback]");
-  if (!(video && button)) {
+  const pictures = canvas && createPictures(canvas);
+  const source = stage.dataset.source ?? "";
+  if (!(canvas && pictures)) {
+    root.classList.add("no-dots");
     return;
   }
+  let seen = false;
+  let running = false;
+  let previous = 0;
+  const tick = (now: number) => {
+    if (!seen) {
+      running = false;
+      return;
+    }
+    const delta = Math.min(50, now - previous);
+    previous = now;
+    running = pictures.show(source, placeIn(banner, stage), delta, now);
+    if (running) {
+      requestAnimationFrame(tick);
+    }
+  };
+  const wake = () => {
+    if (seen && !running) {
+      running = true;
+      previous = performance.now();
+      requestAnimationFrame(tick);
+    }
+  };
   let wanted = !still;
-  const update = () => {
+  const play = () => {
+    if (!(video && button)) {
+      return;
+    }
     button.textContent = wanted ? "Pause recording" : "Play recording";
-    if (wanted) {
-      video.play().catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "NotAllowedError") {
-          wanted = false;
-          button.textContent = "Play recording";
-        }
+    if (wanted && seen) {
+      pictures.film(source, video);
+      video.play().catch(() => {
+        wanted = false;
+        button.textContent = "Play recording";
       });
     } else {
       video.pause();
     }
   };
-  video.addEventListener("playing", () => video.classList.add("playing"));
-  button.addEventListener("click", () => {
+  button?.addEventListener("click", () => {
     wanted = !wanted;
-    update();
+    play();
+    wake();
   });
+  video?.addEventListener("timeupdate", wake);
+  addEventListener("resize", wake);
   new IntersectionObserver(([entry]) => {
-    if (entry?.isIntersecting) {
-      update();
-    } else {
-      video.pause();
-    }
-  }).observe(stage);
+    seen = entry?.isIntersecting ?? false;
+    wake();
+    play();
+  }).observe(banner);
 }
 
-const frame = document.querySelector<HTMLElement>("[data-stage]");
-if (frame) {
-  resolvePicture(frame);
-  startRecording(frame);
+function layOut(count: number, width: number) {
+  const columns = Math.max(1, Math.floor(width / (width > 700 ? 24 : 17)));
+  return { columns, size: width / columns, rows: Math.ceil(count / columns) };
+}
+
+async function startStrip(canvas: HTMLCanvasElement): Promise<void> {
+  const tiles = (await loadTiles()).filter((tile) => tile.pictured);
+  const setHeight = () => {
+    const { rows, size } = layOut(tiles.length, canvas.clientWidth);
+    canvas.style.height = `${rows * size}px`;
+  };
+  setHeight();
+  addEventListener("resize", setHeight);
+  startBoard({
+    canvas,
+    tiles,
+    raised: () => tiles.findIndex((tile) => tile.href === location.pathname),
+    arrange({ width }) {
+      const { columns, size } = layOut(tiles.length, width);
+      return tiles.map((_, index) => ({
+        x: (index % columns) * size,
+        y: Math.floor(index / columns) * size,
+        size,
+      }));
+    },
+  });
+}
+
+const top = document.querySelector<HTMLElement>(".banner");
+const frame = document.querySelector<HTMLElement>(".stage");
+if (top && frame) {
+  startBanner(top, frame);
 }
 const strip = document.querySelector<HTMLCanvasElement>("[data-strip]");
 if (strip) {
   startStrip(strip);
 }
-startCards();
 document.addEventListener("keydown", (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey || document.querySelector("dialog[open]")) {
     return;

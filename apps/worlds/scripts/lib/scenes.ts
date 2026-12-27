@@ -1,12 +1,7 @@
+import type { Spot } from "./board.ts";
 import { type Cell, setLetters } from "./glyphs.ts";
-import { noise } from "./surface.ts";
+import { noise } from "./noise.ts";
 import type { Tile } from "./tiles.ts";
-
-export interface Spot {
-  x: number;
-  y: number;
-  size: number;
-}
 
 export interface View {
   width: number;
@@ -60,40 +55,50 @@ export function createScenes(tiles: readonly Tile[], order: readonly number[]) {
     return spots;
   };
 
-  const name: Scene = (section, view) => {
-    const slot = view.box(section.querySelector("[data-slot]") ?? section);
-    const lines = view.width > 700 ? ["pulkit"] : ["pul", "kit"];
-    const { cells, end, place } = lettersIn(slot, lines, 2);
-    const spots = onFloor(view);
-    const sorted = leftToRight(cells);
-    for (const [at, index] of order.entries()) {
-      const cell = sorted[at];
-      if (cell) {
-        spots[index] = place(cell);
-      } else if (at === sorted.length) {
-        spots[index] = place(end);
-      }
+  const settle = (spots: Spot[], view: View) => {
+    const spare = order.filter((index) => !spots[index]);
+    for (const [at, index] of spare.entries()) {
+      spots[index] = floor(at, spare.length, view);
     }
-    return { spots };
+    return spots;
   };
 
-  const feature: Scene = (_section, view) => ({ spots: onFloor(view) });
-
-  const kinds: Scene = (section, view) => {
-    const spots = onFloor(view);
-    for (const row of section.querySelectorAll<HTMLElement>("[data-pile]")) {
-      const box = view.box(row);
-      const members = order.filter((index) => tiles[index]?.shelf === row.dataset.pile);
-      const most = Number(row.dataset.most);
-      const lanes = view.width > 700 ? 2 : 3;
-      const size = Math.min(box.height / lanes, box.width / Math.ceil(most / lanes));
-      for (const [at, index] of members.entries()) {
-        spots[index] = {
-          x: box.left + Math.floor(at / lanes) * size,
-          y: box.top + (box.height - lanes * size) / 2 + (at % lanes) * size,
-          size,
-        };
+  const spell =
+    (wide: readonly string[], narrow: readonly string[], dotted: boolean): Scene =>
+    (section, view) => {
+      const slot = view.box(section.querySelector("[data-slot]") ?? section);
+      const { cells, end, place } = lettersIn(slot, view.width > 700 ? wide : narrow, 2);
+      const spots: Spot[] = [];
+      const sorted = leftToRight(cells);
+      const used = dotted ? order : order.slice(-sorted.length);
+      for (const [at, index] of used.entries()) {
+        const cell = sorted[at];
+        if (cell) {
+          spots[index] = place(cell);
+        } else if (dotted && at === sorted.length) {
+          spots[index] = place(end);
+        }
       }
+      return { spots: settle(spots, view) };
+    };
+  const name = spell(["pulkit"], ["pul", "kit"], true);
+  const tokens = spell(["400"], ["400"], false);
+
+  const feature: Scene = (_section, view) => ({
+    spots: onFloor(view).map((spot, index) => ({
+      ...spot,
+      y: spot.y + view.height * (0.16 + noise(index, 5) * 0.2),
+    })),
+  });
+
+  const activity: Scene = (_section, view) => {
+    const spots: Spot[] = [];
+    for (const [place, index] of order.entries()) {
+      spots[index] = {
+        x: ((place + 0.5) / count) * view.width,
+        y: noise(index, 4) * view.height,
+        size: 0,
+      };
     }
     return { spots };
   };
@@ -131,12 +136,12 @@ export function createScenes(tiles: readonly Tile[], order: readonly number[]) {
       const target = final.place(cell);
       const turn = used.get(cell.letter) ?? 0;
       used.set(cell.letter, turn + 1);
-      const early = leftToRight(before.cells.filter(({ letter }) => letter === cell.letter));
-      const from = early[turn];
+      const same = before.cells.filter(({ letter }) => letter === cell.letter);
+      const from = leftToRight(same)[turn];
       const arrives = cell.letter === "u1" ? 1500 : 2100;
       if (from) {
-        const place = before.cells.filter(({ letter }) => letter === cell.letter).indexOf(from);
-        spots[index] = view.since > 1100 ? target : (start.get(cell.letter)?.[place] ?? target);
+        const early = start.get(cell.letter)?.[same.indexOf(from)];
+        spots[index] = view.since > 1100 ? target : (early ?? target);
       } else if (view.since > arrives + noise(cell.x, cell.y) * 240) {
         spots[index] = target;
       } else if (cell.letter === "u1") {
@@ -145,14 +150,11 @@ export function createScenes(tiles: readonly Tile[], order: readonly number[]) {
         spots[index] = { ...target, x: target.x - view.width * 0.4 };
       }
     }
-    const spare = order.filter((index) => !spots[index]);
-    for (const [at, index] of spare.entries()) {
-      spots[index] = floor(at, spare.length, view);
-    }
+    settle(spots, view);
     return { spots, ...(view.since > 2600 && { cursor: final.place(final.end) }) };
   };
 
-  return { name, feature, kinds, notes, handle } satisfies Record<string, Scene>;
+  return { name, tokens, feature, activity, notes, handle } satisfies Record<string, Scene>;
 }
 
 export type SceneName = keyof ReturnType<typeof createScenes>;

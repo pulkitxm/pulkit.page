@@ -9,6 +9,7 @@ test("built routes and files skip development output and assets", () => {
   try {
     for (const path of [
       "index.html",
+      "404.html",
       "about.html",
       "about/index.html",
       "blog/post.html",
@@ -31,6 +32,7 @@ test("built routes and files skip development output and assets", () => {
         .map((file) => relative(root, file))
         .toSorted((a, b) => a.localeCompare(b)),
     ).toEqual([
+      "404.html",
       "about.html",
       "about/index.html",
       "assets/embeds/index.html",

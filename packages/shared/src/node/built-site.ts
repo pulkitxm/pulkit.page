@@ -22,6 +22,8 @@ export function builtRoutes(root: string): string[] {
       entry.isDirectory() && (entry.name === "assets" || developmentOutput.test(entry.name)),
   )
     .map((file) => relative(root, file).split(sep).join("/"))
-    .filter((file) => file.endsWith(".html") && !file.endsWith("/index.html"))
+    .filter(
+      (file) => file.endsWith(".html") && !file.endsWith("/index.html") && file !== "404.html",
+    )
     .map(pageRoute);
 }

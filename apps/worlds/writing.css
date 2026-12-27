@@ -19,7 +19,7 @@
   --*: initial;
   --spacing: 0.25rem;
   --breakpoint-sm: 35.0625rem;
-  --font-sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --text-2xs: 12px;
   --text-xs: 14px;
@@ -40,21 +40,21 @@
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 18px;
-  --color-bg: #000;
-  --color-fg: #f4f1ea;
-  --color-muted: #b5b1a9;
-  --color-line: #393733;
-  --color-surface: #161514;
-  --color-syn-k: #ff9d8a;
-  --color-syn-s: #a8dd9b;
-  --color-syn-c: #9a958b;
-  --color-syn-n: #f5c26b;
-  --color-syn-f: #8fc7ff;
-  --color-syn-t: #74dcc9;
-  --color-syn-p: #dcd8cf;
-  --color-syn-o: #b9b4aa;
-  --color-syn-u: #9a958b;
-  --color-syn-g: #a8dd9b;
+  --color-bg: #dfe2e6;
+  --color-fg: #17191c;
+  --color-muted: #50565e;
+  --color-line: #c0c5cb;
+  --color-surface: #eff1f3;
+  --color-syn-k: #ad1f3d;
+  --color-syn-s: #1d6634;
+  --color-syn-c: #5b616a;
+  --color-syn-n: #834700;
+  --color-syn-f: #1c4fae;
+  --color-syn-t: #0a6361;
+  --color-syn-p: #2c3036;
+  --color-syn-o: #50565e;
+  --color-syn-u: #5b616a;
+  --color-syn-g: #1d6634;
 }
 
 .reading {
@@ -83,7 +83,7 @@
 
 .contents ol {
   position: sticky;
-  top: 40px;
+  top: 96px;
   display: grid;
   gap: 2px;
   max-width: 250px;
@@ -101,8 +101,7 @@
   padding: 5px 0 5px 24px;
   font-size: 15px;
   line-height: 1.35;
-  opacity: 0.7;
-  transition: opacity 0.2s;
+  color: var(--soft);
 }
 
 .contents a::before {
@@ -111,8 +110,7 @@
   left: 3px;
   width: 9px;
   height: 9px;
-  border-radius: 50%;
-  background: var(--paper);
+  background: var(--ink);
   content: "";
   opacity: 0.4;
   scale: 0.45;
@@ -131,7 +129,7 @@
 }
 
 .contents a:is(:hover, [aria-current]) {
-  opacity: 1;
+  color: var(--ink);
 }
 
 .article > p:first-child {
@@ -140,9 +138,10 @@
 }
 
 .article > :is(h2, h3, h4) {
-  scroll-margin-top: 30px;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
+  scroll-margin-top: 96px;
+  font-family: "Geist Pixel", sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .article > h2 {

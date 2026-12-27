@@ -17,7 +17,7 @@ or the [documentation index](docs/index.md).
 apps/
   page/               @pulkit/page: the pulkit.page portfolio (content, assets, styles.css, CNAME)
   blog/               @pulkit/blog: the pulkit.blog writing (content, assets, styles.css, CNAME)
-  worlds/             @pulkit/worlds: the dot-drawn portfolio redesign, with a page for every build and the blog (not deployed yet)
+  worlds/             @pulkit/worlds: the portfolio redesign drawn with one tile per build and post, with a page for each (not deployed yet)
 versions/
   v1/ ... v5/         @pulkit/v1 to @pulkit/v5: earlier portfolio designs for v1.pulkit.page to v5.pulkit.page
 packages/

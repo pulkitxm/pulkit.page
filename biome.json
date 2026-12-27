@@ -162,12 +162,7 @@
       }
     },
     {
-      "includes": [
-        "packages/demos/**/*.ts",
-        "packages/embeds/src/**",
-        "apps/worlds/scripts/lib/gl/**",
-        "apps/worlds/site/pages/**"
-      ],
+      "includes": ["packages/demos/**/*.ts", "packages/embeds/src/**", "apps/worlds/site/pages/**"],
       "linter": {
         "rules": {
           "security": {

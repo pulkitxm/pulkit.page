@@ -17,7 +17,7 @@ events.addEventListener("style", () => {
 events.addEventListener("page", () => location.reload());
 </script>`;
 const waiting = new Set<string>();
-let building = build(["libraries", "scripts", "styles", "pages"]);
+let building = build(["libraries", "scripts", "styles", "tiles", "pages"]);
 let pending: ReturnType<typeof setTimeout> | undefined;
 let seen = Date.now();
 
@@ -124,6 +124,9 @@ function stepsFor(file: string): string[] {
   }
   if (file.startsWith("scripts/")) {
     return ["scripts"];
+  }
+  if (file.startsWith("assets/builds/") || file === "site/tiles.ts") {
+    return ["tiles", "pages"];
   }
   return /^(?:site|builds|assets)\//.test(file) ? ["pages"] : [];
 }

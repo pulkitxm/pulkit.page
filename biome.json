@@ -162,11 +162,26 @@
       }
     },
     {
-      "includes": ["packages/demos/**/*.ts", "packages/embeds/src/**", "apps/worlds/site/pages/**"],
+      "includes": [
+        "packages/demos/**/*.ts",
+        "packages/embeds/src/**",
+        "apps/worlds/site/pages/**",
+        "apps/worlds/scripts/lib/finder.ts"
+      ],
       "linter": {
         "rules": {
           "security": {
             "noSecrets": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/worlds/scripts/lib/dots.ts"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useHookAtTopLevel": "off"
           }
         }
       }

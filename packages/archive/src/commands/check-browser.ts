@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import process from "node:process";
+import { builtRoutes } from "@pulkit/shared/built-site";
 import { reportFailures } from "@pulkit/shared/failures";
 import { launchBrowser } from "../lib/browser.ts";
-import { discoverPages } from "../lib/pages.ts";
 import { serveDirectory } from "../lib/serve.ts";
 
 const viewports = [
@@ -10,10 +10,9 @@ const viewports = [
   { name: "mobile", width: 390, height: 844 },
 ];
 const root = process.cwd();
-const routes = discoverPages(root)
-  .map((page) => page.route)
-  .filter((route) => route !== "/404.html");
-const server = serveDirectory(join(root, "dist"), 0, false);
+const dist = join(root, "dist");
+const routes = builtRoutes(dist);
+const server = serveDirectory(dist, 0, false);
 const browser = await launchBrowser();
 const failures: string[] = [];
 try {

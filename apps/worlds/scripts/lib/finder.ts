@@ -1,4 +1,4 @@
-import { hush, say } from "./notch.ts";
+import { announce, hush } from "./notch.ts";
 import { still } from "./surface.ts";
 import { thumbnailStyle } from "./tiles.ts";
 
@@ -8,8 +8,17 @@ export interface Entry {
   group: string;
   href: string;
   words?: string;
+  text?: string;
+  asks?: boolean;
   tile?: number;
   first?: boolean;
+}
+
+interface Prepared {
+  entry: Entry;
+  title: string;
+  rest: string;
+  text: string;
 }
 
 const icons: Readonly<Record<string, string>> = {
@@ -19,7 +28,7 @@ const icons: Readonly<Record<string, string>> = {
   Events: "M2 1h2v1h4V1h2v1h1v9H1V2h1zM2 5v5h8V5zM3 6h2v2H3z",
   Actions: "M6 0h2v4h2v2H8v2H6v2H4v2H3V7H1V5h2V3h2V1h1z",
 };
-const order = ["Pages", "Builds", "Writing", "Experience", "Events", "Actions"];
+const order = ["Pages", "Projects", "Writing", "Experience", "Events", "Sections", "Actions"];
 const actions: Entry[] = [
   {
     title: "Book a call",
@@ -60,35 +69,71 @@ const actions: Entry[] = [
   },
 ];
 
-function score(entry: Entry, terms: readonly string[]): number {
-  const title = entry.title.toLowerCase();
-  const rest = `${entry.note} ${entry.group} ${entry.words ?? ""}`.toLowerCase();
+function plain(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+function spaced(text: string): string {
+  return ` ${plain(text).replace(/[^\p{L}\p{N}.+#]+/gu, " ")}`;
+}
+
+function prepare(entry: Entry): Prepared {
+  return {
+    entry,
+    title: spaced(entry.title),
+    rest: spaced(`${entry.note} ${entry.group} ${entry.words ?? ""}`),
+    text: ` ${entry.text ?? ""}`,
+  };
+}
+
+function score({ entry, title, rest, text }: Prepared, terms: readonly string[]): number {
+  const section = entry.group === "Sections";
   let total = 0;
+  let named = false;
   for (const term of terms) {
-    const place = title.indexOf(term);
-    if (place === 0) {
-      total += 8;
-    } else if (place > 0) {
-      total += title[place - 1] === " " ? 6 : 3;
-    } else if (rest.includes(term)) {
+    const word = ` ${term}`;
+    if (title.includes(word)) {
+      named = true;
+      total += title.startsWith(word) ? 8 : 6;
+    } else if (rest.includes(word)) {
+      total += 2;
+    } else if (title.includes(term)) {
+      named = true;
+      total += 3;
+    } else if (term.length > 3 && text.includes(word)) {
       total += 1;
     } else {
       return 0;
     }
   }
-  return total;
+  if (section) {
+    return named ? total / 2 : 0;
+  }
+  return title.trim() === terms.join(" ") ? total + 8 : total;
 }
 
-function choose(entries: readonly Entry[], words: string): Entry[] {
-  const terms = words.toLowerCase().split(/\s+/).filter(Boolean);
+function asked({ entry, title, rest }: Prepared, terms: readonly string[]): Entry {
+  if (!entry.asks || terms.every((term) => `${title}${rest}`.includes(` ${term}`))) {
+    return entry;
+  }
+  return {
+    ...entry,
+    note: `Search it for ${terms.join(" ")}`,
+    href: `${entry.href}?q=${encodeURIComponent(terms.join(" "))}`,
+  };
+}
+
+function choose(entries: readonly Prepared[], words: string): Entry[] {
+  const terms = spaced(words).split(" ").filter(Boolean);
   if (terms.length === 0) {
-    return entries.filter((entry) => entry.first);
+    return entries.map(({ entry }) => entry).filter((entry) => entry.first);
   }
   const found = entries
-    .map((entry) => ({ entry, points: score(entry, terms) }))
+    .map((item) => ({ entry: asked(item, terms), points: score(item, terms) }))
     .filter(({ points }) => points > 0)
     .sort((left, right) => right.points - left.points)
-    .slice(0, 12);
+    .filter(({ points }, _, [best]) => points >= (best?.points ?? 0) / 8)
+    .slice(0, 16);
   const groups = [...new Set(found.map(({ entry }) => entry.group))];
   return groups.flatMap((group) =>
     found.filter(({ entry }) => entry.group === group).map(({ entry }) => entry),
@@ -99,7 +144,7 @@ function createDialog(): HTMLDialogElement {
   const dialog = document.createElement("dialog");
   dialog.className = "finder";
   dialog.setAttribute("aria-label", "Search");
-  dialog.innerHTML = `<div class="finder-panel"><input type="search" role="combobox" aria-label="Search the site" aria-expanded="true" aria-controls="found" placeholder="Search builds, posts, resources" autocomplete="off" spellcheck="false" autofocus /><div class="found"><div class="pill"></div><ul id="found" role="listbox" aria-label="Results"></ul></div></div>`;
+  dialog.innerHTML = `<div class="finder-panel"><input type="search" role="combobox" aria-label="Search the site" aria-expanded="true" aria-controls="found" placeholder="Search" autocomplete="off" spellcheck="false" autofocus /><div class="found"><div class="pill"></div><ul id="found" role="listbox" aria-label="Results"></ul></div></div>`;
   document.body.append(dialog);
   return dialog;
 }
@@ -146,7 +191,7 @@ function createHeading(group: string): HTMLLIElement {
 async function run(address: string): Promise<void> {
   if (address === "#copy-email") {
     await navigator.clipboard.writeText("me@pulkit.page");
-    say("Email copied", "me@pulkit.page");
+    announce("Email copied", "me@pulkit.page");
     setTimeout(hush, 1800);
   } else {
     document.querySelector<HTMLButtonElement>("[data-theme-toggle]")?.click();
@@ -183,7 +228,9 @@ function createFinder(): () => void {
   if (!(input && list && view && pill)) {
     throw new Error("The search panel is incomplete");
   }
-  let entries: readonly Entry[] = actions;
+  let entries = actions.map(prepare);
+  let loading: Promise<void> | undefined;
+  let loaded = false;
   let active = 0;
   const options = () => [...list.querySelectorAll<HTMLElement>("[role=option]")];
 
@@ -229,7 +276,7 @@ function createFinder(): () => void {
       rows.push(row);
     }
     if (rows.length === 0) {
-      rows.push(createHeading("Nothing matches. Try a language, a tool or a topic."));
+      rows.push(createHeading(loaded ? "Nothing matches" : "Loading"));
     }
     list.replaceChildren(...rows);
     view.style.height = `${list.offsetHeight}px`;
@@ -237,7 +284,29 @@ function createFinder(): () => void {
     slide(list, before, opening);
   };
 
-  input.addEventListener("input", () => search());
+  const load = () => {
+    if (loaded || loading) {
+      return;
+    }
+    loading = fetch("/search.json")
+      .then((response) => response.json())
+      .then((more: Entry[]) => {
+        loaded = true;
+        entries = [...more, ...actions]
+          .sort((left, right) => order.indexOf(left.group) - order.indexOf(right.group))
+          .map(prepare);
+        search(input.value === "");
+      })
+      .catch(() => {
+        loading = undefined;
+      });
+  };
+
+  document.addEventListener("arrive", () => dialog.close());
+  input.addEventListener("input", () => {
+    load();
+    search();
+  });
   list.addEventListener("pointermove", (event) => {
     const item = (event.target as Element).closest<HTMLElement>("[role=option]");
     const index = item ? options().indexOf(item) : -1;
@@ -267,18 +336,11 @@ function createFinder(): () => void {
       dialog.close();
     }
   });
-  fetch("/search.json")
-    .then((response) => response.json())
-    .then((more: Entry[]) => {
-      entries = [...more, ...actions].sort(
-        (left, right) => order.indexOf(left.group) - order.indexOf(right.group),
-      );
-      search(input.value === "");
-    });
   return () => {
     input.value = "";
     dialog.showModal();
     search(true);
+    load();
   };
 }
 

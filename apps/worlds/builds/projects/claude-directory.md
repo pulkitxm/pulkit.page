@@ -6,7 +6,7 @@ My own code and docs are MIT licensed. Third-party parts keep their own licenses
 
 ## What it does
 
-- Collects 145 projects in nine categories
+- Collects 140+ projects in nine categories
 - Covers landing pages, hero sections, portfolios, components and templates
 - Includes shaders, a scroll animation and a 3D walk through a coastal town
 - Shows many visual styles, from Swiss and Bauhaus to vaporwave and neo-brutalism

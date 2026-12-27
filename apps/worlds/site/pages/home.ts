@@ -1,14 +1,31 @@
 import type { z } from "zod";
 import type { Build } from "../builds.ts";
-import { html } from "../html.ts";
+import { html, raw } from "../html.ts";
 import type { activitySchema } from "../lib/activity-schema.ts";
 import { origin } from "../lib/origin.ts";
+import { rounded } from "../lib/round.ts";
 import { goal } from "../lib/usage-schema.ts";
 import type { Post } from "../posts.ts";
 import { starred } from "./card.ts";
 import { postRows } from "./post-rows.ts";
 import { person, shell } from "./shell.ts";
 
+const makes = [
+  "developer tools",
+  "Mac apps",
+  "games",
+  "interfaces",
+  "browsers",
+  "CLIs",
+  "browser extensions",
+  "MCP servers",
+  "chess bots",
+  "task managers",
+  "GitHub bots",
+  "Linux apps",
+  "motion films",
+  "crowd simulators",
+];
 const featured = ["slow-voyage", "claude-directory", "edith", "hinge", "quinjet", "surfers"];
 
 export function homePage(
@@ -23,7 +40,6 @@ export function homePage(
     }
     return build;
   });
-  const count = (value: number) => value.toLocaleString("en-US");
   const total = activity.days.reduce((sum, day) => sum + day, 0);
   return shell({
     path: "/",
@@ -45,18 +61,16 @@ export function homePage(
           <h1 class="sr-only">Pulkit</h1>
           <div class="slot" data-slot></div>
           <div class="intro enter">
-            <p>I build developer tools, Mac apps, games and interfaces.</p>
+            <p class="makes">I build ${makes.map((name, index) => html`<s${raw(` style="--at: ${index}"`)}>${name}</s>${index < makes.length - 1 && ", "}`)} <strong>(anything that excites me)</strong></p>
             <div class="keys">
-              <a class="key dark" href="/projects/">See all ${builds.length} builds</a>
+              <a class="key dark" href="/projects/">See ${rounded(builds.length)} projects</a>
               <a class="key" href="/writing/">Read the posts</a>
             </div>
           </div>
         </div>
       </section>
       ${openings.map(
-        (
-          build,
-        ) => html`<section class="scene opening" data-scene="feature" data-open="${build.path}">
+        (build) => html`<section class="scene opening" data-scene="feature">
         <div class="pin">
           <a class="slot" href="${build.path}" data-picture="${build.path}" data-source="${build.image}" aria-label="${build.title}" tabindex="-1"><img src="${build.small}" width="1280" height="800" alt="" loading="lazy" decoding="async" /></a>
           <div class="about-it">
@@ -70,11 +84,11 @@ export function homePage(
       <section class="scene activity" data-scene="activity">
         <div class="pin">
           <div class="told" data-hole>
-            <h2>${count(total)} contributions in a year</h2>
+            <h2>${rounded(total)} contributions in a year</h2>
             <dl>
-              <div><dt>Commits</dt><dd>${count(activity.commits)}</dd></div>
-              <div><dt>Pull requests</dt><dd>${count(activity.pullRequests)}</dd></div>
-              <div><dt>Public repositories</dt><dd>${count(activity.repositories)}</dd></div>
+              <div><dt>Commits</dt><dd>${rounded(activity.commits)}</dd></div>
+              <div><dt>Pull requests</dt><dd>${rounded(activity.pullRequests)}</dd></div>
+              <div><dt>Public repositories</dt><dd>${rounded(activity.repositories)}</dd></div>
             </dl>
             <a class="key dark" href="https://github.com/pulkitxm" target="_blank" rel="noopener">See it on GitHub</a>
           </div>
@@ -96,7 +110,7 @@ export function homePage(
         <div class="pin">
           <div class="heading">
             <h2>Latest writing</h2>
-            <a class="key" href="/writing/">All ${posts.length} posts</a>
+            <a class="key" href="/writing/">All ${rounded(posts.length)} posts</a>
           </div>
           ${postRows(posts.slice(0, 5), true)}
         </div>

@@ -1,4 +1,4 @@
-import { html, type Markup } from "../html.ts";
+import { anchorOf, html, type Markup } from "../html.ts";
 import { directoryBand } from "./builds.ts";
 import { buildCard, picture, type Shown } from "./card.ts";
 import { frame, shell } from "./shell.ts";
@@ -12,7 +12,7 @@ function installRow(build: Shown): Markup {
 
 function part(title: string, content: Markup): Markup {
   return html`<section class="shelf-part">
-          <h2>${title}</h2>
+          <h2 id="${anchorOf(title)}">${title}</h2>
           ${content}
         </section>`;
 }

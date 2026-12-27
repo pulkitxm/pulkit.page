@@ -121,6 +121,9 @@ export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined 
   if (!gl) {
     return undefined;
   }
+  canvas.addEventListener("webglcontextlost", () => {
+    document.documentElement.classList.add("no-dots");
+  });
   const program = link(gl);
   gl.useProgram(program);
   gl.bindVertexArray(gl.createVertexArray());

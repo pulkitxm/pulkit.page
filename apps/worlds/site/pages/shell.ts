@@ -1,5 +1,5 @@
 import { analyticsScript } from "@pulkit/engine/src/render/layouts.ts";
-import { cardOf } from "../cards.ts";
+import { cardOf, categories } from "../cards.ts";
 import { markdownOf } from "../crawl.ts";
 import { html, type Markup, raw } from "../html.ts";
 import { headScript } from "../lib/head-script.ts";
@@ -32,7 +32,7 @@ interface Frame {
 }
 
 const sections = [
-  { id: "builds", href: "/projects/", label: "Builds" },
+  { id: "builds", href: "/projects/", label: "Projects" },
   { id: "writing", href: "/writing/", label: "Writing" },
   { id: "tools", href: "/tools/", label: "Tools" },
   { id: "about", href: "/about/", label: "About" },
@@ -70,7 +70,7 @@ const columns = [
   {
     label: "Work",
     links: [
-      { href: "/projects/", label: "Builds" },
+      { href: "/projects/", label: "Projects" },
       { href: "/claude-directory/", label: "Claude directory" },
       { href: "/tools/", label: "Tools" },
       { href: "/designs/", label: "Old versions" },
@@ -130,15 +130,40 @@ export function frame({ title, intro, actions, rail, content }: Frame): Markup {
     ${footer}`;
 }
 
+function structured(data: object): Markup {
+  const text = JSON.stringify({ "@context": "https://schema.org", ...data });
+  return html`<script type="application/ld+json">${raw(text.replaceAll("<", "\\u003c"))}</script>`;
+}
+
+function trail({ path, title }: Shell): object {
+  const section = Object.entries(categories).find(
+    ([start]) => path !== start && path.startsWith(start),
+  );
+  const steps = [
+    { name: "Pulkit", item: `${origin}/` },
+    ...(section ? [{ name: section[1], item: origin + section[0] }] : []),
+    { name: title.replace(/,? (?:by )?Pulkit$/, ""), item: origin + path },
+  ];
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: steps.map((step, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      ...step,
+    })),
+  };
+}
+
 export function shell(page: Shell): string {
   const address = page.canonical ?? `${origin}${page.path}`;
   return html`<!doctype html>
-<html lang="en" data-theme="light"${page.script && html` data-script="${page.script}"`}${page.layout && raw(` class="${page.layout}"`)}>
+<html lang="en" data-theme="light"${page.script && html` data-script="/scripts/${page.script}.js"`}${page.layout && raw(` class="${page.layout}"`)}>
   <head>
     <meta charset="utf-8" />
     <title>${page.title}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="${page.description}" />
+    <meta name="robots" content="${page.path === "/404.html" ? "noindex, follow" : "index, follow, max-image-preview:large"}" />
     <meta name="theme-color" content="#e9e9e7" />
     <link rel="canonical" href="${address}" />
     <meta property="og:type" content="${page.type ?? "website"}" />
@@ -154,7 +179,8 @@ export function shell(page: Shell): string {
     <meta name="twitter:site" content="@puulkit" />
     <link rel="alternate" type="application/atom+xml" title="Pulkit" href="/feed.xml" />
     ${page.markdown && html`<link rel="alternate" type="text/markdown" href="${markdownOf(page.path)}" />`}
-    ${page.data && html`<script type="application/ld+json">${raw(JSON.stringify({ "@context": "https://schema.org", ...page.data }).replaceAll("<", "\\u003c"))}</script>`}
+    ${page.data && structured(page.data)}
+    ${!page.canonical && page.path.length > 1 && page.path !== "/404.html" && structured(trail(page))}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/covers/touch-icon.png" />

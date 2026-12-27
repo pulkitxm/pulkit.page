@@ -4,6 +4,7 @@ import { still } from "./lib/surface.ts";
 const root = document.documentElement;
 const builds = [...document.querySelectorAll<HTMLElement>("[data-build]")];
 const mostNamed = 70;
+let latest: ViewTransition | undefined;
 
 function nameVisible(named: boolean): void {
   let count = 0;
@@ -26,10 +27,13 @@ function rearrange(change: () => void, morph: boolean): void {
     change();
     nameVisible(morph);
   });
+  latest = transition;
   transition.ready.catch(() => undefined);
   transition.finished.finally(() => {
-    nameVisible(false);
-    delete root.dataset.change;
+    if (latest === transition) {
+      nameVisible(false);
+      delete root.dataset.change;
+    }
   });
 }
 
@@ -52,7 +56,7 @@ function startShelf(form: HTMLFormElement, grid: HTMLElement): void {
       shown += Number(visible);
     }
     nothing?.toggleAttribute("hidden", shown > 0);
-    status?.replaceChildren(`${shown} ${shown === 1 ? "build" : "builds"}`);
+    status?.replaceChildren(`${shown} ${shown === 1 ? "project" : "projects"}`);
     grid.classList.toggle("wall", view.value === "wall");
     hush();
   };

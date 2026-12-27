@@ -1,6 +1,7 @@
 import { heat } from "../../scripts/lib/heat.ts";
 import type { Build } from "../builds.ts";
 import { html, type Markup, raw } from "../html.ts";
+import { rounded } from "../lib/round.ts";
 
 export interface Shown extends Build {
   heat: number;
@@ -11,13 +12,13 @@ export function picture(build: Build, sizes: string, eager: boolean, alt = ""): 
 }
 
 export function starred(stars: number): string {
-  return `${stars.toLocaleString("en-US")} stars`;
+  return `${rounded(stars)} stars`;
 }
 
 export function buildCard(build: Shown, eager = false, links = false): Markup {
   const color = `--color: light-dark(${heat(build.heat, false)}, ${heat(build.heat, true)})`;
   const words = [build.title, build.tagline, build.type, ...build.stack].join(" ").toLowerCase();
-  return html`<article class="build" data-build data-kind="${links ? build.group : build.shelf}" data-heat="${build.heat}" data-words="${words}">
+  return html`<article class="build" data-build data-kind="${links ? build.group : build.shelf}" data-words="${words}">
             <a href="${build.path}" style="${raw(color)}"${build.video && html` data-video="${build.video}"`}>
               <span class="cover" data-picture="${build.path}">${picture(build, "(width <= 700px) 92vw, 340px", eager)}</span>
               ${build.stars && html`<small class="stars">${starred(build.stars)}</small>`}

@@ -1,6 +1,7 @@
 import { type Build, directoryPath, isExperiment } from "../builds.ts";
 import { html, raw } from "../html.ts";
 import { origin } from "../lib/origin.ts";
+import { rounded } from "../lib/round.ts";
 import { buildCard, picture, type Shown } from "./card.ts";
 import { fact, opening, step } from "./opening.ts";
 import { footer, person, shell } from "./shell.ts";
@@ -62,7 +63,7 @@ export function buildPage(build: Shown, builds: readonly Shown[]): string {
         ${fact("Type", html`<a href="${experiment ? `${directoryPath}?kind=${build.group}` : `/projects/?kind=${build.shelf}`}">${build.type}</a>`)}
         ${build.stack.length > 0 && fact("Built with", html`${build.stack.map((item) => html`<a href="/projects/?q=${encodeURIComponent(item)}">${item}</a> `)}`)}
         ${fact("Started", build.started && monthYear.format(new Date(build.started)))}
-        ${fact("Stars", build.stars?.toLocaleString("en-US"))}
+        ${fact("Stars", build.stars ? rounded(build.stars) : undefined)}
         ${fact("Repository", build.repo && html`<a href="${build.source}" target="_blank" rel="noopener">${build.repo}</a>`)}
         ${fact("Licences", build.notices && html`<a href="${build.notices}">Source notices</a>`)}
       </dl>
@@ -76,7 +77,7 @@ export function buildPage(build: Shown, builds: readonly Shown[]): string {
           ${related(build, builds).map((other) => buildCard(other))}
         </div>
         <canvas data-strip aria-hidden="true"></canvas>
-        <nav class="steps" aria-label="More builds">
+        <nav class="steps" aria-label="More projects">
           ${step(family.at(index - 1), "Previous", "previous")}
           ${step(family.at((index + 1) % family.length), "Next", "next")}
         </nav>

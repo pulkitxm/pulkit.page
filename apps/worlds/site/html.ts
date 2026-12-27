@@ -30,3 +30,10 @@ export function html(strings: TemplateStringsArray, ...values: readonly Value[])
 export function raw(text: string): Markup {
   return new Markup(text);
 }
+
+export function anchorOf(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}

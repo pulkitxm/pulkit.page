@@ -1,6 +1,8 @@
 import { html, raw } from "../html.ts";
+import { rounded } from "../lib/round.ts";
 import type { Post, Series } from "../posts.ts";
 import { minuteTiles, postRows } from "./post-rows.ts";
+import { readingRail } from "./rail.ts";
 import { frame, person, shell } from "./shell.ts";
 
 const longDay = new Intl.DateTimeFormat("en-US", {
@@ -45,8 +47,8 @@ export function writingPage(posts: readonly Post[], series: readonly Series[], c
         current?.description ??
         "What I learned while building things, from system design to the way a button should move.",
       content: html`<nav class="chips" aria-label="Series">
-          <a href="/writing/"${!current && raw(' aria-current="page"')}><span>All</span><small>${posts.length}</small></a>
-          ${series.map((entry) => html`<a href="${entry.path}"${entry === current && raw(' aria-current="page"')}><span>${entry.title}</span><small>${inSeries(entry).length}</small></a>`)}
+          <a href="/writing/"${!current && raw(' aria-current="page"')}><span>All</span><small>${rounded(posts.length)}</small></a>
+          ${series.map((entry) => html`<a href="${entry.path}"${entry === current && raw(' aria-current="page"')}><span>${entry.title}</span><small>${rounded(inSeries(entry).length)}</small></a>`)}
         </nav>
         ${newest && lead(newest)}
         ${byYear(shown.slice(1))}`,
@@ -84,23 +86,12 @@ export function postPage(post: Post, posts: readonly Post[]): string {
       intro: html`<a href="${post.series?.path ?? "/writing/"}">${post.series?.title ?? "Writing"}</a>
           <time datetime="${post.date}">${longDay.format(new Date(post.date))}</time>
           <span>${post.minutes} min read</span>`,
-      rail: html`<p class="rail-title" aria-hidden="true"><span>${post.title}</span></p>
-        ${
-          post.headings.length > 1 &&
-          html`<nav class="contents" aria-label="On this page">
-          <ol>
-            ${post.headings.map(({ id, text, group, level }) => html`<li${level === 3 && raw(' class="deep"')}><a href="#${id}" data-group="${group}">${raw(text)}</a></li>`)}
-          </ol>
-        </nav>`
-        }
-        <div class="progress">
-          ${minuteTiles(post.minutes)}
-          <small data-read>0% read</small>
-        </div>
-        <div class="share">
-          <a href="https://x.com/intent/post?url=${encodeURIComponent(address)}&amp;text=${encodeURIComponent(post.title)}" target="_blank" rel="noopener">Share on X</a>
-          <button type="button" data-copy="${address}">Copy link</button>
-        </div>`,
+      rail: readingRail({
+        title: post.title,
+        address,
+        minutes: post.minutes,
+        headings: post.headings,
+      }),
       content: html`<article class="article">${raw(post.body)}</article>
         <nav class="steps" aria-label="More posts">
           ${older && html`<a class="previous" href="${older.path}" rel="prev"><span>Older</span><strong>${older.title}</strong></a>`}

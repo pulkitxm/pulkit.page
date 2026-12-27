@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readExperimentCatalog } from "@pulkit/shared/experiment-catalog";
 import { escapeHtml } from "@pulkit/shared/html";
@@ -123,9 +123,11 @@ function readData(name: string): unknown {
 }
 
 function summarize(body: string): string {
-  const text = (body.trim().split("\n\n")[0] ?? "").replace(/\s+/g, " ").replace(/[`*[\]]/g, "");
-  const sentences = text.match(/[^.]+\.(?=\s|$)/g) ?? [text];
-  return (sentences[0] ?? text).trim();
+  const text = (body.trim().split("\n\n")[0] ?? "")
+    .replace(/\s+/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[`*[\]\\]/g, "");
+  return /^.+?\.(?=\s|$)/.exec(text)?.[0] ?? text;
 }
 
 export function slugOf(repo: string): string {
@@ -219,6 +221,7 @@ function readExperiments(): Build[] {
     const { body } = readStory(`experiments/${project.path}`);
     const assets = `/assets/project-previews/${project.name}`;
     const record = records[project.path];
+    const cover = `/assets/builds/${project.name}.webp`;
     return {
       slug: project.name,
       path: `${directoryPath}experiments/${project.name}/`,
@@ -228,7 +231,7 @@ function readExperiments(): Build[] {
       shelf: experimentShelf[project.group] ?? "components",
       type: project.category,
       group: project.group,
-      image: `${assets}/poster.webp`,
+      image: existsSync(join(content, "..", cover)) ? cover : `${assets}/poster.webp`,
       small: `/assets/covers/${project.name}.webp`,
       video: `${assets}/demo.mp4`,
       notices: `${assets}/source-notices.txt`,

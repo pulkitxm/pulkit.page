@@ -85,7 +85,7 @@ function guide(library: Library): string {
     list("## Experience", experience),
     list("## Documents", documents),
     list(
-      "## Builds",
+      "## Projects",
       builds.filter(({ repo }) => repo),
       (path) => path,
     ),
@@ -93,9 +93,16 @@ function guide(library: Library): string {
   ].join("\n");
 }
 
+function experimentText({ title, description, source, live }: Build): string {
+  const links = [...(live ? [`- [Live preview](${live})`] : []), `- [Source on GitHub](${source})`];
+  return `# ${title}\n\n${description}\n\n${links.join("\n")}\n`;
+}
+
 export function crawlerFiles(paths: readonly string[], library: Library): [string, string][] {
   const { posts, experience, events, documents } = library;
   const { builds } = library;
+  const experiments = builds.filter(isExperiment);
+  const directory = list("# Claude directory", experiments);
   const samePath = (path: string) => path;
   const mirrored = new Set(posts.map(({ path }) => path));
   const dates = new Map(events.map(({ path, date }) => [path, date]));
@@ -122,10 +129,14 @@ export function crawlerFiles(paths: readonly string[], library: Library): [strin
         samePath,
       ),
     ],
-    [
-      markdownOf(directoryPath).slice(1),
-      list("# Claude directory", builds.filter(isExperiment), samePath),
-    ],
+    ...[directoryPath, ...retiredPages].map((path): [string, string] => [
+      markdownOf(path).slice(1),
+      directory,
+    ]),
+    ...experiments.map((build): [string, string] => [
+      markdownOf(build.path).slice(1),
+      experimentText(build),
+    ]),
     ...[...posts, ...experience, ...events, ...documents].map(
       ({ path, text }): [string, string] => [markdownOf(path).slice(1), text],
     ),

@@ -1,7 +1,10 @@
 import { html, type Markup, raw } from "../html.ts";
 import type { Entry } from "../library.ts";
+import { outline } from "../markdown.ts";
 import { bannerOf, resume, smallPhoto } from "../photos.ts";
-import { bannerPicture, fact, opening, step } from "./opening.ts";
+import { minutes } from "../posts.ts";
+import { bannerPicture, fact, opening, pageSteps, step } from "./opening.ts";
+import { readingRail } from "./rail.ts";
 import { footer, frame, shell } from "./shell.ts";
 
 const day = new Intl.DateTimeFormat("en-US", {
@@ -50,7 +53,8 @@ export function experiencePage(entries: readonly Entry[]): string {
             ${entry.banner && html`<span class="job-picture" data-picture="${entry.path}"><img src="${bannerOf(entry.banner).image}" width="1280" height="800" alt="" loading="lazy" decoding="async" /></span>`}
           </a></li>`,
           )}
-        </ol>`,
+        </ol>
+        ${pageSteps("/exp/")}`,
     }),
   });
 }
@@ -73,7 +77,8 @@ export function eventsPage(entries: readonly Entry[]): string {
             <time datetime="${entry.date}">${day.format(new Date(entry.date))}</time>
           </a></li>`,
           )}
-        </ul>`,
+        </ul>
+        ${pageSteps("/events/")}`,
     }),
   });
 }
@@ -85,7 +90,7 @@ export function jobPage(entry: Entry, entries: readonly Entry[]): string {
     path: entry.path,
     title: `Pulkit at ${entry.title}`,
     description: entry.description,
-    script: "build",
+    script: "job",
     current: "about",
     type: "article",
     markdown: true,
@@ -105,7 +110,15 @@ export function jobPage(entry: Entry, entries: readonly Entry[]): string {
         ${fact("Elsewhere", profiles.length > 0 && html`${profiles.map((link) => html`<a href="${link}" target="_blank" rel="noopener">${profileName(link)}</a> `)}`)}
         ${fact("More", html`<a href="/exp/">All experience</a>`)}
       </dl>
-      ${article(entry, "enter")}
+      <div class="reading railed">
+        <aside class="rail enter">${readingRail({
+          title: entry.title,
+          address: `https://pulkit.page${entry.path}`,
+          minutes: minutes(entry.text),
+          headings: outline(entry.body),
+        })}</aside>
+        ${article(entry, "enter")}
+      </div>
       <nav class="steps" aria-label="More experience">
         ${step(entries[index + 1], "Before that", "previous")}
         ${step(entries[index - 1], "After that", "next")}
@@ -129,7 +142,7 @@ const actions: Readonly<Record<string, Markup>> = {
 
 const pictures: Readonly<Record<string, string>> = {
   "/work-with-me/": "/assets/builds/claude-directory.webp",
-  "/designs/": "/assets/content/designs/v5.webp",
+  "/designs/": "/assets/content/designs/v4.webp",
 };
 
 export function documentPage(entry: Entry): string {
@@ -137,7 +150,7 @@ export function documentPage(entry: Entry): string {
   const sheet = entry.path === "/resume/";
   return shell({
     path: entry.path,
-    title: `${entry.title}, Pulkit`,
+    title: `${entry.title.replace(/\.$/, "")}, Pulkit`,
     description: entry.description,
     ...(pictures[entry.path] && { script: "build" }),
     current: "about",
@@ -159,6 +172,7 @@ export function documentPage(entry: Entry): string {
               `enter ${entry.path.slice(1, -1)}`,
             )
       }
+      ${pageSteps(entry.path)}
     </main>
     ${footer}`,
   });

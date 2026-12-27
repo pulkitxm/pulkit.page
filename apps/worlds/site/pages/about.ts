@@ -1,10 +1,12 @@
 import type { z } from "zod";
 import type { Build } from "../builds.ts";
-import { html, type Markup, raw } from "../html.ts";
+import { anchorOf, html, type Markup, raw } from "../html.ts";
 import type { activitySchema } from "../lib/activity-schema.ts";
+import { rounded } from "../lib/round.ts";
 import { goal } from "../lib/usage-schema.ts";
 import { smallPhoto } from "../photos.ts";
 import { buildCard, type Shown, starred } from "./card.ts";
+import { pageSteps } from "./opening.ts";
 import { footer, frame, person, shell } from "./shell.ts";
 
 interface Photo {
@@ -39,7 +41,7 @@ function chapter({ year, title, body, photos, after }: Chapter): Markup {
   return html`<section class="chapter">
         <p class="year-mark">${year}</p>
         <div class="telling">
-          <h2>${title}</h2>
+          <h2 id="${anchorOf(title)}">${title}</h2>
           ${body}
         </div>
         ${photos && html`<div class="photos count-${photos.length}">${photos.map((entry) => photo(entry, photos.find(({ event }) => event === entry.event) === entry))}</div>`}
@@ -172,7 +174,7 @@ export function aboutPage(
           <p>Some of it runs at work in front of customers. Some of it runs on my mother's tablet. This is how I got here.</p>
           <div class="keys">
             <a class="key dark" href="/work-with-me/">Work with me</a>
-            <a class="key" href="/projects/">See ${builds.length} builds</a>
+            <a class="key" href="/projects/">See ${rounded(builds.length)} projects</a>
           </div>
         </div>
       </header>
@@ -180,7 +182,7 @@ export function aboutPage(
       <section class="now">
         <canvas data-letters="clock" role="img" aria-label="The time where I am"></canvas>
         <div>
-          <p>I made ${total.toLocaleString("en-US")} contributions on GitHub in the last year, so there is a fair chance that I am awake.</p>
+          <p>I made ${rounded(total)} contributions on GitHub in the last year, so there is a fair chance that I am awake.</p>
           <div class="keys">
             <a class="key dark" href="https://cal.com/pulkitxm" target="_blank" rel="noopener">Book a call</a>
             <a class="key" href="mailto:me@pulkit.page">me@pulkit.page</a>
@@ -189,6 +191,7 @@ export function aboutPage(
           </div>
         </div>
       </section>
+      ${pageSteps("/about/")}
     </main>
     ${footer}`,
   });
@@ -202,7 +205,7 @@ export function notFoundPage(): string {
     body: frame({
       title: "This tile is missing",
       intro: "Nothing lives at this address. It may have moved when I redrew the site.",
-      actions: html`<a class="key dark" href="/projects/">See the builds</a>
+      actions: html`<a class="key dark" href="/projects/">See the projects</a>
           <button type="button" class="key" data-find>Search</button>`,
       content: html`<div class="lost" aria-hidden="true">${raw(
         Array.from({ length: 60 }, (_, index) =>

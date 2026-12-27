@@ -18,7 +18,13 @@ export function isQuiet(): boolean {
 }
 
 export function say(title: string, note = "", color = ""): void {
-  if (!(live && parts) || quiet) {
+  if (!quiet) {
+    announce(title, note, color);
+  }
+}
+
+export function announce(title: string, note = "", color = ""): void {
+  if (!(live && parts)) {
     return;
   }
   clearTimeout(closing);

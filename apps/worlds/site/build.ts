@@ -55,7 +55,7 @@ async function libraries(): Promise<void> {
 }
 
 async function scripts(): Promise<void> {
-  const names = ["site", "home", "builds", "build", "writing", "letters"];
+  const names = ["site", "home", "builds", "build", "job", "writing", "letters"];
   await bundleBrowserScripts({
     entrypoints: names.map((name) => join(root, `scripts/${name}.ts`)),
     outdir: join(dist, "scripts"),
@@ -82,6 +82,21 @@ async function pictures(): Promise<void> {
     dist,
   );
   await drawResume(dist);
+}
+
+const versions = new Map<string, string>();
+
+function versionOf(path: string): string {
+  const known = versions.get(path) ?? Bun.hash(readFileSync(join(dist, path))).toString(36);
+  versions.set(path, known);
+  return known;
+}
+
+function withVersions(page: string): string {
+  return page.replace(
+    /[=]"(\/(?:styles|writing)\.css|\/scripts\/[a-z]+\.js)"/g,
+    (_, path: string) => `="${path}?v=${versionOf(path)}"`,
+  );
 }
 
 function fileOf(path: string): string {
@@ -121,8 +136,11 @@ async function pages(): Promise<void> {
     ...documents.map((entry): [string, string] => [fileOf(entry.path), documentPage(entry)]),
     ["tiles.json", JSON.stringify(tiles)],
     ["activity.json", JSON.stringify({ from: activity.from, days: activity.days })],
-    ["search.json", JSON.stringify(readSearch({ builds, posts, experience, events }))],
   ]);
+  outputs.set(
+    "search.json",
+    JSON.stringify(readSearch({ builds, posts, series, experience, events }, outputs)),
+  );
   const paths = [...outputs.keys()]
     .filter((path) => path.endsWith("index.html"))
     .map((path) => `/${path.slice(0, -"index.html".length)}`);
@@ -135,7 +153,7 @@ async function pages(): Promise<void> {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(
       file,
-      path.endsWith(".html") ? await colourCode(text.replace(/[ \t]+$/gm, "")) : text,
+      path.endsWith(".html") ? withVersions(await colourCode(text.replace(/[ \t]+$/gm, ""))) : text,
     );
   }
   process.stdout.write(

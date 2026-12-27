@@ -7,6 +7,7 @@ import { parse } from "yaml";
 import { z } from "zod";
 import { slugOf } from "./builds.ts";
 import { githubPath, githubSchema } from "./lib/github-schema.ts";
+import { rounded } from "./lib/round.ts";
 
 const root = join(import.meta.dir, "..");
 const repositorySchema = z.object({
@@ -76,7 +77,7 @@ const github = githubSchema.parse({
 });
 await Promise.all(github.listed.map(({ repo }) => drawCover(repo)));
 writeFileSync(join(root, githubPath), `${JSON.stringify(github, null, 2)}\n`);
-const counted = /\[[\d,]+ stars on GitHub\]\(https:\/\/github\.com\/([^)]+)\/stargazers\)/g;
+const counted = /\[[\d,]+\+? stars on GitHub\]\(https:\/\/github\.com\/([^)]+)\/stargazers\)/g;
 for (const site of ["page", "blog"]) {
   const folder = join(root, "..", site, "content");
   for (const name of new Bun.Glob("**/*.md").scanSync(folder)) {
@@ -85,7 +86,7 @@ for (const site of ["page", "blog"]) {
       const stars = github.stars[repo];
       return stars === undefined
         ? link
-        : `[${stars.toLocaleString("en-US")} stars on GitHub](https://github.com/${repo}/stargazers)`;
+        : `[${rounded(stars)} stars on GitHub](https://github.com/${repo}/stargazers)`;
     });
     if (renewed !== text) {
       writeFileSync(join(folder, name), renewed);

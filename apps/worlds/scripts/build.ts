@@ -60,9 +60,11 @@ function startBanner(stage: HTMLElement): void {
     button.textContent = wanted ? "Pause recording" : "Play recording";
     if (wanted && seen) {
       pictures.film(source, video);
-      video.play().catch(() => {
-        wanted = false;
-        button.textContent = "Play recording";
+      video.play().catch((error: DOMException) => {
+        if (error.name !== "AbortError") {
+          wanted = false;
+          button.textContent = "Play recording";
+        }
       });
     } else {
       video.pause();
@@ -120,7 +122,15 @@ if (strip) {
   startStrip(strip);
 }
 document.addEventListener("keydown", (event) => {
-  if (event.metaKey || event.ctrlKey || event.altKey || document.querySelector("dialog[open]")) {
+  const busy = (event.target as Element).closest("video, audio, input, textarea, pre");
+  if (
+    busy ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.shiftKey ||
+    document.querySelector("dialog[open]")
+  ) {
     return;
   }
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {

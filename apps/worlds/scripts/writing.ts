@@ -2,7 +2,7 @@ import { hush, say } from "./lib/notch.ts";
 
 function followReading(article: HTMLElement): void {
   const rail = document.querySelector<HTMLElement>(".rail");
-  const top = document.querySelector<HTMLElement>(".page-top");
+  const top = document.querySelector<HTMLElement>(".page-top, .banner");
   const links = [...document.querySelectorAll<HTMLAnchorElement>(".contents a")];
   const headings = links.map((link) => document.getElementById(link.hash.slice(1)));
   const tiles = [...document.querySelectorAll<HTMLElement>(".rail [data-minutes] i")];
@@ -20,7 +20,7 @@ function followReading(article: HTMLElement): void {
     );
     const group = links[passed]?.dataset.group;
     for (const [index, link] of links.entries()) {
-      link.toggleAttribute("aria-current", index === passed);
+      link.ariaCurrent = index === passed ? "true" : null;
       link.parentElement?.classList.toggle("open", link.dataset.group === group);
     }
     rail?.classList.toggle("titled", (top?.getBoundingClientRect().bottom ?? 1) < 60);

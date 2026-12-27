@@ -2,6 +2,7 @@ import type { z } from "zod";
 import { directoryPath, isExperiment, shelves } from "../builds.ts";
 import { html, type Markup, raw } from "../html.ts";
 import type { activitySchema } from "../lib/activity-schema.ts";
+import { rounded } from "../lib/round.ts";
 import { buildCard, type Shown, starred } from "./card.ts";
 import { frame, shell } from "./shell.ts";
 
@@ -22,15 +23,15 @@ const views = [
 
 function toolbar(kinds: readonly Kind[], total: number): Markup {
   const choices = [{ id: "all", label: "All", count: total }, ...kinds];
-  return html`<form class="toolbar" role="search" aria-label="Builds" data-shelf>
+  return html`<form class="toolbar" role="search" aria-label="Projects" data-shelf>
           <label class="seek">
-            <span class="sr-only">Search builds</span>
-            <input type="search" name="q" placeholder="Search ${total} builds" autocomplete="off" data-seek />
+            <span class="sr-only">Search projects</span>
+            <input type="search" name="q" placeholder="Search ${rounded(total)} projects" autocomplete="off" data-seek />
           </label>
           <button type="submit" class="sr-only" tabindex="-1">Search</button>
           <fieldset class="chips">
             <legend class="sr-only">Kind</legend>
-            ${choices.map(({ id, label, count }) => html`<label><input type="radio" name="kind" value="${id}"${id === "all" && raw(" checked")} /><span>${label}</span><small>${count}</small></label>`)}
+            ${choices.map(({ id, label, count }) => html`<label><input type="radio" name="kind" value="${id}"${id === "all" && raw(" checked")} /><span>${label}</span><small>${rounded(count)}</small></label>`)}
           </fieldset>
           <fieldset class="switch">
             <legend class="sr-only">View</legend>
@@ -41,7 +42,7 @@ function toolbar(kinds: readonly Kind[], total: number): Markup {
 
 function shelfOf(kinds: readonly Kind[], builds: readonly Shown[], links: boolean): Markup {
   return html`${toolbar(kinds, builds.length)}
-        <output class="sr-only" data-status>${builds.length} builds</output>
+        <output class="sr-only" data-status>${rounded(builds.length)} projects</output>
         <div class="shelf">
           <div class="grid">
             ${builds.map((build, index) => buildCard(build, index === 0, links))}
@@ -58,7 +59,7 @@ export function directoryBand(builds: readonly Shown[]): Markup {
   return html`<section class="band">
           <div>
             <h2>Claude directory</h2>
-            <p>${experiments.length} interface experiments, all open source.${stars && html` <strong>${starred(stars)} on GitHub.</strong>`}</p>
+            <p>${rounded(experiments.length)} interface experiments, all open source.${stars && html` <strong>${starred(stars)} on GitHub.</strong>`}</p>
             <div class="keys">
               <a class="key dark" href="${directoryPath}">Open the directory</a>
               <a class="key" href="https://github.com/pulkitxm/claude-directory" target="_blank" rel="noopener">Star it on GitHub</a>
@@ -77,12 +78,12 @@ export function buildsPage(builds: readonly Shown[]): string {
   return shell({
     path: "/projects/",
     title: "Projects by Pulkit",
-    description: `All ${builds.length} of Pulkit's public builds: developer tools, Mac apps, browser games and interface experiments.`,
+    description: `${rounded(builds.length)} public projects by Pulkit: developer tools, Mac apps, browser games and interface experiments.`,
     script: "builds",
     markdown: true,
     current: "builds",
     body: frame({
-      title: "Builds",
+      title: "Projects",
       intro: "Mac apps, terminal tools, browsers, games and a lot of interface experiments.",
       content: html`${directoryBand(builds)}
         ${shelfOf(kinds, builds, false)}`,

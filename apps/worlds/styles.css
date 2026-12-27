@@ -134,6 +134,13 @@
   }
 }
 
+@keyframes strike {
+  from {
+    background-size: 0 1.5px;
+    color: var(--ink);
+  }
+}
+
 @keyframes vanish {
   to {
     opacity: 0;
@@ -692,6 +699,14 @@ a:has(> img):focus-visible {
   gap: 44px 56px;
 }
 
+.reading {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  gap: 28px 56px;
+  max-width: 1432px;
+  margin: 64px auto 0;
+}
+
 .sheet {
   display: block;
   max-width: 900px;
@@ -994,6 +1009,10 @@ a:has(> img):focus-visible {
   background: var(--raised);
 }
 
+.shelf-part + .band {
+  margin-top: 72px;
+}
+
 .band p {
   margin: 12px 0 22px;
   color: var(--soft);
@@ -1039,7 +1058,7 @@ a:has(> img):focus-visible {
   color: var(--ink);
 }
 
-.wall :is(strong, .tagline, .card-links) {
+.wall :is(strong, .tagline, .stars, .card-links) {
   display: none;
 }
 
@@ -1223,8 +1242,17 @@ a:has(> img):focus-visible {
   margin-inline: 0;
 }
 
+:is(.story, .page:not(.railed) .content) > .steps {
+  max-width: none;
+}
+
+.story > .steps {
+  margin-top: 56px;
+}
+
 .steps a {
   display: grid;
+  align-content: start;
   gap: 2px;
 }
 
@@ -1490,7 +1518,7 @@ a:has(> img):focus-visible {
   position: absolute;
   inset: auto 0 0;
   height: 46%;
-  background: linear-gradient(#0000, rgb(9 12 18 / 88%) 58%, #0c0c0c 86%);
+  background: linear-gradient(#0000, rgb(12 12 12 / 88%) 58%, #0c0c0c 86%);
   content: "";
   pointer-events: none;
 }
@@ -1503,6 +1531,11 @@ a:has(> img):focus-visible {
   font-size: clamp(44px, 7vw, 104px);
 }
 
+.banner h1.long {
+  max-width: 18em;
+  font-size: clamp(34px, 4.6vw, 68px);
+}
+
 .banner p {
   max-width: 44em;
   margin-top: 8px;
@@ -1510,12 +1543,12 @@ a:has(> img):focus-visible {
   font-size: 20px;
 }
 
-.banner .key {
+.banner:not(.plain) .key {
   background: #262626;
   box-shadow: 0 4px 0 #121212;
 }
 
-.banner .key.dark {
+.banner:not(.plain) .key.dark {
   background: #f4f4f2;
   box-shadow: 0 4px 0 #9a9a96;
   color: #0f0f0f;
@@ -1941,6 +1974,10 @@ a:has(> img):focus-visible {
   margin-bottom: 10px;
 }
 
+.wall-photo img {
+  object-position: 50% 28%;
+}
+
 .photo-wall li:nth-child(3n + 1) .wall-photo {
   aspect-ratio: 1;
 }
@@ -2021,12 +2058,6 @@ a:has(> img):focus-visible {
 
 .shelf-part + .shelf-part {
   padding-top: clamp(70px, 9vw, 120px);
-}
-
-.shelf-words p {
-  margin-top: 6px;
-  color: var(--soft);
-  font-size: 18px;
 }
 
 :is(.installs a, .photo-wall a, .jobs a, .making a):focus-visible {
@@ -2192,6 +2223,26 @@ a:has(> img):focus-visible {
   gap: 24px 60px;
   align-items: end;
   justify-content: space-between;
+}
+
+.makes {
+  max-width: 43em;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.makes s {
+  background: linear-gradient(currentcolor, currentcolor) 0 58% / 100% 1.5px no-repeat;
+  color: var(--soft);
+  text-decoration: none;
+  animation: strike 0.35s calc(0.7s + var(--at) * 0.11s) var(--ease) backwards;
+}
+
+.makes strong {
+  color: var(--ink);
+  font-weight: 550;
+  white-space: nowrap;
+  animation: enter-still 0.5s 2.5s backwards;
 }
 
 .opening .pin {
@@ -2501,7 +2552,7 @@ a:has(> img):focus-visible {
     padding-top: 92px;
   }
 
-  .page.railed {
+  :is(.page.railed, .reading) {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
@@ -2705,10 +2756,30 @@ a:has(> img):focus-visible {
 
   .notes .rows .length {
     grid-row: 2;
+    grid-column: 2;
+  }
+
+  .notes .rows [data-tile] {
+    grid-row: 1 / span 2;
+    grid-column: 1;
   }
 
   .notes .length small {
     text-align: left;
+  }
+}
+
+@media (width <= 375px) {
+  .notch {
+    font-size: 13px;
+  }
+
+  .notch-bar {
+    padding-inline: 3px;
+  }
+
+  .notch-bar :is(a, button) {
+    padding-inline: clamp(3px, 1.45vw, 7px);
   }
 }
 

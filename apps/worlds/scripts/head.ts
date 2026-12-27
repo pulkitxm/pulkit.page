@@ -60,7 +60,7 @@ function shapeOf(picture: HTMLElement): string {
   if (picture.matches(".stage, .slot")) {
     return picture.matches(".stage") ? "banner" : "dots";
   }
-  return picture.matches(".ghost, .wall *") ? "crop" : "";
+  return picture.matches(".ghost, .wall *, .wall-photo") ? "crop" : "";
 }
 
 function findTitle(address: string | null | undefined): HTMLElement | undefined {
@@ -106,7 +106,7 @@ if (document.referrer.startsWith(`${location.origin}/`)) {
   if (root.dataset.script) {
     const script = document.createElement("script");
     script.type = "module";
-    script.src = `/scripts/${root.dataset.script}.js`;
+    script.src = root.dataset.script;
     script.setAttribute("blocking", "render");
     document.head.append(script);
   }

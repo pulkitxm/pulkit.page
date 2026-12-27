@@ -107,7 +107,7 @@ export function aiPage(usage: Usage, builds: readonly Build[]): string {
       </section>
       <section class="wide-part">
         <div class="telling">
-          <h2>Where ${goal.billions} billion tokens went</h2>
+          <h2 id="where-they-went">Where ${goal.billions} billion tokens went</h2>
         </div>
         ${pie(usage)}
         <div class="telling">
@@ -117,7 +117,7 @@ export function aiPage(usage: Usage, builds: readonly Build[]): string {
       </section>
       <section class="wide-part">
         <div class="telling">
-          <h2>What came out of it</h2>
+          <h2 id="what-came-out-of-it">What came out of it</h2>
           <p>Games, browsers, Mac apps, command line tools and MCP servers. Many of them are things that I used to put off, because each was a month of evenings. I build far more now than I did a year ago, and this is only the start of it.</p>
         </div>
         <ul class="making">

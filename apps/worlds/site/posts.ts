@@ -30,7 +30,7 @@ export interface Series {
   description: string;
 }
 
-function minutes(body: string): number {
+export function minutes(body: string): number {
   const words = body
     .replace(/```[\s\S]*?```/g, "")
     .split(/\s+/)

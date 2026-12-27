@@ -18,6 +18,7 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
     canvas,
     tiles,
     falls: true,
+    flat: true,
     arrange({ width, height }) {
       const text = letters === "clock" ? clock.format(new Date()) : letters;
       const { cells, columns, rows } = setLetters([text], Number(detail));

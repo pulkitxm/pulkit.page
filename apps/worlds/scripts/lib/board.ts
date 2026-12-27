@@ -15,6 +15,7 @@ interface Board {
   tiles: readonly Tile[];
   arrange: (frame: Frame) => readonly (Spot | undefined)[];
   falls?: boolean;
+  flat?: boolean;
   raised?: () => number;
   before?: (frame: Frame) => boolean;
   after?: (frame: Frame, color: string) => boolean;
@@ -176,7 +177,7 @@ export function startBoard(board: Board): () => void {
     }
     paint(raised);
     paint(hovered);
-    if (dark) {
+    if (dark && !board.flat) {
       glow(frame);
     }
     return (board.after?.(frame, colors[hovered] ?? "") ?? false) || moving;

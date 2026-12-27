@@ -86,7 +86,7 @@ export function sweep(button: Element, change: () => void): void {
   };
   finish = end;
   addEventListener("pointerdown", handOver, { capture: true, signal: listening.signal });
-  for (const kind of ["wheel", "keydown", "pointerdown"]) {
+  for (const kind of ["wheel", "scroll", "keydown", "pointerdown"]) {
     addEventListener(kind, end, { capture: true, passive: true, signal: listening.signal });
   }
   const play = async () => {
@@ -96,6 +96,7 @@ export function sweep(button: Element, change: () => void): void {
       { duration: 1000, fill: "both", pseudoElement: "::view-transition-old(root)" },
     );
     reveal.pause();
+    let shown = 0;
     const played = playSweep(
       {
         ...shader,
@@ -103,7 +104,8 @@ export function sweep(button: Element, change: () => void): void {
         setProgress(progress) {
           shader.setAlpha(1.1 / (0.2 + 3.2 * progress * (1 - progress)));
           shader.setProgress(progress);
-          reveal.currentTime = progress * 1000;
+          reveal.currentTime = shown * 1000;
+          shown = progress;
         },
       },
       {

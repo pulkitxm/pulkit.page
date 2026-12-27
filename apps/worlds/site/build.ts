@@ -169,7 +169,7 @@ async function pages(): Promise<void> {
 
 async function cards(): Promise<void> {
   const { experience, events } = await readLibrary();
-  const { posts } = await readPosts();
+  const { posts, series } = await readPosts();
   const times = new Map([
     ...[...posts, ...events].map(({ path, date }): [string, string] => [path, longDate(date)]),
     ...experience.map(({ path, period }): [string, string] => [path, period ?? ""]),
@@ -177,7 +177,8 @@ async function cards(): Promise<void> {
   const listed = readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g);
   const paths = [
     ...[...listed].map(([, address]) => new URL(address ?? "").pathname),
-    ...posts.map(({ path }) => path),
+    "/writing",
+    ...[...series, ...posts].map(({ path }) => path),
   ];
   const found = [...paths, "/404.html"].map((path): Card => {
     const text = readFileSync(join(dist, fileOf(path)), "utf8");

@@ -1,7 +1,7 @@
 import { escapeXml } from "@pulkit/shared/html";
 import { forwardingFile, forwardingPage } from "@pulkit/shared/page-routes";
 import { type Build, directoryPath, isExperiment } from "./builds.ts";
-import { origin } from "./lib/origin.ts";
+import { blogOrigin, origin } from "./lib/origin.ts";
 import type { Entry } from "./library.ts";
 import type { Post } from "./posts.ts";
 
@@ -22,12 +22,20 @@ interface Listed {
 
 const retiredPages = [2, 3, 4, 5, 6, 7].map((page) => `${directoryPath}/pages/${page}`);
 
-function sitemap(paths: readonly string[], dates: ReadonlyMap<string, string>): string {
+function sitemap(
+  paths: readonly string[],
+  dates: ReadonlyMap<string, string>,
+  site = origin,
+): string {
   const rows = paths.map((path) => {
     const date = dates.get(path);
-    return `  <url><loc>${escapeXml(origin + path)}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
+    return `  <url><loc>${escapeXml(site + path)}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
   });
   return `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join("\n")}\n</urlset>\n`;
+}
+
+function robots(site: string): string {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`;
 }
 
 function feed(posts: readonly Post[]): string {
@@ -45,9 +53,9 @@ function feed(posts: readonly Post[]): string {
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Pulkit</title>
   <subtitle>What I learned while building things</subtitle>
-  <id>${origin}/</id>
-  <link href="${origin}/" />
-  <link rel="self" href="${origin}/feed.xml" />
+  <id>${blogOrigin}/</id>
+  <link href="${blogOrigin}/" />
+  <link rel="self" href="${blogOrigin}/feed.xml" />
   <updated>${posts[0]?.date}T00:00:00Z</updated>
   <author><name>Pulkit</name><uri>${origin}/</uri></author>
 ${entries.join("\n")}
@@ -83,23 +91,31 @@ function experimentText({ title, description, source, live }: Build): string {
   return `# ${title}\n\n${description}\n\n${links.join("\n")}\n`;
 }
 
+export function blogFiles(paths: readonly string[], posts: readonly Post[]): [string, string][] {
+  const dates = new Map(posts.map(({ original, date }) => [new URL(original).pathname, date]));
+  return [
+    ["sitemap.xml", sitemap(paths, dates, blogOrigin)],
+    ["robots.txt", robots(blogOrigin)],
+    ["llms.txt", list("# Pulkit's blog", posts)],
+  ];
+}
+
 export function crawlerFiles(paths: readonly string[], library: Library): [string, string][] {
   const { posts, experience, events, documents } = library;
   const { builds } = library;
   const experiments = builds.filter(isExperiment);
   const directory = list("# Claude directory", experiments);
   const samePath = (path: string) => path;
-  const mirrored = new Set(posts.map(({ path }) => path));
   const dates = new Map(events.map(({ path, date }) => [path, date]));
   return [
     [
       "sitemap.xml",
       sitemap(
-        paths.filter((path) => !mirrored.has(path)),
+        paths.filter((path) => !/^\/writing(?:\/|$)/.test(path)),
         dates,
       ),
     ],
-    ["robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`],
+    ["robots.txt", robots(origin)],
     ["feed.xml", feed(posts)],
     ["llms.txt", guide(library)],
     ["index.md", guide(library)],

@@ -228,6 +228,14 @@ jobs:
           include-hidden-files: true
           compression-level: 0
           retention-days: 1
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: built-portfolio-blog
+          path: apps/worlds/blog/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 1
     needs: media
   versions:
     name: Version (${{ matrix.version }})
@@ -475,7 +483,7 @@ jobs:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         if: steps.revision.outputs.current == 'true'
         with:
-          name: built-blog
+          name: built-portfolio-blog
           path: apps/blog/dist
       - name: Verify the publishing artifact
         if: steps.revision.outputs.current == 'true'

@@ -338,7 +338,10 @@ test("blog publishing downloads the verified artifact after checkout and depende
   expect(install).toBeGreaterThan(checkout);
   expect(download).toBeGreaterThan(install);
   expect(verify).toBeGreaterThan(download);
-  expect(steps[download]?.with).toEqual({ name: "built-blog", path: "apps/blog/dist" });
+  expect(steps[download]?.with).toEqual({
+    name: "built-portfolio-blog",
+    path: "apps/blog/dist",
+  });
 });
 
 test("called CI verifies the requested revision in every job", () => {

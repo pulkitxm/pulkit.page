@@ -141,11 +141,11 @@ const actions: Readonly<Record<string, Markup>> = {
 };
 
 const pictures: Readonly<Record<string, { image: string; small: string }>> = {
-  "/work-with-me/": {
+  "/work-with-me": {
     image: "/assets/builds/claude-directory.webp",
     small: "/assets/covers/claude-directory.webp",
   },
-  "/designs/": {
+  "/designs": {
     image: "/assets/content/designs/v4.webp",
     small: smallPhoto("/assets/content/designs/v4.webp"),
   },
@@ -163,7 +163,7 @@ function withSmallPictures(body: string): string {
 
 export function documentPage(entry: Entry): string {
   const first = firstParagraph.exec(entry.body)?.[1];
-  const sheet = entry.path === "/resume/";
+  const sheet = entry.path === "/resume";
   const cover = pictures[entry.path];
   return shell({
     path: entry.path,
@@ -189,7 +189,7 @@ export function documentPage(entry: Entry): string {
                 ...entry,
                 body: withSmallPictures(entry.body.replace(firstParagraph, "")),
               },
-              `enter ${entry.path.slice(1, -1)}`,
+              `enter ${entry.path.slice(1)}`,
             )
       }
       ${pageSteps(entry.path)}

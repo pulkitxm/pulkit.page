@@ -63,8 +63,8 @@ export function homePage(
           <div class="intro">
             <p class="makes">I build ${makes.map((name, index) => html`<s${raw(` style="--at: ${index}"`)}>${name}</s>${index < makes.length - 1 && ", "}`)} <strong>(anything that excites me)</strong></p>
             <div class="keys enter">
-              <a class="key dark" href="/projects/">See ${rounded(builds.length)} projects</a>
-              <a class="key" href="/writing/">Read the posts</a>
+              <a class="key dark" href="/projects">See ${rounded(builds.length)} projects</a>
+              <a class="key" href="/writing">Read the posts</a>
             </div>
           </div>
         </div>

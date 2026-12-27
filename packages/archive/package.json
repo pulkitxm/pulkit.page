@@ -6,6 +6,7 @@
     "archive": "./src/cli.ts"
   },
   "exports": {
+    "./browser": "./src/lib/browser.ts",
     "./build": "./src/lib/build.ts",
     "./serve": "./src/lib/serve.ts"
   },

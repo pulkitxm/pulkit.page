@@ -22,6 +22,6 @@
     "noUnusedParameters": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["packages/**/*", "tooling/**/*", "versions/*/scripts/**/*"],
+  "include": ["packages/**/*", "tooling/**/*", "versions/*/scripts/**/*", "apps/worlds/**/*.ts"],
   "exclude": ["**/node_modules", "**/dist", "**/.cache", "packages/engine/test/fixture/**/dist"]
 }

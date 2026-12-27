@@ -31,7 +31,7 @@ Circuit breakers exist to stop this cascade.
 
 ## The Problem: Cascading Failures
 
-![A ride-sharing system architecture showing multiple interconnected services](/assets/content/blogs/circuit-breakers/service-architecture.webp)
+![The gateway calls the ride service, which calls driver, maps, surge, and wallet; surge calls the analytics database](/assets/content/blogs/circuit-breakers/service-architecture.webp)
 
 Imagine you're building a ride-sharing app like Uber or Ola. When a user opens the app to book a ride, several things happen:
 
@@ -41,14 +41,6 @@ Imagine you're building a ride-sharing app like Uber or Ola. When a user opens t
 4. **Maps Service** calculates ETAs and routes
 5. **Surge Pricing Service** determines the fare multiplier
 6. **Wallet Service** checks user's payment balance
-
-```text
-User → API Gateway → Ride Service → Driver Service
-                          ↓
-                    Maps Service
-                          ↓
-                  Surge Pricing → Analytics DB
-```
 
 Everything talks to everything. This is normal in microservices. But it's also where the danger lies.
 
@@ -76,7 +68,7 @@ Ride Service connections are stuck waiting for Surge Pricing. API Gateway connec
 
 Your perfectly healthy Driver Service and Maps Service can't get connections. Everything fails. Users see "Something went wrong" screens. Nobody can book a ride.
 
-![Cascading failure spreading from a slow database through multiple services](/assets/content/blogs/circuit-breakers/cascading-failure.webp)
+![The analytics database slows to 800 ms and the failure climbs through surge and ride to the gateway](/assets/content/blogs/circuit-breakers/cascading-failure.webp)
 
 All because one analytics database got slow.
 
@@ -103,7 +95,7 @@ The name comes from electrical circuit breakers. When there's a fault, the circu
 
 ### The Three States
 
-![Circuit breaker state machine showing Closed, Open, and Half-Open states with transitions](/assets/content/blogs/circuit-breakers/three-states.webp)
+![Circuit breaker states: closed opens after too many failures, open becomes half-open after a timeout, and test calls close or reopen it](/assets/content/blogs/circuit-breakers/three-states.webp)
 
 Circuit breakers operate in three states:
 
@@ -111,57 +103,37 @@ Circuit breakers operate in three states:
 
 Everything is fine. Requests flow through normally. The circuit breaker monitors for failures.
 
-```text
-Service A ──[closed]──→ Service B
-           (calls pass)
-```
+![Closed: every call from service A reaches service B](/assets/content/blogs/circuit-breakers/closed.webp)
 
 **2. Open (Blocking Calls)**
 
 Too many failures detected. The circuit "opens" and blocks all calls to the failing service. Instead of waiting for timeouts, calls fail immediately.
 
-```text
-Service A ──[open]──✗ Service B
-         (instant failure)
-```
+![Open: calls fail at once and never reach service B](/assets/content/blogs/circuit-breakers/open.webp)
 
 **3. Half-Open (Testing Recovery)**
 
 After some time, the circuit breaker allows a few test requests through to see if the service has recovered. If they succeed, the circuit closes. If they fail, it stays open.
 
-```text
-Service A ──[half-open]──→ Service B
-              (limited test calls)
-```
+![Half-open: a few test calls reach service B](/assets/content/blogs/circuit-breakers/half-open.webp)
 
 ### How It Prevents Cascading Failures
 
-![Comparison showing system behavior with and without circuit breaker](/assets/content/blogs/circuit-breakers/with-without-comparison.webp)
+![Without a circuit breaker the ride waits 30 seconds and fails; with one it uses a fallback price in 200 ms](/assets/content/blogs/circuit-breakers/with-without-comparison.webp)
 
 Without circuit breaker:
 
-```text
-Surge Pricing is slow
-→ Ride Service waits and times out
-→ API Gateway waits and times out
-→ User waits 30 seconds, sees error
-```
+![Slow surge pricing makes the ride service and then the gateway time out, and after 30 seconds the user sees an error](/assets/content/blogs/circuit-breakers/slow-without.webp)
 
 With circuit breaker:
 
-```text
-Surge Pricing is slow
-→ Circuit breaker opens after detecting failures
-→ Ride Service gets instant "service unavailable"
-→ Ride Service uses base fare without surge
-→ User books ride in 200ms, pays normal price
-```
+![The circuit opens, the ride service gets an instant no, uses the base fare, and books the ride in 200 ms](/assets/content/blogs/circuit-breakers/slow-with.webp)
 
 The cascade is broken. The slow service is isolated. The rest of the system continues functioning.
 
 ## Implementing a Circuit Breaker
 
-![Services checking a central circuit breaker database before making calls](/assets/content/blogs/circuit-breakers/implementation.webp)
+![The ride service checks the circuit state, then calls surge if it is closed or uses the fallback if it is open](/assets/content/blogs/circuit-breakers/implementation.webp)
 
 There are sophisticated circuit breaker libraries (Hystrix, resilience4j, Polly), but understanding the core concept is more important than any specific implementation.
 
@@ -492,16 +464,11 @@ This is often the most practical approach when starting out. Fully automated cir
 
 ## The Config Query Problem
 
-![Multiple API servers querying circuit breaker database creating a bottleneck](/assets/content/blogs/circuit-breakers/config-bottleneck.webp)
+![Five services send 50,000 checks per second to one circuit database](/assets/content/blogs/circuit-breakers/config-bottleneck.webp)
 
 There's an obvious issue with the implementation so far. Every request to every service queries the circuit breaker database:
 
-```text
-Request 1 → Check circuit → Query DB → Make call
-Request 2 → Check circuit → Query DB → Make call
-Request 3 → Check circuit → Query DB → Make call
-...
-```
+![Every request queries the circuit database before it calls the service](/assets/content/blogs/circuit-breakers/query-per-call.webp)
 
 At 10,000 requests per second across 5 services, that's 50,000 circuit breaker queries per second. You've created a new bottleneck.
 
@@ -548,7 +515,7 @@ For many systems, 5 seconds of delay is acceptable. For critical systems, you ne
 
 ### Solution: Push Updates with Pub/Sub
 
-![Redis Pub/Sub pushing circuit breaker updates to all API servers instantly](/assets/content/blogs/circuit-breakers/pubsub-updates.webp)
+![One trip message goes to Redis Pub/Sub, which updates the local copy on every API server at once](/assets/content/blogs/circuit-breakers/pubsub-updates.webp)
 
 Use Redis Pub/Sub to push circuit state changes to all servers immediately:
 

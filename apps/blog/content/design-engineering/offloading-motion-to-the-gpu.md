@@ -105,7 +105,7 @@ The difference? The first version changes `width` and `height`, which trigger la
 
 Understanding why some animations are smooth and others aren't requires understanding how browsers render pages. Every frame goes through up to four steps.
 
-![Diagram showing the browser rendering pipeline with four stages: Style, Layout, Paint, and Composite](/assets/content/blogs/offloading-motion-to-the-gpu/rendering-pipeline.webp)
+![Changing width runs style, layout, paint, and composite; background skips layout; transform skips layout and paint](/assets/content/blogs/offloading-motion-to-the-gpu/rendering-pipeline.webp)
 
 - **Style** calculates which CSS rules apply to which elements. This happens on every frame where styles might change.
 
@@ -116,12 +116,6 @@ Understanding why some animations are smooth and others aren't requires understa
 - **Composite** takes all the painted layers and combines them into the final image. This is where the GPU shines.
 
 The key insight is that these steps cascade. If you trigger Layout, you also trigger Paint and Composite. If you trigger Paint, you also trigger Composite. But if you only trigger Composite, you skip Layout and Paint entirely.
-
-```text
-width change:      Style → Layout → Paint → Composite  (slowest)
-background change: Style → Paint → Composite           (slow)
-transform change:  Style → Composite                   (fastest)
-```
 
 ## GPU Acceleration
 
@@ -177,7 +171,7 @@ Your monitor refreshes 60 times per second (or more, but let's use 60 as the bas
 
 Miss that budget and you drop a frame. Drop enough frames and users notice. Drop a lot and they feel it as jank.
 
-![Diagram showing frame timing with 16.67ms budgets and dropped frames](/assets/content/blogs/offloading-motion-to-the-gpu/frame-budget.webp)
+![Five frames of 16.67 ms each: the third takes too long, so the fourth is dropped](/assets/content/blogs/offloading-motion-to-the-gpu/frame-budget.webp)
 
 What eats into your frame budget?
 

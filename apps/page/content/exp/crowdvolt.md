@@ -1,5 +1,6 @@
 ---
 title: CrowdVolt (YC W24)
+priorityImage: /assets/content/exp/crowdvolt/website.webp
 description: Worked at CrowdVolt, a YC-backed startup, as a Software Engineer focusing on web
   platform maintenance, bug resolution, new feature implementation, and code quality improvements
   with ESLint and Prettier.
@@ -19,14 +20,6 @@ At CrowdVolt, I focused on maintaining and enhancing their web platform, resolvi
 
 ![CrowdVolt Website](/assets/content/exp/crowdvolt/website.webp)
 
-## Technologies and Tools
-
-My work involved a diverse set of technologies and tools essential for modern web development:
-
-:::embed tech-badges
-{"technologies":["NextJs","TypeScript","React","TailwindCSS","ESLint","Prettier","Git"]}
-:::
-
 ## Key Contributions
 
 - Implemented code quality tools (ESLint, Prettier) to enforce consistent coding standards
@@ -34,8 +27,6 @@ My work involved a diverse set of technologies and tools essential for modern we
 - Enhanced website performance through code optimization and lazy loading techniques
 - Collaborated with design team to improve UX across the platform
 - Developed new features based on user feedback and business requirements
-
-## Conclusion
 
 My experience at CrowdVolt equipped me with valuable insights into maintaining and improving production-level web applications. Working with a YC-backed startup provided exposure to fast-paced development cycles and the importance of balancing technical excellence with business objectives.
 

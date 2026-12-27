@@ -101,6 +101,10 @@ flowchart LR
 | Deploy pulkit.page        | Publishes the checked page artifact through GitHub Pages                            |
 | Deploy pulkit.blog        | Publishes the checked blog artifact to its own repository                           |
 
+The `portfolio` job builds `apps/worlds`, checks its links and HTML, opens every page
+at two sizes in a browser and uploads `built-portfolio`, which `deploy-page`
+publishes as pulkit.page.
+
 Each portfolio version under `versions/` runs as one job of the `versions` matrix:
 it builds the version, runs its local reference, HTML and browser checks, and
 uploads `built-vN` for the `deploy-versions` job. The separate

@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import process from "node:process";
+import { builtRoutes } from "@pulkit/shared/built-site";
 import { reportFailures } from "@pulkit/shared/failures";
 import { launchBrowser } from "../lib/browser.ts";
-import { discoverPages } from "../lib/pages.ts";
 import { serveDirectory } from "../lib/serve.ts";
 
 const viewports = [
@@ -10,16 +10,18 @@ const viewports = [
   { name: "mobile", width: 390, height: 844 },
 ];
 const root = process.cwd();
-const routes = discoverPages(root)
-  .map((page) => page.route)
-  .filter((route) => route !== "/404.html");
-const server = serveDirectory(join(root, "dist"), 0, false);
+const dist = join(root, "dist");
+const routes = builtRoutes(dist);
+const server = serveDirectory(dist, 0, false);
 const browser = await launchBrowser();
 const failures: string[] = [];
 try {
   for (const viewport of viewports) {
     const context = await browser.newContext({ viewport, reducedMotion: "no-preference" });
     await context.route(/^(?:https?|wss?):\/\/(?!127\.0\.0\.1:)/, (route) => {
+      if (new URL(route.request().url()).hostname.endsWith(".posthog.com")) {
+        return route.fulfill({ status: 204 });
+      }
       failures.push(`${viewport.name}: external request ${route.request().url()}`);
       return route.abort();
     });

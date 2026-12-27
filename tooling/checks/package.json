@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     "./content": "./src/lib/content/check-content.ts",
-    "./comments": "./src/lib/comments/comment-ranges.ts"
+    "./comments": "./src/lib/comments/comment-ranges.ts",
+    "./media": "./src/lib/media/optimize.ts"
   },
   "scripts": {
     "test": "bun test ./src"

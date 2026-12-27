@@ -141,7 +141,12 @@
       }
     },
     {
-      "includes": ["packages/*/src/**", "packages/*/test/**", "tooling/*/src/**"],
+      "includes": [
+        "packages/*/src/**",
+        "packages/*/test/**",
+        "tooling/*/src/**",
+        "apps/worlds/site/**"
+      ],
       "linter": {
         "rules": {
           "suspicious": {
@@ -157,11 +162,26 @@
       }
     },
     {
-      "includes": ["packages/demos/**/*.ts", "packages/embeds/src/**"],
+      "includes": [
+        "packages/demos/**/*.ts",
+        "packages/embeds/src/**",
+        "apps/worlds/site/pages/**",
+        "apps/worlds/scripts/lib/finder.ts"
+      ],
       "linter": {
         "rules": {
           "security": {
             "noSecrets": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/worlds/scripts/lib/dots.ts"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useHookAtTopLevel": "off"
           }
         }
       }
@@ -181,6 +201,19 @@
       "json": {
         "formatter": {
           "expand": "always"
+        }
+      }
+    },
+    {
+      "includes": ["apps/worlds/*.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
         }
       }
     }

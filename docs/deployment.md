@@ -5,10 +5,10 @@
 Both sites are served by GitHub Pages. A repository can publish only one Pages
 site, so each site uses its own repository while all code stays here:
 
-| Site        | Built from                 | Served by                                                       | Pages source          |
-| ----------- | -------------------------- | --------------------------------------------------------------- | --------------------- |
-| pulkit.page | [apps/page](../apps/page/) | this repository                                                 | GitHub Actions        |
-| pulkit.blog | [apps/blog](../apps/blog/) | [pulkitxm/pulkit.blog](https://github.com/pulkitxm/pulkit.blog) | the `gh-pages` branch |
+| Site        | Built from                     | Served by                                                       | Pages source          |
+| ----------- | ------------------------------ | --------------------------------------------------------------- | --------------------- |
+| pulkit.page | [apps/worlds](../apps/worlds/) | this repository                                                 | GitHub Actions        |
+| pulkit.blog | [apps/blog](../apps/blog/)     | [pulkitxm/pulkit.blog](https://github.com/pulkitxm/pulkit.blog) | the `gh-pages` branch |
 
 The earlier portfolio designs under `versions/` publish the same way to their own
 repositories, `pulkitxm/v1.pulkit.page` to `pulkitxm/v5.pulkit.page`; see
@@ -90,6 +90,10 @@ Unattended publishing uses a fine-grained `BLOG_PUBLISH_TOKEN` restricted to
 deployment environment. The old `BLOG_DEPLOY_KEY` is unused. Keep the existing
 target `gh-pages` branch; the publisher never replaces its history or creates a
 new root.
+
+The pulkit.page build keeps every address of the earlier site. Copies of blog posts
+under `/writing/` name the pulkit.blog address as canonical and stay out of the
+sitemap, so the two sites do not compete in search results.
 
 Merging to `main` publishes. Both sites still pass all required checks first. The
 portfolio job publishes its checked Pages artifact; the blog job publishes with

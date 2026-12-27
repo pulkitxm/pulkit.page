@@ -1,0 +1,124 @@
+{
+  "counted": "2026-12-27",
+  "billions": 382.5,
+  "models": [
+    {
+      "name": "Opus 5.5",
+      "share": 51.2
+    },
+    {
+      "name": "GPT-6.1 Sol",
+      "share": 12
+    },
+    {
+      "name": "GPT-5.6 Sol",
+      "share": 7.4
+    },
+    {
+      "name": "Opus 5.6",
+      "share": 6.7
+    },
+    {
+      "name": "Opus 5",
+      "share": 4.4
+    },
+    {
+      "name": "Sonnet 5.5",
+      "share": 3.7
+    },
+    {
+      "name": "Opus 4.8",
+      "share": 3.3
+    },
+    {
+      "name": "GPT-6 Astra",
+      "share": 2
+    },
+    {
+      "name": "Grok 4.7",
+      "share": 1.3
+    },
+    {
+      "name": "Everything else",
+      "share": 7.9
+    }
+  ],
+  "months": [
+    {
+      "month": "2025-06",
+      "billions": 0.02
+    },
+    {
+      "month": "2025-07",
+      "billions": 0.32
+    },
+    {
+      "month": "2025-08",
+      "billions": 1.03
+    },
+    {
+      "month": "2025-09",
+      "billions": 1.12
+    },
+    {
+      "month": "2025-10",
+      "billions": 0.63
+    },
+    {
+      "month": "2025-11",
+      "billions": 0.88
+    },
+    {
+      "month": "2025-12",
+      "billions": 0.47
+    },
+    {
+      "month": "2026-01",
+      "billions": 0.83
+    },
+    {
+      "month": "2026-02",
+      "billions": 0.85
+    },
+    {
+      "month": "2026-03",
+      "billions": 1.44
+    },
+    {
+      "month": "2026-04",
+      "billions": 1.84
+    },
+    {
+      "month": "2026-05",
+      "billions": 1.84
+    },
+    {
+      "month": "2026-06",
+      "billions": 12.21
+    },
+    {
+      "month": "2026-07",
+      "billions": 7.14
+    },
+    {
+      "month": "2026-08",
+      "billions": 36.49
+    },
+    {
+      "month": "2026-09",
+      "billions": 20.66
+    },
+    {
+      "month": "2026-10",
+      "billions": 77.52
+    },
+    {
+      "month": "2026-11",
+      "billions": 95.4
+    },
+    {
+      "month": "2026-12",
+      "billions": 121.73
+    }
+  ]
+}

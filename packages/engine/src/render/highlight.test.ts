@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { scanText } from "@pulkit/checks/comments";
 import { highlightFence } from "@pulkit/code/highlight";
@@ -8,9 +8,11 @@ import { codeInner, visibleText } from "../../test/lib/code-html.ts";
 import { renderPage } from "./render-page.ts";
 
 const theme = readFileSync(join(repository, "packages/theme/styles.css"), "utf8");
-const appStyles = readdirSync(join(repository, "apps")).map((app) =>
+const appStyles = ["page", "blog"].map((app) =>
   readFileSync(join(repository, "apps", app, "styles.css"), "utf8"),
 );
+const worldsStyles = readFileSync(join(repository, "apps/worlds/writing.css"), "utf8");
+const tokens = ["k", "s", "c", "n", "f", "t", "p", "o", "u", "g"];
 
 describe("build-time syntax highlighting", () => {
   test("TypeScript fences become classed spans without inline colors", async () => {
@@ -62,16 +64,22 @@ describe("build-time syntax highlighting", () => {
     expect(html).not.toContain('<span class="text-syn-k">const</span>');
   });
 
-  test("the shared theme defines token colors for light and dark and every app uses it", () => {
+  test("the shared theme defines token colors for light and dark and both content sites use it", () => {
     expect(theme).toContain(':root:not([data-theme="light"])');
     expect(theme).toContain('[data-theme="dark"] *');
     expect(theme).toContain("@media (prefers-color-scheme: dark)");
-    for (const name of ["k", "s", "c", "n", "f", "t", "p", "o", "u", "g"]) {
+    for (const name of tokens) {
       expect(theme).toContain(`--color-syn-${name}:`);
     }
     expect(theme).toMatch(/@variant dark \{[\s\S]*--color-syn-k:/);
     for (const styles of appStyles) {
       expect(styles).toBe('@import "@pulkit/theme/styles.css";\n');
+    }
+  });
+
+  test("the redesign defines every token color itself", () => {
+    for (const name of tokens) {
+      expect(worldsStyles).toContain(`--color-syn-${name}:`);
     }
   });
 

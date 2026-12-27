@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "cache": false,
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!.cache/**",
+        "$TURBO_ROOT$/apps/blog/content/**",
+        "$TURBO_ROOT$/apps/page/data/**"
+      ]
+    },
+    "check:site": {
+      "cache": false
+    },
+    "check:html": {
+      "cache": false
+    }
+  }
+}

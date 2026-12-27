@@ -99,7 +99,7 @@ This is distributed computing.
 
 ### Approach 3: Distributed Computing
 
-![Distributed computing splits data into partitions across multiple servers](/assets/content/blogs/big-data-tools/distributed-computing.webp)
+![A 1 TB file is split into four parts, a server counts the words in each, and a coordinator adds them up](/assets/content/blogs/big-data-tools/distributed-computing.webp)
 
 The idea:
 
@@ -144,7 +144,7 @@ function mergeResults(results: WorkerResult[]): Map<string, number> {
 
 ## The Coordinator Pattern
 
-![User submits job to coordinator which distributes work to workers](/assets/content/blogs/big-data-tools/coordinator-pattern.webp)
+![You send a job to a coordinator, which splits it across three workers and returns the merged result](/assets/content/blogs/big-data-tools/coordinator-pattern.webp)
 
 The flow looks like this:
 
@@ -176,7 +176,7 @@ But do we have to write this coordinator every time? Can't a good open-source to
 
 **This is exactly what big data tools do.**
 
-![Big data tools handle distribution, failures, recovery so you focus on business logic](/assets/content/blogs/big-data-tools/tools-value.webp)
+![You write the business logic; the tool handles splitting, failures, retries, scaling, logging, and cleanup](/assets/content/blogs/big-data-tools/tools-value.webp)
 
 You write the business logic. The tool handles:
 
@@ -192,7 +192,7 @@ When the job is complete, the tool cleans up temporary files, prepares for the n
 
 ## Apache Spark
 
-![Spark master node coordinates worker nodes for distributed processing](/assets/content/blogs/big-data-tools/spark-architecture.webp)
+![A Spark master runs three workers; when worker 2 dies, its part of the data moves to worker 1](/assets/content/blogs/big-data-tools/spark-architecture.webp)
 
 Spark is the most popular big data processing tool. It does large-scale data processing on commodity hardware.
 

@@ -1,7 +1,7 @@
 # pulkit.page
 
 Two small static sites built as a Bun and Turborepo monorepo: the pulkit.page
-portfolio in `apps/page` and the pulkit.blog writing in `apps/blog`. Every earlier
+portfolio in `apps/worlds`, whose content is in `apps/page`, and the pulkit.blog writing in `apps/blog`. Every earlier
 portfolio design also lives here, rebuilt on the same stack under `versions/`
 and published on its own subdomain; see [portfolio versions](docs/portfolio-versions.md). Pages are
 Markdown in each app's `content/`; a small static site generator in
@@ -15,8 +15,9 @@ or the [documentation index](docs/index.md).
 
 ```text
 apps/
-  page/               @pulkit/page: the pulkit.page portfolio (content, assets, styles.css, CNAME)
+  page/               @pulkit/page: the source of the pulkit.page content (content, assets, CNAME) and its earlier design
   blog/               @pulkit/blog: the pulkit.blog writing (content, assets, styles.css, CNAME)
+  worlds/             @pulkit/worlds: the pulkit.page portfolio, with one tile and one page for each build and post
 versions/
   v1/ ... v5/         @pulkit/v1 to @pulkit/v5: earlier portfolio designs for v1.pulkit.page to v5.pulkit.page
 packages/
@@ -53,6 +54,17 @@ prefers `http://localhost:3000/` and pulkit.blog prefers `http://localhost:3001/
 binds. Set `PORT` to require a specific port or `PORT=0` to ask the OS for one. Vite renders HTML and
 social cards only when requested, reloads the browser after content and layout
 edits, and uses hot replacement for CSS.
+
+`apps/worlds` has its own small generator in `site/` and its own development server,
+which prefers `http://localhost:3002/`. It renders the posts from `apps/blog/content`,
+the recordings from `apps/page/assets/project-previews`, and the build write-ups in
+`apps/worlds/builds`.
+
+`.github/workflows/refresh.yml` runs every night. It reads the project list, stars and activity
+from GitHub, updates every star count written in the content, and takes new screenshots of project sites on Mondays. Projects with
+`cover: kept` keep the picture they have. Run it by hand with `bun run refresh` or
+`bun run screenshots` in `apps/worlds`. Token usage comes from a local tool, so update it with
+`bun run usage` on the machine that has the data.
 
 Development logs show one line per page request:
 
@@ -218,7 +230,7 @@ post, embeds, demos, layouts, and appearance.
 Each app's `CNAME` is the single source of its production hostname:
 `apps/page/CNAME` contains `pulkit.page` and `apps/blog/CNAME` contains
 `pulkit.blog`. Both sites are served by GitHub Pages: after every CI job passes
-on `main`, the workflow deploys `apps/page/dist` to this repository's Pages and
+on `main`, the workflow deploys `apps/worlds/dist` to this repository's Pages and
 pushes `apps/blog/dist` to the `gh-pages` branch of pulkitxm/pulkit.blog, which
 only hosts the built site. The [deployment guide](docs/deployment.md) covers the
 one-time setup and DNS. Generated HTML,

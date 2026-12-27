@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { createRequire, isBuiltin } from "node:module";
-import { resolve } from "node:path";
+import { isBuiltin } from "node:module";
+import { dirname, resolve } from "node:path";
 import { parse } from "@babel/parser";
 import { reportFailures } from "@pulkit/shared/failures";
 import { repositoryFiles } from "@pulkit/shared/repository";
@@ -12,7 +12,6 @@ const files = repositoryFiles().filter(
 );
 const failures: string[] = [];
 for (const file of files) {
-  const require = createRequire(resolve(file));
   const tree = parse(readFileSync(file, "utf8"), {
     sourceType: "module",
     plugins: file.endsWith(".ts") ? ["typescript"] : [],
@@ -34,7 +33,7 @@ for (const file of files) {
       continue;
     }
     try {
-      require.resolve(specifier);
+      Bun.resolveSync(specifier, dirname(resolve(file)));
     } catch {
       failures.push(`${file}:${node.loc?.start.line}: unresolved import ${specifier}`);
     }

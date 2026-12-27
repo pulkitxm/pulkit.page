@@ -30,7 +30,7 @@ Rate limiting is how you prevent this. It caps the number of requests a client c
 
 ## What is Rate Limiting
 
-![Rate limiter either allows or rejects incoming requests](/assets/content/blogs/rate-limiting/rate-limiter-overview.webp)
+![A rate limiter passes a request to the API when it is under the limit and answers 429 when it is not](/assets/content/blogs/rate-limiting/rate-limiter-overview.webp)
 
 A rate limiter sits in the request path and decides whether to allow or reject each request. If the client is within the allowed threshold, the request goes through. If they've exceeded the limit, the request is rejected immediately.
 
@@ -60,7 +60,7 @@ There are two fundamental approaches to placing a rate limiter. Each has trade-o
 
 ### At the Proxy or API Gateway
 
-![Rate limiter at the proxy level blocks requests before they reach your service](/assets/content/blogs/rate-limiting/placement-proxy.webp)
+![A rate limiter in the gateway answers 429 before the request reaches the service](/assets/content/blogs/rate-limiting/placement-proxy.webp)
 
 If your architecture has a front-end proxy (NGINX, HAProxy) or an API gateway, you can check the rate limiter there. When a request arrives, the proxy consults the rate limiter. If the request is over the limit, it returns 429 immediately. The request never reaches your backend service at all.
 
@@ -81,7 +81,7 @@ This is ideal when you want to protect your backend from even seeing excess traf
 
 ### As Application Middleware
 
-![Rate limiter as middleware inside the service](/assets/content/blogs/rate-limiting/placement-middleware.webp)
+![A rate limiter as middleware inside the service answers 429 before the handler runs](/assets/content/blogs/rate-limiting/placement-middleware.webp)
 
 If you don't have a proxy, or you want per-endpoint granularity, implement rate limiting as middleware in your application. The request reaches your service, but the middleware checks the rate limiter before invoking the actual handler.
 
@@ -173,7 +173,7 @@ async function fixedWindow(
 
 **Cons:** Burst problem at window edges.
 
-![The edge-burst problem in fixed window counters](/assets/content/blogs/rate-limiting/fixed-window-edge.webp)
+![Five requests at the end of one window and five at the start of the next make 10 in seconds, with a limit of 5 per minute](/assets/content/blogs/rate-limiting/fixed-window-edge.webp)
 
 If the limit is 5 requests per minute, a client can send 5 requests at the end of one window and 5 more at the start of the next. That's 10 requests in a span of just a few seconds, despite the "5 per minute" limit. The algorithm is correct per-window, but the boundary creates a loophole.
 
@@ -359,7 +359,7 @@ This is where realistic system design diverges from textbook diagrams.
 
 The instinct is to build a rate limiter "service" with its own load balancer, API servers, and Redis backend. Draw the boxes, add arrows. It looks impressive on a whiteboard.
 
-![Comparison of rate limiter as a service versus as a library](/assets/content/blogs/rate-limiting/service-vs-library.webp)
+![A rate limiting service adds 4 or more network hops; a library reaches Redis in one](/assets/content/blogs/rate-limiting/service-vs-library.webp)
 
 But look at what happens when your payment service needs to check the rate limiter: the request goes from your service to the rate limiter's load balancer, to one of its API servers, which talks to Redis, gets the response, sends it back through the load balancer, back to your service. That's 4+ network hops before you've even started processing the actual request.
 
@@ -427,7 +427,7 @@ This is a write-heavy workload. Every request writes (increments a counter). Rea
 
 ### Sharding
 
-![Sharded rate limiter with hash-based routing to Redis shards](/assets/content/blogs/rate-limiting/scaling-sharding.webp)
+![The library in the service hashes the user ID to pick one of three Redis shards, using a shard list from the config](/assets/content/blogs/rate-limiting/scaling-sharding.webp)
 
 When one Redis node can't handle the write throughput, shard. Since you're rate limiting per user (or per IP or per token), the data is naturally partitioned. Each user's counter only lives on one shard. No cross-shard queries needed.
 

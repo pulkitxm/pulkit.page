@@ -42,15 +42,7 @@ In this post, I'll walk through how to build a production-grade cron system with
 
 Cron comes from Unix. It's a time-based scheduler that runs commands at specified intervals. You define a schedule using a **cron expression**, a compact string with five fields:
 
-```text
-┌───────────── minute (0–59)
-│ ┌───────────── hour (0–23)
-│ │ ┌───────────── day of month (1–31)
-│ │ │ ┌───────────── month (1–12)
-│ │ │ │ ┌───────────── day of week (0–7, where 0 and 7 = Sunday)
-│ │ │ │ │
-* * * * *
-```
+![The five cron fields: minute 0 to 59, hour 0 to 23, day 1 to 31, month 1 to 12, and weekday 0 to 7, where 0 and 7 are Sunday](/assets/content/blogs/cron-jobs-with-bullmq/fields.webp)
 
 Some common patterns:
 

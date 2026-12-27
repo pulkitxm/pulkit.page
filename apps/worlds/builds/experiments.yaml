@@ -1,0 +1,949 @@
+3d-games/sidi-bou-said-3d-walk:
+  started: 2026-06-20
+  stack:
+    - Three.js
+    - WebGL
+    - JavaScript
+    - HTML
+    - CSS
+animations-loaders/apex-scroll-hero:
+  started: 2026-11-11
+  stack:
+    - Next.js
+    - React
+    - TypeScript
+    - CSS
+components-ui/background-paths-hero:
+  started: 2026-06-18
+  stack:
+    - React
+    - TypeScript
+    - Framer Motion
+    - Tailwind CSS
+    - SVG
+components-ui/crimson-mill-supply-card-h61:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+components-ui/lumen-aurora-vcard-h62:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+components-ui/terminal-cli-control-deck:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Vite
+hero-sections/altitude-index-h38:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+hero-sections/animated-text-rotate-hero:
+  started: 2026-06-18
+  stack:
+    - React
+    - TypeScript
+    - Framer Motion
+    - Tailwind CSS
+hero-sections/helix-vault-h55:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+hero-sections/monocrit-studio-h27:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+hero-sections/prisma-noir-h52:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+hero-sections/shape-landing-hero:
+  started: 2026-06-18
+  stack:
+    - React
+    - TypeScript
+    - Framer Motion
+    - Tailwind CSS
+hero-sections/verdant-advisory-h10:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/aegis-console-h39:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/almond-hours-h65:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/amber-foundry-h9:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - Canvas
+landing-pages/amberhaus-pet-atelier-h31:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/archway-summit-h21:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/astral-veil-h6:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/atelier-noir-h7:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/atelier-press-h51:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/auric-clinic-glow-h37:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/axis-quotient-h30:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - Canvas
+    - SVG
+landing-pages/azimuth-realty-engine-h36:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/carbon-bloom-h95:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/cartwright-relocation-h47:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/cerulean-precision-collective-h67:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/citron-atlas-h79:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/claywell-solene-h5:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/cobalt-repairworks-h78:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/concrete-bazaar-h87:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/crimson-cut-studio-h72:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/dhara-heritage-edit-h88:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/ember-quietude-h26:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/evergreen-ledger-h94:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/fernhollow-pet-wellness-h68:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/freightleaf-clean-haul-h80:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/graft-modular-h93:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/gridframe-precision-h74:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/gridwright-h48:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/grove-kitchen-fresh-h70:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/halcyon-mesh-h56:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/harbour-hearth-h64:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/hearthwell-homeware-h71:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/helix-strata-h76:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/ink-vermilion-personal-brand-h23:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/kairos-academy-h0:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/lantern-broth-midnight-ramen-h8:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/lantern-loft-tutoring-h1:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/lumen-grove-h63:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/lumen-launch-h44:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/lumen-vector-h92:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/lumina-maternite-h2:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/meridian-grid-systems-h81:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/meridian-precision-clinic-h35:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/monolith-grid-atelier-h59:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/noctis-aurum-h69:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/obsidian-lacquer-h57:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/obsidian-meridian-h85:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/ochre-stone-studio-h11:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/orbital-frequency-summit-h22:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - Canvas
+landing-pages/paper-circuit-agentic-saas-h16:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/riso-rebel-fest-h20:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+landing-pages/saaj-heritage-bazaar-h90:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/sencha-atelier-h12:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/sentinel-meridian-h77:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/slate-stone-architectural-h73:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/slow-roast-atelier-h84:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/snip-and-snout-grooming-h18:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/solace-wellness-grid-h13:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/spectral-orbit-novascale-h17:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/terra-craft-editorial-h58:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/terra-siena-atelier-h14:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/tide-table-h82:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/vantix-precision-medicine-h34:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/vellum-apothecary-archive-h32:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/vellum-atelier-h33:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/velvet-vellum-agency-h4:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/verdant-atelier-h40:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/verdant-pledge-bento-h49:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/verdant-salon-h91:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/verdant-spine-clinic-h66:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/verdigris-trail-h50:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/vermillion-cram-h3:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/vermillion-table-h83:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/voltaic-grid-advisory-h75:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/voltframe-dev-h29:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/voltic-showroom-h89:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/voltline-automation-h60:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+landing-pages/wayfare-expedition-journal-h86:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+portfolios/circuit-ledger-h15:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - Canvas
+portfolios/cobalt-bento-folio-h43:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+portfolios/crimson-press-kit-h25:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - Canvas
+portfolios/electric-volt-folio-h45:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+portfolios/inkpress-atelier-h46:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+portfolios/lumen-folio-h19:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+portfolios/meridian-drafthouse-h54:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+portfolios/monogram-terminal-h42:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+portfolios/nocturne-bento-h28:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+portfolios/solstice-craft-studio-h41:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+portfolios/voltline-resume-h53:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+portfolios/voltmark-engineer-terminal-h24:
+  started: 2026-06-20
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+shaders/grain-gradient-corners-lab:
+  started: 2026-06-18
+  stack:
+    - React
+    - TypeScript
+    - WebGL
+    - Tailwind CSS
+    - Vite
+shaders/liquid-metal-foundry:
+  started: 2026-06-18
+  stack:
+    - React
+    - TypeScript
+    - WebGL
+    - Tailwind CSS
+    - Vite
+shaders/shader-animation-integration:
+  started: 2026-06-17
+  stack:
+    - React
+    - TypeScript
+    - Three.js
+    - Tailwind CSS
+    - Vite
+shaders/shader-flow-field-rings:
+  started: 2026-06-17
+  stack:
+    - React
+    - TypeScript
+    - Three.js
+    - Canvas
+    - Tailwind CSS
+shaders/shader-lines-showcase:
+  started: 2026-06-17
+  stack:
+    - React
+    - TypeScript
+    - Three.js
+    - Tailwind CSS
+    - Vite
+shaders/warp-checks-background-lab:
+  started: 2026-06-18
+  stack:
+    - React
+    - TypeScript
+    - WebGL
+    - Tailwind CSS
+    - Vite
+templates/cyber-serif-template:
+  started: 2026-06-19
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+templates/stacking-cards-portfolio:
+  started: 2026-06-19
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+templates/sticky-content-switch:
+  started: 2026-06-19
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+templates/synapse-design-system:
+  started: 2026-06-19
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+templates/vertical-clip-text-slide:
+  started: 2026-06-19
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+ui-design/academia-classical-showcase:
+  started: 2026-06-16
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+ui-design/aperture-minimalist-dark:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Vite
+ui-design/art-deco-gatsby-showcase:
+  started: 2026-06-16
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+ui-design/aurora-flow-landing:
+  started: 2026-11-11
+  stack:
+    - React
+    - TypeScript
+    - Canvas
+    - Framer Motion
+    - Tailwind CSS
+ui-design/bauhaus-form-follows-function:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Vite
+ui-design/bitcoin-defi-aurum:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Vite
+ui-design/bold-typography-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Framer Motion
+    - Tailwind CSS
+    - Vite
+ui-design/botanical-organic-serif:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - SVG
+ui-design/clay-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - CSS
+ui-design/copy-machine-pixel-perfect:
+  started: 2026-06-20
+  stack:
+    - React
+    - TypeScript
+    - SVG
+    - Framer Motion
+    - Tailwind CSS
+ui-design/copy-machine-setup:
+  started: 2026-11-11
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - React
+    - Vite
+ui-design/corporate-trust-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Motion
+ui-design/cyberpunk-glitch-design-system:
+  started: 2026-06-16
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - SVG
+ui-design/flatline-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Motion
+ui-design/handcraft-paper-ui:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - SVG
+ui-design/industrial-skeuomorphism:
+  started: 2026-11-11
+  stack:
+    - React
+    - TypeScript
+    - CSS
+    - Tailwind CSS
+    - Motion
+ui-design/kinetic-typography-poster:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Framer Motion
+    - Tailwind CSS
+ui-design/lumen-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Framer Motion
+    - Tailwind CSS
+ui-design/lumina-minimalist-modern:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Framer Motion
+    - Tailwind CSS
+    - Vite
+ui-design/luxury-editorial-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Vite
+ui-design/material-you-showcase:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - CSS
+ui-design/maximalism-dopamine-system:
+  started: 2026-06-16
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+ui-design/neo-brutalism-loud-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - react-fast-marquee
+    - Vite
+ui-design/neumorphism-soft-ui:
+  started: 2026-06-16
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+ui-design/newsprint-editorial-press:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Vite
+ui-design/playful-geometric-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - SVG
+    - Vite
+ui-design/retro-90s-nostalgia-design-system:
+  started: 2026-06-16
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+    - Web Audio API
+ui-design/scaffold-ready-splash:
+  started: 2026-11-11
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Framer Motion
+    - Vite
+ui-design/serif-editorial-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - SVG
+    - Vite
+ui-design/swiss-design-system:
+  started: 2026-06-16
+  stack:
+    - HTML
+    - CSS
+    - JavaScript
+ui-design/vaporwave-outrun-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Motion
+    - Vite
+ui-design/verdant-organic-design-system:
+  started: 2026-06-16
+  stack:
+    - React
+    - TypeScript
+    - Tailwind CSS
+    - Framer Motion
+    - SVG

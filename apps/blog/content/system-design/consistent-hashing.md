@@ -36,7 +36,7 @@ Say we have a load balancer with three backend servers. When a user request come
 
 One popular approach: **hash-based routing**.
 
-![Hash-based routing uses a hash function to determine which server handles each request](/assets/content/blogs/consistent-hashing/hash-based-routing.webp)
+![Hashing user 123 modulo 3 gives 1, so the request always goes to server 1](/assets/content/blogs/consistent-hashing/hash-based-routing.webp)
 
 ```typescript
 function routeRequest(userId: string, serverCount: number): number {
@@ -119,7 +119,7 @@ Let's recalculate:
 
 **Four out of six keys need to move.** That's 67% data movement!
 
-![The rehashing problem causes massive data movement when nodes change](/assets/content/blogs/consistent-hashing/rehashing-problem.webp)
+![Going from three nodes to two changes the owner of 4 out of 6 keys](/assets/content/blogs/consistent-hashing/rehashing-problem.webp)
 
 With millions or billions of keys, this is a massive amount of data transfer. Before you can serve requests from the new configuration, you have to:
 
@@ -145,7 +145,7 @@ A popular way to visualize consistent hashing is as a ring. Let's use SHA-128 as
 
 For simplicity, let's use a smaller range: 0 to 15 (0 to :embed[math]{{"formula":"2^4 - 1"}}).
 
-![Consistent hashing ring with nodes placed at hash positions, keys owned by next clockwise node](/assets/content/blogs/consistent-hashing/ring.webp)
+![A ring of 16 slots: key k1 at slot 0 belongs to node 0 at slot 3, and k2 at slot 10 belongs to node 1 at slot 12](/assets/content/blogs/consistent-hashing/ring.webp)
 
 **Step 1: Place nodes on the ring**
 
@@ -163,12 +163,7 @@ Let's say:
 - node 1 hashes to slot 12
 - node 2 hashes to slot 8
 
-```text
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [ ] [ ] [0] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-                    ↑                   ↑               ↑
-                  node0               node2           node1
-```
+![Sixteen slots in a row, with node 0 at slot 3, node 2 at slot 8, and node 1 at slot 12](/assets/content/blogs/consistent-hashing/slots-start.webp)
 
 **Step 2: Determine key ownership**
 
@@ -233,7 +228,7 @@ The array stays sorted by slot position. One array. Binary search.
 
 Now let's see how consistent hashing minimizes data movement.
 
-![Adding a node only affects keys in a small range between the new node and its left neighbor](/assets/content/blogs/consistent-hashing/scale-up.webp)
+![Adding a node at slot 1 of the ring moves only the keys in slots 13 to 1, all from one node](/assets/content/blogs/consistent-hashing/scale-up.webp)
 
 We have three nodes at slots 3, 8, and 12. Let's add a fourth node.
 
@@ -243,17 +238,7 @@ const node3Slot = sha128("node3_ip") % 16;
 
 Let's say node 3 hashes to slot 1.
 
-```text
-Before:
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [ ] [ ] [0] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-
-After:
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [3] [ ] [0] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-            ↑
-         new node
-```
+![Node 3 joins at slot 1, and only slots 13, 14, 15, 0, and 1 move to it](/assets/content/blogs/consistent-hashing/slots-scale-up.webp)
 
 **Which keys are affected?**
 
@@ -285,17 +270,7 @@ Similar process for removing a node.
 
 Let's remove node 0 (at slot 3).
 
-```text
-Before:
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [3] [ ] [0] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-
-After:
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [3] [ ] [ ] [ ] [ ] [ ] [ ] [2] [ ] [ ] [ ] [1] [ ] [ ] [ ]
-                    ↑
-               removed
-```
+![Node 0 leaves slot 3, and only slots 2 and 3 move, to node 2](/assets/content/blogs/consistent-hashing/slots-scale-down.webp)
 
 **Which keys are affected?**
 
@@ -339,11 +314,7 @@ There's one problem with basic consistent hashing: uneven distribution.
 
 If nodes hash to unevenly spaced slots, some nodes own much larger key ranges than others.
 
-```text
-        0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
-Ring:  [ ] [ ] [ ] [0] [ ] [1] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [2]
-                    ↑   ↑                                           ↑
-```
+![Nodes at slots 3, 5, and 15: node 2 owns far more slots than node 0 or node 1](/assets/content/blogs/consistent-hashing/slots-uneven.webp)
 
 Node 0 owns slots 16, 0, 1, 2, 3 (5 slots). Node 1 owns slots 4, 5 (2 slots). Node 2 owns slots 6-15 (10 slots).
 

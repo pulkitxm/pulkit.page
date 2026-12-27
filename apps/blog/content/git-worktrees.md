@@ -51,20 +51,7 @@ A normal Git repository has two parts that we usually think of as one thing:
 
 When you `git clone`, you get exactly one of each, glued together. The mental leap with worktrees is realizing **a single repository can have many working trees attached to it at once.**
 
-```text
-        ┌──────────────────────────────────────────┐
-        │   ONE repository (.git)                  │
-        │   objects, refs, config (shared)         │
-        └──────────────────────────────────────────┘
-            ▲                ▲                 ▲
-            │                │                 │
-   ┌────────┴───────┐ ┌──────┴────────┐ ┌──────┴─────────┐
-   │  main checkout │ │  worktree A   │ │  worktree B    │
-   │  branch: main  │ │ branch: feat  │ │ branch: hotfix │
-   │  own HEAD+index│ │ own HEAD+index│ │ own HEAD+index │
-   │  own files     │ │ own files     │ │ own files      │
-   └────────────────┘ └───────────────┘ └────────────────┘
-```
+![One repository shared by a main checkout and two worktrees, each on its own branch with its own HEAD, index, and files](/assets/content/blogs/git-worktrees/one-repository.webp)
 
 The directory you created with `git clone` is the **main working tree**. Every directory you add later with `git worktree add` is a **linked working tree**. They all share the same underlying repository, but each has its own checked-out files, its own `HEAD`, and its own index.
 

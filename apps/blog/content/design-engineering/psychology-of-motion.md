@@ -88,18 +88,11 @@ Try hovering over the buttons below to feel the difference between each zone. Pa
 
 This is the classic example. A linear animation moves at a constant speed from start to end:
 
-```text
-Linear motion:  [============================] Constant speed
-Speed:           ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
-```
+![Linear motion: evenly spaced marks, the same distance in every frame](/assets/content/blogs/psychology-of-motion/linear.webp)
 
 This *never* happens in the real world. When you lift something, you don't accelerate instantly to full speed. When you put it down, you don't stop instantly. Real motion looks like this:
 
-```text
-Ease-out motion: [════════════════════     ] Accelerates, then decelerates
-Speed:            ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▘▘▘▘▘
-                 Fast at start, slowing down
-```
+![Ease-out motion: wide gaps at the start that shrink until it stops](/assets/content/blogs/psychology-of-motion/ease-out.webp)
 
 Your brain evolved to understand the second pattern. When it sees the first pattern, it doesn't consciously think "that's linear." It just feels robotic and off.
 

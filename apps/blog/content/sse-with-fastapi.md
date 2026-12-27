@@ -25,7 +25,7 @@ SSEs (Server-Sent Events) are essentially a subset of a WebSocket connection. Wh
 
 Since the client of our app doesn't need to push any updates to the server for this task, it fits well with the use case.
 
-![Server-Sent Events diagram showing client-server communication](/assets/content/blogs/server-sent-events-with-fastapi/987f4d84-ef91-44d1-89e0-e35ad93742ec.webp)
+![The client opens one connection and the server sends updates over it until the client closes it](/assets/content/blogs/server-sent-events-with-fastapi/987f4d84-ef91-44d1-89e0-e35ad93742ec.webp)
 
 ## Use Cases for a Server-Sent Events (SSE) Server
 

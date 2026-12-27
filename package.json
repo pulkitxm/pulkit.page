@@ -46,7 +46,8 @@
     "gallery:record": "bun packages/engine/src/captures/capture-projects.ts",
     "gallery:finalize": "bun packages/engine/src/captures/finalize-project-captures.ts",
     "gallery:notices": "bun packages/engine/src/captures/renew-project-notices.ts",
-    "designs:capture": "bun tooling/designs/src/commands/capture.ts"
+    "designs:capture": "bun tooling/designs/src/commands/capture.ts",
+    "diagrams:render": "bun tooling/diagrams/src/commands/render.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",

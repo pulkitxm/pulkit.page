@@ -187,6 +187,15 @@
         "zod": "4.6.7",
       },
     },
+    "tooling/diagrams": {
+      "name": "@pulkit/diagrams",
+      "dependencies": {
+        "@pulkit/checks": "workspace:*",
+        "@pulkit/shared": "workspace:*",
+        "playwright": "1.63.0",
+        "sharp": "0.35.5",
+      },
+    },
     "tooling/guestbook": {
       "name": "@pulkit/guestbook-worker",
       "dependencies": {
@@ -545,6 +554,8 @@
     "@pulkit/demos": ["@pulkit/demos@workspace:packages/demos"],
 
     "@pulkit/designs": ["@pulkit/designs@workspace:tooling/designs"],
+
+    "@pulkit/diagrams": ["@pulkit/diagrams@workspace:tooling/diagrams"],
 
     "@pulkit/embeds": ["@pulkit/embeds@workspace:packages/embeds"],
 

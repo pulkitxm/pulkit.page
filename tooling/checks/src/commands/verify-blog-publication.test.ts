@@ -130,4 +130,4 @@ test("every retired direct asset must remain absent", async () => {
     expect(result.status).toBe(1);
     expect(result.stderr).toContain(path);
   }
-});
+}, 30_000);

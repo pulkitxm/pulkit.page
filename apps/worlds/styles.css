@@ -238,7 +238,11 @@
 }
 
 .to-banner.from-crop::view-transition-old(picture) {
-  animation: vanish 0.16s ease-out both;
+  animation: vanish 0.16s 0.08s ease-in-out both;
+}
+
+.to-banner.from-crop::view-transition-new(picture) {
+  animation-duration: 0.2s;
 }
 
 .from-banner.to-dots::view-transition-new(picture) {

@@ -126,10 +126,18 @@ function link(gl: WebGL2RenderingContext): WebGLProgram {
     }
   }
   gl.linkProgram(program);
+  return program;
+}
+
+function locate(gl: WebGL2RenderingContext, program: WebGLProgram) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     throw new Error(gl.getProgramInfoLog(program) ?? "The picture shader did not link");
   }
-  return program;
+  gl.useProgram(program);
+  const at = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)]));
+  gl.uniform1i(at.before ?? null, 0);
+  gl.uniform1i(at.after ?? null, 1);
+  return at;
 }
 
 export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined {
@@ -140,12 +148,10 @@ export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined 
   canvas.addEventListener("webglcontextlost", () => {
     document.documentElement.classList.add("no-dots");
   });
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
   const program = link(gl);
-  gl.useProgram(program);
   gl.bindVertexArray(gl.createVertexArray());
-  const at = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)]));
-  gl.uniform1i(at.before ?? null, 0);
-  gl.uniform1i(at.after ?? null, 1);
+  let at: ReturnType<typeof locate> | undefined;
   const textures = new Map<string, WebGLTexture | undefined>();
   const arrived = new Map<string, number>();
   const films = new Map<string, { video: HTMLVideoElement; seen: number }>();
@@ -171,9 +177,6 @@ export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined 
   };
 
   const appear = ({ picture, shown }: Side, delta: number) => {
-    if (!textures.has(picture)) {
-      load(picture).catch(() => undefined);
-    }
     if (!textures.get(picture)) {
       return 0;
     }
@@ -185,12 +188,23 @@ export function createPictures(canvas: HTMLCanvasElement): Pictures | undefined 
   };
 
   return {
-    ready: (picture) => textures.get(picture) !== undefined,
+    ready: (picture) => at !== undefined && textures.get(picture) !== undefined,
     film(picture, video) {
       films.set(picture, { video, seen: 0 });
     },
     show(showing, placement, delta, now) {
       const { before, after, turned } = showing ?? {};
+      for (const side of [before, after]) {
+        if (side && !textures.has(side.picture)) {
+          load(side.picture).catch(() => undefined);
+        }
+      }
+      if (!at) {
+        if (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+          return true;
+        }
+        at = locate(gl, program);
+      }
       const pace = before === after ? delta / 2 : delta;
       const shown = [before, after].map((side) => (side ? appear(side, pace) : 0));
       const film = films.get(after?.picture ?? "");

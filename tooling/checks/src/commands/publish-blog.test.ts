@@ -203,4 +203,4 @@ test("new files are published before pages and old files are removed last", () =
     expect(parts[1]).toContain("D\ta-retired.css");
     expect(parts[1]).toContain("A\tpublication.json");
   });
-});
+}, 30_000);

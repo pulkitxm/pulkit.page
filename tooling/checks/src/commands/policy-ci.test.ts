@@ -273,7 +273,9 @@ test("deployments serialize and skip stale revisions without failing their compl
         throw new Error("Missing deployment revision check");
       }
       for (const step of steps) {
-        expect(step.if).toBe("steps.revision.outputs.current == 'true'");
+        expect(step.if).toMatch(
+          /^steps\.revision\.outputs\.current == 'true'( && steps\.checkout\.outcome == 'failure')?$/,
+        );
       }
       for (const current of [true, false]) {
         const output = join(directory, "output");

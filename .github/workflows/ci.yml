@@ -36,6 +36,15 @@ jobs:
           REVISION: ${{ github.event.pull_request.head.sha || inputs.revision || github.sha }}
         run: echo "revision=$REVISION" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || inputs.revision || github.sha }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || inputs.revision || github.sha }}
@@ -108,6 +117,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ needs.media.outputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ needs.media.outputs.revision }}
@@ -135,6 +153,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ needs.media.outputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ needs.media.outputs.revision }}
@@ -162,6 +189,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ needs.media.outputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ needs.media.outputs.revision }}
@@ -204,6 +240,15 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ needs.media.outputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ needs.media.outputs.revision }}
@@ -256,6 +301,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ needs.media.outputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ needs.media.outputs.revision }}
@@ -288,6 +342,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ inputs.revision || github.sha }}
@@ -302,6 +365,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ inputs.revision || github.sha }}
@@ -315,6 +387,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ inputs.revision || github.sha }}
@@ -329,6 +410,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ inputs.revision || github.sha }}
@@ -348,6 +438,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ inputs.revision || github.sha }}
@@ -474,7 +573,16 @@ jobs:
             echo "Skipped deployment because main has a newer revision" >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
         if: steps.revision.outputs.current == 'true'
+        with:
+          persist-credentials: false
+          ref: ${{ needs.ci.outputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.revision.outputs.current == 'true' && steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ needs.ci.outputs.revision }}
@@ -554,7 +662,16 @@ jobs:
             echo "Skipped deployment because main has a newer revision" >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
         if: steps.revision.outputs.current == 'true'
+        with:
+          persist-credentials: false
+          ref: ${{ needs.ci.outputs.revision }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.revision.outputs.current == 'true' && steps.checkout.outcome == 'failure'
+        timeout-minutes: 2
         with:
           persist-credentials: false
           ref: ${{ needs.ci.outputs.revision }}

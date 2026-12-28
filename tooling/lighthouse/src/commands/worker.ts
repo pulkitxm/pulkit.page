@@ -10,7 +10,9 @@ import { isAuditJob } from "../lib/audit.ts";
 const logLevels = ["silent", "error", "warn", "info", "verbose"] as const;
 const logLevel: Flags["logLevel"] =
   logLevels.find((level) => level === process.env.LIGHTHOUSE_LOG) ?? "error";
-const chrome = await launch({ chromeFlags: ["--headless=new", "--no-sandbox"] });
+const chrome = await launch({
+  chromeFlags: ["--headless=new", "--no-sandbox", "--enable-automation"],
+});
 
 function reply(message: WorkerReply): void {
   process.send?.(message);

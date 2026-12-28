@@ -7,7 +7,7 @@ import { preview } from "vite";
 import type { FormFactor } from "../lib/audit.ts";
 import { categories } from "../lib/audit.ts";
 import { categoryOf, score, slug } from "../lib/format.ts";
-import { readOptions } from "../lib/options.ts";
+import { partOf, readOptions } from "../lib/options.ts";
 import type { PageRun, SiteSection } from "../lib/reports.ts";
 import { pageReport, runIndex, summaryReport } from "../lib/reports.ts";
 import { researchReport } from "../lib/research.ts";
@@ -84,10 +84,12 @@ async function auditedSites(started: PreviewServer[]): Promise<AuditedSite[]> {
 const servers: PreviewServer[] = [];
 const sites = await auditedSites(servers);
 const jobs: PendingJob[] = sites.flatMap((site) =>
-  [...new Set(site.routes)]
-    .filter((route) => options.routes.length === 0 || options.routes.includes(route))
-    .toSorted((a, b) => a.localeCompare(b))
-    .flatMap((route) => formFactors.map((formFactor) => ({ site, route, formFactor }))),
+  partOf(
+    [...new Set(site.routes)]
+      .filter((route) => options.routes.length === 0 || options.routes.includes(route))
+      .toSorted((a, b) => a.localeCompare(b)),
+    options.part,
+  ).flatMap((route) => formFactors.map((formFactor) => ({ site, route, formFactor }))),
 );
 if (jobs.length === 0) {
   await closeAll(servers);

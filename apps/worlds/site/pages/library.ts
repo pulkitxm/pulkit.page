@@ -1,7 +1,7 @@
 import { html, type Markup, raw } from "../html.ts";
 import type { Entry } from "../library.ts";
 import { outline } from "../markdown.ts";
-import { bannerOf, resume, smallPhoto } from "../photos.ts";
+import { bannerOf, resume, smallPhoto, wallPicture } from "../photos.ts";
 import { minutes } from "../posts.ts";
 import { bannerPicture, fact, opening, pageSteps, sizedPicture, step } from "./opening.ts";
 import { readingRail } from "./rail.ts";
@@ -74,7 +74,7 @@ export function eventsPage(entries: readonly Entry[]): string {
       content: html`<ul class="photo-wall">
           ${entries.map(
             (entry, index) => html`<li><a href="${entry.path}">
-            <span class="wall-photo" data-picture="${entry.path}"><img src="${entry.cover ? smallPhoto(entry.cover) : ""}" alt="" ${loading(index < 2)} /></span>
+            <span class="wall-photo" data-picture="${entry.path}"><img ${entry.cover && wallPicture(entry.cover, "(width <= 700px) 46vw, 380px")} alt="" ${loading(index < 2)} /></span>
             <strong>${entry.title}</strong>
             <time datetime="${entry.date}">${day.format(new Date(entry.date))}</time>
           </a></li>`,
@@ -185,7 +185,7 @@ export function documentPage(entry: Entry): string {
       })}
       ${
         sheet
-          ? html`<a class="sheet enter" href="${resume.file}" aria-label="Open the résumé as a PDF"><img src="${resume.picture}" srcset="${resume.small} 700w, ${resume.picture} ${resume.width}w" sizes="(width <= 1000px) 92vw, 900px" width="${resume.width}" height="${resume.height}" alt="The résumé, one page" /></a>`
+          ? html`<a class="sheet enter" href="${resume.file}" aria-label="Open the résumé as a PDF"><img src="${resume.picture}" srcset="${resume.small} 700w, ${resume.medium} 1000w, ${resume.picture} ${resume.width}w" sizes="(width <= 1000px) 92vw, 900px" width="${resume.width}" height="${resume.height}" alt="The résumé, one page" fetchpriority="high" /></a>`
           : article(
               {
                 ...entry,

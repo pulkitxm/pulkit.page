@@ -3,6 +3,23 @@ import { parseArgs } from "node:util";
 import type { FormFactor } from "./audit.ts";
 import { isFormFactor } from "./audit.ts";
 
+export interface Part {
+  index: number;
+  count: number;
+}
+
+export function readPart(value: string): Part {
+  const [index = 0, count = 0] = value.split("/").map(Number);
+  if (!/^\d+\/\d+$/.test(value) || index < 1 || index > count) {
+    throw new Error("--part must look like 2/6");
+  }
+  return { index, count };
+}
+
+export function partOf<Item>(items: readonly Item[], { index, count }: Part): Item[] {
+  return items.filter((_, position) => position % count === index - 1);
+}
+
 export interface LighthouseOptions {
   formFactors: FormFactor[];
   production: boolean;
@@ -11,6 +28,7 @@ export interface LighthouseOptions {
   concurrency: number;
   reportsDirectory: string;
   minimumScore: number;
+  part: Part;
 }
 
 export function readOptions(): LighthouseOptions {
@@ -26,6 +44,7 @@ export function readOptions(): LighthouseOptions {
       },
       output: { type: "string", default: "reports/lighthouse" },
       "min-score": { type: "string", default: "0" },
+      part: { type: "string", default: "1/1" },
     },
   });
   const requested =
@@ -44,6 +63,7 @@ export function readOptions(): LighthouseOptions {
   }
   return {
     minimumScore,
+    part: readPart(values.part),
     formFactors,
     production: values.prod,
     sites: values.site,

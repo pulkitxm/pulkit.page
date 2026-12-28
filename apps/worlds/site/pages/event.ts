@@ -1,6 +1,6 @@
 import { html, type Markup, raw } from "../html.ts";
 import type { Entry } from "../library.ts";
-import { type Photo, rowsOf, smallPhoto, tinyPhoto } from "../photos.ts";
+import { type Photo, rowsOf, smallPhoto, tinyPhoto, wallPhoto } from "../photos.ts";
 import { bannerPicture, opening, step } from "./opening.ts";
 import { footer, shell } from "./shell.ts";
 
@@ -16,7 +16,7 @@ function shape({ width, height }: Photo): number {
 }
 
 function photo(entry: Entry, item: Photo, index: number, share: number, leading: boolean): Markup {
-  return html`<a href="${item.path}" data-photo data-width="${item.width}" data-height="${item.height}" style="${raw(`--shape: ${shape(item).toFixed(3)}`)}"><img src="${item.path}" srcset="${tinyPhoto(item.path)} ${Math.min(540, item.width)}w, ${smallPhoto(item.path)} ${Math.min(840, item.width)}w, ${item.path} ${item.width}w" sizes="(width <= 700px) ${Math.ceil(shape(item) * 230)}px, ${Math.ceil(share * 100)}vw" width="${item.width}" height="${item.height}" alt="${entry.title}, photo ${index + 1}" ${raw(leading ? 'fetchpriority="high"' : 'loading="lazy" decoding="async" fetchpriority="low"')} /></a>`;
+  return html`<a href="${item.path}" data-photo data-width="${item.width}" data-height="${item.height}" style="${raw(`--shape: ${shape(item).toFixed(3)}`)}"><img src="${item.path}" srcset="${wallPhoto(item.path)} ${Math.min(360, item.width)}w, ${tinyPhoto(item.path)} ${Math.min(540, item.width)}w, ${smallPhoto(item.path)} ${Math.min(840, item.width)}w, ${item.path} ${item.width}w" sizes="(width <= 700px) ${Math.ceil(shape(item) * 230)}px, ${Math.ceil(share * 100)}vw" width="${item.width}" height="${item.height}" alt="${entry.title}, photo ${index + 1}" ${raw(leading ? 'fetchpriority="high"' : 'loading="lazy" decoding="async" fetchpriority="low"')} /></a>`;
 }
 
 function row(entry: Entry, items: readonly Photo[], first: boolean): Markup {

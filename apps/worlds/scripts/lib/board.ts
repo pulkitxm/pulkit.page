@@ -164,7 +164,7 @@ export function startBoard(board: Board): () => void {
       context.fillStyle = colors[index] ?? "gray";
       context.fillRect(x, y, size, size);
       context.globalAlpha = 1;
-      if (tile.pictured && piece.lift > 0.03 && thumbnails.complete) {
+      if (tile.pictured && piece.lift > 0.03 && thumbnails.naturalWidth > 0) {
         context.globalAlpha = clamp(piece.lift * 3);
         drawThumbnail(context, thumbnails, index, [x, y, size]);
         context.globalAlpha = 1;

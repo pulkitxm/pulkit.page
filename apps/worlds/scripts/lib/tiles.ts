@@ -17,7 +17,14 @@ export async function loadTiles(): Promise<Tile[]> {
 
 export function loadThumbnails(): HTMLImageElement {
   const image = new Image();
-  image.src = atlas;
+  const load = () => {
+    image.src = atlas;
+  };
+  if (document.readyState === "complete") {
+    load();
+  } else {
+    addEventListener("load", load, { once: true });
+  }
   return image;
 }
 

@@ -4,7 +4,7 @@ import { anchorOf, html, type Markup, raw } from "../html.ts";
 import type { activitySchema } from "../lib/activity-schema.ts";
 import { rounded } from "../lib/round.ts";
 import { goalTokens } from "../lib/usage-schema.ts";
-import { smallPhoto } from "../photos.ts";
+import { smallPhoto, wallPicture } from "../photos.ts";
 import { buildCard, type Shown, starred } from "./card.ts";
 import { pageSteps } from "./opening.ts";
 import { footer, frame, person, shell } from "./shell.ts";
@@ -34,7 +34,7 @@ const solved = [
 
 function photo({ event, file, alt }: Photo, first: boolean): Markup {
   const path = `/events/${event}`;
-  return html`<a class="photo" href="${path}"${first && html` data-picture="${path}"`}><img src="${smallPhoto(`/assets/content/events/${event}/${file}.webp`)}" alt="${alt}" loading="lazy" decoding="async" /></a>`;
+  return html`<a class="photo" href="${path}"${first && html` data-picture="${path}"`}><img ${wallPicture(`/assets/content/events/${event}/${file}.webp`, "(width <= 700px) 46vw, 50vw")} alt="${alt}" loading="lazy" decoding="async" /></a>`;
 }
 
 function chapter({ year, title, body, photos, after }: Chapter): Markup {

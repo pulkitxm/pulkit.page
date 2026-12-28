@@ -185,7 +185,7 @@ export function documentPage(entry: Entry): string {
       })}
       ${
         sheet
-          ? html`<a class="sheet enter" href="${resume.file}" aria-label="Open the résumé as a PDF"><img src="${resume.picture}" srcset="${resume.small} 700w, ${resume.picture} ${resume.width}w" sizes="(width <= 1000px) 92vw, 900px" width="${resume.width}" height="${resume.height}" alt="The résumé, one page" /></a>`
+          ? html`<a class="sheet enter" href="${resume.file}" aria-label="Open the résumé as a PDF"><img src="${resume.picture}" srcset="${resume.small} 700w, ${resume.medium} 1000w, ${resume.picture} ${resume.width}w" sizes="(width <= 1000px) 92vw, 900px" width="${resume.width}" height="${resume.height}" alt="The résumé, one page" fetchpriority="high" /></a>`
           : article(
               {
                 ...entry,

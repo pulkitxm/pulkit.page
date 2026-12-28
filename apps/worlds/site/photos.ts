@@ -18,10 +18,13 @@ export function tinyPhoto(path: string): string {
   return path.replace("/assets/content/", "/assets/tiny/");
 }
 
+export function wallPhoto(path: string): string {
+  return path.replace("/assets/content/", "/assets/wall/");
+}
+
 export function wallPicture(path: string, sizes: string): Markup {
-  const wall = path.replace("/assets/content/", "/assets/wall/");
   return raw(
-    `src="${smallPhoto(path)}" srcset="${wall} 360w, ${tinyPhoto(path)} 540w, ${smallPhoto(path)} 840w" sizes="${sizes}"`,
+    `src="${smallPhoto(path)}" srcset="${wallPhoto(path)} 360w, ${tinyPhoto(path)} 540w, ${smallPhoto(path)} 840w" sizes="${sizes}"`,
   );
 }
 
@@ -92,11 +95,7 @@ export async function drawPhotos(dist: string): Promise<void> {
         [
           { output: join(dist, smallPhoto(path)), width: 840, quality: 66 },
           { output: join(dist, tinyPhoto(path)), width: 540, quality: 62 },
-          {
-            output: join(dist, path.replace("/assets/content/", "/assets/wall/")),
-            width: 360,
-            quality: 58,
-          },
+          { output: join(dist, wallPhoto(path)), width: 360, quality: 58 },
         ].map(async ({ output, width, quality }) => {
           mkdirSync(dirname(output), { recursive: true });
           await sharp(locate(path))
@@ -138,7 +137,8 @@ export async function drawBanners(paths: readonly string[], dist: string): Promi
 export const resume = {
   file: "/assets/content/resume.pdf",
   picture: "/assets/resume.webp",
-  small: "/assets/resume-small.webp",
+  medium: "/assets/resume-medium.avif",
+  small: "/assets/resume-small.avif",
   width: 1600,
   height: 2263,
 };
@@ -154,6 +154,7 @@ export async function drawResume(dist: string): Promise<void> {
   const drawn = sharp(await canvas.encode("png"));
   await Promise.all([
     drawn.clone().webp({ quality: 88 }).toFile(join(dist, resume.picture)),
-    drawn.clone().resize(700).webp({ quality: 60, effort: 6 }).toFile(join(dist, resume.small)),
+    drawn.clone().resize(1000).avif({ quality: 50, effort: 6 }).toFile(join(dist, resume.medium)),
+    drawn.clone().resize(700).avif({ quality: 40, effort: 6 }).toFile(join(dist, resume.small)),
   ]);
 }

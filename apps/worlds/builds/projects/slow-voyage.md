@@ -7,7 +7,7 @@ It is inspired by [slowroads.io](https://slowroads.io/), which I love. It runs i
 ## What it does
 
 - Has seven landscapes, from alpine passes to monsoon jungle
-- Lets you choose from seven vehicles, twenty-four engines and 87 real cars
+- Lets you choose from seven vehicles, twenty-four engines and 80+ real cars
 - Changes with three seasons, a live day cycle and weather up to storms
 - Drives itself when you want to watch, and has a photo mode
 - Gets your car dirty as you go, with roadside garages that wash and respray it

@@ -4,7 +4,7 @@ import { html, raw } from "../html.ts";
 import type { activitySchema } from "../lib/activity-schema.ts";
 import { origin } from "../lib/origin.ts";
 import { rounded } from "../lib/round.ts";
-import { goal } from "../lib/usage-schema.ts";
+import { goalTokens } from "../lib/usage-schema.ts";
 import type { Post } from "../posts.ts";
 import { starred } from "./card.ts";
 import { postRows } from "./post-rows.ts";
@@ -99,7 +99,7 @@ export function homePage(
           <div class="slot" data-slot></div>
           <div class="intro">
             <div>
-              <h2>${goal.billions} billion tokens</h2>
+              <h2>${goalTokens}</h2>
               <p>My total with AI agents by the end of 2026.</p>
             </div>
             <div class="keys"><a class="key dark" href="/ai">See where they went</a></div>

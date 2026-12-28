@@ -1,7 +1,8 @@
 import { heat } from "../../scripts/lib/heat.ts";
 import type { Build } from "../builds.ts";
 import { html, type Markup, raw } from "../html.ts";
-import { goal, type Usage } from "../lib/usage-schema.ts";
+import { floored } from "../lib/round.ts";
+import { goal, goalTokens, type Usage } from "../lib/usage-schema.ts";
 import { starred } from "./card.ts";
 import { footer, shell } from "./shell.ts";
 
@@ -42,10 +43,10 @@ function pie({ models }: Usage): Markup {
   });
   return html`<div class="pie" data-share>
           <svg viewBox="-108 -108 216 216" role="img" aria-label="Share of tokens for each model. The list next to it has the same numbers.">
-            ${parts.map(({ name, share, color, path, push }, index) => html`<path d="${path}" data-part="${index}" data-say="${name}" data-note="${share}% of all tokens" style="${color}; --push: translate(${push}px)" />`)}
+            ${parts.map(({ name, share, color, path, push }, index) => html`<path d="${path}" data-part="${index}" data-say="${name}" data-note="${Math.round(share)}% of all tokens" style="${color}; --push: translate(${push}px)" />`)}
           </svg>
           <ol>
-            ${parts.map(({ name, share, color }, index) => html`<li data-part="${index}" style="${color}"><i></i><strong>${name}</strong><span>${share}%</span></li>`)}
+            ${parts.map(({ name, share, color }, index) => html`<li data-part="${index}" style="${color}"><i></i><strong>${name}</strong><span>${Math.round(share)}%</span></li>`)}
           </ol>
         </div>`;
 }
@@ -53,10 +54,9 @@ function pie({ models }: Usage): Markup {
 const firstTile = 0.01;
 
 function amount(billions: number): string {
-  if (billions < 1) {
-    return `${Math.round(billions * 1000)} million`;
-  }
-  return `${billions < 10 ? billions.toFixed(1).replace(".0", "") : Math.round(billions)} billion`;
+  return billions < 1
+    ? `${floored(Math.round(billions * 1000))} million+`
+    : `${floored(billions)} billion+`;
 }
 
 function nameOf(entry: Usage["months"][number] | undefined): string {
@@ -91,14 +91,14 @@ export function aiPage(usage: Usage, builds: readonly Build[]): string {
   return shell({
     path: "/ai",
     title: "How Pulkit uses AI",
-    description: `${goal.billions} billion tokens, which models they went to, and what came out of it.`,
+    description: `${goalTokens}, which models they went to, and what came out of it.`,
     script: "letters",
     current: "about",
     preload: ["/tiles.json"],
     body: html`<main id="main" class="ai-page">
       <header class="count-up enter">
         <canvas data-letters="${goal.billions}" data-detail="2" aria-hidden="true"></canvas>
-        <h1><span class="sr-only">${goal.billions} </span>billion tokens</h1>
+        <h1><span class="sr-only">${goal.billions} </span>billion+ tokens</h1>
         <p>My total with AI agents by the end of 2026.</p>
       </header>
       <section class="telling enter">
@@ -107,7 +107,7 @@ export function aiPage(usage: Usage, builds: readonly Build[]): string {
       </section>
       <section class="wide-part">
         <div class="telling">
-          <h2 id="where-they-went">Where ${goal.billions} billion tokens went</h2>
+          <h2 id="where-they-went">Where ${goalTokens} went</h2>
         </div>
         ${pie(usage)}
         <div class="telling">

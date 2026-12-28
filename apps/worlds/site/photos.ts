@@ -4,6 +4,7 @@ import { createCanvas } from "@napi-rs/canvas";
 import { repositoryRoot } from "@pulkit/shared/repository";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import sharp from "sharp";
+import { type Markup, raw } from "./html.ts";
 import { locate } from "./mounts.ts";
 
 const rowShape = 3.3;
@@ -15,6 +16,13 @@ export function smallPhoto(path: string): string {
 
 export function tinyPhoto(path: string): string {
   return path.replace("/assets/content/", "/assets/tiny/");
+}
+
+export function wallPicture(path: string, sizes: string): Markup {
+  const wall = path.replace("/assets/content/", "/assets/wall/");
+  return raw(
+    `src="${smallPhoto(path)}" srcset="${wall} 360w, ${tinyPhoto(path)} 540w, ${smallPhoto(path)} 840w" sizes="${sizes}"`,
+  );
 }
 
 export function bannerOf(path: string): { image: string; small: string } {
@@ -84,6 +92,11 @@ export async function drawPhotos(dist: string): Promise<void> {
         [
           { output: join(dist, smallPhoto(path)), width: 840, quality: 66 },
           { output: join(dist, tinyPhoto(path)), width: 540, quality: 62 },
+          {
+            output: join(dist, path.replace("/assets/content/", "/assets/wall/")),
+            width: 360,
+            quality: 58,
+          },
         ].map(async ({ output, width, quality }) => {
           mkdirSync(dirname(output), { recursive: true });
           await sharp(locate(path))

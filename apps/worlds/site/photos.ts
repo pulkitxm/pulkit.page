@@ -140,7 +140,7 @@ export const resume = {
   medium: "/assets/resume-medium.avif",
   small: "/assets/resume-small.avif",
   width: 1600,
-  height: 2263,
+  height: 2071,
 };
 
 export async function drawResume(dist: string): Promise<void> {
@@ -149,7 +149,11 @@ export async function drawResume(dist: string): Promise<void> {
   const page = await pdf.getPage(1);
   const { width } = page.getViewport({ scale: 1 });
   const viewport = page.getViewport({ scale: resume.width / width });
-  const canvas = createCanvas(resume.width, Math.round(viewport.height));
+  const height = Math.round(viewport.height);
+  if (height !== resume.height) {
+    throw new Error(`The résumé is ${height} tall, but its page reserves ${resume.height}`);
+  }
+  const canvas = createCanvas(resume.width, height);
   await page.render({ canvas: canvas as unknown as HTMLCanvasElement, viewport }).promise;
   const drawn = sharp(await canvas.encode("png"));
   await Promise.all([

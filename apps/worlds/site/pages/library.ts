@@ -62,6 +62,10 @@ export function experiencePage(entries: readonly Entry[]): string {
 }
 
 export function eventsPage(entries: readonly Entry[]): string {
+  const columnTops = [2, 3].flatMap((columns) =>
+    Array.from({ length: columns }, (_, column) => Math.floor((entries.length * column) / columns)),
+  );
+  const firstScreen = new Set(columnTops.flatMap((top) => [top, top + 1]));
   return shell({
     path: "/events",
     markdown: true,
@@ -74,7 +78,7 @@ export function eventsPage(entries: readonly Entry[]): string {
       content: html`<ul class="photo-wall">
           ${entries.map(
             (entry, index) => html`<li><a href="${entry.path}">
-            <span class="wall-photo" data-picture="${entry.path}"><img ${entry.cover && wallPicture(entry.cover, "(width <= 700px) 46vw, 380px")} alt="" ${loading(index < 2)} /></span>
+            <span class="wall-photo" data-picture="${entry.path}"><img ${entry.cover && wallPicture(entry.cover, "(width <= 700px) 46vw, 380px")} alt="" ${firstScreen.has(index) ? "" : loading(false)} /></span>
             <strong>${entry.title}</strong>
             <time datetime="${entry.date}">${day.format(new Date(entry.date))}</time>
           </a></li>`,

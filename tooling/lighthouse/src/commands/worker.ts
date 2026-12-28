@@ -18,13 +18,23 @@ function reply(message: WorkerReply): void {
   process.send?.(message);
 }
 
-async function audit({ url, formFactor, categories, reportPath }: AuditJob): Promise<void> {
+function run(url: string, { formFactor, categories }: AuditJob) {
+  return lighthouse(
+    url,
+    { port: chrome.port, output: "html", logLevel, onlyCategories: categories },
+    formFactor === "desktop" ? desktopConfig : undefined,
+  );
+}
+
+let warm = false;
+async function audit(job: AuditJob): Promise<void> {
+  const { url, formFactor, reportPath } = job;
   try {
-    const result = await lighthouse(
-      url,
-      { port: chrome.port, output: "html", logLevel, onlyCategories: categories },
-      formFactor === "desktop" ? desktopConfig : undefined,
-    );
+    if (!warm) {
+      await run(new URL("/", url).href, job);
+      warm = true;
+    }
+    const result = await run(url, job);
     if (!result) {
       throw new Error(`Lighthouse returned no result for ${url}`);
     }

@@ -327,6 +327,7 @@ v1-pulkit-page:
   tagline: My first portfolio, one HTML page from 2023
   repo: pulkitxm/v1.pulkit.page
   site: https://v1.pulkit.page
+  cover: kept
   kind: site
   stack:
     - HTML
@@ -335,6 +336,7 @@ v2-pulkit-page:
   tagline: My 2023 portfolio, first built with React
   repo: pulkitxm/v2.pulkit.page
   site: https://v2.pulkit.page
+  cover: kept
   kind: site
   stack:
     - HTML
@@ -344,6 +346,7 @@ v3-pulkit-page:
   tagline: My 2024 portfolio with a working terminal
   repo: pulkitxm/v3.pulkit.page
   site: https://v3.pulkit.page
+  cover: kept
   kind: site
   stack:
     - HTML
@@ -353,6 +356,7 @@ v4-pulkit-page:
   tagline: My 2024 one-page portfolio with smooth scroll
   repo: pulkitxm/v4.pulkit.page
   site: https://v4.pulkit.page
+  cover: kept
   kind: site
   stack:
     - HTML
@@ -362,6 +366,7 @@ v5-pulkit-page:
   tagline: My biggest portfolio, live from 2024 to 2026
   repo: pulkitxm/v5.pulkit.page
   site: https://v5.pulkit.page
+  cover: kept
   kind: site
   stack:
     - HTML
@@ -371,6 +376,7 @@ v6-pulkit-page:
   tagline: The portfolio before this one, plain pages and a directory
   repo: pulkitxm/v6.pulkit.page
   site: https://v6.pulkit.page
+  cover: kept
   kind: site
   stack:
     - HTML

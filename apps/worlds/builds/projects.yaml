@@ -314,6 +314,15 @@ surfers:
     - Three.js
     - Vite
     - Web Audio
+unshrink:
+  tagline: A tiny lightbox where the picture itself opens
+  repo: pulkitxm/unshrink
+  site: https://unshrink.pulkit.page
+  kind: tool
+  started: 2026-12-27
+  stack:
+    - TypeScript
+  install: npm install unshrink
 v1-pulkit-page:
   tagline: My first portfolio, one HTML page from 2023
   repo: pulkitxm/v1.pulkit.page

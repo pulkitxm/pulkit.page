@@ -15,7 +15,7 @@ The film rebuilds the movement and look of a reference video with a different de
 
 ## How it works
 
-A build script turns each illustration into irregular stone tiles, 84,375 per panel by default. The images in a pair share the same tile geometry, and the script records which tiles change between them. Only those tiles need to move.
+A build script turns each illustration into irregular stone tiles, more than 84,000 per panel by default. The images in a pair share the same tile geometry, and the script records which tiles change between them. Only those tiles need to move.
 
 Every frame is computed from its frame number and a seed, with no state carried over from the frame before. You can jump to any point or render frames in parallel and get the same picture. Scene times are written against a 30-second timeline, and one setting stretches the whole film, soundtrack included.
 

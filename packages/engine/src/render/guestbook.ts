@@ -49,9 +49,11 @@ export function renderGuestbook(site: SiteContext): string {
     ? `<p class="mb-0 mt-3 text-xs text-muted">Don’t have a GitHub account? <a class="${linkClasses}" href="${safeUrl(guestbook.googleFormUrl)}" rel="noopener">Leave a message with Google Forms</a>.</p>`
     : "";
   const signup = `<div class="my-7"><a class="inline-flex rounded-md border border-line px-4 py-2 text-sm font-medium text-inherit no-underline hover:bg-line" href="${safeUrl(guestbook.githubFormUrl)}" rel="noopener">Sign my guestbook with GitHub</a>${fallback}<p class="mb-0 mt-3 text-xs text-muted">Messages are public and appear after the next hourly sync.</p></div>`;
+  const total = guestbook.entries.length;
+  const shown = total < 10 ? total : `${Math.floor(total / 10) * 10}+`;
   const entries =
-    guestbook.entries.length > 0
-      ? `<h2 class="mt-10 text-base font-medium">${guestbook.entries.length} ${guestbook.entries.length === 1 ? "message" : "messages"}</h2><ul class="m-0 list-none border-t border-line p-0">${guestbook.entries.map(entryHtml).join("")}</ul>`
+    total > 0
+      ? `<h2 class="mt-10 text-base font-medium">${shown} ${total === 1 ? "message" : "messages"}</h2><ul class="m-0 list-none border-t border-line p-0">${guestbook.entries.map(entryHtml).join("")}</ul>`
       : `<p class="text-muted">Be the first to leave a message!</p>`;
   return signup + entries;
 }

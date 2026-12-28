@@ -161,7 +161,7 @@ Some of my favourite debugging stories are from here. The rollup was quietly dea
 
 Usage used to be tracked with a best effort counter in Redis. I replaced it with a ledgered credit wallet in Postgres. Every paid feature (evals, NovaPilot, voice tests, mappers) reserves credits before it starts and settles after it finishes, so parallel jobs can't overspend and retries can't charge twice. It's wired into Stripe credit packs, refunds and disputes, admin grants, and a migration that carried every org's existing balance over.
 
-At the same time I added AWS Marketplace as a second way to pay: subscription fulfillment, claiming an org safely when two requests race, an hourly entitlement sync, an SQS worker for marketplace events, a guard so an org is never billed by Stripe and AWS at once, and an admin console to see it all. Both were built as stacks of reviewed PRs. The wallet alone came with 146 tests.
+At the same time I added AWS Marketplace as a second way to pay: subscription fulfillment, claiming an org safely when two requests race, an hourly entitlement sync, an SQS worker for marketplace events, a guard so an org is never billed by Stripe and AWS at once, and an admin console to see it all. Both were built as stacks of reviewed PRs. The wallet alone came with 140+ tests.
 
 :::embed image-grid
 {"images":["/assets/content/exp/magicapi/noveum.ai/billing/credit-balance.webp","/assets/content/exp/magicapi/noveum.ai/billing/aws-marketplace-billing.webp","/assets/content/exp/magicapi/noveum.ai/billing/aws-marketplace-admin.webp"],"columns":2,"label":"Credits and AWS Marketplace billing"}
@@ -195,7 +195,7 @@ We were paying for Strapi just to run the blog, so I built blogging into the mai
 
 ### Design system, German and faster pages
 
-I unified Noveum's design system and the server rendered app shell in one big change (802 files) that also moved us to Next.js 16, and redrew the sidebar icons so every product area has its own metaphor. I translated the whole product into German, with CI checking that both languages have the exact same keys, and made heavy pages stream their ClickHouse numbers over SSE instead of blocking. I also built Open Graph images that are generated per route, so every product page gets its own card when it's shared.
+I unified Noveum's design system and the server rendered app shell in one big change (800+ files) that also moved us to Next.js 16, and redrew the sidebar icons so every product area has its own metaphor. I translated the whole product into German, with CI checking that both languages have the exact same keys, and made heavy pages stream their ClickHouse numbers over SSE instead of blocking. I also built Open Graph images that are generated per route, so every product page gets its own card when it's shared.
 
 ![Custom sidebar icons](/assets/content/exp/magicapi/noveum.ai/design/sidebar-icons.webp)
 
@@ -205,7 +205,7 @@ I unified Noveum's design system and the server rendered app shell in one big ch
 
 ### Keeping the codebase healthy
 
-Remember the code cleanup from my first week at API.market? I did a bigger version of it for Noveum. I moved the monorepo from pnpm to Bun and TypeScript 7, with a CI check that dependency versions resolve exactly the same as before, and upgraded Prisma 6 to 7. Then a series of cleanup PRs deleted over 22,000 lines of dead code (157 unreachable files, 790 unused exports), took build warnings from 142 to 0 and broke 4 import cycles. Each cleanup became a CI check so it stays clean. I also shrank the Docker build context from about 3.7 GB to 1.1 GB and saved around 46 runner minutes on every push.
+Remember the code cleanup from my first week at API.market? I did a bigger version of it for Noveum. I moved the monorepo from pnpm to Bun and TypeScript 7, with a CI check that dependency versions resolve exactly the same as before, and upgraded Prisma 6 to 7. Then a series of cleanup PRs deleted over 22,000 lines of dead code (150+ unreachable files, nearly 800 unused exports), took build warnings from 142 to 0 and broke 4 import cycles. Each cleanup became a CI check so it stays clean. I also shrank the Docker build context from about 3.7 GB to 1.1 GB and saved around 46 runner minutes on every push.
 
 ## AWS Infrastructure Migration
 
@@ -232,7 +232,7 @@ After the move I kept working on EKS cost and reliability using load tests and C
 
 In September 2026 we moved the whole platform again, this time from AWS to [GCP](https://cloud.google.com), and I led it on top of the landing zone a teammate had set up. I wrote 6 OpenTofu modules (network, GKE, Cloud SQL, storage, edge and delivery), 2 Helm charts and a Cloud Deploy pipeline with a manual approval before production. Then came the fun part: debugging prod until the first real traffic came through (liveness probes that checked dependencies had been restarting pods hundreds of times), moving the customer domains over and writing the cutover runbook.
 
-I also set up backups and actually tested restoring them. Cloud SQL restored to a point in time in 6 minutes 17 seconds with every table's row count matching, and ClickHouse gets backed up every 6 hours and kept for 30 days for under $10 a month.
+I also set up backups and actually tested restoring them. Cloud SQL restored to a point in time in about 6 minutes with every table's row count matching, and ClickHouse gets backed up every 6 hours and kept for 30 days for under $10 a month.
 
 ## Orbit
 

@@ -93,7 +93,7 @@ export function createScenes(tiles: readonly Tile[], order: readonly number[]) {
         const cell = sorted[at];
         if (cell) {
           spots[index] = place(cell);
-        } else if (dotted && at === sorted.length) {
+        } else if (dotted) {
           spots[index] = place(end);
         }
       }

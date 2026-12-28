@@ -3,6 +3,8 @@ import { z } from "zod";
 export const usagePath = "builds/usage.json";
 export const goal = { billions: 400, by: "2026-12-31" };
 
+export const goalTokens = `${goal.billions} billion+ tokens`;
+
 export const usageSchema = z.strictObject({
   counted: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   billions: z.number().positive(),

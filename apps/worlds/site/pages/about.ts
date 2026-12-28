@@ -3,7 +3,7 @@ import type { Build } from "../builds.ts";
 import { anchorOf, html, type Markup, raw } from "../html.ts";
 import type { activitySchema } from "../lib/activity-schema.ts";
 import { rounded } from "../lib/round.ts";
-import { goal } from "../lib/usage-schema.ts";
+import { goalTokens } from "../lib/usage-schema.ts";
 import { smallPhoto } from "../photos.ts";
 import { buildCard, type Shown, starred } from "./card.ts";
 import { pageSteps } from "./opening.ts";
@@ -26,10 +26,10 @@ interface Chapter {
 const solved = [
   ["4 → 1.75 GiB", "peak ClickHouse memory for our heaviest workload"],
   ["23 s → 1 query", "a trace search that scanned once per word, until it timed out"],
-  ["146 tests", "around a credit wallet that cannot overspend or charge twice"],
+  ["140+ tests", "around a credit wallet that cannot overspend or charge twice"],
   ["220+ routes", "that an AI assistant can now call through our MCP server"],
-  ["22,000 lines", "of dead code deleted, with a check so that it stays deleted"],
-  ["6 min 17 s", "to restore the production database, because I tested it"],
+  ["22,000+ lines", "of dead code deleted, with a check so that it stays deleted"],
+  ["6 minutes", "to restore the production database, because I tested it"],
 ] as const;
 
 function photo({ event, file, alt }: Photo, first: boolean): Markup {
@@ -102,8 +102,8 @@ function chapters(shown: Markup, stars: number): readonly Chapter[] {
     {
       year: "Early 2025",
       title: "I got the job, then I lost it",
-      body: html`<p>In February I joined <a href="/exp/crowdvolt">CrowdVolt</a>, a startup from Y Combinator. It was my first full-time offer, and 66,000 people saw me post about it. About six weeks later it was over.</p>
-          <p>It was a rough patch. But our club had a 36-hour hackathon coming up, and now I had time. I built the whole platform for it: registration, payments, consent forms and support, for more than 350 people in 80 teams. There were bugs, and I fixed them while people were signing up. It held.</p>
+      body: html`<p>In February I joined <a href="/exp/crowdvolt">CrowdVolt</a>, a startup from Y Combinator. It was my first full-time offer, and 66,000+ people saw me post about it. About six weeks later it was over.</p>
+          <p>It was a rough patch. But our club had a 36-hour hackathon coming up, and now I had time. I built the whole platform for it: registration, payments, consent forms and support, for 350+ people in 80+ teams. There were bugs, and I fixed them while people were signing up. It held.</p>
           <p>Around then a mentor sent my name to a team called API.market. I am still with them.</p>`,
     },
     {
@@ -118,7 +118,7 @@ function chapters(shown: Markup, stars: number): readonly Chapter[] {
       year: "2026",
       title: "I started to build in the open",
       body: html`<p>My mother makes the timetable for a whole government school, by hand. One night I sat down with her, got the rules on a sheet of notepaper, and built <a href="/projects/kaksha">Kaksha</a> for her tablet. She uses it. <a href="/writing/kaksha">That story has its own post.</a></p>
-          <p>In June I put my interface experiments online as the <a href="/claude-directory">Claude directory</a>. It now has ${starred(stars)} on GitHub, more than anything else I own. While it was taking off I was sitting at a meetup at Microsoft, so I borrowed the stage and gave <a href="/writing/my-first-talk">my first talk</a>, with a slide that I had just thrown together. In September somebody wanted a free version of an app that folds your desktop as you close the lid. I made <a href="/projects/hinge">Hinge</a> that day, and 170,000 people saw it.</p>`,
+          <p>In June I put my interface experiments online as the <a href="/claude-directory">Claude directory</a>. It now has ${starred(stars)} on GitHub, more than anything else I own. While it was taking off I was sitting at a meetup at Microsoft, so I borrowed the stage and gave <a href="/writing/my-first-talk">my first talk</a>, with a slide that I had just thrown together. In September somebody wanted a free version of an app that folds your desktop as you close the lid. I made <a href="/projects/hinge">Hinge</a> that day, and 170,000+ people saw it.</p>`,
       photos: [
         {
           event: "openai-codex-hackathon",
@@ -136,7 +136,7 @@ function chapters(shown: Markup, stars: number): readonly Chapter[] {
     {
       year: "Today",
       title: "More things, faster",
-      body: html`<p>I work with AI agents all day, and my total comes to ${goal.billions} billion tokens by the end of 2026. <a href="/ai">I wrote down how that went</a>, from the first editor to the models I use now.</p>
+      body: html`<p>I work with AI agents all day, and my total comes to ${goalTokens} by the end of 2026. <a href="/ai">I wrote down how that went</a>, from the first editor to the models I use now.</p>
           <p>Right now I am building <a href="/projects/edith">a Mac app</a> that does the work of a hundred small ones, <a href="/projects/orbweave">a browser</a> that agents can drive, <a href="/projects/rasp">one binary</a> that keeps any codebase clean, and <a href="/projects/slow-voyage">a game</a> where you just drive.</p>`,
     },
   ];

@@ -15,6 +15,6 @@ This is a prototype that you load as an unpacked extension in Chrome or Edge. Yo
 
 ## How it works
 
-The meanings are written ahead of time. The extension ships with 191 prepared meanings and their word forms. Jev, a decision model from TypeSafe, only decides which meaning fits the sentence, or skips the word. That means no explanation is made up on the spot.
+The meanings are written ahead of time. The extension ships with 190+ prepared meanings and their word forms. Jev, a decision model from TypeSafe, only decides which meaning fits the sentence, or skips the word. That means no explanation is made up on the spot.
 
 Underlines are drawn over text ranges, so the page's own text is never replaced. Choices are cached for 30 days under hashed keys, without storing the article. A word with several meanings is cached per context, so "novel" the book and "novel" the idea stay separate.

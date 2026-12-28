@@ -155,7 +155,7 @@ const pictures: Readonly<Record<string, { image: string; small: string }>> = {
 
 function withSmallPictures(body: string): string {
   return body
-    .replace(' loading="eager" fetchpriority="high"', ' loading="lazy"')
+    .replace(/(src="\/assets\/content\/designs\/[^>]*) loading="lazy"/, "$1")
     .replace(
       /src="(\/assets\/content\/designs\/[^"]+)"/g,
       (source, path: string) =>

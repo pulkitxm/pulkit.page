@@ -15,14 +15,20 @@ function shape({ width, height }: Photo): number {
   return width / height;
 }
 
-function photo(entry: Entry, item: Photo, index: number, share: number, leading: boolean): Markup {
-  return html`<a href="${item.path}" data-photo data-width="${item.width}" data-height="${item.height}" style="${raw(`--shape: ${shape(item).toFixed(3)}`)}"><img src="${item.path}" srcset="${wallPhoto(item.path)} ${Math.min(360, item.width)}w, ${tinyPhoto(item.path)} ${Math.min(540, item.width)}w, ${smallPhoto(item.path)} ${Math.min(840, item.width)}w, ${item.path} ${item.width}w" sizes="(width <= 700px) ${Math.ceil(shape(item) * 230)}px, ${Math.ceil(share * 100)}vw" width="${item.width}" height="${item.height}" alt="${entry.title}, photo ${index + 1}" ${raw(leading ? 'fetchpriority="high"' : 'loading="lazy" decoding="async" fetchpriority="low"')} /></a>`;
+function photo(entry: Entry, item: Photo, index: number, share: number, loading: string): Markup {
+  return html`<a href="${item.path}" data-photo data-width="${item.width}" data-height="${item.height}" style="${raw(`--shape: ${shape(item).toFixed(3)}`)}"><img src="${item.path}" srcset="${wallPhoto(item.path)} ${Math.min(360, item.width)}w, ${tinyPhoto(item.path)} ${Math.min(540, item.width)}w, ${smallPhoto(item.path)} ${Math.min(840, item.width)}w, ${item.path} ${item.width}w" sizes="(width <= 700px) ${Math.ceil(shape(item) * 230)}px, ${Math.ceil(share * 100)}vw" width="${item.width}" height="${item.height}" alt="${entry.title}, photo ${index + 1}" ${raw(loading)} /></a>`;
 }
 
 function row(entry: Entry, items: readonly Photo[], first: boolean): Markup {
   const widest = items.toSorted((left, right) => shape(right) - shape(left))[0];
   const total = items.reduce((sum, item) => sum + shape(item), 0);
-  return html`<div class="photo-row">${items.map((item) => photo(entry, item, entry.photos.indexOf(item), shape(item) / total, first && item === widest))}</div>`;
+  const loading = (item: Photo) => {
+    if (!first) {
+      return 'loading="lazy" decoding="async" fetchpriority="low"';
+    }
+    return item === widest ? 'fetchpriority="high"' : 'decoding="async"';
+  };
+  return html`<div class="photo-row">${items.map((item) => photo(entry, item, entry.photos.indexOf(item), shape(item) / total, loading(item)))}</div>`;
 }
 
 export function eventPage(entry: Entry, entries: readonly Entry[]): string {

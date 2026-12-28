@@ -116,21 +116,21 @@
 
 @keyframes enter {
   from {
-    opacity: 0;
+    opacity: 0.2;
     translate: 0 14px;
   }
 }
 
 @keyframes enter-again {
   from {
-    opacity: 0;
+    opacity: 0.2;
     translate: 0 14px;
   }
 }
 
 @keyframes enter-still {
   from {
-    opacity: 0;
+    opacity: 0.2;
   }
 }
 

@@ -1503,9 +1503,14 @@ a:has(> img):focus-visible {
   translate: -50% 0;
 }
 
-.stage > :is(img, video) {
+.stage > img {
   height: auto;
   aspect-ratio: 1.6;
+}
+
+.stage > video {
+  width: 1px;
+  height: 1px;
 }
 
 .js .stage :is(img, video) {

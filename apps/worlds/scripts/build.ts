@@ -55,12 +55,13 @@ function startBanner(stage: HTMLElement): void {
     }
   };
   let wanted = !still;
+  let loaded = document.readyState === "complete";
   const play = () => {
     if (!(video && button)) {
       return;
     }
     button.textContent = wanted ? "Pause recording" : "Play recording";
-    if (wanted && seen) {
+    if (wanted && seen && loaded) {
       pictures.film(source, video);
       video.play().catch((error: DOMException) => {
         if (error.name !== "AbortError") {
@@ -78,6 +79,10 @@ function startBanner(stage: HTMLElement): void {
     wake();
   });
   video?.addEventListener("timeupdate", wake);
+  addEventListener("load", () => {
+    loaded = true;
+    play();
+  });
   addEventListener("resize", wake);
   new IntersectionObserver(([entry]) => {
     seen = entry?.isIntersecting ?? false;

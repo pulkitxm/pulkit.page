@@ -1,9 +1,6 @@
 name: Speed
 on:
   workflow_dispatch: null
-  pull_request:
-    paths:
-      - .github/workflows/speed.yml
 permissions:
   contents: read
 concurrency:
@@ -16,6 +13,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 5
       matrix:
         site:
           - page

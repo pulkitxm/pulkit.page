@@ -36,6 +36,7 @@ export function buildPage(build: Shown, builds: readonly Shown[]): string {
     title: `${build.title} by Pulkit`,
     description: build.description,
     script: "build",
+    preload: ["/tiles.json"],
     data: {
       "@type": experiment ? "CreativeWork" : "SoftwareSourceCode",
       name: build.title,

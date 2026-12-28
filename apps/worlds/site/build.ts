@@ -95,8 +95,34 @@ function versionOf(path: string): string {
   return known;
 }
 
+const parts = new Map<string, readonly string[]>();
+
+function partsOf(path: string): readonly string[] {
+  const known = parts.get(path);
+  if (known) {
+    return known;
+  }
+  const code = readFileSync(join(dist, path), "utf8");
+  const direct = [...code.matchAll(/(?:from|import)\s*"\.\/([^"]+\.js)"/g)].map(
+    ([, name]) => `/scripts/${name}`,
+  );
+  const all = [...new Set(direct.flatMap((part) => [part, ...partsOf(part)]))];
+  parts.set(path, all);
+  return all;
+}
+
+function withParts(page: string): string {
+  const entries = [...page.matchAll(/<script type="module" src="(\/scripts\/[a-z]+\.js)">/g)];
+  const links = [...new Set(entries.flatMap(([, path = ""]) => partsOf(path)))].map(
+    (part) => `<link rel="modulepreload" href="${part}" />`,
+  );
+  return page.replace('<link rel="stylesheet" href="/styles.css" />', (sheet) =>
+    [sheet, ...links].join("\n    "),
+  );
+}
+
 function withVersions(page: string): string {
-  return page.replace(
+  return withParts(page).replace(
     /[=]"(\/(?:styles|writing)\.css|\/scripts\/[a-z]+\.js)"/g,
     (_, path: string) => `="${path}?v=${versionOf(path)}"`,
   );

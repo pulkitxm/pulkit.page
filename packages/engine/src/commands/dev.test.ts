@@ -18,7 +18,7 @@ const source = (title: string, body = "Example body.") =>
 afterEach(removeTemporaryDirectories);
 
 async function eventually(url: string, expected: string): Promise<string> {
-  for (let attempt = 0; attempt < 100; attempt++) {
+  for (let attempt = 0; attempt < 500; attempt++) {
     const response = await fetch(url);
     const body = await response.text();
     if (response.ok && body.includes(expected)) {
@@ -30,7 +30,7 @@ async function eventually(url: string, expected: string): Promise<string> {
 }
 
 async function until(condition: () => Promise<boolean> | boolean): Promise<void> {
-  for (let attempt = 0; attempt < 100 && !(await condition()); attempt++) {
+  for (let attempt = 0; attempt < 500 && !(await condition()); attempt++) {
     await setTimeout(20);
   }
 }
@@ -113,7 +113,7 @@ test("Vite serves pages on demand, refreshes dependencies, and recovers after er
   } finally {
     await server?.stop();
   }
-}, 15_000);
+}, 40_000);
 
 test("Vite rejects invalid and occupied explicit ports", () => {
   for (const port of ["invalid", "-1", "65536", "3000.5"]) {

@@ -91,7 +91,11 @@ test("Vite serves pages on demand, refreshes dependencies, and recovers after er
   });
   let server: RunningServer | undefined;
   try {
-    server = await startServer("dev", directory, /Development server: (http:\/\/[^\s]+)/);
+    server = await startServer("dev", directory, /Development server: (http:\/\/[^\s]+)/, {
+      ...process.env,
+      PORT: "0",
+      CHOKIDAR_USEPOLLING: "1",
+    });
     await exerciseServer(directory, server);
     const { output } = server;
     await until(() => output().includes("GET /blogs/post | 404"));

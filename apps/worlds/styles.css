@@ -884,7 +884,7 @@ a:has(> img):focus-visible {
 
 .chips small {
   font-size: 14px;
-  opacity: 0.75;
+  opacity: 0.9;
 }
 
 :is(.chips, .switch) input {

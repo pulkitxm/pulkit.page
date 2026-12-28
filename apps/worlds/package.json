@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "bun site/dev.ts",
     "build": "bun site/build.ts",
-    "refresh": "bun site/activity.ts && bun site/refresh.ts",
+    "refresh": "bun site/activity.ts && bun site/refresh.ts && biome format --write builds",
     "screenshots": "bun site/screenshots.ts",
     "usage": "bun site/usage.ts",
     "clean": "archive clean",

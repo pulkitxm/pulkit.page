@@ -1,0 +1,33 @@
+{
+  "name": "@pulkit/v6",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "SITE_PORT=4006 archive dev",
+    "build": "archive build",
+    "start": "SITE_PORT=4006 archive start",
+    "clean": "archive clean",
+    "check:site": "archive check-site",
+    "check:html": "html-validate \"dist/**/*.html\"",
+    "check:browser": "archive check-browser"
+  },
+  "dependencies": {
+    "@pulkit/archive": "workspace:*",
+    "@pulkit/embeds": "workspace:*",
+    "@pulkit/theme": "workspace:*",
+    "html-validate": "11.16.0",
+    "tailwindcss": "4.3.3"
+  },
+  "archive": {
+    "assets": {
+      "events": "../../apps/page/assets/content/events",
+      "guestbook": "../../apps/page/assets/guestbook",
+      "work": "../../apps/page/assets/content/work"
+    },
+    "omit": [
+      "events/icpc-amritapuri/9.webp",
+      "events/youth-day-x-university-ideathon/4.webp",
+      "events/youth-day-x-university-ideathon/8.webp"
+    ]
+  }
+}

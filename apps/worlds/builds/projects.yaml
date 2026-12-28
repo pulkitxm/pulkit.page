@@ -358,6 +358,15 @@ v5-pulkit-page:
     - HTML
     - Tailwind CSS
     - TypeScript
+v6-pulkit-page:
+  tagline: The portfolio before this one, plain pages and a directory
+  repo: pulkitxm/v6.pulkit.page
+  site: https://v6.pulkit.page
+  kind: site
+  stack:
+    - HTML
+    - Tailwind CSS
+    - TypeScript
 veronica:
   tagline: A native control center for Ubuntu
   repo: namannn04/veronica

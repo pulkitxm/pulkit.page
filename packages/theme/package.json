@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     "./analytics": "./src/analytics.ts",
+    "./client": "./src/client/theme.ts",
     "./files": "./src/lib/files.ts",
     "./styles.css": "./styles.css"
   },

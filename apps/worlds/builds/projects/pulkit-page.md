@@ -10,7 +10,7 @@ You can reuse the code for noncommercial work under the PolyForm Noncommercial l
 - Turns each Markdown file into a page, with its route taken from the file path
 - Makes social cards, a sitemap and an Atom feed for the blog
 - Publishes a Markdown copy of every page, plus an `llms.txt` index
-- Keeps the older versions of my portfolio online, each on its own subdomain
+- Keeps the first portfolio and the five that followed it online, each on its own subdomain. This is the seventh
 - Audits every page with Lighthouse on mobile and desktop
 
 ## How it works

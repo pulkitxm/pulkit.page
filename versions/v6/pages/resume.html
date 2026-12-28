@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" class="scheme-light-dark data-[theme=dark]:scheme-dark data-[theme=light]:scheme-light">
+  <head>
+    {{ > head }}
+    <title>Résumé</title>
+    <meta name="description" content="View or download my résumé and explore my experience." />
+    <link rel="canonical" href="https://pulkit.page/resume" />
+  </head>
+  <body class="m-0 bg-bg font-sans text-base/relaxed text-fg antialiased **:box-border **:focus-visible:outline-2 **:focus-visible:outline-offset-5 **:focus-visible:outline-fg">
+    <div class="mx-auto max-w-190 px-7 max-sm:px-5.5">
+      <header class="flex items-center justify-between gap-6 py-9 max-sm:flex-col max-sm:items-start max-sm:gap-3.5 max-sm:py-6.5">
+        <a class="font-bold text-inherit no-underline" href="/">{{ > wordmark }}</a>
+        <nav class="flex flex-wrap gap-5 text-sm text-muted max-sm:gap-4.5" aria-label="Main navigation">
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="https://pulkit.blog/">Writing</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/exp">Experience</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/projects">Projects</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/claude-directory">Claude directory</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/contact">Contact</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/guestbook">Guestbook</a>
+        </nav>
+      </header>
+      <main id="main" class="min-h-[56vh] pt-12 pb-18 max-sm:pt-7">
+        <nav class="mb-8 text-[0.8rem]" aria-label="Breadcrumb">
+          <ol class="mt-0 mb-6 flex list-none flex-wrap gap-2 p-0 [&>li+li]:before:mr-2 [&>li+li]:before:opacity-50 [&>li+li]:before:content-['/'] [&_a]:text-inherit [&_a]:decoration-muted [&_a]:underline-offset-4 [&_a:hover]:decoration-current">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Résumé</li>
+          </ol>
+        </nav>
+        <article>
+          <header class="mb-7">
+            <h1 class="mt-0 mb-5 w-fit text-[clamp(30px,5vw,40px)] font-semibold leading-tight tracking-tight" data-title>Résumé</h1>
+          </header>
+          <div class="wrap-break-word">
+            <div class="relative my-8">
+              <div class="rounded-xl border border-line bg-surface text-fg shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)]">
+                <div class="flex flex-col space-y-1.5 p-6">
+                  <div class="flex items-center font-semibold text-xl leading-tight tracking-tight">
+                    Résumé
+                    <a class="ml-2 inline-flex items-center text-inherit" href="/assets/content/resume.pdf" target="_blank" rel="noopener noreferrer"
+                      ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-5 shrink-0" aria-hidden="true">
+                        <path
+                          d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0-201.4 201.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3 448 192c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 96C35.8 96 0 131.8 0 176L0 432c0 44.2 35.8 80 80 80l256 0c44.2 0 80-35.8 80-80l0-80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 80c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l80 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 96z"
+                        />
+                      </svg><span class="sr-only">Open Résumé</span></a
+                    >
+                  </div>
+                </div>
+                <div class="p-6 pt-0">
+                  <iframe class="block h-60 w-full rounded-md border-0 min-[64rem]:h-96" src="/assets/content/resume.pdf" title="Résumé" loading="lazy"></iframe>
+                  <a class="mt-3 inline-block text-sm text-muted underline underline-offset-4 hover:text-fg" href="/assets/content/resume.pdf" download>Download Résumé (PDF)</a>
+                </div>
+              </div>
+            </div>
+            <p class="mt-0 mb-6">For more context, read about my <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/exp">experience</a> or <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="/contact">get in touch</a>.</p>
+          </div>
+        </article>
+      </main>
+      {{ > footer }}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en" class="scheme-light-dark data-[theme=dark]:scheme-dark data-[theme=light]:scheme-light">
+  <head>
+    {{ > head }}
+    <title>Magic API (Noveum.ai &amp; API.market)</title>
+    <meta name="description" content="Software Engineer at MagicAPI, first on API.market (wallet, vouchers, search) and then building Noveum.ai from the ground up, from trace ingestion, evals and billing to two cloud migrations, plus Orbit, an open source Linear alternative." />
+    <link rel="canonical" href="https://pulkit.page/exp/magicapi" />
+    <script type="module" src="/scripts/lightbox.js"></script>
+    <script type="module" src="/scripts/blog-media.js"></script>
+  </head>
+  <body class="m-0 bg-bg font-sans text-base/relaxed text-fg antialiased **:box-border **:focus-visible:outline-2 **:focus-visible:outline-offset-5 **:focus-visible:outline-fg">
+    <div class="mx-auto max-w-190 px-7 max-sm:px-5.5">
+      <header class="flex items-center justify-between gap-6 py-9 max-sm:flex-col max-sm:items-start max-sm:gap-3.5 max-sm:py-6.5">
+        <a class="font-bold text-inherit no-underline" href="/">{{ > wordmark }}</a>
+        <nav class="flex flex-wrap gap-5 text-sm text-muted max-sm:gap-4.5" aria-label="Main navigation">
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="https://pulkit.blog/">Writing</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/exp">Experience</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/projects">Projects</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/claude-directory">Claude directory</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/contact">Contact</a>
+          <a class="text-inherit no-underline aria-[current=page]:text-fg" href="/guestbook">Guestbook</a>
+        </nav>
+      </header>
+      <main id="main" class="min-h-[56vh] pt-12 pb-18 max-sm:pt-7">
+        <nav class="mb-8 text-[0.8rem]" aria-label="Breadcrumb">
+          <ol class="mt-0 mb-6 flex list-none flex-wrap gap-2 p-0 [&>li+li]:before:mr-2 [&>li+li]:before:opacity-50 [&>li+li]:before:content-['/'] [&_a]:text-inherit [&_a]:decoration-muted [&_a]:underline-offset-4 [&_a:hover]:decoration-current">
+            <li><a href="/">Home</a></li>
+            <li><a href="/exp">Experience</a></li>
+            <li aria-current="page">Magic API (Noveum.ai &amp; API.market)</li>
+          </ol>
+        </nav>
+        <article>
+          <header class="mb-7">
+            <h1 class="mt-0 mb-5 w-fit text-[clamp(30px,5vw,40px)] font-semibold leading-tight tracking-tight" data-title>Magic API (Noveum.ai &amp; API.market)</h1>
+            <p class="mt-0 mb-3 text-sm text-muted">Software Engineer · <time class="cursor-help underline decoration-line decoration-dotted underline-offset-4" datetime="2025-03-25" title="March 25, 2025">Mar 2025</time> – present (1.8y)</p>
+            <ul class="mt-0 mb-6 flex list-none flex-wrap items-center gap-3.5 p-0">
+              <li class="flex">
+                <a class="flex text-muted transition-colors duration-150 hover:text-fg" href="https://noveum.ai" target="_blank" rel="noopener noreferrer" title="noveum.ai">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-4.5" aria-hidden="true">
+                    <path
+                      d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"
+                    />
+                  </svg><span class="sr-only">noveum.ai</span></a
+                >
+              </li>
+              <li class="flex">
+                <a class="flex text-muted transition-colors duration-150 hover:text-fg" href="https://www.linkedin.com/company/noveum-ai" target="_blank" rel="noopener noreferrer" title="linkedin.com/company/noveum-ai">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-4.5" aria-hidden="true">
+                    <path
+                      d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                    />
+                  </svg><span class="sr-only">linkedin.com/company/noveum-ai</span></a
+                >
+              </li>
+              <li class="flex">
+                <a class="flex text-muted transition-colors duration-150 hover:text-fg" href="https://x.com/noveumai" target="_blank" rel="noopener noreferrer" title="x.com/noveumai">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-4.5" aria-hidden="true">
+                    <path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z" />
+                  </svg><span class="sr-only">x.com/noveumai</span></a
+                >
+              </li>
+              <li class="flex">
+                <a class="flex text-muted transition-colors duration-150 hover:text-fg" href="https://github.com/Noveum" target="_blank" rel="noopener noreferrer" title="github.com/Noveum">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-4.5" aria-hidden="true">
+                    <path
+                      d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                    />
+                  </svg><span class="sr-only">github.com/Noveum</span></a
+                >
+              </li>
+            </ul>
+          </header>
+          <div class="wrap-break-word">
+            <p class="mt-0 mb-6">
+              After my sudden departure from the previous company, I was going through a rough patch. One of my most trusted mentors recommended me to API.market, and I couldn&#39;t be more grateful. The referral led me to a team I genuinely admire. The work, culture, and people here have been incredibly motivating and
+              fulfilling. I had a lot of ownership of the platform. Things like revenue, databases etc. were shared transparently.
+            </p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/website.webp" class="block" data-media-zoom data-width="1600" data-height="1001">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/website.webp" alt="API.market Website" width="1600" height="1001" loading="eager" fetchpriority="high" />
+              </a>
+            </p>
+            <h2 id="my-work" class="mt-12 text-xl font-semibold leading-tight tracking-tight">My Work</h2>
+            <p class="mt-0 mb-6">I have been working at a lot of tasks, but to mention some of the major changes to which I contributed:</p>
+            <h3 id="code-clean-up" class="mt-8 text-lg leading-tight tracking-tight">Code Clean up</h3>
+            <p class="mt-0 mb-6">After my onboarding my first task was to clean up the code with the best practice. The Co-founder mentioned this:</p>
+            <blockquote class="mx-0 mt-0 mb-6 border-l-2 border-line pl-5 text-muted">
+              <p class="mt-0 mb-6"><strong>Shashank Aggarwal</strong> - CEO &amp; Founder of API.market</p>
+              <p class="mt-0 mb-6">
+                Why is it so important to have good code and why are we focussing so much on code quality? It directly affects our revenue, operations and where we spend our time. I can not express the compounding effects of maintaining a good code base and a terrible experience of maintaining a terrible codebase that
+                affects our mental health and indirectly our revenue.
+              </p>
+            </blockquote>
+            <p class="mt-0 mb-6">We had over 240 errors and warnings, after the cleanup there were just 19.</p>
+            <h3 id="responsiveness-for-the-platform-over-various-devices" class="mt-8 text-lg leading-tight tracking-tight">Responsiveness for the platform over various devices</h3>
+            <p class="mt-0 mb-6">The mobile UI was not the most important thing we cared about as our customers were business people on desktops, but it had to be fixed. So I fixed and optimised the UI for mobile. Things like duplicate nav menus, I had to see and fix the components.</p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/resp-comparison.webp" class="block" data-media-zoom data-width="1600" data-height="951">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/resp-comparison.webp" alt="Responsiveness Comparison" width="1600" height="951" loading="lazy" />
+              </a>
+            </p>
+            <h3 id="re-designing-seller-dashboard-for-better-managing-apis" class="mt-8 text-lg leading-tight tracking-tight">Re-Designing Seller Dashboard for better managing APIs</h3>
+            <p class="mt-0 mb-6">This re-design was majorly focussed to improve the usability of the seller Dashboard supported by API.market for the sellers to manage and visualize APIs and their revenues. In this work I improved the design of the dashboard using shadcn-ui and improved the responsiveness.</p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/seller-dash.webp" class="block" data-media-zoom data-width="1600" data-height="889">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/seller-dash.webp" alt="Seller Dashboard" width="1600" height="889" loading="lazy" />
+              </a>
+            </p>
+            <h3 id="added-wallet-system-for-users-to-add-and-store-funds" class="mt-8 text-lg leading-tight tracking-tight">Added Wallet system for users to add and store funds</h3>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/wallet.webp" class="block" data-media-zoom data-width="1600" data-height="987">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/wallet.webp" alt="Wallet System" width="1600" height="987" loading="lazy" />
+              </a>
+            </p>
+            <p class="mt-0 mb-6">
+              This was done by keeping some future things in mind like wallets will be used to store credits provided to users, also we were planning to add. So in the old way of transactions on API.market users had to add their cards and the card marked as default would be used to make a transaction. But after the
+              introduction of this wallet system users can add money via cards or we add credits in their account(to be implemented in future) and use them in any transaction on API.market platform like this:
+            </p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/transaction-popup.webp" class="block" data-media-zoom data-width="1600" data-height="998">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/transaction-popup.webp" alt="Transaction Popup" width="1600" height="998" loading="lazy" />
+              </a>
+            </p>
+            <h3 id="adding-vouchers-for-users-to-redeem-credits-in-wallet" class="mt-8 text-lg leading-tight tracking-tight">Adding Vouchers for users to redeem Credits in Wallet</h3>
+            <p class="mt-0 mb-6">
+              During our product launch, we had a plan to give 100 vouchers worth $5 each to all the production people who came to our website. Additionally, when we had a hackathon on our campus, we wanted to provide vouchers for participants. With these requirements in mind, we developed a comprehensive voucher
+              system where users could claim public vouchers and the money would be credited into their wallet, which they could then utilize on the platform.
+            </p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/voucher.webp" class="block" data-media-zoom data-width="1600" data-height="1036">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/voucher.webp" alt="Voucher System" width="1600" height="1036" loading="lazy" />
+              </a>
+            </p>
+            <p class="mt-0 mb-6">
+              We implemented two distinct types of vouchers to meet different use cases. The first type was a targeted voucher system where we could could claim the voucher by mentioning specific email addresses. This allowed for precise control over voucher distribution for specific events or user groups. The second
+              type was a where people could freely claim it once per account, with a maximum limit of 100 people. This system provided provided flexibility for both controlled distribution and open public access while maintaining security and preventing abuse.
+            </p>
+            <div class="mx-auto mt-0 mb-6 grid max-w-[48rem] gap-4 grid-cols-1 min-[48rem]:grid-cols-2">
+              <a href="/assets/content/exp/magicapi/user-specific-vouchers.webp" class="mx-auto block w-full max-w-[48rem]" data-media-zoom data-width="969" data-height="1600">
+                <img src="/assets/content/exp/magicapi/user-specific-vouchers.webp" alt="Vouchers for one user" width="969" height="1600" class="mx-auto block h-auto w-full max-w-[48rem] cursor-zoom-in rounded-lg" loading="lazy" decoding="async" />
+              </a>
+              <a href="/assets/content/exp/magicapi/public-vouchers.webp" class="mx-auto block w-full max-w-[48rem]" data-media-zoom data-width="969" data-height="1600">
+                <img src="/assets/content/exp/magicapi/public-vouchers.webp" alt="Public vouchers" width="969" height="1600" class="mx-auto block h-auto w-full max-w-[48rem] cursor-zoom-in rounded-lg" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <h3 id="passwordless-login-with-google-and-github" class="mt-8 text-lg leading-tight tracking-tight">Passwordless login with Google and GitHub</h3>
+            <p class="mt-0 mb-6">
+              I rewrote the login on API.market to be passwordless. You enter your email, get a 6 digit code that works once and expires in 3 minutes, and you&#39;re in for 30 days. After that I added Google and GitHub sign in on top of NextAuth, and linked accounts by email, so signing in with Google after using a
+              code doesn&#39;t leave you with two separate accounts.
+            </p>
+            <h3 id="new-hero-section-design" class="mt-8 text-lg leading-tight tracking-tight">New Hero Section Design</h3>
+            <p class="mt-0 mb-6">I redesigned the hero section of the API.market website to enhance user engagement and provide clearer information hierarchy. The new design featured improved visual flow, better call-to-action placement, and more intuitive navigation elements.</p>
+            <p class="mt-0 mb-6"></p>
+            <div class="mt-0 mb-6 overflow-hidden rounded-lg" data-video-frame>
+              <!-- [html-validate-disable-next no-autoplay] -->
+              <video class="block h-auto w-full" src="/assets/content/exp/magicapi/new-hero-section.mp4" title="New Hero Section" autoplay loop muted playsinline controls loading="lazy" preload="none" width="1280" height="828"></video>
+            </div>
+            <p></p>
+            <h3 id="smart-onboarding-form" class="mt-8 text-lg leading-tight tracking-tight">Smart Onboarding form</h3>
+            <p class="mt-0 mb-6">I redesigned the smart onboarding form to enhance user engagement and provide clearer information hierarchy. The new design featured improved visual flow, better call-to-action placement, and more intuitive navigation elements.</p>
+            <div class="mt-0 mb-6 flex items-center justify-center">
+              <div class="relative mx-auto w-full max-w-[64rem]">
+                <div class="mx-auto w-full max-w-[48rem]">
+                  <section class="relative w-full" aria-roledescription="carousel" aria-label="Smart onboarding form" data-carousel>
+                    <div class="overflow-hidden" data-carousel-viewport>
+                      <div class="-ml-4 flex">
+                        <section aria-roledescription="slide" aria-label="Smart onboarding form: 1 of 3" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/smart-onboarding-form/step-1.webp" alt="" aria-hidden="true" width="667" height="585" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/smart-onboarding-form/step-1.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="667" data-height="585">
+                                <img src="/assets/content/exp/magicapi/smart-onboarding-form/step-1.webp" alt="Slide 1" width="667" height="585" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Smart onboarding form: 2 of 3" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/smart-onboarding-form/step-2.webp" alt="" aria-hidden="true" width="672" height="488" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/smart-onboarding-form/step-2.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="672" data-height="488">
+                                <img src="/assets/content/exp/magicapi/smart-onboarding-form/step-2.webp" alt="Slide 2" width="672" height="488" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Smart onboarding form: 3 of 3" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/smart-onboarding-form/step-3.webp" alt="" aria-hidden="true" width="664" height="719" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/smart-onboarding-form/step-3.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="664" data-height="719">
+                                <img src="/assets/content/exp/magicapi/smart-onboarding-form/step-3.webp" alt="Slide 3" width="664" height="719" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 left-4 min-[48rem]:left-8"
+                      data-carousel-previous
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
+                      </svg><span class="sr-only">Previous slide</span>
+                    </button><button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 right-4 min-[48rem]:right-8"
+                      data-carousel-next
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                      </svg><span class="sr-only">Next slide</span>
+                    </button>
+                    <div class="absolute right-0 bottom-3 left-0 flex justify-center">
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 1" aria-current="true" data-carousel-dot="0">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 2" aria-current="false" data-carousel-dot="1">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 3" aria-current="false" data-carousel-dot="2">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <h3 id="search-and-discovery-for-apis" class="mt-8 text-lg leading-tight tracking-tight">Search and discovery for APIs</h3>
+            <p class="mt-0 mb-6">
+              A marketplace is only as good as its search. I built the stats behind it: a cron job runs every 6 hours, pulls API call counts per product from Elasticsearch, adds subscribers and revenue, and stores the totals in Postgres. Those numbers feed the ranked lists on the homepage, which is statically
+              regenerated every 10 minutes.
+            </p>
+            <p class="mt-0 mb-6">
+              I also extended search itself with pricing and rating filters and new sort modes written as Painless scripts in Elasticsearch, and moved the homepage sections onto search results cached in Redis for an hour. One small thing I liked: I wrapped the Prisma client in a Proxy so every database call retries on
+              transient failures with jittered backoff, without changing a single call site.
+            </p>
+            <h3 id="tools-for-developers-using-the-apis" class="mt-8 text-lg leading-tight tracking-tight">Tools for developers using the APIs</h3>
+            <p class="mt-0 mb-6">
+              For people integrating an API, I built per-plan OpenAPI YAML downloads, code snippets in 8 languages, latency and usage dashboards, and a pipeline that uses Gemini to write seller documentation and streams it back over SSE. Later I came back to fix the API playground for very large specs, adding
+              pagination so a spec with 964 endpoints stays usable.
+            </p>
+            <h3 id="converting-full-time" class="mt-8 text-lg leading-tight tracking-tight">Converting full time!!</h3>
+            <p class="mt-0 mb-6">
+              At the end of June, Shashank asked if I wanted to continue full-time. I was confident in my ability to work at that capacity, so I immediately said yes. I had recently received a full-time offer and unexpectedly exited that role. The internship had begun around the same time but offered slightly less pay
+              than the full-time position. However, it was a clear decision for me, as I received a decent raise.
+            </p>
+            <h3 id="moving-to-noveum-ai" class="mt-8 text-lg leading-tight tracking-tight">Moving to Noveum.ai</h3>
+            <p class="mt-0 mb-6">
+              Around the same time I got full-time, the company was moving to it&#39;s next venture on <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://noveum.ai">Noveum.ai</a>. Noveum is a platform to evaluate AI agents and auto-fix them. It was very exciting for me to
+              work on a company from the very ideation phase to build it from ground up. In the starting I was the only person working on the infra/tech side. I managed the complete kubernetes clusters and the architecture for building a system that was gonna handle millions of requests/day!
+              <a href="/assets/content/exp/magicapi/noveum.ai/original-dash.webp" class="block" data-media-zoom data-width="1600" data-height="971">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/noveum.ai/original-dash.webp" alt="Noveum Dash" width="1600" height="971" loading="lazy" />
+              </a>
+            </p>
+            <p class="mt-0 mb-6">
+              We didn&#39;t build everything in the next.js app from ground app, instead we had purchased a <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://supastarter.dev">template</a>, so it had everything like auth, multi-org login and onboarding flow setup. Some of
+              the major parts of my work at noveum were:
+            </p>
+            <h4 id="traces-ui" class="leading-tight tracking-tight">Traces UI</h4>
+            <p class="mt-0 mb-6">
+              I worked on the traces UI to make agent executions easy to inspect. Traces are basically an end-to-end timeline of an agent run (steps, inputs/outputs, errors and latency). So the traces ui included a main trace view, flow visualization, expanded flow graphs, and filters like date ranges so debugging
+              production runs was actually practical.
+            </p>
+            <div class="mt-0 mb-6 flex items-center justify-center">
+              <div class="relative mx-auto w-full max-w-[64rem]">
+                <div class="mx-auto w-full max-w-[48rem]">
+                  <section class="relative w-full" aria-roledescription="carousel" aria-label="Traces UI" data-carousel>
+                    <div class="overflow-hidden" data-carousel-viewport>
+                      <div class="-ml-4 flex">
+                        <section aria-roledescription="slide" aria-label="Traces UI: 1 of 4" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/traces/main-view.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/traces/main-view.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/traces/main-view.webp" alt="Slide 1" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Traces UI: 2 of 4" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/traces/with-span.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/traces/with-span.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/traces/with-span.webp" alt="Slide 2" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Traces UI: 3 of 4" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/traces/flow-chart.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/traces/flow-chart.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/traces/flow-chart.webp" alt="Slide 3" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Traces UI: 4 of 4" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/traces/date-selector.webp" alt="" aria-hidden="true" width="1600" height="990" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/traces/date-selector.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="990">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/traces/date-selector.webp" alt="Slide 4" width="1600" height="990" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 left-4 min-[48rem]:left-8"
+                      data-carousel-previous
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
+                      </svg><span class="sr-only">Previous slide</span>
+                    </button><button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 right-4 min-[48rem]:right-8"
+                      data-carousel-next
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                      </svg><span class="sr-only">Next slide</span>
+                    </button>
+                    <div class="absolute right-0 bottom-3 left-0 flex justify-center">
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 1" aria-current="true" data-carousel-dot="0">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 2" aria-current="false" data-carousel-dot="1">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 3" aria-current="false" data-carousel-dot="2">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 4" aria-current="false" data-carousel-dot="3">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <h4 id="datasets-ui" class="leading-tight tracking-tight">Datasets UI</h4>
+            <p class="mt-0 mb-6">Datasets are curated collections of examples extracted from traces (inputs, outputs, and selected spans). They’re used to run specific scorers at evaluation time, so you can measure quality, compare changes, and catch regressions in agents/prompts/models.</p>
+            <div class="mt-0 mb-6 flex items-center justify-center">
+              <div class="relative mx-auto w-full max-w-[64rem]">
+                <div class="mx-auto w-full max-w-[48rem]">
+                  <section class="relative w-full" aria-roledescription="carousel" aria-label="Datasets UI" data-carousel>
+                    <div class="overflow-hidden" data-carousel-viewport>
+                      <div class="-ml-4 flex">
+                        <section aria-roledescription="slide" aria-label="Datasets UI: 1 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/datasets/datasets.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/datasets/datasets.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/datasets/datasets.webp" alt="Slide 1" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Datasets UI: 2 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/datasets/example-dataset-items.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/datasets/example-dataset-items.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/datasets/example-dataset-items.webp" alt="Slide 2" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Datasets UI: 3 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/datasets/chat-ui.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/datasets/chat-ui.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/datasets/chat-ui.webp" alt="Slide 3" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Datasets UI: 4 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/datasets/scorer-ui.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/datasets/scorer-ui.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/datasets/scorer-ui.webp" alt="Slide 4" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Datasets UI: 5 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/datasets/json-view.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/datasets/json-view.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/datasets/json-view.webp" alt="Slide 5" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 left-4 min-[48rem]:left-8"
+                      data-carousel-previous
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
+                      </svg><span class="sr-only">Previous slide</span>
+                    </button><button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 right-4 min-[48rem]:right-8"
+                      data-carousel-next
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                      </svg><span class="sr-only">Next slide</span>
+                    </button>
+                    <div class="absolute right-0 bottom-3 left-0 flex justify-center">
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 1" aria-current="true" data-carousel-dot="0">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 2" aria-current="false" data-carousel-dot="1">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 3" aria-current="false" data-carousel-dot="2">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 4" aria-current="false" data-carousel-dot="3">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 5" aria-current="false" data-carousel-dot="4">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <h4 id="public-api-and-trace-ingestion" class="leading-tight tracking-tight">Public API and trace ingestion</h4>
+            <p class="mt-0 mb-6">
+              Our SDK, <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://github.com/Noveum/noveum-trace">noveum-trace</a>, sends every agent run to the platform, so ingestion is the hot path. I built the public API it talks to: API keys, a v1 API with bearer auth and
+              rate limiting, a health check that tests Postgres, ClickHouse and Redis together, and the Docker and Kubernetes setup behind api.noveum.ai. Later I moved every backend route into one typed Hono API.
+            </p>
+            <p class="mt-0 mb-6">
+              Ingestion itself never does the heavy work inside the request. The handler validates the payload, puts it on a Redis backed BullMQ queue and returns job IDs right away. Big batches get split into chunks of 100 traces, staggered and prioritized, with a cap of 10,000 traces per request. That one trace
+              worker slowly grew into a whole <code class="rounded-sm bg-surface px-1 py-0.5 [font:0.84em/1.65_var(--font-mono)]">apps/workers</code> service with workers for ETL, evals, NovaPilot reports, scheduled reports, voice tests, analytics rollups and AWS Marketplace events. I wrote the Deployment, autoscaling
+              and disruption budget manifests for each of them.
+            </p>
+            <p class="mt-0 mb-6">
+              Queues also taught me that the worst bugs don&#39;t throw errors. A few I chased down: KEDA&#39;s Redis trigger ignored BullMQ&#39;s priority set, so a growing backlog never scaled anything up; a <code class="rounded-sm bg-surface px-1 py-0.5 [font:0.84em/1.65_var(--font-mono)]">:</code> inside repeatable
+              job IDs let a startup cleanup delete our billing and sampling crons; and stable job IDs combined with <code class="rounded-sm bg-surface px-1 py-0.5 [font:0.84em/1.65_var(--font-mono)]">removeOnComplete</code> silently swallowed manual refreshes as duplicates.
+            </p>
+            <h4 id="completing-six-months" class="leading-tight tracking-tight">Completing Six Months</h4>
+            <p class="mt-0 mb-6">
+              On October 1st 2025, I completed six months at MagicAPI. It had been a remarkable journey, starting with API.Market and evolving into building Noveum AI from the ground up. Beyond just shipping features, I grew a lot as an engineer here. The team&#39;s culture of sharing what works, iterating fast, and
+              pushing each other on AI-assisted workflows shaped how I approach building software today.
+            </p>
+            <p class="mt-0 mb-6">I shared my reflections on <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://www.linkedin.com/posts/pulkitxm_as-i-reflect-on-completing-6-months-with-activity-7379207712821325824-xuhn">LinkedIn</a> as well.</p>
+            <h4 id="etl-job-with-agent" class="leading-tight tracking-tight">ETL Job with Agent</h4>
+            <p class="mt-0 mb-6">The ETL (Extract, Transform, Load) pipeline converted traces into datasets via an asynchronous background workflow. I built the end-to-end job orchestration using BullMQ workers, deployed it to a Kubernetes cluster, and operated the Redis infrastructure it depended on.</p>
+            <div class="mt-0 mb-6 flex items-center justify-center">
+              <div class="relative mx-auto w-full max-w-[64rem]">
+                <div class="mx-auto w-full max-w-[48rem]">
+                  <section class="relative w-full" aria-roledescription="carousel" aria-label="ETL job" data-carousel>
+                    <div class="overflow-hidden" data-carousel-viewport>
+                      <div class="-ml-4 flex">
+                        <section aria-roledescription="slide" aria-label="ETL job: 1 of 7" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/etl-jobs.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/etl-job/etl-jobs.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/etl-jobs.webp" alt="Slide 1" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="ETL job: 2 of 7" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/mapper-agent.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/etl-job/mapper-agent.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/mapper-agent.webp" alt="Slide 2" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="ETL job: 3 of 7" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/trace-picker.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/etl-job/trace-picker.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/trace-picker.webp" alt="Slide 3" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="ETL job: 4 of 7" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/complete-trace-view.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/etl-job/complete-trace-view.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/complete-trace-view.webp" alt="Slide 4" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="ETL job: 5 of 7" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/create-job.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/etl-job/create-job.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/create-job.webp" alt="Slide 5" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="ETL job: 6 of 7" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/mapper-code.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/etl-job/mapper-code.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/mapper-code.webp" alt="Slide 6" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="ETL job: 7 of 7" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/etl-job-runs.webp" alt="" aria-hidden="true" width="1600" height="971" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/etl-job/etl-job-runs.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="971">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/etl-job/etl-job-runs.webp" alt="Slide 7" width="1600" height="971" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 left-4 min-[48rem]:left-8"
+                      data-carousel-previous
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
+                      </svg><span class="sr-only">Previous slide</span>
+                    </button><button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 right-4 min-[48rem]:right-8"
+                      data-carousel-next
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                      </svg><span class="sr-only">Next slide</span>
+                    </button>
+                    <div class="absolute right-0 bottom-3 left-0 flex justify-center">
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 1" aria-current="true" data-carousel-dot="0">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 2" aria-current="false" data-carousel-dot="1">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 3" aria-current="false" data-carousel-dot="2">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 4" aria-current="false" data-carousel-dot="3">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 5" aria-current="false" data-carousel-dot="4">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 6" aria-current="false" data-carousel-dot="5">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 7" aria-current="false" data-carousel-dot="6">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <p class="mt-0 mb-6">Later I added a realtime mode, where the trace worker hands new traces straight to the ETL job, batched every 500ms or 100 traces, so datasets fill up while the agent is still running. Failed jobs show exactly which traces failed and why:</p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/noveum.ai/etl-job/job-details.webp" class="block" data-media-zoom data-width="1280" data-height="950">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/noveum.ai/etl-job/job-details.webp" alt="ETL job run details" width="1280" height="950" loading="lazy" />
+              </a>
+            </p>
+            <h4 id="eval-jobs-and-novapilot" class="leading-tight tracking-tight">Eval Jobs and NovaPilot</h4>
+            <p class="mt-0 mb-6">
+              ETL turns traces into datasets, Eval Jobs score those datasets, and NovaPilot turns scores into fixes. I built that whole loop. Eval Jobs score dataset items in batches or in realtime, with queue priorities and cancellation that takes effect in the middle of a run. NovaPilot reads the scored items from
+              ClickHouse, runs the <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://noveum.ai/novaeval">NovaEval</a> analysis and stores a report with what&#39;s failing and the exact prompt change to fix it. Reports can also run on a schedule, with timezone aware cron
+              and a Redis lock so two pods never run the same one.
+            </p>
+            <p class="mt-0 mb-6">I also built custom LLM-as-judge scorers, with an agent that drafts the rubric for you, and on the NovaEval side an AWS Bedrock provider and the CLI for that scorer agent.</p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/noveum.ai/evals/quality-breakdown.webp" class="block" data-media-zoom data-width="1280" data-height="950">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/noveum.ai/evals/quality-breakdown.webp" alt="Quality breakdown across datasets" width="1280" height="950" loading="lazy" />
+              </a>
+            </p>
+            <h4 id="making-clickhouse-fast-and-correct" class="leading-tight tracking-tight">Making ClickHouse fast and correct</h4>
+            <p class="mt-0 mb-6">A lot of the ClickHouse layer ended up being mine. I designed the scorer results and NovaPilot tables, built server side filtering and search for traces, and moved the dashboards off live ClickHouse queries onto snapshots in Postgres that a rollup worker keeps fresh.</p>
+            <p class="mt-0 mb-6">
+              Some of my favourite debugging stories are from here. The rollup was quietly dead for a week, and it turned out to be three separate problems at once. I cut peak query memory for our heaviest workload from 4 GiB to 1.75 GiB. I found that 21% of span rows were duplicates because the version column
+              wasn&#39;t deterministic. And I replaced a search that ran one scan per token, and timed out after 13 to 23 seconds, with a single subquery. Schema changes also moved out of app pods into a migration runner that every deploy has to pass first.
+            </p>
+            <h4 id="credits-wallet-and-aws-marketplace" class="leading-tight tracking-tight">Credits wallet and AWS Marketplace</h4>
+            <p class="mt-0 mb-6">
+              Usage used to be tracked with a best effort counter in Redis. I replaced it with a ledgered credit wallet in Postgres. Every paid feature (evals, NovaPilot, voice tests, mappers) reserves credits before it starts and settles after it finishes, so parallel jobs can&#39;t overspend and retries can&#39;t
+              charge twice. It&#39;s wired into Stripe credit packs, refunds and disputes, admin grants, and a migration that carried every org&#39;s existing balance over.
+            </p>
+            <p class="mt-0 mb-6">
+              At the same time I added AWS Marketplace as a second way to pay: subscription fulfillment, claiming an org safely when two requests race, an hourly entitlement sync, an SQS worker for marketplace events, a guard so an org is never billed by Stripe and AWS at once, and an admin console to see it all. Both
+              were built as stacks of reviewed PRs. The wallet alone came with 146 tests.
+            </p>
+            <div class="mt-0 mb-6 flex items-center justify-center">
+              <div class="relative mx-auto w-full max-w-[64rem]">
+                <div class="mx-auto w-full max-w-[48rem]">
+                  <section class="relative w-full" aria-roledescription="carousel" aria-label="Credits and AWS Marketplace billing" data-carousel>
+                    <div class="overflow-hidden" data-carousel-viewport>
+                      <div class="-ml-4 flex">
+                        <section aria-roledescription="slide" aria-label="Credits and AWS Marketplace billing: 1 of 3" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/billing/credit-balance.webp" alt="" aria-hidden="true" width="785" height="739" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/billing/credit-balance.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="785" data-height="739">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/billing/credit-balance.webp" alt="Slide 1" width="785" height="739" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Credits and AWS Marketplace billing: 2 of 3" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/billing/aws-marketplace-billing.webp" alt="" aria-hidden="true" width="1440" height="1100" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/billing/aws-marketplace-billing.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1440" data-height="1100">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/billing/aws-marketplace-billing.webp" alt="Slide 2" width="1440" height="1100" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Credits and AWS Marketplace billing: 3 of 3" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/billing/aws-marketplace-admin.webp" alt="" aria-hidden="true" width="1440" height="1050" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/billing/aws-marketplace-admin.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1440" data-height="1050">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/billing/aws-marketplace-admin.webp" alt="Slide 3" width="1440" height="1050" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 left-4 min-[48rem]:left-8"
+                      data-carousel-previous
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
+                      </svg><span class="sr-only">Previous slide</span>
+                    </button><button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 right-4 min-[48rem]:right-8"
+                      data-carousel-next
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                      </svg><span class="sr-only">Next slide</span>
+                    </button>
+                    <div class="absolute right-0 bottom-3 left-0 flex justify-center">
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 1" aria-current="true" data-carousel-dot="0">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 2" aria-current="false" data-carousel-dot="1">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 3" aria-current="false" data-carousel-dot="2">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <h4 id="bring-your-own-llm-keys" class="leading-tight tracking-tight">Bring your own LLM keys</h4>
+            <p class="mt-0 mb-6">
+              Customers can store their own LLM provider credentials, encrypted per organization, with a live connection check against each provider. I later turned this into bring your own keys for evals and NovaPilot across OpenAI, Anthropic, Google, AWS Bedrock, Azure OpenAI and any OpenAI compatible endpoint.
+              Decrypted keys only ever live in the environment of the subprocess that needs them.
+            </p>
+            <p class="mt-0 mb-6">Around the same time I reworked roles and permissions across the API, seed data and UI (6 roles across 16 services), and taught the auth middleware to tell &quot;you&#39;re logged out&quot; apart from &quot;the auth service is down&quot;, so deploys stopped kicking people out.</p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/noveum.ai/providers/add-provider.webp" class="block" data-media-zoom data-width="1600" data-height="1285">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/noveum.ai/providers/add-provider.webp" alt="Adding an LLM provider" width="1600" height="1285" loading="lazy" />
+              </a>
+            </p>
+            <h4 id="novasynth-testing-voice-agents" class="leading-tight tracking-tight">NovaSynth: testing voice agents</h4>
+            <p class="mt-0 mb-6">
+              NovaSynth tests voice agents by having synthetic personas actually call them. I built the platform side: personas, scenarios, agent endpoints and runs, with a batch run that expands every persona and scenario pair into queued calls. Later I added inbound calls, where the customer&#39;s bot dials numbers
+              we lease to it, with row locking so two tests never grab the same number.
+            </p>
+            <p class="mt-0 mb-6">
+              Engineers used to make batch reports by hand with a CLI, so I automated them. The first version drew PDFs by hand with jsPDF, about 1.7K lines of it. I replaced that with a small standalone service that renders the report as HTML in headless Chromium, with its own auth, a bounded queue and its own
+              deployment.
+            </p>
+            <h4 id="mcp-server" class="leading-tight tracking-tight">MCP server</h4>
+            <p class="mt-0 mb-6">
+              I launched an MCP server for Noveum that reads the platform&#39;s OpenAPI spec at runtime and turns every operation into a tool an AI assistant can call. To get there I annotated more than 220 API routes. Then I hardened it: secret endpoints are filtered out, tools carry annotations, and anything that
+              deletes data needs confirmation. So you can sit in Cursor and ask how many traces you have, or set up an eval job, in plain English.
+            </p>
+            <h4 id="our-own-blog-cms" class="leading-tight tracking-tight">Our own blog CMS</h4>
+            <p class="mt-0 mb-6">
+              We were paying for Strapi just to run the blog, so I built blogging into the main app instead. It has editor and reviewer roles where approval is tied to the exact revision that was submitted, immutable revisions, preview links, redirects when a slug changes, private media on S3, and 22 MCP tools so AI
+              agents can write and publish posts too. I migrated every post and image from Strapi with a migration that&#39;s safe to rerun, and built a Tiptap editor that round trips Markdown without losing anything, by keeping the original source for blocks you didn&#39;t touch.
+            </p>
+            <div class="mx-auto mt-0 mb-6 grid max-w-[48rem] gap-4 grid-cols-1 min-[48rem]:grid-cols-2">
+              <a href="/assets/content/exp/magicapi/noveum.ai/blog-cms/editor.webp" class="mx-auto block w-full max-w-[48rem]" data-media-zoom data-width="1600" data-height="926">
+                <img src="/assets/content/exp/magicapi/noveum.ai/blog-cms/editor.webp" alt="The blog editor" width="1600" height="926" class="mx-auto block h-auto w-full max-w-[48rem] cursor-zoom-in rounded-lg" loading="lazy" decoding="async" />
+              </a>
+              <a href="/assets/content/exp/magicapi/noveum.ai/blog-cms/live-preview.webp" class="mx-auto block w-full max-w-[48rem]" data-media-zoom data-width="1600" data-height="926">
+                <img src="/assets/content/exp/magicapi/noveum.ai/blog-cms/live-preview.webp" alt="The live preview of a post" width="1600" height="926" class="mx-auto block h-auto w-full max-w-[48rem] cursor-zoom-in rounded-lg" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <h4 id="design-system-german-and-faster-pages" class="leading-tight tracking-tight">Design system, German and faster pages</h4>
+            <p class="mt-0 mb-6">
+              I unified Noveum&#39;s design system and the server rendered app shell in one big change (802 files) that also moved us to Next.js 16, and redrew the sidebar icons so every product area has its own metaphor. I translated the whole product into German, with CI checking that both languages have the exact
+              same keys, and made heavy pages stream their ClickHouse numbers over SSE instead of blocking. I also built Open Graph images that are generated per route, so every product page gets its own card when it&#39;s shared.
+            </p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/noveum.ai/design/sidebar-icons.webp" class="block" data-media-zoom data-width="1240" data-height="900">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/noveum.ai/design/sidebar-icons.webp" alt="Custom sidebar icons" width="1240" height="900" loading="lazy" />
+              </a>
+            </p>
+            <div class="mt-0 mb-6 flex items-center justify-center">
+              <div class="relative mx-auto w-full max-w-[64rem]">
+                <div class="mx-auto w-full max-w-[48rem]">
+                  <section class="relative w-full" aria-roledescription="carousel" aria-label="Open Graph images" data-carousel>
+                    <div class="overflow-hidden" data-carousel-viewport>
+                      <div class="-ml-4 flex">
+                        <section aria-roledescription="slide" aria-label="Open Graph images: 1 of 4" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/og/reliability-loop.webp" alt="" aria-hidden="true" width="1200" height="630" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/og/reliability-loop.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1200" data-height="630">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/og/reliability-loop.webp" alt="Slide 1" width="1200" height="630" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Open Graph images: 2 of 4" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/og/novapilot.webp" alt="" aria-hidden="true" width="1200" height="630" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/og/novapilot.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1200" data-height="630">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/og/novapilot.webp" alt="Slide 2" width="1200" height="630" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Open Graph images: 3 of 4" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/og/novaeval.webp" alt="" aria-hidden="true" width="1200" height="630" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/og/novaeval.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1200" data-height="630">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/og/novaeval.webp" alt="Slide 3" width="1200" height="630" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Open Graph images: 4 of 4" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/noveum.ai/og/scorers.webp" alt="" aria-hidden="true" width="1200" height="630" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/noveum.ai/og/scorers.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1200" data-height="630">
+                                <img src="/assets/content/exp/magicapi/noveum.ai/og/scorers.webp" alt="Slide 4" width="1200" height="630" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 left-4 min-[48rem]:left-8"
+                      data-carousel-previous
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
+                      </svg><span class="sr-only">Previous slide</span>
+                    </button><button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 right-4 min-[48rem]:right-8"
+                      data-carousel-next
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                      </svg><span class="sr-only">Next slide</span>
+                    </button>
+                    <div class="absolute right-0 bottom-3 left-0 flex justify-center">
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 1" aria-current="true" data-carousel-dot="0">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 2" aria-current="false" data-carousel-dot="1">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 3" aria-current="false" data-carousel-dot="2">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 4" aria-current="false" data-carousel-dot="3">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <h4 id="keeping-the-codebase-healthy" class="leading-tight tracking-tight">Keeping the codebase healthy</h4>
+            <p class="mt-0 mb-6">
+              Remember the code cleanup from my first week at API.market? I did a bigger version of it for Noveum. I moved the monorepo from pnpm to Bun and TypeScript 7, with a CI check that dependency versions resolve exactly the same as before, and upgraded Prisma 6 to 7. Then a series of cleanup PRs deleted over
+              22,000 lines of dead code (157 unreachable files, 790 unused exports), took build warnings from 142 to 0 and broke 4 import cycles. Each cleanup became a CI check so it stays clean. I also shrank the Docker build context from about 3.7 GB to 1.1 GB and saved around 46 runner minutes on every push.
+            </p>
+            <h3 id="aws-infrastructure-migration" class="mt-8 text-lg leading-tight tracking-tight">AWS Infrastructure Migration</h3>
+            <p class="mt-0 mb-6">
+              I played a major role in migrating our infrastructure from <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://www.ovhcloud.com">OVHCloud</a> to
+              <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://aws.amazon.com">AWS</a>. This was a complete overhaul of how we deployed and managed our services. We partnered with
+              <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://axcess.io">Axcess.io</a>
+              for this migration.
+            </p>
+            <p class="mt-0 mb-6">The previous setup on OVHCloud was getting difficult to manage as we scaled. We needed better reliability, proper environment separation, and a more robust CI/CD pipeline. The migration to AWS gave us all of that.</p>
+            <p class="mt-0 mb-6">The new setup included:</p>
+            <ul class="mt-0 mb-6">
+              <li><strong>EKS (Elastic Kubernetes Service)</strong> - Moved our Kubernetes clusters to EKS for better container orchestration and scaling</li>
+              <li><strong>S3</strong> - Used for storing profile images and audio uploads with proper bucket policies</li>
+              <li><strong>ECR (Elastic Container Registry)</strong> - All our Docker images are now stored and versioned in ECR</li>
+              <li><strong>Separate AWS Accounts</strong> - We have completely isolated dev and prod environments in different AWS accounts. Watchtower handles automated deployments by watching for new image pushes</li>
+              <li><strong>CodeBuild</strong> - Set up CI/CD pipelines similar to GitHub Actions for building and deploying our services</li>
+              <li><strong>WAF (Web Application Firewall)</strong> - Added protection layer for our APIs against common web exploits</li>
+              <li><strong>IAM Roles</strong> - Proper role-based access for team members. Each person has only the permissions they need</li>
+              <li><strong>VPC with Bastion Server</strong> - All our infrastructure sits inside a VPC. To access internal resources like databases or debug pods, we connect through a Bastion server</li>
+            </ul>
+            <p class="mt-0 mb-6">This migration improved our deployment reliability and gave us proper separation between environments which we didn&#39;t have before.</p>
+            <p class="mt-0 mb-6">
+              After the move I kept working on EKS cost and reliability using load tests and CloudWatch data. A week of CloudWatch numbers showed our RDS instance averaging 1.7% CPU, so downsizing it saved about $180 a month. Deleting a node group template that was never deployed avoided another $2,234 a month. And I
+              found a PodDisruptionBudget deadlock that had been quietly blocking node group rotations for months.
+            </p>
+            <h3 id="moving-again-aws-to-gcp" class="mt-8 text-lg leading-tight tracking-tight">Moving again: AWS to GCP</h3>
+            <p class="mt-0 mb-6">
+              In September 2026 we moved the whole platform again, this time from AWS to <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://cloud.google.com">GCP</a>, and I led it on top of the landing zone a teammate had set up. I wrote 6 OpenTofu modules (network, GKE,
+              Cloud SQL, storage, edge and delivery), 2 Helm charts and a Cloud Deploy pipeline with a manual approval before production. Then came the fun part: debugging prod until the first real traffic came through (liveness probes that checked dependencies had been restarting pods hundreds of times), moving the
+              customer domains over and writing the cutover runbook.
+            </p>
+            <p class="mt-0 mb-6">I also set up backups and actually tested restoring them. Cloud SQL restored to a point in time in 6 minutes 17 seconds with every table&#39;s row count matching, and ClickHouse gets backed up every 6 hours and kept for 30 days for under $10 a month.</p>
+            <h3 id="orbit" class="mt-8 text-lg leading-tight tracking-tight">Orbit</h3>
+            <p class="mt-0 mb-6">
+              Orbit is an open source alternative to Linear that we built at Noveum and now use ourselves instead of Plane and Linear. It lives at <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://orbit.noveum.ai">orbit.noveum.ai</a> and the code is on
+              <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://github.com/Noveum/orbit">GitHub</a>. I started it from an empty repo and wrote everything up to its first production deploy.
+            </p>
+            <p class="mt-0 mb-6">
+              The core of it is realtime sync. Every change runs in a Postgres transaction, takes a global sync ID and returns small typed deltas. Those go through Redis to a WebSocket service that checks permissions per scope, batches updates, rate limits and handles backpressure. On the client the deltas patch the
+              TanStack Query cache in place, and after a reconnect the client catches up from where it left off. So when someone drags an issue on their board, it moves on yours too.
+            </p>
+            <div class="mt-0 mb-6 flex items-center justify-center">
+              <div class="relative mx-auto w-full max-w-[64rem]">
+                <div class="mx-auto w-full max-w-[48rem]">
+                  <section class="relative w-full" aria-roledescription="carousel" aria-label="Orbit" data-carousel>
+                    <div class="overflow-hidden" data-carousel-viewport>
+                      <div class="-ml-4 flex">
+                        <section aria-roledescription="slide" aria-label="Orbit: 1 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/orbit/board.webp" alt="" aria-hidden="true" width="1600" height="953" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/orbit/board.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="953">
+                                <img src="/assets/content/exp/magicapi/orbit/board.webp" alt="Slide 1" width="1600" height="953" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Orbit: 2 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/orbit/issue.webp" alt="" aria-hidden="true" width="1600" height="1000" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/orbit/issue.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="1000">
+                                <img src="/assets/content/exp/magicapi/orbit/issue.webp" alt="Slide 2" width="1600" height="1000" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Orbit: 3 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/orbit/standup.webp" alt="" aria-hidden="true" width="1440" height="1000" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/orbit/standup.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1440" data-height="1000">
+                                <img src="/assets/content/exp/magicapi/orbit/standup.webp" alt="Slide 3" width="1440" height="1000" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Orbit: 4 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/orbit/docs-diagram.webp" alt="" aria-hidden="true" width="1600" height="1000" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/orbit/docs-diagram.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="1000">
+                                <img src="/assets/content/exp/magicapi/orbit/docs-diagram.webp" alt="Slide 4" width="1600" height="1000" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                        <section aria-roledescription="slide" aria-label="Orbit: 5 of 5" class="min-w-0 shrink-0 grow-0 basis-full pl-4" data-carousel-slide>
+                          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                            <img src="/assets/content/exp/magicapi/orbit/sign-in.webp" alt="" aria-hidden="true" width="1600" height="1000" class="absolute inset-0 h-full w-full scale-110 select-none object-cover object-[top_left] blur-[12px] brightness-50" loading="lazy" decoding="async" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                              <a href="/assets/content/exp/magicapi/orbit/sign-in.webp" class="block h-full w-full cursor-zoom-in" data-media-zoom data-width="1600" data-height="1000">
+                                <img src="/assets/content/exp/magicapi/orbit/sign-in.webp" alt="Slide 5" width="1600" height="1000" class="block h-full w-full select-none object-contain" loading="lazy" decoding="async" />
+                              </a>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 left-4 min-[48rem]:left-8"
+                      data-carousel-previous
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
+                      </svg><span class="sr-only">Previous slide</span>
+                    </button><button
+                      type="button"
+                      class="absolute top-1/2 inline-flex size-8 p-0 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-[#000]/50 text-[#fff] shadow-[0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1)] transition-[color,background-color,box-shadow] duration-150 hover:bg-[#000]/75 focus-visible:outline-2 focus-visible:outline-offset-2 right-4 min-[48rem]:right-8"
+                      data-carousel-next
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="pointer-events-none size-4 shrink-0" aria-hidden="true">
+                        <path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                      </svg><span class="sr-only">Next slide</span>
+                    </button>
+                    <div class="absolute right-0 bottom-3 left-0 flex justify-center">
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 1" aria-current="true" data-carousel-dot="0">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 2" aria-current="false" data-carousel-dot="1">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 3" aria-current="false" data-carousel-dot="2">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 4" aria-current="false" data-carousel-dot="3">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                      <button type="button" class="group flex h-6 min-w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0" aria-label="Go to slide 5" aria-current="false" data-carousel-dot="4">
+                        <span class="block h-2 w-2 rounded-full bg-[#fff]/50 transition-[width,background-color] duration-150 group-aria-[current=true]:w-4 group-aria-[current=true]:bg-[#fff]"></span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <p class="mt-0 mb-6">
+              After that came keyset pagination with a virtualized list (loading 8,000 issues used to mean 7.5 MB over 40 requests), a nested filter engine compiled to SQL, docs with nesting and version history, sprint analytics, GitHub and Slack integrations, an MCP server, and an importer that moved all of our Plane
+              and Linear data over. On the security side I added passkey sign in, an OAuth 2.1 server so AI clients can connect to Orbit&#39;s MCP server in one click, short lived signed tickets for WebSockets instead of session tokens in URLs, and made removing a member close their sessions and sockets in the same
+              transaction. Orbit first ran on EKS, and I later moved it to Vercel and Supabase by folding the WebSocket hub and MCP server into one Next.js deployment.
+            </p>
+            <h3 id="yodu-ai-a-private-browser-for-ai-employees" class="mt-8 text-lg leading-tight tracking-tight">Yodu.ai: a private browser for AI employees</h3>
+            <p class="mt-0 mb-6">
+              For <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://yodu.ai">Yodu.ai</a> I designed and built a browser runtime that lets AI employees use a real, logged in Chromium session for each user. A supervisor starts one locked down container per active browser
+              profile and talks to it over the Chrome DevTools Protocol. The agent gets 10 browser tools over MCP, and every action goes through one permission check. Approvals are tied to a signed snapshot of the page, so an approved click can&#39;t be replayed on a page that has changed since. A human can take over
+              at any time, and session state is kept in encrypted vaults.
+            </p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/yodu/homepage.webp" class="block" data-media-zoom data-width="1440" data-height="900">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/yodu/homepage.webp" alt="Yodu.ai homepage" width="1440" height="900" loading="lazy" />
+              </a>
+            </p>
+            <p class="mt-0 mb-6">Here&#39;s how the pieces fit together:</p>
+            <p class="mt-0 mb-6">
+              <a href="/assets/content/exp/magicapi/yodu/browser-runtime.webp" class="block" data-media-zoom data-width="1600" data-height="900">
+                <img class="cursor-zoom-in mx-auto my-7 block h-auto max-w-full rounded-md" src="/assets/content/exp/magicapi/yodu/browser-runtime.webp" alt="Architecture of the private browser runtime" width="1600" height="900" loading="lazy" />
+              </a>
+            </p>
+            <h3 id="hinge" class="mt-8 text-lg leading-tight tracking-tight">Hinge</h3>
+            <p class="mt-0 mb-6">
+              <a class="text-inherit decoration-muted underline-offset-4 hover:decoration-current" href="https://github.com/Noveum/hinge">Hinge</a>
+              is a small open source macOS app we made for fun. It reads the MacBook&#39;s lid angle sensor and folds your live desktop in perspective as you close the lid, using IOKit, ScreenCaptureKit and a Metal shader. I wrote the first renderer and the sensor code and set up releases. It&#39;s at almost 80 stars,
+              and people outside the company have started contributing to it.
+            </p>
+            <p class="mt-0 mb-6">The post where I open sourced it went viral, crossing 170k views:</p>
+            <div class="my-8 flex items-center justify-center">
+              <article
+                class="group relative isolate mx-auto w-full max-w-[42rem] cursor-pointer rounded-[14px] border-2 border-line bg-bg p-4 text-fg leading-[1.5] shadow-[0_10px_15px_-3px_rgb(0_0_0/0.1),0_4px_6px_-4px_rgb(0_0_0/0.1)] transition-[background-color,box-shadow] hover:bg-surface hover:shadow-[0_20px_25px_-5px_rgb(0_0_0/0.1),0_8px_10px_-6px_rgb(0_0_0/0.1)] sm:p-6"
+                data-tweet
+              >
+                <a href="https://x.com/puulkit/status/2098105499879416040" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-0 rounded-[10px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"><span class="sr-only">Open tweet on X</span></a>
+                <header class="mb-3 flex items-start justify-between gap-2 sm:gap-4">
+                  <div class="flex min-w-0 flex-1 items-start gap-2.5 sm:gap-3">
+                    <a href="https://x.com/puulkit" target="_blank" rel="noopener noreferrer" class="relative z-10 shrink-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]" aria-label="View Pulkit&#39;s profile">
+                      <img src="/assets/content/pulkit-portrait.webp" alt="Pulkit" width="40" height="40" loading="lazy" decoding="async" class="block size-10 rounded-full object-cover object-top-left sm:size-12" />
+                    </a>
+                    <div class="flex min-w-0 flex-1 flex-col">
+                      <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                        <h3 class="m-0 truncate font-semibold text-base leading-[1.5] sm:font-bold sm:text-[18px] sm:leading-[1.556]">Pulkit</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-4 shrink-0 text-[#3b82f6]" aria-hidden="true">
+                          <path d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512zM374 145.7c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8L379.3 179.2c7.8-10.7 5.4-25.7-5.3-33.5z" />
+                        </svg>
+                      </div>
+                      <a href="https://x.com/puulkit" target="_blank" rel="noopener noreferrer" class="relative z-10 inline-block max-w-full truncate py-0.5 text-[14px] text-muted no-underline leading-[1.43] transition-colors hover:text-fg focus:text-fg focus:outline-none">@puulkit</a>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="relative z-10 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border-0 bg-transparent p-0 text-muted transition-colors hover:bg-fg/5 hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] sm:size-8"
+                    aria-label="More options"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-4 shrink-0" aria-hidden="true"><path d="M0 256a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm168 0a56 56 0 1 1 112 0 56 56 0 1 1 -112 0zm224-56a56 56 0 1 1 0 112 56 56 0 1 1 0-112z" /></svg>
+                  </button>
+                </header>
+                <div class="mb-3 break-words text-base leading-[1.625] sm:mb-4 sm:text-[18px]">here you go, free and open sourced ✌🏻<br /><br />https://hinge.noveum.ai</div>
+                <div class="mb-4 flex flex-wrap items-center gap-1 text-xs leading-[1.333] text-muted sm:mb-5 sm:text-[14px] sm:leading-[1.43]">
+                  <time>September 10, 2026</time>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-semibold tabular-nums text-fg">170k</span>
+                  <span>Views</span>
+                </div>
+                <footer class="relative z-10 border-t border-line pt-3 sm:pt-4">
+                  <div class="flex items-center justify-between text-muted">
+                    <div class="flex items-center gap-4 sm:gap-8">
+                      <button
+                        type="button"
+                        class="group/btn inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] border-0 bg-transparent px-2.5 font-medium text-[14px] text-inherit transition-colors hover:bg-fg/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] hover:text-[#3b82f6] focus:text-[#3b82f6]"
+                        aria-label="Reply. 57 replies"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-4 shrink-0 transition-transform duration-200" aria-hidden="true">
+                          <path
+                            d="M51.9 384.9C19.3 344.6 0 294.4 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240 397.4 480 256 480c-36.5 0-71.2-7.2-102.6-20L37 509.9c-3.7 1.6-7.5 2.1-11.5 2.1-14.1 0-25.5-11.4-25.5-25.5 0-4.3 1.1-8.5 3.1-12.2l48.8-89.4zm37.3-30.2c12.2 15.1 14.1 36.1 4.8 53.2l-18 33.1 58.5-25.1c11.8-5.1 25.2-5.2 37.1-.3 25.7 10.5 54.2 16.4 84.3 16.4 117.8 0 208-88.8 208-192S373.8 48 256 48 48 136.8 48 240c0 42.8 15.1 82.4 41.2 114.7z"
+                          />
+                        </svg><span class="text-xs tabular-nums sm:text-[14px]">57</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="group/btn inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] border-0 bg-transparent px-2.5 font-medium text-[14px] text-inherit transition-colors hover:bg-fg/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] hover:text-[#16a34a] focus:text-[#16a34a]"
+                        aria-label="Retweet. 61 retweets"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" class="size-4 shrink-0 transition-transform duration-200" aria-hidden="true">
+                          <path
+                            d="M118.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-64 64c-9.2 9.2-11.9 22.9-6.9 34.9S19.1 160 32 160l32 0 0 224c0 53 43 96 96 96l128 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-128 0c-17.7 0-32-14.3-32-32l0-224 32 0c12.9 0 24.6-7.8 29.6-19.8s2.2-25.7-6.9-34.9l-64-64zM457.4 470.6c12.5 12.5 32.8 12.5 45.3 0l64-64c9.2-9.2 11.9-22.9 6.9-34.9S556.9 352 544 352l-32 0 0-224c0-53-43-96-96-96L288 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0c17.7 0 32 14.3 32 32l0 224-32 0c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l64 64z"
+                          />
+                        </svg><span class="text-xs tabular-nums sm:text-[14px]">61</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="group/btn inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] border-0 bg-transparent px-2.5 font-medium text-[14px] text-inherit transition-colors hover:bg-fg/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] hover:text-[#ef4444] focus:text-[#ef4444]"
+                        aria-label="Like. 2206 likes"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="size-4 shrink-0 transition-transform duration-200" aria-hidden="true">
+                          <path
+                            d="M378.9 80c-27.3 0-53 13.1-69 35.2l-34.4 47.6c-4.5 6.2-11.7 9.9-19.4 9.9s-14.9-3.7-19.4-9.9l-34.4-47.6c-16-22.1-41.7-35.2-69-35.2-47 0-85.1 38.1-85.1 85.1 0 49.9 32 98.4 68.1 142.3 41.1 50 91.4 94 125.9 120.3 3.2 2.4 7.9 4.2 14 4.2s10.8-1.8 14-4.2c34.5-26.3 84.8-70.4 125.9-120.3 36.2-43.9 68.1-92.4 68.1-142.3 0-47-38.1-85.1-85.1-85.1zM271 87.1c25-34.6 65.2-55.1 107.9-55.1 73.5 0 133.1 59.6 133.1 133.1 0 68.6-42.9 128.9-79.1 172.8-44.1 53.6-97.3 100.1-133.8 127.9-12.3 9.4-27.5 14.1-43.1 14.1s-30.8-4.7-43.1-14.1C176.4 438 123.2 391.5 79.1 338 42.9 294.1 0 233.7 0 165.1 0 91.6 59.6 32 133.1 32 175.8 32 216 52.5 241 87.1l15 20.7 15-20.7z"
+                          />
+                        </svg><span class="text-xs tabular-nums sm:text-[14px]">2206</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="group/btn inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] border-0 bg-transparent px-2.5 font-medium text-[14px] text-inherit transition-colors hover:bg-fg/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] hover:text-[#3b82f6] focus:text-[#3b82f6]"
+                        aria-label="Bookmark. 0 bookmarks"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" fill="currentColor" class="size-4 shrink-0 transition-transform duration-200" aria-hidden="true">
+                          <path d="M0 64C0 28.7 28.7 0 64 0L320 0c35.3 0 64 28.7 64 64l0 417.1c0 25.6-28.5 40.8-49.8 26.6L192 412.8 49.8 507.7C28.5 521.9 0 506.6 0 481.1L0 64zM64 48c-8.8 0-16 7.2-16 16l0 387.2 117.4-78.2c16.1-10.7 37.1-10.7 53.2 0L336 451.2 336 64c0-8.8-7.2-16-16-16L64 48z" />
+                        </svg>
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      class="inline-flex h-11 cursor-pointer items-center justify-center rounded-[4px] border-0 bg-transparent px-2.5 text-inherit transition-colors hover:text-[#3b82f6] focus:text-[#3b82f6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
+                      aria-label="Share tweet"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" class="size-4 shrink-0" aria-hidden="true">
+                        <path
+                          d="M246.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 192 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 73.4 73.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-128-128zM64 352c0-17.7-14.3-32-32-32S0 334.3 0 352l0 64c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-64z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </footer>
+              </article>
+            </div>
+            <h2 id="technologies-skills" class="mt-12 text-xl font-semibold leading-tight tracking-tight">Technologies &amp; Skills</h2>
+            <div class="my-6 flex flex-wrap gap-2">
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">TypeScript</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">JavaScript</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Python</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Nextjs (Pages Router)</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Next.js (App Router)</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">React</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Next Auth (Auth.js)</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Hono</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Stripe</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">AWS Marketplace</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Tailwind CSS</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Elasticsearch</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">PostgreSQL</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Prisma</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Drizzle</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">ClickHouse</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Redis</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">BullMQ</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">WebSockets</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">MCP</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Bun</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Turborepo</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Docker</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Kubernetes</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Helm</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">KEDA</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Git</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">AWS</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">EKS</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">S3</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">ECR</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">CodeBuild</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">WAF</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">IAM</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">VPC</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">SQS</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">GCP</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">GKE</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Cloud SQL</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">OpenTofu</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Chromium</span>
+              <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border border-transparent bg-surface px-2 py-0.5 font-medium text-fg text-sm">Swift</span>
+            </div>
+          </div>
+        </article>
+      </main>
+      {{ > footer }}
+    </div>
+  </body>
+</html>

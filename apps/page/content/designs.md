@@ -3,7 +3,13 @@ title: Designs
 description: Every earlier version of this portfolio, rebuilt on the current stack and kept online.
 ---
 
-Every earlier version of this site, from the first hand-written HTML page in 2023 to the last Next.js app. All of them are still online.
+Every earlier version of this site, from the first hand-written HTML page in 2023 to the one before this. All of them are still online.
+
+## v6
+
+[![Screenshot of the v6 portfolio](/assets/content/designs/v6.webp)](https://v6.pulkit.page/)
+
+Built as static HTML with Tailwind CSS in 2026. [Visit v6.pulkit.page](https://v6.pulkit.page/)
 
 ## v5
 

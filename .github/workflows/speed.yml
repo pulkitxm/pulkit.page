@@ -1,0 +1,62 @@
+name: Speed
+on:
+  workflow_dispatch: null
+  pull_request:
+    paths:
+      - .github/workflows/speed.yml
+permissions:
+  contents: read
+concurrency:
+  group: speed-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: ${{ matrix.site }} ${{ matrix.form }} ${{ matrix.part }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        site:
+          - page
+        form:
+          - mobile
+          - desktop
+        part:
+          - 1/6
+          - 2/6
+          - 3/6
+          - 4/6
+          - 5/6
+          - 6/6
+        include:
+          - site: blog
+            form: mobile
+            part: 1/2
+          - site: blog
+            form: mobile
+            part: 2/2
+          - site: blog
+            form: desktop
+            part: 1/2
+          - site: blog
+            form: desktop
+            part: 2/2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - name: Audit the live pages
+        run: >
+          bun run lighthouse:prod --site ${{ matrix.site }} --form-factor ${{ matrix.form }} --part
+          ${{ matrix.part }} --concurrency 1
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: speed-${{ matrix.site }}-${{ matrix.form }}-${{ strategy.job-index }}
+          path: reports/lighthouse/*/json
+          retention-days: 7

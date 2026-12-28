@@ -23,8 +23,9 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
       const text = letters === "clock" ? clock.format(new Date()) : letters;
       const { cells, columns, rows } = setLetters([text], Number(detail));
       const spare = tiles.length - cells.length;
-      const shown = Math.min(spare, Math.ceil(width / stripTile) * stripRows);
-      const step = width / Math.ceil(shown / stripRows);
+      const stripColumns = Math.min(Math.floor(spare / stripRows), Math.ceil(width / stripTile));
+      const shown = stripColumns * stripRows;
+      const step = width / stripColumns;
       const size = Math.min(width / columns, (height - step * (stripRows + 1)) / rows);
       const across = [...cells].sort((left, right) => left.x - right.x || left.y - right.y);
       const spots: Spot[] = [];
@@ -33,7 +34,7 @@ async function start(canvas: HTMLCanvasElement): Promise<void> {
         const due = Math.floor(((at + 1) / tiles.length) * cells.length) > drawn;
         const cell = due ? across[drawn] : undefined;
         drawn += Number(due);
-        const rest = Math.floor(((at - drawn) / spare) * shown);
+        const rest = Math.floor(((at - drawn) * shown) / spare);
         spots[index] = cell
           ? { x: cell.x * size, y: cell.y * size, size }
           : {

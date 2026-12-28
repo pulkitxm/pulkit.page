@@ -46,7 +46,7 @@
         "pdfjs-dist": "6.5.438",
         "sharp": "0.35.5",
         "tailwindcss": "4.3.3",
-        "unshrink": "0.2.0",
+        "unshrink": "0.3.0",
         "yaml": "2.9.1",
         "zod": "4.6.7",
       },
@@ -106,7 +106,7 @@
         "lucide": "1.49.0",
         "plyr": "3.8.4",
         "shiki": "4.4.3",
-        "unshrink": "0.2.0",
+        "unshrink": "0.3.0",
       },
     },
     "packages/engine": {
@@ -1309,7 +1309,7 @@
 
     "unist-util-visit-parents": ["unist-util-visit-parents@6.0.2", "", { "dependencies": { "@types/unist": "^3.0.0", "unist-util-is": "^6.0.0" } }, "sha512-goh1s1TBrqSqukSc8wrjwWhL0hiJxgA8m4kFxGlQ+8FYQ3C/m11FcTs4YYem7V664AhHVvgoQLk890Ssdsr2IQ=="],
 
-    "unshrink": ["unshrink@0.2.0", "", {}, "sha512-VLjvV1QcO5q2XTQVPBA4QaVdg8gZRla28mevFDpr/OadpmGcjunaD2XsbTnvN+ft0EztZ8Uk7KfCdRPNiqF4zw=="],
+    "unshrink": ["unshrink@0.3.0", "", {}, "sha512-PwyC+FAa9UNguWn4omktDAscqKCr8Y2TZ4vNwvJwK1faKDDwJJ6oCWoeq3d8gixBw8t/evTUrQNYXgzrPGBamg=="],
 
     "url-polyfill": ["url-polyfill@1.1.14", "", {}, "sha512-p4f3TTAG6ADVF3mwbXw7hGw+QJyw5CnNGvYh5fCuQQZIiuKUswqcznyV3pGDP9j0TSmC4UvRKm8kl1QsX1diiQ=="],
 

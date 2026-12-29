@@ -25,7 +25,10 @@ const server = await createServer({
     host: "127.0.0.1",
     port,
     strictPort: explicit,
-    watch: { ignored: ["**/dist/**", "**/.cache/**", "**/extras/**"] },
+    watch: {
+      ignored: ["**/dist/**", "**/.cache/**", "**/extras/**"],
+      usePolling: process.env.CHOKIDAR_USEPOLLING === "1",
+    },
     fs: { strict: true, allow: [process.cwd(), repository] },
   },
   plugins: [

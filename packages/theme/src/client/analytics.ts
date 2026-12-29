@@ -3,6 +3,7 @@ import { afterPageLoad } from "@pulkit/shared/idle";
 const tag = document.querySelector<HTMLScriptElement>("script[data-posthog-key]");
 const key = tag?.dataset.posthogKey;
 const host = tag?.dataset.posthogHost;
+const mainPicturePaint = 500;
 
 function storedKey(): string {
   try {
@@ -30,5 +31,5 @@ if (key && host && !(await excluded(tag?.dataset.posthogIgnore))) {
       )
       .catch(() => {});
   };
-  afterPageLoad(start);
+  afterPageLoad(() => setTimeout(start, mainPicturePaint));
 }

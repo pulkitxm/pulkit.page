@@ -57,22 +57,26 @@ jobs:
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
-      - name: Install media tools
-        run: sh tooling/checks/install-media-tools.sh
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .rasp/cache
+          key: rasp-media-${{ github.sha }}
+          restore-keys: rasp-media-
       - name: Check media budgets
         id: media
         continue-on-error: true
-        run: bun run check:media
+        run: bunx rasp run media
       - name: Repair media and stage related references
         if: steps.media.outcome == 'failure' && (github.event_name == 'push' || github.event_name ==
           'workflow_dispatch' || (github.event_name == 'pull_request' &&
           github.event.pull_request.head.repo.full_name == github.repository))
         run: bun run media:fix --stage
       - name: Require valid media
+        if: steps.media.outcome == 'failure'
         run: bun run check:media
       - name: Verify repaired sources
         if: steps.media.outcome == 'failure'
-        run: bunx turbo run verify:source
+        run: bunx rasp run ci
       - name: Install Pukbot for media fixes
         if: steps.media.outcome == 'failure'
         run: >
@@ -140,10 +144,12 @@ jobs:
       - run: bun install --frozen-lockfile
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: .turbo/cache
-          key: turbo-${{ runner.os }}-source-${{ inputs.revision || github.sha }}
-          restore-keys: turbo-${{ runner.os }}-source-
-      - run: bunx turbo run verify:source
+          path: |
+            .rasp/cache
+            ~/.cache/rasp
+          key: rasp-source-${{ inputs.revision || github.sha }}
+          restore-keys: rasp-source-
+      - run: bunx rasp run ci
         env:
           GITHUB_TOKEN: ${{ github.token }}
     needs: media
@@ -322,11 +328,16 @@ jobs:
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .rasp/cache
+          key: rasp-${{ matrix.version }}-${{ inputs.revision || github.sha }}
+          restore-keys: rasp-${{ matrix.version }}-
       - name: Build and check the version
         env:
           VERSION: ${{ matrix.version }}
           PLAYWRIGHT_CHANNEL: chrome
-        run: bunx turbo run build check:site check:html check:browser --filter="./versions/$VERSION"
+        run: bunx rasp run "version#@pulkit/$VERSION"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: built-${{ matrix.version }}
@@ -336,29 +347,6 @@ jobs:
           compression-level: 0
           retention-days: 1
     needs: media
-  workflows:
-    name: Workflow lint
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        id: checkout
-        timeout-minutes: 2
-        continue-on-error: true
-        with:
-          persist-credentials: false
-          ref: ${{ inputs.revision || github.sha }}
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        if: steps.checkout.outcome == 'failure'
-        timeout-minutes: 2
-        with:
-          persist-credentials: false
-          ref: ${{ inputs.revision || github.sha }}
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-        with:
-          cache: false
-          go-version: 1.27.x
-      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -color
   workflow-security:
     name: Workflow security
     runs-on: ubuntu-26.04
@@ -432,30 +420,6 @@ jobs:
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
       - run: bun audit --audit-level=high
-  shellcheck:
-    name: ShellCheck
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        id: checkout
-        timeout-minutes: 2
-        continue-on-error: true
-        with:
-          persist-credentials: false
-          ref: ${{ inputs.revision || github.sha }}
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        if: steps.checkout.outcome == 'failure'
-        timeout-minutes: 2
-        with:
-          persist-credentials: false
-          ref: ${{ inputs.revision || github.sha }}
-      - uses: taiki-e/install-action@4076c08d76dba979c11a7285295b0716c1d67908
-        with:
-          tool: shellcheck
-      - run: shellcheck tooling/checks/install-hooks.sh tooling/checks/install-media-tools.sh
-          tooling/checks/publish-blog.sh tooling/checks/publish-site.sh
-          tooling/checks/publish-version.sh .githooks/pre-commit
   ci:
     name: CI
     if: always()
@@ -467,11 +431,9 @@ jobs:
       - sites
       - portfolio
       - versions
-      - workflows
       - workflow-security
       - secrets
       - audit
-      - shellcheck
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:

@@ -1,11 +1,10 @@
-import { lstatSync, readFileSync, statSync } from "node:fs";
+import { lstatSync, statSync } from "node:fs";
 import { reportFailures } from "@pulkit/shared/failures";
 import { siteConfigFile } from "@pulkit/shared/frontmatter";
 import { repositoryFiles } from "@pulkit/shared/repository";
 import { mediaKind } from "../lib/media/policy.ts";
 
 const maximumBytes = 2 * 1024 * 1024;
-const maximumSourceLines = 400;
 const javaScriptSource = /\.(?:c|m)?jsx?$/;
 const forbidden = [/(^|\/)\.DS_Store$/, /(^|\/)dist\//, /(^|\/)node_modules\//, /(^|\/)\.env$/];
 const sourcePath =
@@ -18,24 +17,9 @@ function sizeLimit(file: string): number {
   if (mediaKind(file)) {
     return 100 * 1024 * 1024;
   }
-  return /^apps\/[a-z0-9-]+\/assets\/content\//.test(file) && /\.pdf$/.test(file)
+  return /^apps\/[a-z0-9-]+\/assets\/content\//.test(file) && file.endsWith(".pdf")
     ? 5 * 1024 * 1024
     : maximumBytes;
-}
-
-function textFailures(file: string): string[] {
-  const buffer = readFileSync(file);
-  if (buffer.includes(0) || buffer.length === 0) {
-    return [];
-  }
-  const text = buffer.toString("utf8");
-  return [
-    ...(text.includes("\r\n") ? [`${file}: CRLF line endings are not allowed`] : []),
-    ...(text.endsWith("\n") ? [] : [`${file}: missing trailing newline`]),
-    ...(file.endsWith(".ts") && text.split("\n").length - 1 > maximumSourceLines
-      ? [`${file}: exceeds ${maximumSourceLines} lines`]
-      : []),
-  ];
 }
 
 for (const file of files) {
@@ -49,6 +33,9 @@ for (const file of files) {
     !file.split("/").every((part) => /^[a-z0-9]+(?:[-.][a-z0-9]+)*$/.test(part))
   ) {
     failures.push(`${file}: source paths must use lowercase ASCII kebab-case`);
+  }
+  if (file.includes("\u2014")) {
+    failures.push(`${file}: em dash in filename is forbidden`);
   }
   if (javaScriptSource.test(file)) {
     failures.push(`${file}: write TypeScript instead of JavaScript`);
@@ -71,6 +58,5 @@ for (const file of files) {
   if (size > limit) {
     failures.push(`${file}: ${size} bytes exceeds ${limit}`);
   }
-  failures.push(...textFailures(file));
 }
 reportFailures(failures, `validated ${files.length} repository paths`);

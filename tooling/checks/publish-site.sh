@@ -23,8 +23,8 @@ if [ "$current" != "$expected" ]; then
   exit 1
 fi
 (cd "$site" && find . -type f ! -path ./publication.json -print) | sed 's#^\./##' | sort | while IFS= read -r file; do
-  cmp -s "$site/$file" "$file" || printf '%s %s\n' "$(wc -c < "$site/$file" | tr -d ' ')" "$file"
-done > "$work/changed"
+  cmp -s "$site/$file" "$file" || printf '%s %s\n' "$(wc -c <"$site/$file" | tr -d ' ')" "$file"
+done >"$work/changed"
 {
   grep -v '\.html$' "$work/changed" || true
   grep '\.html$' "$work/changed" || true
@@ -32,8 +32,8 @@ done > "$work/changed"
     [ -e "$site/$file" ] || printf '0 %s\n' "$file"
   done
   printf '0 publication.json\n'
-} > "$work/changes"
-awk '{ if (count && (bytes + $1 > 5000000 || count >= 200)) { batch++; bytes = 0; count = 0 } bytes += $1; count++; sub(/^[0-9]+ /, ""); print batch + 1, $0 }' "$work/changes" > "$work/batches"
+} >"$work/changes"
+awk '{ if (count && (bytes + $1 > 5000000 || count >= 200)) { batch++; bytes = 0; count = 0 } bytes += $1; count++; sub(/^[0-9]+ /, ""); print batch + 1, $0 }' "$work/changes" >"$work/batches"
 total=$(tail -n 1 "$work/batches" | cut -d ' ' -f 1)
 batch=1
 published=0

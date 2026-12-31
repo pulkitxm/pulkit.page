@@ -4,8 +4,10 @@ here=$(cd "$(dirname "$0")" && pwd)
 version=${1:-}
 build=${2:-}
 case "$version" in
-  v[0-9]|v[0-9][0-9]) ;;
-  *) printf '%s\n' 'Usage: publish-version.sh <vN> <dist directory>' >&2; exit 1 ;;
+v[0-9] | v[0-9][0-9]) ;;
+*)
+  printf '%s\n' 'Usage: publish-version.sh <vN> <dist directory>' >&2; exit 1
+  ;;
 esac
 if [ -z "$build" ] || [ ! -d "$build" ]; then
   printf '%s\n' "Missing verified build directory for $version." >&2
@@ -20,7 +22,9 @@ if [ -z "${GH_TOKEN:-}" ]; then
   exit 0
 fi
 case "${SOURCE_REVISION:-}" in
-  ''|*[!0-9a-f]*) printf '%s\n' 'A verified source revision is required.' >&2; exit 1 ;;
+'' | *[!0-9a-f]*)
+  printf '%s\n' 'A verified source revision is required.' >&2; exit 1
+  ;;
 esac
 if [ "${#SOURCE_REVISION}" -ne 40 ]; then
   printf '%s\n' 'The verified source revision must be a full commit SHA.' >&2
@@ -55,5 +59,5 @@ trap 'exit 1' HUP INT TERM
 site="$work/site"
 mkdir -p "$site"
 cp -R "$build"/. "$site"/
-printf '{"source_repository":"pulkitxm/pulkit.page","source_revision":"%s","version":"%s"}\n' "$SOURCE_REVISION" "$version" > "$site/publication.json"
+printf '{"source_repository":"pulkitxm/pulkit.page","source_revision":"%s","version":"%s"}\n' "$SOURCE_REVISION" "$version" >"$site/publication.json"
 sh "$here/publish-site.sh" "$domain" "$site" "$work"

@@ -56,33 +56,48 @@ def verify():
     if status != 200:
         raise ValueError(f"Publication receipt returned HTTP {status}")
     receipt = json.loads(body)
-    if not isinstance(receipt, dict) or receipt.get("source_repository") != "pulkitxm/pulkit.page" or receipt.get("source_revision") != args.revision:
+    if (
+        not isinstance(receipt, dict)
+        or receipt.get("source_repository") != "pulkitxm/pulkit.page"
+        or receipt.get("source_revision") != args.revision
+    ):
         raise ValueError("The deployed receipt does not match the verified source revision")
     for path, key in [("/", "index_sha256"), ("/my-first-talk", "article_sha256")]:
         status, body = fetch(path)
         if status != 200 or hashlib.sha256(body).hexdigest() != receipt.get(key):
             raise ValueError(f"Deployed content does not match the receipt: {path}, HTTP {status}")
-        if path == "/my-first-talk" and not all(marker in body for marker in (
-            b'href="https://pulkit.page/claude-directory"',
-            b"responsive interface experiments",
-            b"screenshots, short recordings",
-        )):
-            raise ValueError("The deployed article does not describe and link the current project collection")
+        if path == "/my-first-talk" and not all(
+            marker in body
+            for marker in (
+                b'href="https://pulkit.page/claude-directory"',
+                b"responsive interface experiments",
+                b"screenshots, short recordings",
+            )
+        ):
+            raise ValueError(
+                "The deployed article does not describe and link the current project collection"
+            )
     for path in retired:
         status, _ = fetch(path, "HEAD")
         if status not in {404, 410}:
-            raise ValueError(f"Retired content remains reachable or unverified: {path}, HTTP {status}")
+            raise ValueError(
+                f"Retired content remains reachable or unverified: {path}, HTTP {status}"
+            )
 
 
 failure = ""
 for attempt in range(args.attempts):
     try:
         verify()
-        print(f"Verified deployed blog revision {args.revision}, matching content and expected URL responses")
+        print(
+            f"Verified deployed blog revision {args.revision}, matching content and expected URL responses"
+        )
         break
     except (ValueError, urllib.error.URLError, TimeoutError) as error:
         failure = str(error)
         if attempt + 1 < args.attempts:
             time.sleep(args.interval)
 else:
-    raise SystemExit(f"Manual blog publication is not verified: {failure}. Publish the checked artifact through the approved Pukbot publisher, then retry.")
+    raise SystemExit(
+        f"Manual blog publication is not verified: {failure}. Publish the checked artifact through the approved Pukbot publisher, then retry."
+    )

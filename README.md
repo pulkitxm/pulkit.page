@@ -94,14 +94,13 @@ Run these from the repository root:
 | `bun run test`                             | Run every package's tests                                         |
 | `bun run ci`                               | Run every gate: tests, build, post-build checks, repository gates |
 | `bun run format`                           | Apply Biome fixes and canonical Markdown/YAML formatting          |
-| `bun run lint`                             | Run Biome without writing, failing on warnings                    |
+| `bun run lint`                             | Run every source check with rasp, without writing                 |
 | `bun run lighthouse`                       | Build both sites, then audit every route with Lighthouse          |
 | `bun run clean`                            | Remove each app's `dist/`, `.cache/`, `.turbo/`, and Vite caches  |
 
-The root `check:*` scripts run the individual repository gates that
-`bun run ci` aggregates: `check:content`, `check:comments`,
-`check:repository`, `check:em-dashes`, `check:imports`, `check:dead-code`, and
-`check:shell`.
+[rasp.toml](rasp.toml) lists the source checks that `bun run ci` runs first, such
+as `bunx rasp check`, `bunx rasp lint` and `bunx rasp deadcode`. The root `check:*`
+scripts are the checks that only this repository has.
 
 CI also runs `check:media` before and after automatic Pukbot repairs. This gate
 stays outside the local pre-commit hook so original media can reach CI.
@@ -148,10 +147,8 @@ render cache under `apps/<app>/.cache/generate/`, so a real rebuild re-renders o
 the pages whose inputs changed. [Architecture](docs/architecture.md#three-layers-of-caching)
 explains all three caching layers.
 
-The pre-commit hook checks out the staged index into a temporary directory, installs
-dependencies there with `bun install --frozen-lockfile --ignore-scripts`, and runs
-`bun run ci` with `TURBO_CACHE_DIR` pointing at the repository's `.turbo/cache`, so
-unchanged tasks replay from cache. GitHub Actions splits the same checks into parallel
+The pre-commit hook runs the source checks of [rasp.toml](rasp.toml) on the staged
+version of the files. Tests, site builds and browser checks run in GitHub Actions. GitHub Actions splits the same checks into parallel
 source, test, and site jobs. Each site builds independently, then its static and browser
 checks reuse that build. Both deployments require every check to pass; see
 [continuous integration](docs/continuous-integration.md).

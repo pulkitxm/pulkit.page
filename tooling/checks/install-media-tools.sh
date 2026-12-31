@@ -11,7 +11,7 @@ trap 'sudo rm -rf "$media_temp"' EXIT
 trap 'exit 1' HUP INT TERM
 mkdir -p "$media_temp/lists/partial" "$media_temp/cache/archives/partial"
 chmod 755 "$media_temp"
-sed -E 's#(mirror\+file:/etc/apt/apt-mirrors\.txt|https?://(azure\.archive|archive|security)\.ubuntu\.com/ubuntu/?)#https://mirrors.edge.kernel.org/ubuntu/#g' "$media_source" > "$media_temp/ubuntu.sources"
+sed -E 's#(mirror\+file:/etc/apt/apt-mirrors\.txt|https?://(azure\.archive|archive|security)\.ubuntu\.com/ubuntu/?)#https://mirrors.edge.kernel.org/ubuntu/#g' "$media_source" >"$media_temp/ubuntu.sources"
 chmod 444 "$media_temp/ubuntu.sources"
 media_list="$media_temp/ubuntu.sources"
 media_apt() {

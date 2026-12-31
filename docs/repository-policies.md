@@ -12,7 +12,7 @@ Known binary media and fonts have no source-code comment syntax and are excluded
 
 ## No em dashes
 
-[check-em-dashes.ts](../tooling/checks/src/commands/check-em-dashes.ts) rejects the literal Unicode U+2014 character in repository text, including strings, Markdown, JSON, HTML templates, and code examples. It reports filenames and line numbers. Use ordinary punctuation instead. Test fixtures construct the character at runtime to test the rejection without storing it literally.
+The `no-em-dash` rule in [rasp.toml](../rasp.toml) rejects the literal Unicode U+2014 character in repository text, including strings, Markdown, JSON, HTML templates, and code examples. `check:repository` rejects it in file names.
 
 ## No source-code comments
 
@@ -42,7 +42,7 @@ the three exact compatibility exceptions.
 
 [knip.json](../knip.json) configures each workspace separately. The engine declares its CLI modules and test setup as entries, embeds declare their `client/entries/*.ts` browser scripts, demos declare `client/index.ts`, and checks declare their `commands/check-*.ts` CLIs; package `exports` and `bin` fields supply the rest. Apps have no scripts of their own and ignore their `@pulkit/theme` dependency, which is consumed through CSS. `includeEntryExports` also checks unnecessary public exports in entry points.
 
-`bun run check:dead-code` runs pinned Knip with zero tolerated issues and treats configuration hints as errors. There are no unused-file/export/dependency allowlists. Keep exports that have real consumers; SEO validation now imports the shared HTML escaping helper. Export necessity follows the current dependency graph, not an earlier cleanup count.
+bunx rasp deadcode
 
 Knip is static analysis, not a guarantee about runtime reachability or a CSS/image/Markdown garbage collector. Dynamic use must be modeled with an explicit legitimate entry point. Do not add every source file as an entry to silence unused-file findings.
 
@@ -83,7 +83,7 @@ ignored:
 
 ```sh
 bun run check:comments
-bun run check:em-dashes
+bunx rasp check
 bun run check:dead-code
 bun run ci
 ```

@@ -17,21 +17,20 @@ See [media budgets and optimization](media.md) for limits and quality settings.
 | Where               | Command                                                        | Scope                                                          |
 | ------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
 | A working checkout  | `bun run ci`                                                   | The files on disk                                              |
-| The pre-commit hook | `bun run ci` inside a copy of the staged index                 | Exactly what the commit would contain                          |
+| The pre-commit hook | `rasp run ci`                                                  | The staged version of the files                                |
 | GitHub Actions      | Parallel source, test, build and site checks, plus CI scanners | The pushed commit, including browser and guestbook link checks |
 
-`bun run ci` is `turbo run verify`. Its three groups are `verify:source`,
-`verify:tests`, and `verify:site`. The first two do not build anything; the last
-runs HTML, SEO and local reference checks after building each app. Actions runs
-these same checks in separate jobs, with `--only` for checks that consume an
-already uploaded build.
+`bun run ci` is `rasp run ci && turbo run verify`. The first part is the source
+checks, the `ci` pipeline in [rasp.toml](../rasp.toml). The second runs
+`verify:tests` and `verify:site`; the last runs HTML, SEO and local reference
+checks after building each app. Actions runs these checks in separate jobs, with
+`--only` for checks that consume an already uploaded build.
 
 The [hook](../.githooks/pre-commit) is installed by `bun install` through
-[install-hooks.sh](../tooling/checks/install-hooks.sh). It copies the staged index
-into a temporary directory, installs dependencies without scripts, and runs
-`bun run ci` with `TURBO_CACHE_DIR` pointing at the repository's `.turbo/cache`.
-A repair left unstaged still fails. [Scripts and commands](scripts-and-commands.md#staged-snapshot-pre-commit)
-describes the hook in detail.
+[install-hooks.sh](../tooling/checks/install-hooks.sh). It runs the source checks
+on the staged files, so a repair left unstaged still fails. Tests, builds and
+browser checks run in Actions. [Scripts and commands](scripts-and-commands.md#pre-commit-hook)
+describes the hook.
 
 ## Triggers and concurrency
 
@@ -76,30 +75,28 @@ flowchart LR
   blogstatic --> gate
   blogbrowser --> gate
   blogflows --> gate
-  scanners[Workflow lint and security, secrets, dependency audit, ShellCheck] --> gate
+  scanners[Workflow security, secrets, dependency audit] --> gate
   gate --> deploypage[Deploy pulkit.page]
   gate --> deployblog[Deploy pulkit.blog]
 ```
 
 ## The jobs
 
-| Job                       | What it runs                                                                        |
-| ------------------------- | ----------------------------------------------------------------------------------- |
-| Source checks             | Format, lint, content, comment, repository, import, type, dead code and shell gates |
-| Media budgets and repairs | Validate formats and budgets, repair violations, and publish through Pukbot         |
-| Tests and layouts         | Every workspace test suite and the layout checks                                    |
-| Guestbook links           | Strict profile link verification with the workflow token                            |
-| Site: Build               | One app build, followed immediately by its artifact upload                          |
-| Site: HTML, SEO and links | Static validation against that site's uploaded output                               |
-| Site: Browser smoke       | Per-site viewport and shard matrix against the same uploaded output                 |
-| Workflow lint             | actionlint                                                                          |
-| Workflow security         | zizmor, pedantic persona and high minimum severity                                  |
-| Secrets                   | gitleaks over the directory                                                         |
-| Dependency audit          | `bun audit --audit-level=high`                                                      |
-| ShellCheck                | shellcheck on the hook and its installer                                            |
-| CI                        | Rejects any failed, cancelled or skipped required job                               |
-| Deploy pulkit.page        | Publishes the checked page artifact through GitHub Pages                            |
-| Deploy pulkit.blog        | Publishes the checked blog artifact to its own repository                           |
+| Job                       | What it runs                                                                |
+| ------------------------- | --------------------------------------------------------------------------- |
+| Source checks             | `bunx rasp run ci`                                                          |
+| Media budgets and repairs | `bunx rasp run media`, then repairs violations and publishes through Pukbot |
+| Tests and layouts         | Every workspace test suite and the layout checks                            |
+| Guestbook links           | Strict profile link verification with the workflow token                    |
+| Site: Build               | One app build, followed immediately by its artifact upload                  |
+| Site: HTML, SEO and links | Static validation against that site's uploaded output                       |
+| Site: Browser smoke       | Per-site viewport and shard matrix against the same uploaded output         |
+| Workflow security         | zizmor, pedantic persona and high minimum severity                          |
+| Secrets                   | gitleaks over the directory                                                 |
+| Dependency audit          | `bun audit --audit-level=high`                                              |
+| CI                        | Rejects any failed, cancelled or skipped required job                       |
+| Deploy pulkit.page        | Publishes the checked page artifact through GitHub Pages                    |
+| Deploy pulkit.blog        | Publishes the checked blog artifact to its own repository                   |
 
 The `portfolio` job builds `apps/worlds`, checks its links and HTML, opens every page
 at two sizes in a browser and uploads `built-portfolio`, which `deploy-page`
@@ -107,7 +104,8 @@ publishes as pulkit.page.
 
 Each portfolio version under `versions/` runs as one job of the `versions` matrix:
 it builds the version, runs its local reference, HTML and browser checks, and
-uploads `built-vN` for the `deploy-versions` job. The separate
+uploads `built-vN` for the `deploy-versions` job. The job runs
+`bunx rasp run "version#@pulkit/<version>"`. The separate
 [Refresh designs](../.github/workflows/designs.yml) workflow recaptures changed
 version screenshots after every push to `main`; see
 [portfolio versions](portfolio-versions.md#screenshots).
@@ -149,7 +147,7 @@ checks those constraints, revision propagation, the dependency graph, artifact
 reuse and deployment conditions. It executes the gate with successful, failed,
 cancelled and skipped results to verify that only success permits deployment.
 It also checks that every local check, lint, format and test script is reachable
-from `verify` or named in a workflow.
+from the `ci` pipeline or `verify`, or named in a workflow.
 
 A checkout normally takes seconds but can occasionally hang. Each one in `ci.yml` and
 `site-ci.yml` is stopped after two minutes and tried once more.
@@ -166,8 +164,10 @@ failure stops the job before media validation.
 
 ## Caches in CI
 
-Every Bun job restores `~/.bun/install/cache` keyed on `bun.lock`. Source checks,
-tests, and each site's build have separate Turbo cache namespaces, so concurrent
+Every Bun job restores `~/.bun/install/cache` keyed on `bun.lock`. Source checks
+restores `.rasp/cache` and `~/.cache/rasp`, and the media job and each Version job
+restore their own `.rasp/cache`. Tests and each site's build have separate Turbo
+cache namespaces, so concurrent
 jobs do not overwrite each other's cache. Build jobs also restore their site's
 `apps/<site>/.cache/generate` and `.cache/responsive-images`. Responsive variants
 are content-addressed, so source image edits generate new variants while unchanged

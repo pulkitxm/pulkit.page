@@ -93,7 +93,7 @@ Run these from the repository root:
 | `bun run serve:clean`                      | Clean every app, then build without cache and preview             |
 | `bun run test`                             | Run every package's tests                                         |
 | `bun run ci`                               | Run every gate: tests, build, post-build checks, repository gates |
-| `bun run format`                           | Apply Biome fixes and canonical Markdown/YAML formatting          |
+| `bun run format`                           | Apply Biome fixes, rasp formatting and canonical Markdown/YAML    |
 | `bun run lint`                             | Run every source check with rasp, without writing                 |
 | `bun run lighthouse`                       | Build both sites, then audit every route with Lighthouse          |
 | `bun run clean`                            | Remove each app's `dist/`, `.cache/`, `.turbo/`, and Vite caches  |
@@ -139,17 +139,17 @@ the newest posts.
 
 `build` caches `dist/**`, so an unchanged app restores its output instead of
 rendering again. `check:seo`, `check:site`, `check:html`, and `check:browser` depend on
-`build`. The `verify` task aggregates tests, layout checks, post-build checks, and the
-root repository gates, and `bun run ci` is `turbo run verify`; `check:browser` stays
-outside it because it needs a browser. `dev`, `start`, and
+`build`. The `verify` task aggregates tests, layout checks and post-build checks, and
+`bun run ci` is `rasp run ci && turbo run verify`; `check:browser` stays outside it
+because it needs a browser. `dev`, `start`, and
 `clean` are never cached. Inside a build, the engine keeps a separate checksummed
 render cache under `apps/<app>/.cache/generate/`, so a real rebuild re-renders only
 the pages whose inputs changed. [Architecture](docs/architecture.md#three-layers-of-caching)
 explains all three caching layers.
 
 The pre-commit hook runs the source checks of [rasp.toml](rasp.toml) on the staged
-version of the files. Tests, site builds and browser checks run in GitHub Actions. GitHub Actions splits the same checks into parallel
-source, test, and site jobs. Each site builds independently, then its static and browser
+version of the files. Tests, site builds and browser checks run in GitHub Actions,
+which splits the checks into parallel source, test, and site jobs. Each site builds independently, then its static and browser
 checks reuse that build. Both deployments require every check to pass; see
 [continuous integration](docs/continuous-integration.md).
 

@@ -1,20 +1,46 @@
+preset = "strict"
+
 [rules]
 no-em-dash = "error"
-no-crlf = "error"
-final-newline = "error"
-trailing-whitespace = "error"
+no-comments = "error"
+no-smart-quotes = "error"
+todo-comments = "error"
+max-lines = { level = "error", max = 1000 }
 max-file-size = { level = "error", max_bytes = 2097152 }
-debug-leftovers = "off"
 
 [[overrides]]
 files = ["**/*.ts"]
 rules = { max-lines = { level = "error", max = 400 } }
 
 [[overrides]]
+files = ["apps/worlds/styles.css"]
+rules = { max-lines = { level = "error", max = 2900 } }
+
+[[overrides]]
+files = ["**/*.json", "docs/lighthouse-report.html", "versions/**/*.html"]
+rules = { max-lines = "off" }
+
+[[overrides]]
+files = ["versions/**/*.html"]
+rules = { no-smart-quotes = "off" }
+
+[[overrides]]
+files = ["versions/v6/pages/exp/magicapi.html"]
+rules = { no-comments = "off" }
+
+[[overrides]]
+files = ["packages/archive/src/**", "packages/engine/src/**", "packages/shared/src/node/**", "tooling/*/src/**"]
+rules = { debug-leftovers = "off" }
+
+[[overrides]]
 files = ["LICENSE*", "**/LICENSE*", "**/OFL.txt", "**/source-notices.txt", "**/assets/fonts/**"]
-rules = { final-newline = "off", trailing-whitespace = "off" }
+rules = { final-newline = "off", trailing-whitespace = "off", max-lines = "off" }
+
+[lint]
+strict = true
 
 [fmt]
+strict = true
 print_width = 100
 
 [fmt.shell]

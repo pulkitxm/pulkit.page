@@ -2,11 +2,11 @@
 
 [Documentation index](index.md) · [Quality checks](quality-checks.md)
 
-The repository rejects source-code comments, literal em dash characters, and unused JavaScript/TypeScript code. These checks run locally, in GitHub CI, and against the staged index in pre-commit. They report failures without rewriting files. The sections below describe those checks, the formatting and validation gates around them, and the conventions that no check can enforce.
+The repository rejects source-code comments, literal em dash characters, and unused JavaScript/TypeScript code. These checks run locally, in GitHub CI, and on the staged files in the pre-commit hook. They report failures without rewriting files. The sections below describe those checks, the formatting and validation gates around them, and the conventions that no check can enforce.
 
 ## Scope
 
-The inventory comes from `git ls-files --cached --others --exclude-standard --deduplicate`. It includes every existing tracked file, even files force-tracked inside ignored folders, and nonignored new files. Deleted working-tree paths are omitted. The pre-commit hook runs the same checks on a temporary staged snapshot, so unstaged repairs cannot hide staged violations.
+The inventory of the repository's own checks comes from `git ls-files --cached --others --exclude-standard --deduplicate`. It includes every existing tracked file, even files force-tracked inside ignored folders, and nonignored new files. Deleted working-tree paths are omitted. The pre-commit hook runs the source checks on the staged version of the files, so unstaged repairs cannot hide staged violations.
 
 Known binary media and fonts have no source-code comment syntax and are excluded from text parsing. Other files must be valid UTF-8; unexpected binary data and repository symlinks fail. There is no directory exclusion for tracked documentation or fixtures.
 
@@ -38,27 +38,27 @@ prepares specific assets locally; committing remains a separate Pukbot operation
 See [media budgets and optimization](media.md) for limits, quality settings, and
 the three exact compatibility exceptions.
 
-## Knip
+## Dead code
 
-[knip.json](../knip.json) configures each workspace separately. The engine declares its CLI modules and test setup as entries, embeds declare their `client/entries/*.ts` browser scripts, demos declare `client/index.ts`, and checks declare their `commands/check-*.ts` CLIs; package `exports` and `bin` fields supply the rest. Apps have no scripts of their own and ignore their `@pulkit/theme` dependency, which is consumed through CSS. `includeEntryExports` also checks unnecessary public exports in entry points.
+`bunx rasp deadcode` reads [knip.json](../knip.json), which configures each workspace separately. The engine declares its CLI modules and test setup as entries, embeds declare their `client/entries/*.ts` browser scripts, demos declare `client/index.ts`, and checks declare their `commands/check-*.ts` CLIs; package `exports` and `bin` fields supply the rest. Apps have no scripts of their own and ignore their `@pulkit/theme` dependency, which is consumed through CSS. `includeEntryExports` also checks unnecessary public exports in entry points.
 
-bunx rasp deadcode
+It fails on unused files, exports and dependencies.
 
-Knip is static analysis, not a guarantee about runtime reachability or a CSS/image/Markdown garbage collector. Dynamic use must be modeled with an explicit legitimate entry point. Do not add every source file as an entry to silence unused-file findings.
+Dead-code detection is static analysis, not a guarantee about runtime reachability or a CSS/image/Markdown garbage collector. Dynamic use must be modeled with an explicit legitimate entry point. Do not add every source file as an entry to silence unused-file findings.
 
 ## Formatting and validation gates
 
 These are enforced too, and every one of them runs inside `bun run ci`:
 
-| Gate                          | Tool                                                                      | Rule                                                                                                                                                     |
-| ----------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `format:check`, `lint`        | Biome with the root [biome.json](../biome.json)                           | Space indentation, 100 columns, LF, and the strict lint presets; warnings fail `lint`                                                                    |
-| `check:content`               | [check-content.ts](../tooling/checks/src/commands/check-content.ts)       | The content schema plus canonical Markdown and YAML formatting for every tracked document                                                                |
-| `check:repository`            | [check-repository.ts](../tooling/checks/src/commands/check-repository.ts) | Lowercase kebab-case source paths, no symlinks, no JavaScript sources, TypeScript files of at most 400 lines, size limits, LF endings, trailing newlines |
-| `check:imports`               | [check-imports.ts](../tooling/checks/src/commands/check-imports.ts)       | Every static import in `apps/`, `packages/`, and `tooling/` resolves at runtime                                                                          |
-| `check:dead-code`             | Knip with [knip.json](../knip.json)                                       | No unused files, exports, or dependencies, with no tolerated issues                                                                                      |
-| `check:layouts`, `check:html` | html-validate with [.htmlvalidate.json](../.htmlvalidate.json)            | Valid HTML in the layout templates and in every built page                                                                                               |
-| `check:shell`                 | `sh -n`                                                                   | The hook and its installer parse                                                                                                                         |
+| Gate                          | Tool                                                                      | Rule                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `format`, `biome`             | `rasp fmt --check`, and Biome with the root [biome.json](../biome.json)   | rasp formats TypeScript, CSS, JSON, shell and Python; Biome applies its lint presets and formats HTML; warnings fail                |
+| `check`, `lint`, `schema`     | rasp with [rasp.toml](../rasp.toml)                                       | Text rules and TypeScript files of at most 400 lines; linting including shell scripts and workflows; JSON, YAML and TOML validation |
+| `check:content`               | [check-content.ts](../tooling/checks/src/commands/check-content.ts)       | The content schema plus canonical Markdown and YAML formatting for every tracked document                                           |
+| `check:repository`            | [check-repository.ts](../tooling/checks/src/commands/check-repository.ts) | Lowercase kebab-case source paths, no symlinks, no JavaScript sources, size limits                                                  |
+| `check:imports`               | [check-imports.ts](../tooling/checks/src/commands/check-imports.ts)       | Every static import in `apps/`, `packages/`, and `tooling/` resolves at runtime                                                     |
+| `dead-code`                   | `rasp deadcode` with [knip.json](../knip.json)                            | No unused files, exports, or dependencies, with no tolerated issues                                                                 |
+| `check:layouts`, `check:html` | html-validate with [.htmlvalidate.json](../.htmlvalidate.json)            | Valid HTML in the layout templates and in every built page                                                                          |
 
 Documentation files follow the same content rules as pages, minus the frontmatter:
 lowercase kebab-case names except `README.md`, exactly one H1, no duplicate heading
@@ -84,7 +84,7 @@ ignored:
 ```sh
 bun run check:comments
 bunx rasp check
-bun run check:dead-code
+bunx rasp deadcode
 bun run ci
 ```
 
@@ -92,6 +92,6 @@ For fixes, edit the source Markdown or code, run `bun run format`, and rerun CI.
 
 ## Regression coverage
 
-[comment-ranges.test.ts](../tooling/checks/src/lib/comments/comment-ranges.test.ts) covers quotes, regex URLs, JavaScript template interpolation, JSX, Python docstrings and multiline strings, shell parameter expansion and heredocs, YAML block scalars, JSONC, nested SQL/Swift comments, Lua block comments, embedded HTML languages, Markdown fences, generated code blocks, unsupported languages, offsets, and em dashes.
+[comment-ranges.test.ts](../tooling/checks/src/lib/comments/comment-ranges.test.ts) covers quotes, regex URLs, JavaScript template interpolation, JSX, Python docstrings and multiline strings, shell parameter expansion and heredocs, YAML block scalars, JSONC, nested SQL/Swift comments, Lua block comments, embedded HTML languages, Markdown fences, generated code blocks, unsupported languages, and offsets.
 
-[policy-ci.test.ts](../tooling/checks/src/commands/policy-ci.test.ts) verifies read-only failures for force-tracked ignored files and demonstrates that Knip fails on unused files, exports, and dependencies, then passes after those problems are removed.
+[policy-ci.test.ts](../tooling/checks/src/commands/policy-ci.test.ts) verifies read-only failures for force-tracked ignored files and demonstrates that `rasp deadcode` fails on unused files, exports, and dependencies, then passes after those problems are removed.

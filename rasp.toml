@@ -117,6 +117,7 @@ inputs = [
   "package.json",
   "bun.lock",
 ]
+pass_env = ["FFMPEG_PACKAGES"]
 
 [tasks.version]
 description = "Build and check one earlier portfolio"
@@ -136,7 +137,7 @@ inputs = [
   "../../apps/page/assets/content/work/**",
 ]
 outputs = ["dist/**"]
-pass_env = ["PLAYWRIGHT_CHANNEL", "PLAYWRIGHT_EXECUTABLE", "SITE_URL"]
+pass_env = ["CHROME_VERSION", "PLAYWRIGHT_CHANNEL", "PLAYWRIGHT_EXECUTABLE", "SITE_URL"]
 
 [pipelines.ci]
 description = "Every check of the source"

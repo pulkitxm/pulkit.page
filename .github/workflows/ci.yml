@@ -63,6 +63,13 @@ jobs:
           path: .rasp/cache
           key: rasp-media-${{ github.sha }}
           restore-keys: rasp-media-
+      - name: Read the available FFmpeg packages
+        shell: bash
+        run: >
+          packages="$(curl -fsSL --retry 3 --max-time 30
+          https://mirrors.edge.kernel.org/ubuntu/pool/universe/f/ffmpeg/ |
+            grep -oE 'ffmpeg_[^"<>]*_amd64\.deb' | sort -u | paste -sd ' ')"
+          echo "FFMPEG_PACKAGES=$packages" >> "$GITHUB_ENV"
       - name: Check media budgets
         id: media
         continue-on-error: true
@@ -340,7 +347,10 @@ jobs:
         env:
           VERSION: ${{ matrix.version }}
           PLAYWRIGHT_CHANNEL: chrome
-        run: bunx rasp run "version#@pulkit/$VERSION"
+        run: |
+          CHROME_VERSION="$(google-chrome --version)"
+          export CHROME_VERSION
+          bunx rasp run "version#@pulkit/$VERSION"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: built-${{ matrix.version }}

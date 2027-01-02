@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",
-    "@pulkitxm/rasp": "0.1.9",
+    "@pulkitxm/rasp": "0.1.10",
     "@types/bun": "1.4.2",
     "turbo": "2.11.2",
     "typescript": "7.0.2"

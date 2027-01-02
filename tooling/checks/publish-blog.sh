@@ -10,7 +10,9 @@ if [ -z "${GH_TOKEN:-}" ] && ! gh auth status --hostname github.com >/dev/null 2
   exit 1
 fi
 case "${SOURCE_REVISION:-}" in
-  ''|*[!0-9a-f]*) printf '%s\n' 'A verified source revision is required.' >&2; exit 1 ;;
+'' | *[!0-9a-f]*)
+  printf '%s\n' 'A verified source revision is required.' >&2; exit 1
+  ;;
 esac
 if [ "${#SOURCE_REVISION}" -ne 40 ]; then
   printf '%s\n' 'The verified source revision must be a full commit SHA.' >&2

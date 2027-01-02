@@ -161,7 +161,7 @@ export function replaceDirectives(body: string, context: DirectiveContext): stri
             linkTo("Sign my guestbook with GitHub", guestbook.githubFormUrl),
             guestbook.googleFormUrl
               ? linkTo(
-                  "Don’t have a GitHub account? Leave a message with Google Forms",
+                  "Don't have a GitHub account? Leave a message with Google Forms",
                   guestbook.googleFormUrl,
                 )
               : "",

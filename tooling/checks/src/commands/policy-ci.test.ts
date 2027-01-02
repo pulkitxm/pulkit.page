@@ -25,6 +25,11 @@ interface TurboConfig {
   tasks: Record<string, { dependsOn?: string[] }>;
 }
 
+interface RaspConfig {
+  tasks: Record<string, { run?: string }>;
+  pipelines: Record<string, { tasks: string[] }>;
+}
+
 interface WorkflowJob {
   uses?: string;
   with?: Record<string, string>;
@@ -63,6 +68,10 @@ function manifest(file: string): PackageManifest {
   return value;
 }
 
+function raspConfig(): RaspConfig {
+  return Bun.TOML.parse(readText("rasp.toml")) as RaspConfig;
+}
+
 function workflow(name: string): Workflow {
   const value: Workflow = parse(readText(join(".github/workflows", name)));
   return value;
@@ -76,35 +85,33 @@ function job(jobs: Record<string, WorkflowJob>, id: string): WorkflowJob {
   return found;
 }
 
-test("policy CLIs inspect force-tracked ignored files without rewriting them", () => {
+test("the comment check inspects force-tracked ignored files without rewriting them", () => {
   const cwd = mkdtempSync(join(tmpdir(), "portfolio-policy-"));
   try {
     execFileSync("git", ["init", "--quiet"], { cwd });
     writeFileSync(join(cwd, ".gitignore"), "extras/\n");
     mkdirSync(join(cwd, "extras"));
-    const source = `const label = "one${String.fromCodePoint(0x2014)}two"; // comment\n`;
+    const source = 'const label = "one two"; // comment\n';
     writeFileSync(join(cwd, "extras/forced.js"), source);
     execFileSync("git", ["add", "-f", "extras/forced.js"], { cwd });
-    for (const script of ["check-comments.ts", "check-em-dashes.ts"]) {
-      const result = spawnSync(process.execPath, [join(commands, script)], {
+    const run = () =>
+      spawnSync(process.execPath, [join(commands, "check-comments.ts")], {
         cwd,
         encoding: "utf8",
       });
-      expect(result.status).toBe(1);
-      expect(result.stderr).toContain("extras/forced.js:1:");
-    }
+    const result = run();
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("extras/forced.js:1:");
     expect(readFileSync(join(cwd, "extras/forced.js"), "utf8")).toBe(source);
     writeFileSync(join(cwd, "extras/forced.js"), 'const label = "one-two";\n');
-    for (const script of ["check-comments.ts", "check-em-dashes.ts"]) {
-      expect(spawnSync(process.execPath, [join(commands, script)], { cwd }).status).toBe(0);
-    }
+    expect(run().status).toBe(0);
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }
 });
 
-test("Knip rejects unused files, exports, and dependencies", () => {
-  const cwd = mkdtempSync(join(tmpdir(), "portfolio-knip-"));
+test("rasp rejects unused files, exports, and dependencies", () => {
+  const cwd = mkdtempSync(join(tmpdir(), "portfolio-dead-code-"));
   try {
     symlinkSync(join(repository, "node_modules"), join(cwd, "node_modules"));
     writeFileSync(
@@ -127,14 +134,10 @@ test("Knip rejects unused files, exports, and dependencies", () => {
     writeFileSync(join(cwd, "helper.js"), "export const used = 1; export const unused = 2;\n");
     writeFileSync(join(cwd, "orphan.js"), "export const orphan = 1;\n");
     const run = () =>
-      spawnSync(
-        process.execPath,
-        [join(repository, "node_modules/knip/bin/knip.js"), "--no-progress"],
-        {
-          cwd,
-          encoding: "utf8",
-        },
-      );
+      spawnSync(join(repository, "node_modules/.bin/rasp"), ["deadcode"], {
+        cwd,
+        encoding: "utf8",
+      });
     const result = run();
     expect(result.status).toBe(1);
     expect(result.stdout).toContain("orphan.js");
@@ -152,7 +155,7 @@ test("Knip rejects unused files, exports, and dependencies", () => {
   }
 }, 60000);
 
-test("turbo verify runs every check, lint, format and test script", () => {
+test("rasp and turbo verify run every check and test script", () => {
   const turbo: TurboConfig = JSON.parse(readText("turbo.json"));
   const verify = new Set<string>();
   const visit = (name: string) => {
@@ -165,13 +168,13 @@ test("turbo verify runs every check, lint, format and test script", () => {
     }
   };
   visit("verify");
+  const rasp = raspConfig();
+  const sourceCommands = (rasp.pipelines.ci?.tasks ?? []).map((name) => rasp.tasks[name]?.run);
   const ciWorkflow = readdirSync(join(repository, ".github/workflows"))
     .map((name) => readText(join(".github/workflows", name)))
     .join("\n");
   const root = manifest("package.json");
-  const rootScripts = Object.keys(root.scripts ?? {}).filter(
-    (name) => name.startsWith("check:") || ["format:check", "lint"].includes(name),
-  );
+  const rootScripts = Object.keys(root.scripts ?? {}).filter((name) => name.startsWith("check:"));
   const workspaceScripts = (root.workspaces ?? [])
     .flatMap((pattern) => {
       const directory = pattern.replace("/*", "");
@@ -184,7 +187,8 @@ test("turbo verify runs every check, lint, format and test script", () => {
     .filter((name) => name.startsWith("check:") || name === "test");
   const missing = [
     ...rootScripts.filter(
-      (name) => !verify.has(`//#${name}`) && !ciWorkflow.includes(`bun run ${name}`),
+      (name) =>
+        !sourceCommands.includes(`bun run ${name}`) && !ciWorkflow.includes(`bun run ${name}`),
     ),
     ...new Set(
       workspaceScripts.filter(

@@ -1,6 +1,14 @@
 import { afterEach, expect, test } from "bun:test";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
@@ -27,18 +35,16 @@ test("pre-commit checks the staged snapshot, not unstaged repairs", () => {
   const git = (...args: string[]): Buffer =>
     execFileSync("git", args, { env: fixtureEnv, cwd, stdio: "pipe" });
   git("init", "--quiet");
+  writeFileSync(join(cwd, "package.json"), JSON.stringify({ type: "module" }));
   writeFileSync(
-    join(cwd, "package.json"),
-    JSON.stringify({
-      type: "module",
-      scripts: { ci: `bun ${join(commands, "check-content.ts")}` },
-    }),
+    join(cwd, "rasp.toml"),
+    `[[hooks.pre-commit.commands]]\nrun = "bun ${join(commands, "check-content.ts")}"\nalways_run = true\n`,
   );
   cpSync(join(repository, "apps/page/content/_site.md"), join(cwd, "content/_site.md"));
   const broken = page.replace("description: Example page.\n", "");
   writeFileSync(join(cwd, "content/home.md"), broken);
   git("add", ".");
-  mkdirSync(join(cwd, "node_modules"));
+  symlinkSync(join(repository, "node_modules"), join(cwd, "node_modules"));
   writeFileSync(join(cwd, "content/home.md"), page);
   const before = git("diff", "--cached").toString();
   const run = () =>
@@ -49,7 +55,7 @@ test("pre-commit checks the staged snapshot, not unstaged repairs", () => {
     });
   const failed = run();
   expect(failed.status).toBe(1);
-  expect(failed.stderr).toContain("missing required metadata: description");
+  expect(`${failed.stdout}${failed.stderr}`).toContain("missing required metadata: description");
   expect(git("diff", "--cached").toString()).toBe(before);
   expect(readFileSync(join(cwd, "content/home.md"), "utf8")).toBe(page);
   git("add", "content/home.md");

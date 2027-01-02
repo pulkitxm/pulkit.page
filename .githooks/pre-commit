@@ -2,23 +2,8 @@
 set -eu
 root=$(git rev-parse --show-toplevel)
 cd "$root"
-if ! command -v bun >/dev/null 2>&1 || [ ! -d node_modules ]; then
-  printf '%s\n' 'Pre-commit requires Bun and dependencies. Run bun install first.' >&2
+if [ ! -x node_modules/.bin/rasp ]; then
+  printf '%s\n' 'Pre-commit requires dependencies. Run bun install first.' >&2
   exit 1
 fi
-snapshot=$(mktemp -d "${TMPDIR:-/tmp}/pulkit-pre-commit.XXXXXX")
-trap 'rm -rf "$snapshot"' EXIT
-trap 'exit 1' HUP INT TERM
-git checkout-index --all --prefix="$snapshot/"
-(
-  unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
-  cd "$snapshot"
-  git init --quiet
-  git add --all
-  git -c user.name=pre-commit -c user.email=pre-commit@localhost commit --quiet --message snapshot
-  if [ -f bun.lock ]; then
-    bun install --frozen-lockfile --ignore-scripts >/dev/null
-  fi
-  printf '%s\n' 'Checking the staged snapshot...'
-  TURBO_CACHE_DIR="$root/.turbo/cache" bun run ci
-)
+PATH="$root/node_modules/.bin:$PATH" exec rasp hooks run pre-commit "$@"

@@ -44,10 +44,10 @@ function detailValue(key: string, value: unknown, unit?: string): string {
     return String(value);
   }
   const formatted = Number.isInteger(value) ? String(value) : String(Number(value.toFixed(4)));
-  if (unit === "bytes" || /Bytes$/.test(key)) {
+  if (unit === "bytes" || key.endsWith("Bytes")) {
     return `${formatted} bytes (${Number((value / 1024).toFixed(2))} KiB)`;
   }
-  if (unit === "ms" || unit === "timespanMs" || /Ms$/.test(key)) {
+  if (unit === "ms" || unit === "timespanMs" || key.endsWith("Ms")) {
     return `${formatted} ms`;
   }
   return formatted;

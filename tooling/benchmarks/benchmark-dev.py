@@ -33,10 +33,13 @@ CLI = Path(__file__).resolve().parents[2] / "packages/engine/src/cli.ts"
 def launch(root, port):
     start = time.perf_counter()
     process = subprocess.Popen(
-        ["bun", str(CLI), "dev"], cwd=root,
+        ["bun", str(CLI), "dev"],
+        cwd=root,
         env={**os.environ, "PORT": str(port)},
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        text=True, start_new_session=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        start_new_session=True,
     )
     ready = threading.Event()
     output = []
@@ -82,16 +85,23 @@ def benchmark(source, repetitions):
     rows = []
     with tempfile.TemporaryDirectory(prefix="page-benchmark-") as temporary:
         root = Path(temporary) / "site"
-        shutil.copytree(source, root, ignore=shutil.ignore_patterns(
-            ".git", "node_modules", ".cache", "dist", "extras", ".DS_Store"
-        ))
+        shutil.copytree(
+            source,
+            root,
+            ignore=shutil.ignore_patterns(
+                ".git", "node_modules", ".cache", "dist", "extras", ".DS_Store"
+            ),
+        )
         dependencies = root / "node_modules"
         dependencies.mkdir()
         for package in (source / "node_modules").iterdir():
             if package.name not in {".vite", ".vite-temp"}:
                 (dependencies / package.name).symlink_to(package.resolve())
-        articles = [path for path in (root / "content").rglob("*.md")
-            if path.name not in {"index.md", "home.md", "_site.md"}]
+        articles = [
+            path
+            for path in (root / "content").rglob("*.md")
+            if path.name not in {"index.md", "home.md", "_site.md"}
+        ]
         article = max(articles, key=lambda path: path.read_text().count("```"))
         route = "/" + str(article.relative_to(root / "content").with_suffix("")) + "/"
         for iteration in range(repetitions):
@@ -115,23 +125,33 @@ def benchmark(source, repetitions):
                 row["warm_home_ms"], _ = request(url + "/")
                 originals[article] = article.read_text()
                 marker = f"benchmark body {iteration}"
-                row["body_edit_ms"] = edit(root, url + route, article,
-                    originals[article] + f"\n{marker}\n", marker)
+                row["body_edit_ms"] = edit(
+                    root, url + route, article, originals[article] + f"\n{marker}\n", marker
+                )
                 marker = f"Benchmark title {iteration}"
                 changed = re.sub(r"(?m)^title:.*$", f"title: {marker}", article.read_text())
-                row["metadata_edit_ms"] = edit(root, url + route.rsplit("/", 2)[0] + "/", article, changed, marker)
+                row["metadata_edit_ms"] = edit(
+                    root, url + route.rsplit("/", 2)[0] + "/", article, changed, marker
+                )
                 layout = CLI.parents[2] / "theme/layouts/partials/footer.html"
                 originals[layout] = layout.read_text()
                 marker = f"benchmark layout {iteration}"
-                row["layout_edit_ms"] = edit(root, url + "/", layout,
-                    originals[layout] + f"\n<p>{marker}</p>\n", marker)
+                row["layout_edit_ms"] = edit(
+                    root, url + "/", layout, originals[layout] + f"\n<p>{marker}</p>\n", marker
+                )
             finally:
                 stop(process)
                 for path, text in originals.items():
                     path.write_text(text)
             start = time.perf_counter()
-            result = subprocess.run(["bun", str(CLI), "build"], cwd=root,
-                capture_output=True, text=True, timeout=120)
+            result = subprocess.run(
+                ["bun", str(CLI), "build"],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                timeout=120,
+                check=False,
+            )
             if result.returncode:
                 raise RuntimeError(result.stdout + result.stderr)
             row["production_build_ms"] = milliseconds(start)
@@ -141,10 +161,13 @@ def benchmark(source, repetitions):
             "article": route,
             "article_fences": article.read_text().count("```") // 2,
             "runs": rows,
-            "median_ms": {key: round(statistics.median(row[key] for row in rows), 2)
-                for key in rows[0]},
-            "range_ms": {key: [min(row[key] for row in rows), max(row[key] for row in rows)]
-                for key in rows[0]},
+            "median_ms": {
+                key: round(statistics.median(row[key] for row in rows), 2) for key in rows[0]
+            },
+            "range_ms": {
+                key: [min(row[key] for row in rows), max(row[key] for row in rows)]
+                for key in rows[0]
+            },
         }
 
 

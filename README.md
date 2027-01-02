@@ -93,15 +93,14 @@ Run these from the repository root:
 | `bun run serve:clean`                      | Clean every app, then build without cache and preview             |
 | `bun run test`                             | Run every package's tests                                         |
 | `bun run ci`                               | Run every gate: tests, build, post-build checks, repository gates |
-| `bun run format`                           | Apply Biome fixes and canonical Markdown/YAML formatting          |
-| `bun run lint`                             | Run Biome without writing, failing on warnings                    |
+| `bun run format`                           | Apply Biome fixes, rasp formatting and canonical Markdown/YAML    |
+| `bun run lint`                             | Run every source check with rasp, without writing                 |
 | `bun run lighthouse`                       | Build both sites, then audit every route with Lighthouse          |
 | `bun run clean`                            | Remove each app's `dist/`, `.cache/`, `.turbo/`, and Vite caches  |
 
-The root `check:*` scripts run the individual repository gates that
-`bun run ci` aggregates: `check:content`, `check:comments`,
-`check:repository`, `check:em-dashes`, `check:imports`, `check:dead-code`, and
-`check:shell`.
+[rasp.toml](rasp.toml) lists the source checks that `bun run ci` runs first, such
+as `bunx rasp check`, `bunx rasp lint` and `bunx rasp deadcode`. The root `check:*`
+scripts are the checks that only this repository has.
 
 CI also runs `check:media` before and after automatic Pukbot repairs. This gate
 stays outside the local pre-commit hook so original media can reach CI.
@@ -140,19 +139,17 @@ the newest posts.
 
 `build` caches `dist/**`, so an unchanged app restores its output instead of
 rendering again. `check:seo`, `check:site`, `check:html`, and `check:browser` depend on
-`build`. The `verify` task aggregates tests, layout checks, post-build checks, and the
-root repository gates, and `bun run ci` is `turbo run verify`; `check:browser` stays
-outside it because it needs a browser. `dev`, `start`, and
+`build`. The `verify` task aggregates tests, layout checks and post-build checks, and
+`bun run ci` is `rasp run ci && turbo run verify`; `check:browser` stays outside it
+because it needs a browser. `dev`, `start`, and
 `clean` are never cached. Inside a build, the engine keeps a separate checksummed
 render cache under `apps/<app>/.cache/generate/`, so a real rebuild re-renders only
 the pages whose inputs changed. [Architecture](docs/architecture.md#three-layers-of-caching)
 explains all three caching layers.
 
-The pre-commit hook checks out the staged index into a temporary directory, installs
-dependencies there with `bun install --frozen-lockfile --ignore-scripts`, and runs
-`bun run ci` with `TURBO_CACHE_DIR` pointing at the repository's `.turbo/cache`, so
-unchanged tasks replay from cache. GitHub Actions splits the same checks into parallel
-source, test, and site jobs. Each site builds independently, then its static and browser
+The pre-commit hook runs the source checks of [rasp.toml](rasp.toml) on the staged
+version of the files. Tests, site builds and browser checks run in GitHub Actions,
+which splits the checks into parallel source, test, and site jobs. Each site builds independently, then its static and browser
 checks reuse that build. Both deployments require every check to pass; see
 [continuous integration](docs/continuous-integration.md).
 

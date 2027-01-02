@@ -28,7 +28,7 @@ bun run format
 bun run ci
 ```
 
-Format is repository-wide and may fix code as well as layout. Review its diff in a shared checkout. For page edits, commit only the Markdown and any assets or templates; there is no generated output to stage, and the staged-snapshot hook builds and checks the site from the staged sources. Turbo replays unchanged tasks from `.turbo/cache`, so repeated runs of `bun run ci` are fast when little changed.
+Format is repository-wide and may fix code as well as layout. Review its diff in a shared checkout. For page edits, commit only the Markdown and any assets or templates; there is no generated output to stage, and the pre-commit hook runs the source checks on the staged files, and GitHub Actions builds the site. rasp and Turbo replay unchanged tasks from `.rasp/cache` and `.turbo/cache`, so repeated runs of `bun run ci` are fast when little changed.
 
 After a page rename/removal, update inbound links; the next build clears the app's `dist/`, so the old route disappears. There is no automatic redirect for an old route. Empty collections throw, so removing their last detail page also requires changing the collection directive.
 
@@ -68,7 +68,7 @@ Preview origins are isolated, but robots still allows indexing. Public preview p
 
 Tags influence related writing and JSON-LD, not tag archives. Dates sort and supply publication metadata; they do not schedule publication or establish modification time. Draft is not supported. Collection discovery, related scores, and JSON-LD collection ordering use different documented tie-break rules. localeCompare has no explicit locale, so runtime differences warrant investigation if ordering differs between machines.
 
-Both sites' browser CSS uses the Comic Relief web font with system fallbacks; card rendering uses the Instrument Serif and Geist Mono TTFs in `packages/theme/og/`, which stays out of every site. Every file in `packages/theme/assets/` is copied into each site even when unused by browser CSS. Knip checks code/dependency reachability, not source-asset or Markdown garbage collection. No source-image compression, redirects (including from the old pulkit.page `/blogs/` routes), feed validation, browser visual regression, or external-link monitor is implemented. The deploy jobs in the [CI workflow](../.github/workflows/ci.yml) publish both sites; see [deployment](deployment.md).
+Both sites' browser CSS uses the Comic Relief web font with system fallbacks; card rendering uses the Instrument Serif and Geist Mono TTFs in `packages/theme/og/`, which stays out of every site. Every file in `packages/theme/assets/` is copied into each site even when unused by browser CSS. `rasp deadcode` checks code/dependency reachability, not source-asset or Markdown garbage collection. No source-image compression, redirects (including from the old pulkit.page `/blogs/` routes), feed validation, browser visual regression, or external-link monitor is implemented. The deploy jobs in the [CI workflow](../.github/workflows/ci.yml) publish both sites; see [deployment](deployment.md).
 
 The [benchmark runner](../tooling/benchmarks/benchmark-dev.py) takes an app directory such as `apps/page` or `apps/blog` and drives it with the engine CLI. The [Lighthouse runner](../tooling/lighthouse/src/commands/lighthouse.ts) reports category scores and failing audits per page, but only a page whose audit hits a runtime error fails the command, so low scores need reading rather than waiting for a nonzero exit.
 

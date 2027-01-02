@@ -332,14 +332,13 @@ flowchart LR
   site --> checks
   html --> checks
   checks --> verify
-  root[Root tasks: format:check, lint, check:content, check:comments, check:repository, check:em-dashes, check:imports, check:types, check:dead-code, check:shell] --> source[verify:source]
-  source --> verify
 ```
 
 `build` is the only task with outputs (`dist/**`), and `.cache/**` is excluded
-from its inputs. `verify` aggregates everything except `check:browser`, which
-needs a browser and runs in its own CI job, and `bun run ci` is
-`turbo run verify`. `dev`, `start` and `clean` are never cached, and `dev` and
+from its inputs. `verify` aggregates tests, layout checks and post-build checks;
+`check:browser` needs a browser and runs in its own CI job. `bun run ci` is
+`rasp run ci && turbo run verify`, where the first part runs the source checks of
+[rasp.toml](../rasp.toml). `dev`, `start` and `clean` are never cached, and `dev` and
 `start` are persistent.
 
 Two files extend the root configuration:
@@ -349,7 +348,7 @@ Two files extend the root configuration:
   portfolio home lists the newest pulkit.blog posts and therefore depends on the
   other app's content.
 - [tooling/checks/turbo.json](../tooling/checks/turbo.json) adds `.github/`,
-  `.githooks/`, the root `turbo.json`, `package.json`, `knip.json` and every
+  `.githooks/`, the root `rasp.toml`, `turbo.json`, `package.json`, `knip.json` and every
   workspace manifest to the inputs of its `test`, because
   [policy-ci.test.ts](../tooling/checks/src/commands/policy-ci.test.ts) asserts facts
   about those files.
@@ -360,8 +359,8 @@ invalidates every task.
 
 ## Gates, hooks and deployment
 
-The same `bun run ci` runs locally and inside the pre-commit hook against the
-staged snapshot. GitHub Actions first validates media and can publish repairs
+`bun run ci` runs every local gate. The pre-commit hook runs only the source
+checks, on the staged files. GitHub Actions first validates media and can publish repairs
 through Pukbot. Source checks, tests, builds and site checks use the resulting
 revision in parallel jobs. Each site builds independently, then its static
 checks, browser page matrix and browser interactions consume that exact output.

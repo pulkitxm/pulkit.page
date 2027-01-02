@@ -162,7 +162,9 @@ test("all media-installing workflows share the bounded verified installer", () =
   const root = new URL("../../../../", import.meta.url);
   const ci = readFileSync(new URL(".github/workflows/ci.yml", root), "utf8");
   const guestbook = readFileSync(new URL(".github/workflows/guestbook.yml", root), "utf8");
-  expect(ci.match(/^\s+run: sh tooling\/checks\/install-media-tools.sh$/gm)).toHaveLength(2);
+  const rasp = readFileSync(new URL("rasp.toml", root), "utf8");
+  expect(ci.match(/^\s+run: sh tooling\/checks\/install-media-tools.sh$/gm)).toHaveLength(1);
+  expect(rasp).toContain('run = "sh tooling/checks/install-media-tools.sh"');
   expect(guestbook).toContain("sh tooling/checks/install-media-tools.sh");
   expect(ci + guestbook).not.toMatch(/apt-get[^\n]*ffmpeg/);
 });

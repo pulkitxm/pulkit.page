@@ -26,8 +26,7 @@ const gate = workflow.jobs.ci;
 
 test("media repairs publish through Pukbot with source verification, a branch race guard, and no dispatch", () => {
   expect(media?.permissions).toEqual({ contents: "write" });
-  const verified =
-    media?.steps.findIndex((step) => step.run === "bunx turbo run verify:source") ?? -1;
+  const verified = media?.steps.findIndex((step) => step.run === "bunx rasp run ci") ?? -1;
   const published = media?.steps.findIndex((step) => step.id === "publish") ?? -1;
   expect(verified).toBeGreaterThan(-1);
   expect(published).toBeGreaterThan(verified);

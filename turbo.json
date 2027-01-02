@@ -60,63 +60,8 @@
     "clean": {
       "cache": false
     },
-    "//#format:check": {
-      "outputs": []
-    },
-    "//#lint": {
-      "outputs": []
-    },
-    "//#check:content": {
-      "outputs": []
-    },
-    "//#check:comments": {
-      "outputs": []
-    },
-    "//#check:repository": {
-      "outputs": []
-    },
-    "//#check:em-dashes": {
-      "outputs": []
-    },
-    "//#check:imports": {
-      "outputs": []
-    },
-    "//#check:types": {
-      "outputs": []
-    },
-    "//#check:dead-code": {
-      "outputs": []
-    },
-    "//#check:shell": {
-      "outputs": []
-    },
-    "//#check:gallery": {
-      "cache": false,
-      "passThroughEnv": ["GITHUB_TOKEN", "GH_TOKEN"],
-      "outputs": []
-    },
-    "//#check:designs": {
-      "outputs": []
-    },
     "verify": {
-      "dependsOn": ["verify:source", "verify:tests", "verify:site"],
-      "outputs": []
-    },
-    "verify:source": {
-      "dependsOn": [
-        "//#format:check",
-        "//#lint",
-        "//#check:content",
-        "//#check:comments",
-        "//#check:repository",
-        "//#check:em-dashes",
-        "//#check:imports",
-        "//#check:types",
-        "//#check:dead-code",
-        "//#check:shell",
-        "//#check:gallery",
-        "//#check:designs"
-      ],
+      "dependsOn": ["verify:tests", "verify:site"],
       "outputs": []
     },
     "verify:tests": {

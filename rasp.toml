@@ -1,0 +1,165 @@
+preset = "strict"
+
+[rules]
+no-em-dash = "error"
+no-comments = "error"
+no-smart-quotes = "error"
+todo-comments = "error"
+max-lines = { level = "error", max = 1000 }
+max-file-size = { level = "error", max_bytes = 2097152 }
+
+[[overrides]]
+files = ["**/*.ts"]
+rules = { max-lines = { level = "error", max = 400 } }
+
+[[overrides]]
+files = ["apps/worlds/styles.css"]
+rules = { max-lines = { level = "error", max = 2900 } }
+
+[[overrides]]
+files = ["**/*.json", "docs/lighthouse-report.html", "versions/**/*.html"]
+rules = { max-lines = "off" }
+
+[[overrides]]
+files = ["versions/**/*.html"]
+rules = { no-smart-quotes = "off" }
+
+[[overrides]]
+files = ["versions/v6/pages/exp/magicapi.html"]
+rules = { no-comments = "off" }
+
+[[overrides]]
+files = ["packages/archive/src/**", "packages/engine/src/**", "packages/shared/src/node/**", "tooling/*/src/**"]
+rules = { debug-leftovers = "off" }
+
+[[overrides]]
+files = ["LICENSE*", "**/LICENSE*", "**/OFL.txt", "**/source-notices.txt", "**/assets/fonts/**"]
+rules = { final-newline = "off", trailing-whitespace = "off", max-lines = "off" }
+
+[lint]
+strict = true
+
+[fmt]
+strict = true
+print_width = 100
+
+[fmt.shell]
+indent = 2
+
+[lint.python]
+line-length = 100
+
+[tasks.format]
+description = "Format of code, data, shell and Python; Biome still formats HTML"
+run = "git ls-files -z -- '*.ts' '*.css' '*.json' '*.sh' '*.py' | xargs -0 rasp fmt --check"
+cache = true
+
+[tasks.dead-code]
+description = "Unused files, exports and dependencies"
+run = "rasp deadcode"
+cache = true
+
+[tasks.biome]
+description = "Lint rules and HTML format that rasp does not have yet"
+run = "biome check --error-on-warnings ."
+cache = true
+
+[tasks.content]
+description = "Markdown, YAML and content conventions"
+run = "bun run check:content"
+cache = true
+
+[tasks.comments]
+description = "No comments, also in SVG files and code examples"
+run = "bun run check:comments"
+cache = true
+
+[tasks.repository]
+description = "Repository paths, sizes and names"
+run = "bun run check:repository"
+cache = true
+
+[tasks.imports]
+description = "Static imports resolve"
+run = "bun run check:imports"
+cache = true
+
+[tasks.types]
+description = "TypeScript"
+run = "bun run check:types"
+cache = true
+
+[tasks.gallery]
+description = "Reviewed gallery sources"
+run = "bun run check:gallery"
+cache = false
+
+[tasks.designs]
+description = "Captures of every portfolio version"
+run = "bun run check:designs"
+cache = true
+
+[tasks.media-tools]
+description = "FFmpeg for the media checks"
+setup = true
+inputs = ["tooling/checks/install-media-tools.sh"]
+run = "sh tooling/checks/install-media-tools.sh"
+
+[tasks.media]
+description = "Media formats, sizes and budgets"
+deps = ["media-tools"]
+run = "bun run check:media"
+inputs = [
+  "**/*.{avif,webp,svg,png,apng,jpg,jpeg,jfif,gif,bmp,tif,tiff,heic,heif,jxl,ico}",
+  "**/*.{mp4,mov,m4v,webm,mkv,avi,mpg,mpeg,ogv,3gp}",
+  "packages/shared/**",
+  "tooling/checks/**",
+  "package.json",
+  "bun.lock",
+]
+pass_env = ["FFMPEG_PACKAGES"]
+
+[tasks.version]
+description = "Build and check one earlier portfolio"
+workspaces = ["versions/*"]
+run = "bun run build && bun run check:site && bun run check:html && bun run check:browser"
+inputs = [
+  "**",
+  "../../packages/**",
+  "../../.htmlvalidate.json",
+  "../../biome.json",
+  "../../bun.lock",
+  "../../package.json",
+  "../../tsconfig.json",
+  "../../apps/page/data/guestbook.json",
+  "../../apps/page/assets/guestbook/**",
+  "../../apps/page/assets/content/events/**",
+  "../../apps/page/assets/content/work/**",
+]
+outputs = ["dist/**"]
+pass_env = ["CHROME_VERSION", "PLAYWRIGHT_CHANNEL", "PLAYWRIGHT_EXECUTABLE", "SITE_URL"]
+
+[pipelines.ci]
+description = "Every check of the source"
+tasks = [
+  "check",
+  "format",
+  "lint",
+  "schema",
+  "dead-code",
+  "biome",
+  "content",
+  "comments",
+  "repository",
+  "imports",
+  "types",
+  "gallery",
+  "designs",
+]
+fail_fast = false
+
+[hooks.pre-commit]
+[[hooks.pre-commit.commands]]
+name = "source checks"
+run = "rasp run ci"
+always_run = true

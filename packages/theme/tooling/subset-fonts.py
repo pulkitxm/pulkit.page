@@ -1,16 +1,18 @@
 import argparse
 import re
-from pathlib import Path
 from io import BytesIO
+from pathlib import Path
 
 from fontTools import subset
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
 font_directory = Path(__file__).resolve().parent.parent / "assets" / "fonts"
-core_codepoints = set(range(0x20, 0x7F)) | set(range(0x2000, 0x2070)) | {
-    0xA0, 0xA9, 0xB7, 0xD7, 0xE0, 0xE9, 0xF7, 0x2212
-}
+core_codepoints = (
+    set(range(0x20, 0x7F))
+    | set(range(0x2000, 0x2070))
+    | {0xA0, 0xA9, 0xB7, 0xD7, 0xE0, 0xE9, 0xF7, 0x2212}
+)
 parser = argparse.ArgumentParser()
 parser.add_argument("--check", action="store_true")
 arguments = parser.parse_args()
@@ -40,7 +42,10 @@ for weight in ["regular", "bold"]:
     generated_map = generated.getBestCmap()
     assert set(generated_map) == set(original_map) & core_codepoints
     styles = (font_directory.parent.parent / "styles.css").read_text()
-    for suffix, expected in [("core", set(generated_map)), ("latin", set(original_map) - set(generated_map))]:
+    for suffix, expected in [
+        ("core", set(generated_map)),
+        ("latin", set(original_map) - set(generated_map)),
+    ]:
         source = f"comic-relief-{weight}-{suffix}.woff2"
         face = next(rule for rule in re.findall(r"@font-face\s*\{[^}]+}", styles) if source in rule)
         descriptor = re.search(r"unicode-range:\s*([^;]+)", face).group(1)
@@ -62,5 +67,11 @@ for weight in ["regular", "bold"]:
     assert generated["head"].unitsPerEm == original["head"].unitsPerEm
     for field in ["ascent", "descent", "lineGap"]:
         assert getattr(generated["hhea"], field) == getattr(original["hhea"], field)
-    assert sorted((n.nameID, n.platformID, n.platEncID, n.langID, n.toUnicode()) for n in generated["name"].names) == sorted((n.nameID, n.platformID, n.platEncID, n.langID, n.toUnicode()) for n in original["name"].names)
+    assert sorted(
+        (n.nameID, n.platformID, n.platEncID, n.langID, n.toUnicode())
+        for n in generated["name"].names
+    ) == sorted(
+        (n.nameID, n.platformID, n.platEncID, n.langID, n.toUnicode())
+        for n in original["name"].names
+    )
     print(f"{weight}: {len(output.getvalue())} bytes, {len(generated_map)} glyphs verified")

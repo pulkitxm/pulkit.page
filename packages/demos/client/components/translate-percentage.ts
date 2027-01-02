@@ -20,7 +20,7 @@ export const mount: DemoMount = (root) => {
       </div>
     </div>
     <div data-ref="slot" class="contents"></div>
-    <p class="max-w-sm text-center text-neutral-500 text-xs dark:text-neutral-400">Both use <code class="rounded bg-neutral-200 px-1 dark:bg-neutral-800">translateY(100%)</code>, same value, but the small box moves 40px (its height) and the large one 64px. Percentages are relative to the element’s own size.</p>
+    <p class="max-w-sm text-center text-neutral-500 text-xs dark:text-neutral-400">Both use <code class="rounded bg-neutral-200 px-1 dark:bg-neutral-800">translateY(100%)</code>, same value, but the small box moves 40px (its height) and the large one 64px. Percentages are relative to the element's own size.</p>
   </div>`;
   const small = ref(root, "small", HTMLDivElement);
   const large = ref(root, "large", HTMLDivElement);
